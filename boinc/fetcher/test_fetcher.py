@@ -656,6 +656,51 @@ class S3NoDeleteTest(S3StorageTest):
         self.assertNotIn("s3_delete", st.get("alerts", {}))
 
 
+class S3LifecycleTest(S3StorageTest):
+    """The bucket's rule expires the copies: warn before an unprocessed only-copy goes, notice it went."""
+
+    def setUp(self):
+        super().setUp()
+        self.cfg["s3"]["lifecycle_days"] = 7
+
+    # these expect a local tar removed for being in S3: under a lifecycle rule it is not (below)
+    def test_local_download_copied_to_s3(self):
+        pass
+
+    def test_s3_down_keeps_local_copy(self):
+        pass
+
+    def test_streamed_only_copy(self):
+        self.run_once(free=fetcher.GB // 2, part=4096)  # streamed: S3 is the only copy
+        FakeS3Handler.fail_delete = True  # a key that may not delete: nothing tries to
+        b, _ = self.status()
+        self.assertEqual(b[7]["s3_expires"], 1_000_000.0 + 7 * 86400)
+        self.sent.clear()
+        self.run_once(now=1_000_000.0 + 4 * 86400)
+        self.assertFalse(any("deleted by the bucket" in t[-1] for t in self.sent))
+        self.run_once(now=1_000_000.0 + 5 * 86400 + 1)
+        self.run_once(now=1_000_000.0 + 6 * 86400)
+        self.assertEqual(sum("deleted by the bucket" in t[-1] for t in self.sent if t[0] == "tg"), 1)
+        FakeS3Handler.objects.clear()  # the rule ran
+        self.run_once(now=1_000_000.0 + 7 * 86400 + 60)
+        b, _ = self.status()
+        self.assertIsNone(b[7]["s3"])
+        self.assertEqual(b[7]["s3_removed_by"], "lifecycle")
+        self.assertIsNone(b[7]["s3_delete_error"])  # never tried to delete
+
+    def test_local_copy_kept_unless_processed(self):
+        self.run_once(part=4096)
+        tar = self.d / "results" / "7" / "batch_7.tar"
+        self.run_once(now=1_000_000.0 + 8 * 86400)
+        self.assertTrue(tar.exists())  # in S3, but S3 goes in days: not safe
+        self.assertFalse(any("deleted by the bucket" in t[-1] for t in self.sent))  # a local copy is there
+        reg = json.loads((self.d / "registry.json").read_text())
+        reg["batches"]["7"]["processed"] = "yes"
+        (self.d / "registry.json").write_text(json.dumps(reg))
+        self.run_once(now=1_000_000.0 + 8 * 86400 + 60)
+        self.assertFalse(tar.exists())
+
+
 class CleanupWithoutS3Test(FetcherTest):
     def test_processed_batch_removed_after_a_week(self):
         self.run_once()
