@@ -571,7 +571,7 @@ class Fetcher:
         if not self.dry_run:
             try:
                 self.write_status(batches)
-            except OSError as e:  # the page is a convenience: never a reason to fail the run
+            except Exception as e:  # noqa: BLE001 - the page is a convenience: never a reason to fail the run
                 log(f"cannot write {self.results / STATUS_FILE}: {e}")
         return rc
 
@@ -580,7 +580,10 @@ class Fetcher:
         registry's issue and note and what this service did with it. Registry batches BOINC no
         longer lists (retired) stay, from the state file. No secret is in any of these fields."""
         g = self.state["global"]
-        listed = batches if batches is not None else g.get("listed") or []
+        listed = batches if batches is not None else g.get("listed")
+        # no list at all yet (BOINC down since the first run): registry batches are "unknown", not retired
+        absent = "not listed" if listed is not None else "unknown"
+        listed = listed or []
         out, seen = [], set()
 
         def row(sid: str, b: dict) -> dict:
@@ -606,7 +609,7 @@ class Fetcher:
         for sid in self.registry:
             if sid not in seen:
                 rec = self.state["batches"].get(sid, {})
-                b = {"id": int(sid), "name": rec.get("name"), "state": "not listed",
+                b = {"id": int(sid), "name": rec.get("name"), "state": absent,
                      "njobs": rec.get("njobs"), "nerror_jobs": rec.get("nerror_jobs"),
                      "fraction_done": rec.get("fraction_done")}
                 out.append(row(sid, b))

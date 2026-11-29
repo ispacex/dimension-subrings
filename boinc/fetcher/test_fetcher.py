@@ -178,6 +178,13 @@ class FetcherTest(unittest.TestCase):
         self.assertEqual(st["last_ok_poll"], 1_000_100.0)
         self.assertEqual([b["id"] for b in st["batches"]], [8, 7, 3])
 
+    def test_status_before_any_list(self):
+        """BOINC down from the first run: registry batches are unknown, not shown as retired."""
+        self.cfg["boinc_url"] = "http://127.0.0.1:9/"
+        self.run_once()
+        st = json.loads((self.d / "results" / "status.json").read_text())
+        self.assertEqual([(b["id"], b["state"]) for b in st["batches"]], [(7, "unknown")])
+
     def test_dry_run_writes_no_status(self):
         f = fetcher.Fetcher(self.cfg, now=1_000_000.0, free_bytes=lambda p: 100 * fetcher.GB, dry_run=True)
         f.run()
