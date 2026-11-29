@@ -14,5 +14,13 @@
  "tracker": {
   "enabled": false,
   "base_url": "https://default.kaiku.tech"
+ },
+ "local_keep_days": 7,
+ "s3": {
+  "enabled": false,
+  "endpoint": "https://<account>.r2.cloudflarestorage.com",
+  "region": "auto",
+  "bucket": "boinc-results",
+  "prefix": "boinc-results/"
  }
 }
