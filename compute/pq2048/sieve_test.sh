@@ -9,7 +9,7 @@
 out=$1 mode=$2 logq=$3; shift 3; mkdir -p "$out"
 here=$(cd "$(dirname "$0")" && pwd); GAP=${GAP:-gap}; rc=0
 case $mode in
-  plain) fl="";;
+  plain) fl="PQ2048_GZ=0 PQ2048_STREAM=0 PQ2048_STREAMFILE=0";;
   run) fl="PQ2048_THMA=1 PQ2048_THMA1=1 PQ2048_THMB=1 PQ2048_TAH19=1 PQ2048_TIGHT=1 PQ2048_LIBROOT=1 PQ2048_NOSTAB=1 PQ2048_STREAM=1 PQ2048_STREAMFILE=1 PQ2048_GZ=${PQ2048_GZ:-0}";;
   *) echo "MODE: plain or run"; exit 2;;
 esac
