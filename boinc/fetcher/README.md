@@ -68,12 +68,21 @@ Python 3.9+ standard library only; it reuses the protocol of the `boinc-central`
      says it must be fetched to other storage before the batch is retired on BOINC (daily). It is
      tried again every run.
    - **Copy of every download.** With S3 on, every locally downloaded batch (tar + manifest) is
-     copied to `s3://<bucket>/<prefix><id>/` and checked by size. A failed copy is retried after
+     copied to `s3://<bucket>/<prefix><id>/` and checked by size; the file must still have the
+     sha256 it was verified with. A copy interrupted by a killed run is noticed and retried later. A failed copy is retried after
      `retry_hours` (6) and notified as **s3_failed**.
    - **Cleanup.** A local tar downloaded more than `local_keep_days` (7) ago is removed, together
      with its `files/` extract, once it is safe: it is in S3, or the registry marks it
      `processed`. `manifest.json` stays. A batch that is neither is kept and notified as
-     **keep_expired** (weekly). `local_keep_days: 0` keeps everything.
+     **keep_expired** (weekly). `local_keep_days: 0` keeps everything. "In S3" is checked before
+     removing: the local size, the recorded size and a HEAD on the object must agree. Note that
+     `files/` goes with the tar: a `post_collect` that writes results there must put them elsewhere.
+   - **S3 copies expire too.** An S3 copy is deleted `s3.keep_days` (7) after the download once the
+     batch is marked `processed`. An unprocessed one stays (it may be the only copy left once the
+     batch is retired on BOINC) and is notified as **keep_expired** weekly. Deleted copies are not
+     uploaded again.
+   - With S3 failing at run time (not only misconfigured), a batch too big for the disk is also
+     marked `needs_offload`, with the **offload** notification, and retried with backoff.
    - S3: any S3-compatible service (AWS, Cloudflare R2, MinIO, Backblaze B2...), path-style
      addressing, Signature V4, standard library only. Give the bucket a lifecycle rule that aborts
      incomplete multipart uploads after a day: a run killed mid-stream leaves one behind.

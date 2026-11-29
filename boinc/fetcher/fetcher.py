@@ -33,6 +33,8 @@ import contextlib
 import fcntl
 import hashlib
 import hmac
+import http.client
+import math
 import html
 import json
 import os
@@ -95,7 +97,9 @@ DEFAULTS: dict = {
     # a batch too big for the local disk is streamed there directly. Keys are files in secrets_dir.
     "s3": {"enabled": False, "endpoint": None, "region": "auto", "bucket": None,
            "prefix": "boinc-results/", "access_key_file": "s3-access-key-id",
-           "secret_key_file": "s3-secret-access-key", "part_mb": 32, "retry_hours": 6},
+           "secret_key_file": "s3-secret-access-key", "part_mb": 32, "retry_hours": 6,
+           # an S3 copy older than this many days is deleted once the batch is processed; 0: never
+           "keep_days": 7},
 }
 
 # html/inc/common_defs.inc
@@ -389,26 +393,34 @@ class S3:
             text = e.read()[:300].decode("utf-8", "replace") if e.fp else ""
             m = re.search(r"<Code>([^<]+)</Code>", text)
             raise S3Error(SCRUB(f"S3 {method} {key}: HTTP {e.code} {m.group(1) if m else ''}".strip())) from None
-        except (urllib.error.URLError, OSError) as e:
+        except (urllib.error.URLError, OSError, http.client.HTTPException, ValueError) as e:
             raise S3Error(SCRUB(f"S3 {method} {key}: {type(e).__name__}: {e}")) from None
 
     def size(self, key: str) -> int | None:
         st, h, _ = self.request("HEAD", key)
-        return int(h.get("Content-Length", -1)) if st == 200 else None
+        try:
+            return int(h.get("Content-Length", -1)) if st == 200 else None
+        except ValueError:
+            raise S3Error(f"S3 HEAD {key}: bad Content-Length") from None
+
+    def delete(self, key: str) -> None:
+        self.request("DELETE", key)
 
     def put(self, key: str, data: bytes, ctype: str = "application/octet-stream") -> None:
         self.request("PUT", key, body=data, headers={"Content-Type": ctype})
 
-    def sink(self, key: str) -> "S3Sink":
-        return S3Sink(self, key)
+    def sink(self, key: str, size: int | None = None) -> "S3Sink":
+        return S3Sink(self, key, size)
 
 
 class S3Sink:
     """Bytes written in order go to one object: a single PUT if they fit in one part, else a
     multipart upload, one part (self.s3.part bytes) in memory at a time."""
 
-    def __init__(self, s3: S3, key: str):
+    def __init__(self, s3: S3, key: str, size: int | None = None):
         self.s3, self.key = s3, key
+        # S3 takes at most 10 000 parts: a big object gets bigger parts
+        self.part = max(s3.part, math.ceil((size or 0) / 9000))
         self.buf = bytearray()
         self.upload_id: str | None = None
         self.parts: list[tuple[int, str]] = []
@@ -417,9 +429,11 @@ class S3Sink:
     def write(self, data: bytes) -> None:
         self.buf += data
         self.total += len(data)
-        while len(self.buf) >= self.s3.part:
-            self._part(bytes(self.buf[: self.s3.part]))
-            del self.buf[: self.s3.part]
+        while len(self.buf) >= self.part:
+            with memoryview(self.buf) as mv:
+                chunk = bytes(mv[: self.part])
+            self._part(chunk)
+            del self.buf[: self.part]
 
     def _part(self, data: bytes) -> None:
         if self.upload_id is None:
@@ -812,64 +826,147 @@ class Fetcher:
         """Local copies (MATH-541): copy to S3 what is not there yet; remove the tar of a batch
         downloaded more than local_keep_days ago once that is safe — it is in S3, or the registry
         marks it processed. One that is neither stays, and that is said (weekly)."""
-        keep_days = float(self.cfg.get("local_keep_days") or 0)
         for sid, rec in sorted(self.state["batches"].items(), key=lambda kv: int(kv[0])):
-            tar = self.tar_path(sid)
-            if not rec.get("downloaded") or not tar.is_file():
-                continue
-            if self.s3 and not rec.get("s3") and not self.dry_run and rec.get("s3_next", 0) <= self.now:
-                self.upload_local(sid, rec, tar)
-                self.notifier.flush()
-                self.save()
-            if keep_days <= 0 or self.now - rec["downloaded"] < keep_days * 86400:
-                continue
-            r = self.reg(int(sid))
-            if rec.get("s3") or r.get("processed"):
-                if self.dry_run:
-                    log(f"dry-run: batch {sid}: would remove the local copy {tar}")
-                    continue
-                tar.unlink(missing_ok=True)
-                shutil.rmtree(tar.parent / "files", ignore_errors=True)  # an extract, if any
-                rec["local_removed"] = self.now
-                log(f"batch {sid}: local copy removed after {keep_days:g} days "
-                    f"({'in S3' if rec.get('s3') else 'processed'}); manifest.json kept")
-                self.save()
-            elif due(rec, "keep_expired", self.cfg["realert_hours"] * 7, self.now):
+            try:
+                self.maintain_one(sid, rec)
+            except Exception as e:  # noqa: BLE001 - one batch must not stop the run (status, heartbeat)
+                msg = SCRUB(f"{type(e).__name__}: {e}")
+                log(f"batch {sid}: local/S3 upkeep failed: {msg}")
+                if due(rec, "upkeep", self.cfg["realert_hours"], self.now):
+                    self.notifier.notify("error", f"BOINC batch {sid}: boinc-fetcher upkeep error: {msg}")
+                    mark(rec, "upkeep", self.now)
+            self.notifier.flush()
+            self.save()
+
+    def in_s3(self, rec: dict, tar: Path) -> bool:
+        """The S3 copy is there and is this file: same size here, in the record and in S3 now (a
+        changed bucket, prefix or a lifecycle rule would show)."""
+        c = rec.get("s3")
+        if not c or self.s3 is None or tar.stat().st_size != c.get("bytes"):
+            return False
+        try:
+            return self.s3.size(c["key"]) == c["bytes"]
+        except S3Error as e:
+            log(f"S3 check of {c.get('url')} failed: {e}")
+            return False
+
+    def maintain_one(self, sid: str, rec: dict) -> None:
+        keep_days = float(self.cfg.get("local_keep_days") or 0)
+        tar = self.tar_path(sid)
+        if rec.get("s3_upload_started"):  # the run that copied it died (timeout, reboot)
+            started = rec.pop("s3_upload_started")
+            self.s3_failed(sid, rec, f"the copy started {utc(started)} was interrupted (run killed or timed out)")
+        if rec.get("downloaded") and rec.get("s3"):
+            self.expire_s3(sid, rec)
+        if not rec.get("downloaded") or not tar.is_file():
+            return
+        if (self.s3 and not rec.get("s3") and not rec.get("s3_removed") and not self.dry_run
+                and rec.get("s3_next", 0) <= self.now):
+            self.upload_local(sid, rec, tar)
+            self.notifier.flush()
+            self.save()
+        if keep_days <= 0 or self.now - rec["downloaded"] < keep_days * 86400:
+            return
+        r = self.reg(int(sid))
+        processed = bool(r.get("processed"))
+        if processed or self.in_s3(rec, tar):
+            if self.dry_run:
+                log(f"dry-run: batch {sid}: would remove the local copy {tar}")
+                return
+            tar.unlink(missing_ok=True)
+            shutil.rmtree(tar.parent / "files", ignore_errors=True)  # an extract, if any
+            rec["local_removed"] = self.now
+            log(f"batch {sid}: local copy removed after {keep_days:g} days "
+                f"({'processed' if processed else 'in S3'}); manifest.json kept")
+        elif due(rec, "keep_expired", self.cfg["realert_hours"] * 7, self.now):
+            self.notifier.notify("keep_expired",
+                                 f"BOINC batch {sid} ({r.get('issue') or 'no issue'}) was downloaded "
+                                 f"{(self.now - rec['downloaded']) / 86400:.0f} days ago and is kept: it is not "
+                                 f"(verifiably) in S3 and not marked processed. Mark it \"processed\" in the "
+                                 f"registry (then it is removed) or copy it elsewhere.", r.get("issue"))
+            mark(rec, "keep_expired", self.now)
+
+    def expire_s3(self, sid: str, rec: dict) -> None:
+        """The S3 copy goes s3.keep_days after the download, once the batch is processed (the
+        registry says so): unprocessed, it may be the only copy left, so it stays, said weekly."""
+        days = float(self.cfg["s3"].get("keep_days") or 0)
+        if days <= 0 or self.now - rec["downloaded"] < days * 86400:
+            return
+        r = self.reg(int(sid))
+        if not r.get("processed"):
+            if not self.tar_path(sid).is_file() and due(rec, "s3_keep_expired", self.cfg["realert_hours"] * 7, self.now):
                 self.notifier.notify("keep_expired",
-                                     f"BOINC batch {sid} ({r.get('issue') or 'no issue'}) was downloaded "
-                                     f"{(self.now - rec['downloaded']) / 86400:.0f} days ago and is kept: it is not "
-                                     f"in S3 and not marked processed. Mark it \"processed\" in the registry "
-                                     f"(then it is removed) or copy it elsewhere.", r.get("issue"))
-                mark(rec, "keep_expired", self.now)
+                                     f"BOINC batch {sid} ({r.get('issue') or 'no issue'}) is in S3 "
+                                     f"({rec['s3'].get('url')}) for {(self.now - rec['downloaded']) / 86400:.0f} days "
+                                     f"and is kept there: it is not marked processed. Mark it \"processed\" in the "
+                                     f"registry once its results are taken apart (then it is deleted).", r.get("issue"))
+                mark(rec, "s3_keep_expired", self.now)
+            return
+        if self.s3 is None or self.dry_run:
+            if self.dry_run:
+                log(f"dry-run: batch {sid}: would delete {rec['s3'].get('url')}")
+            return
+        try:
+            for name in (f"batch_{sid}.tar", "manifest.json"):
+                self.s3.delete(self.s3.key(sid, name) if name != f"batch_{sid}.tar" else rec["s3"]["key"])
+        except S3Error as e:
+            log(f"batch {sid}: deleting the S3 copy failed: {e}; tried again next run")
+            return
+        log(f"batch {sid}: S3 copy {rec['s3'].get('url')} deleted after {days:g} days (processed)")
+        rec["s3_removed"] = {"at": self.now, "url": rec["s3"].get("url")}
+        rec.pop("s3", None)
+        rec.get("alerts", {}).pop("s3_keep_expired", None)
+        self.save()
+
+    def s3_failed(self, sid: str, rec: dict, msg: str) -> None:
+        rec["s3_error"] = msg
+        rec["s3_next"] = self.now + float(self.cfg["s3"].get("retry_hours") or 6) * 3600
+        log(f"batch {sid}: copy to S3 failed: {msg}")
+        if due(rec, "s3_failed", self.cfg["realert_hours"], self.now):
+            self.notifier.notify("s3_failed", f"BOINC batch {sid}: copy to S3 failed: {msg}. "
+                                 f"The local copy stays; tried again after {utc(rec['s3_next'])}.",
+                                 self.reg(int(sid)).get("issue"))
+            mark(rec, "s3_failed", self.now)
 
     def upload_local(self, sid: str, rec: dict, tar: Path) -> bool:
-        """Copy a verified local batch tar and its manifest to S3; checked by size afterwards."""
+        """Copy a verified local batch tar and its manifest to S3. The file must still be the one
+        verified at download (sha256; post_collect gets it and could change it), and S3 must then
+        hold that many bytes."""
         assert self.s3 is not None
+        size = tar.stat().st_size
         key = self.s3.key(sid, tar.name)
-        sink = self.s3.sink(key)
+        sink = self.s3.sink(key, size)
+        rec["s3_upload_started"] = self.now
+        self.save()
+        done = False
         try:
+            h = hashlib.sha256()
             with open(tar, "rb") as f:
                 for chunk in iter(lambda: f.read(1 << 20), b""):
+                    h.update(chunk)
                     sink.write(chunk)
+            if rec.get("sha256") and h.hexdigest() != rec["sha256"]:
+                raise S3Error(f"{tar} changed since it was verified (sha256 differs); not copied")
             sink.close()
-            size = tar.stat().st_size
+            done = True
             got = self.s3.size(key)
             if got != size:
-                raise S3Error(f"S3 has {got} bytes of {size} for {key}")
+                raise S3Error(f"S3 has {got} bytes of {size} for {key}: the object there is wrong")
             man = tar.parent / "manifest.json"
             if man.is_file():
                 self.s3.put(self.s3.key(sid, "manifest.json"), man.read_bytes(), "application/json")
         except (S3Error, OSError) as e:
-            sink.abort()
-            msg = SCRUB(str(e))
-            rec["s3_error"] = msg
-            rec["s3_next"] = self.now + float(self.cfg["s3"].get("retry_hours") or 6) * 3600
-            log(f"batch {sid}: copy to S3 failed: {msg}")
-            if due(rec, "s3_failed", self.cfg["realert_hours"], self.now):
-                self.notifier.notify("s3_failed", f"BOINC batch {sid}: copy to S3 failed: {msg}. "
-                                     f"The local copy stays; tried again later.", self.reg(int(sid)).get("issue"))
-                mark(rec, "s3_failed", self.now)
+            if not done:
+                sink.abort()
+            rec.pop("s3_upload_started", None)
+            self.s3_failed(sid, rec, SCRUB(str(e)))
             return False
+        except BaseException:
+            if not done:
+                sink.abort()
+            rec.pop("s3_upload_started", None)
+            raise
+        rec.pop("s3_upload_started", None)
         rec["s3"] = {"key": key, "url": self.s3.url(key), "bytes": size, "at": self.now}
         for k in ("s3_error", "s3_next"):
             rec.pop(k, None)
@@ -904,7 +1001,8 @@ class Fetcher:
                      attempts=rec.get("attempts"), post_collect_rc=rec.get("post_collect_rc"),
                      stored=rec.get("stored") or ("local" if rec.get("downloaded") else None),
                      s3=(rec.get("s3") or {}).get("url"), s3_error=rec.get("s3_error"),
-                     local_removed=rec.get("local_removed"), needs_offload=rec.get("needs_offload"))
+                     local_removed=rec.get("local_removed"), needs_offload=rec.get("needs_offload"),
+                     s3_removed=(rec.get("s3_removed") or {}).get("at"))
             return d
 
         for b in listed:
@@ -924,7 +1022,7 @@ class Fetcher:
                 "poll_failing_since": g.get("fail_since"), "free_bytes": g.get("free_bytes"),
                 "local_keep_days": self.cfg.get("local_keep_days"),
                 "s3": {"enabled": bool(self.cfg["s3"].get("enabled")), "ok": self.s3 is not None,
-                       "error": self.s3_error},
+                       "error": self.s3_error, "keep_days": self.cfg["s3"].get("keep_days")},
                 "batches": out}
 
     def write_status(self, batches: list | None) -> None:
@@ -1151,7 +1249,8 @@ class Fetcher:
         save_json(bdir / "manifest.json", v)
         rec.update(downloaded=self.now, path=str(final), bytes=v["bytes"], files=v["files"],
                    sha256=v["sha256"], warnings=warn, stored="local")
-        for k in ("next_attempt", "last_error", "needs_offload"):
+        for k in ("next_attempt", "last_error", "needs_offload", "s3", "s3_error", "s3_next",
+                  "s3_removed", "local_removed", "s3_upload_started"):  # a new download: the old copies are not it
             rec.pop(k, None)
         self.save()  # a kill during post_collect must not look like an interrupted download
         where = str(final)
@@ -1193,9 +1292,10 @@ class Fetcher:
             log(f"dry-run: batch {bid}: would stream {human(size)} to S3")
             return True
         key = self.s3.key(bid, f"batch_{bid}.tar")
-        sink = self.s3.sink(key)
+        sink = self.s3.sink(key, size)
         rec["download_started"] = self.now
         self.save()
+        completed = False
         try:
             tee = TeeReader(resp, sink)
             v = verify_stream(tee)
@@ -1208,22 +1308,38 @@ class Fetcher:
                 return self._fail(b, rec, issue, "verify_failed",
                                   f"archive check failed ({v['error'] or 'no non-empty files'}); S3 upload aborted")
             sink.close()
+            completed = True
             got = self.s3.size(key)
             if got != size:
-                raise S3Error(f"S3 has {got} bytes of {size} for {key}")
+                raise S3Error(f"S3 has {got} bytes of {size} for {key}: the object there is wrong")
             expected = b["njobs"] - b["nerror_jobs"]
             warn = self.warnings(v, expected)
             v.update(njobs=b["njobs"], nerror_jobs=b["nerror_jobs"], expected_outputs=expected,
                      downloaded_at=utc(self.now), batch=b, warnings=warn, stored="s3", s3=self.s3.url(key))
             self.s3.put(self.s3.key(bid, "manifest.json"),
                         (json.dumps(v, indent=1, sort_keys=True) + "\n").encode(), "application/json")
-        except (S3Error, BoincError, OSError) as e:
+        except S3Error as e:
             rec.pop("download_started", None)
-            sink.abort()
-            return self._fail(b, rec, issue, "download_failed", SCRUB(f"streaming to S3 failed: {e}"))
+            if not completed:
+                sink.abort()
+            # S3 does not work now: the batch is still not stored anywhere — say so as for no S3
+            msg = SCRUB(f"streaming to S3 failed: {e}")
+            rec["needs_offload"] = {"since": (rec.get("needs_offload") or {}).get("since", self.now), "bytes": size}
+            if due(rec, "offload", self.cfg["low_disk_realert_hours"] * 4, self.now):
+                self.notifier.notify("offload", f"{self.title(b)} is complete but NOT downloaded: not enough disk "
+                                     f"on {os.uname().nodename} and S3 fails ({msg}). It must be fetched to other "
+                                     f"storage before the batch is retired on BOINC.", issue)
+                mark(rec, "offload", self.now)
+            return self._fail(b, rec, issue, "download_failed", msg)
+        except Exception as e:  # noqa: BLE001 - BOINC/network errors mid-stream: abort, count an attempt
+            rec.pop("download_started", None)
+            if not completed:
+                sink.abort()
+            return self._fail(b, rec, issue, "download_failed", SCRUB(f"streaming to S3 failed: {type(e).__name__}: {e}"))
         rec.update(downloaded=self.now, bytes=v["bytes"], files=v["files"], sha256=v["sha256"],
                    warnings=warn, stored="s3", s3={"key": key, "url": self.s3.url(key), "bytes": size, "at": self.now})
-        for k in ("next_attempt", "last_error", "needs_offload", "path"):
+        for k in ("next_attempt", "last_error", "needs_offload", "path", "s3_error", "s3_next", "s3_removed",
+                  "local_removed"):
             rec.pop(k, None)
         self.save()
         self.announce(b, v, f"{self.s3.url(key)} (streamed: not enough local disk)", warn, issue)
@@ -1277,7 +1393,9 @@ def main(argv=None) -> int:
         if a.retry is not None:
             st = load_json(state_dir / "state.json", {})
             rec = st.get("batches", {}).get(str(a.retry), {})
-            for k in ("attempts", "next_attempt", "gave_up", "last_error", "downloaded", "alerts", "download_started"):
+            for k in ("attempts", "next_attempt", "gave_up", "last_error", "downloaded", "alerts", "download_started",
+                      "s3", "s3_error", "s3_next", "s3_removed", "local_removed", "s3_upload_started", "stored",
+                      "needs_offload", "path"):
                 rec.pop(k, None)
             save_json(state_dir / "state.json", st)
             log(f"batch {a.retry}: state reset; it is fetched again on the next run")

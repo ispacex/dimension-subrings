@@ -142,8 +142,11 @@ class FakeS3Handler(BaseHTTPRequestHandler):
 
     def do_DELETE(self):
         key, q = self._check(b"")
-        FakeS3Handler.uploads.pop(q.get("uploadId"), None)
-        FakeS3Handler.aborted.append(key)
+        if "uploadId" in q:
+            FakeS3Handler.uploads.pop(q.get("uploadId"), None)
+            FakeS3Handler.aborted.append(key)
+        else:
+            FakeS3Handler.objects.pop(key, None)
         self._send(204)
 
 
@@ -548,6 +551,77 @@ class S3StorageTest(FetcherTest):
         texts = [t[-1] for t in self.sent]
         self.assertTrue(any("S3 storage is enabled but not usable" in t for t in texts))
         self.assertTrue(any("other storage" in t for t in texts))
+
+
+class S3ExpiryTest(S3StorageTest):
+    def test_s3_copy_deleted_a_week_after_once_processed(self):
+        self.run_once(part=4096)
+        self.assertIn("boinc/7/batch_7.tar", FakeS3Handler.objects)
+        self.sent.clear()
+        self.run_once(now=1_000_000.0 + 8 * 86400)  # local copy goes (in S3); S3 copy stays: not processed
+        self.assertFalse((self.d / "results" / "7" / "batch_7.tar").exists())
+        self.assertIn("boinc/7/batch_7.tar", FakeS3Handler.objects)
+        self.run_once(now=1_000_000.0 + 8 * 86400 + 60)
+        self.assertTrue(any("is in S3" in t[-1] and "kept there" in t[-1] for t in self.sent))
+        reg = json.loads((self.d / "registry.json").read_text())
+        reg["batches"]["7"]["processed"] = "2026-11-29, MATH-1"
+        (self.d / "registry.json").write_text(json.dumps(reg))
+        self.run_once(now=1_000_000.0 + 8 * 86400 + 120)
+        self.assertNotIn("boinc/7/batch_7.tar", FakeS3Handler.objects)
+        self.assertNotIn("boinc/7/manifest.json", FakeS3Handler.objects)
+        b, _ = self.status()
+        self.assertIsNone(b[7]["s3"])
+        self.assertTrue(b[7]["s3_removed"])
+        self.run_once(now=1_000_000.0 + 9 * 86400)  # not uploaded again
+        self.assertEqual(FakeS3Handler.objects, {})
+
+
+class S3ReviewTest(S3StorageTest):
+    def test_s3_failing_at_run_time_marks_offload(self):
+        FakeS3Handler.fail = True  # PUT fails: the multipart parts are refused
+        rc, _ = self.run_once(free=fetcher.GB // 2, part=4096)
+        self.assertEqual(rc, 1)
+        b, _ = self.status()
+        self.assertEqual(b[7]["needs_offload"]["bytes"], len(Fake.tar))
+        self.assertTrue(any("other storage" in t[-1] and "S3 fails" in t[-1] for t in self.sent))
+
+    def test_interrupted_copy_is_noticed(self):
+        self.run_once(part=4096)
+        st = json.loads((self.d / "state" / "state.json").read_text())
+        rec = st["batches"]["7"]
+        rec.pop("s3")
+        rec["s3_upload_started"] = 999_000.0  # the run that copied it died
+        (self.d / "state" / "state.json").write_text(json.dumps(st))
+        self.sent.clear()
+        self.run_once(now=1_000_100.0)
+        b, _ = self.status()
+        self.assertIn("interrupted", b[7]["s3_error"])
+        self.assertTrue(any("copy to S3 failed" in t[-1] for t in self.sent))
+        self.run_once(now=1_000_100.0 + 7 * 3600)  # after retry_hours: copied
+        b, _ = self.status()
+        self.assertEqual(b[7]["s3"], "s3://bkt/boinc/7/batch_7.tar")
+
+    def test_changed_local_file_not_copied(self):
+        FakeS3Handler.fail = True
+        self.run_once()
+        tar = self.d / "results" / "7" / "batch_7.tar"
+        tar.write_bytes(tar.read_bytes()[:-512] + b"x" * 512)  # post_collect changed it
+        FakeS3Handler.fail = False
+        self.run_once(now=1_000_000.0 + 7 * 3600)
+        self.assertNotIn("boinc/7/batch_7.tar", FakeS3Handler.objects)
+        b, _ = self.status()
+        self.assertIn("changed since it was verified", b[7]["s3_error"])
+
+    def test_object_gone_from_s3_keeps_local(self):
+        self.run_once(part=4096)
+        FakeS3Handler.objects.clear()  # e.g. a lifecycle rule took it
+        self.run_once(now=1_000_000.0 + 8 * 86400)
+        self.assertTrue((self.d / "results" / "7" / "batch_7.tar").exists())
+
+    def test_part_size_grows_for_big_objects(self):
+        f = fetcher.Fetcher(self.cfg, now=1.0, free_bytes=lambda p: 100 * fetcher.GB)
+        self.assertEqual(f.s3.sink("k", 10).part, 32 << 20)
+        self.assertGreater(f.s3.sink("k", 900 * fetcher.GB).part * 9000, 900 * fetcher.GB - 1)
 
 
 class CleanupWithoutS3Test(FetcherTest):
