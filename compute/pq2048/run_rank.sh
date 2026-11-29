@@ -55,7 +55,7 @@ if [ -n "${JOB_ROOT:-}" ]; then
   ( while :; do
       n() { ls "$out/$1" 2>/dev/null | grep -c "$2"; }
       a=0; [ -s "$out/A/a.json" ] && a=1
-      echo "$((a + $(n B '^b_.*json$') + $(n C '^c_.*json$')))/$((1 + $(n B '^in_') + $(n Cin '^c_')))" > "$JOB_ROOT/progress"
+      echo "$((a + $(n B '^b_.*json$\|^b_.*sieved$') + $(n C '^c_.*json$')))/$((1 + $(n B '^in_') + $(n Cin '^c_')))" > "$JOB_ROOT/progress"
       sleep 30
     done ) &
   ppid_loop=$!
@@ -63,8 +63,8 @@ if [ -n "${JOB_ROOT:-}" ]; then
 fi
 t0=$(date +%s)
 log "A: rank $d from 2^$d, dump at 2^$l1"
-todo() { # STATDIR PREFIX < ids — the ids without a stat file, at most $left of them
-  while read -r id; do [ -s "$1/$2$id.json" ] || echo "$id"; done | head -n "$left"
+todo() { # STATDIR PREFIX < ids — the ids without a stat file (or a .sieved mark), at most $left of them
+  while read -r id; do [ -s "$1/$2$id.json" ] || [ -s "$1/$2$id.sieved" ] || echo "$id"; done | head -n "$left"
 }
 left=${LIMIT:-1000000000}
 tree A/a "DUMPLEVEL:=$l1;; DUMPFILE:=\"$out/A/dump.jsonl\";; DEFERFILE:=\"$out/A/defer.jsonl\";;" || { log "A failed"; exit 1; }
@@ -91,11 +91,26 @@ piece_b() { # PARALLEL MEM < ids
   rm -rf "$TMPBASE/b_{}"'
 }
 [ -n "${STOP_AFTER_A:-}" ] && { log "stop after A: $nb pieces in B"; exit 0; }
-ids=$(ls "$out/B" | grep '^in_d' | sed 's/^in_//' | todo "$out/B" b_); left=$((left - $(echo "$ids" | grep -c .)))
-echo "$ids" | grep . | piece_b "$PD" "$GAPMEM_D"
+if [ "${PQ2048_SIEVE:-0}" = 1 ]; then
+  # the step sieve across the deferred pieces (README "The step sieve", Theorem S; sieve_deferred.py): the deferred
+  # steps in increasing order, and a piece that a finished smaller step of the same vertex closes (no alive child) is
+  # not run: B/b_ID.sieved instead of its stat file (it would have kept nothing).  sieve_deferred.py also checks the
+  # finished closed pieces are empty, and stops the run if one is not.
+  for s in $(cat "$out"/B/in_d* 2>/dev/null | grep -o '"steps":\[[0-9]*' | grep -o '[0-9]*$' | sort -nu); do
+    "$PY" "$here/sieve_deferred.py" --closed "$out" > "$out/B/sieved.tmp" 2> "$out/B/sieved.log" || { log "sieve_deferred.py failed"; cat "$out/B/sieved.log"; exit 1; }
+    while read -r p; do [ -s "$out/B/b_$p.json" ] || echo "closed by the step sieve, see sieved.log" > "$out/B/b_$p.sieved"; done < "$out/B/sieved.tmp"
+    ids=$(for f in "$out"/B/in_d*; do grep -q "\"steps\":\[$s\]" "$f" && echo "${f##*/in_}"; done | todo "$out/B" b_); left=$((left - $(echo "$ids" | grep -c .)))
+    log "B: deferred step $s: $(echo "$ids" | grep -c .) pieces to run, $(ls "$out/B" | grep -c '\.sieved$') closed by the sieve so far"
+    echo "$ids" | grep . | piece_b "$PD" "$GAPMEM_D"
+  done
+  "$PY" "$here/sieve_deferred.py" "$out" > "$out/B/sieved.log" || { log "sieve_deferred.py: violation"; exit 1; }
+else
+  ids=$(ls "$out/B" | grep '^in_d' | sed 's/^in_//' | todo "$out/B" b_); left=$((left - $(echo "$ids" | grep -c .)))
+  echo "$ids" | grep . | piece_b "$PD" "$GAPMEM_D"
+fi
 ids=$(ls "$out/B" | grep '^in_[0-9]' | sed 's/^in_//' | todo "$out/B" b_); left=$((left - $(echo "$ids" | grep -c .)))
 echo "$ids" | grep . | piece_b "$par" "$GAPMEM"
-nbd=$(ls "$out/B"/b_*.json 2>/dev/null | wc -l)
+nbd=$(ls "$out/B" | grep -c '^b_.*\.json$\|^b_.*\.sieved$')
 if [ "$nbd" -lt "$nb" ]; then
   [ "$left" -le 0 ] && { log "batch done (LIMIT=$LIMIT): B $nbd of $nb"; exit 3; }
   log "B: $nbd of $nb pieces done"; exit 1
