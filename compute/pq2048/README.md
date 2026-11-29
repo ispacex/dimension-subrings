@@ -1161,7 +1161,10 @@ parent from its code (`PcGroupCode`, `PrimePGroup`), so nothing of pq's automorp
   flag `SIEVE`.
 * `.github/workflows/boinc-image.yml`: the pilot header has `covermax=11`. **Its reference
   (`boinc/pilot12/b_dL10.stat.json` and the candidate sha256) is of `covermax=10` and must be made again
-  with `covermax=11` before the next `boinc-v*` tag**, or the pilot fails and nothing is pushed. A BOINC
+  with `covermax=11` before the next `boinc-v*` tag**, or the pilot fails and nothing is pushed. Done: the new
+  reference is the same piece through `run_piece.sh` natively (pq 0690fc2, `kimmy/tm/20261129-210648-m40-cov-pilotref-8ba829c`,
+  5060 s): every counter of the old one unchanged, plus `cand` 312 of order $2^{12}$ and `fallback` 219 at $2^{11}$; 430 candidate
+  lines, sha256 `f01c922d…`. A BOINC
   piece writes no `PARFILE` (the result format of `run_piece.sh` has no section for it).
 * `BIDS=skip|only` (`run_rank.sh`): the id-range (LIBROOT) pieces of stage B run apart, e.g. on another
   machine. `skip` moves them, with whatever results they have, to `B/held_ids/`; `only` runs just them
