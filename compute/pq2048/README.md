@@ -215,7 +215,7 @@ non-trivial $\gamma_3$ at large rank (Corollary 1), and on the parent itself it 
 | `run_rank.sh`, `rank_sum.py` | the runs by rank: `tree.g` for one rank up to $2^{11}$ in pieces A/B/C (`DUMPLEVEL`, `STARTFILE`, `DEFERFILE`, the `steps.g` rules) and the lattice by variant B; batches, compact candidates, shuffled stage C (section "One rank in pieces"); progress in `$JOB_ROOT/progress` |
 | `expand_compact.g`, `shuffle_split.py`, `run_r8.sh` | compact candidate lines → full ones; the seeded shuffle and split of stage C; rank 8 from the groups of order 512 |
 | `split_ids.sh`, `split_library.sh`, `run_parts.sh`, `merge_parts.py` | heavy pieces of stage B: an id-range piece cut into smaller ranges; one deferred step walked in parts from pq's file of its descendants, the parts' results joined (section "One rank in pieces") |
-| `sieve_test.sh`, `sieve_split_test.sh`, `prepq_probe.g`, `prepq_alive.g`, `results/heavy256_12.txt` | the step sieve (flag `SIEVE` of `tree.g`): its checks against the walk without it, whole and split, with a deliberately wrong sieve as the negative control; invariants and alive step-1 children of the 35 heavy order-256 vertices of the $2^{12}$ walk (section "The step sieve") |
+| `sieve_test.sh`, `sieve_split_test.sh`, `sieve_vertex_check.sh`, `sieve_deferred.py`, `prepq_probe.g`, `prepq_alive.g`, `results/heavy256_12.txt` | the step sieve (flag `SIEVE` of `tree.g`): its checks against the walk without it, whole and split, with a deliberately wrong sieve as the negative control; invariants and alive step-1 children of the 35 heavy order-256 vertices of the $2^{12}$ walk (section "The step sieve") |
 | `results/` | stat files of the runs (`small/`, `s512/`, `est/`, `trees/`, `steps/`, `check1024/`) |
 
 `../pq1024/desc1c.g` has an optional parameter `PFILTER` (a function of the parent; `false` means
@@ -1074,3 +1074,12 @@ their deferred lines are not written. A deferred step of a vertex (a line with `
 taken as before. Without the flag the walk and the stat file are unchanged (the key `sieve` is
 written only with it). For the checks only, `PQ2048_SIEVENEG=1` (with `PQ2048_SIEVE=1`) is a
 deliberately wrong sieve that drops every step after the first.
+
+**Across deferred pieces** (`sieve_deferred.py OUTDIR`). A deferred step is a piece of its own, so
+`tree.g` does not sieve it; but Theorem S applies all the same: if a finished piece of a vertex with
+step $t$ has no alive child (at level $k + t$ the counters `vert`, `thmA`, `thmA1`, `thmB`, `tah19`
+are 0), the pieces of the same vertex with larger steps give nothing. In the $2^{12}$ run of rank 4
+(`$JOB_CACHE/m40-r4-12`, 29.11.2026) this closes 63 deferred pieces: 58 were done, and all 58 are
+empty, as the theorem says (no kept vertex, no candidate, empty dump: 0 violations); the other 5 are
+the 5 open step-4 pieces of order 128 (d00020, d00157, d00183 by an empty step 2; d00266, d00288 by
+an empty step 3).
