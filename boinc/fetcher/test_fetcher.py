@@ -137,6 +137,59 @@ class FetcherTest(unittest.TestCase):
         self.assertEqual(sum(1 for r in Fake.requests if r.startswith("/get_output3")), n_get)
         self.assertEqual(self.sent, [])
 
+    def test_status_file(self):
+        """MATH-541: status.json lists every batch with its issue and what was done with it."""
+        reg = {"batches": {"7": {"issue": "MATH-1", "note": "case 7", "processed": "MATH-1, comment 5"},
+                           "3": {"issue": "MATH-2"}}}
+        (self.d / "registry.json").write_text(json.dumps(reg))
+        other = dict(batch(state=1), id=8, name="buda_y", fraction_done=0.25)
+        Fake.batches = [batch(), other]
+        self.run_once()
+        path = self.d / "results" / "status.json"
+        self.assertEqual(path.stat().st_mode & 0o777, 0o644)
+        st = json.loads(path.read_text())
+        self.assertEqual(st["last_ok_poll"], 1_000_000.0)
+        self.assertIsNone(st["poll_failing_since"])
+        by = {b["id"]: b for b in st["batches"]}
+        self.assertEqual([b["id"] for b in st["batches"]], [8, 7, 3])
+        self.assertEqual(by[7]["issue"], "MATH-1")
+        self.assertEqual(by[7]["processed"], "MATH-1, comment 5")
+        self.assertEqual(by[7]["state"], "complete")
+        self.assertTrue(by[7]["downloaded"] and by[7]["local"])
+        self.assertEqual(by[7]["files"], 10)
+        self.assertFalse(by[8]["registered"])
+        self.assertEqual(by[8]["state"], "in_progress")
+        self.assertEqual(by[8]["fraction_done"], 0.25)
+        self.assertIsNone(by[8]["downloaded"])
+        self.assertEqual(by[3]["state"], "not listed")  # registry batch BOINC does not list (retired)
+        self.assertNotIn(AUTH, path.read_text())
+        # the local copy removed by hand: still downloaded, no longer local
+        (self.d / "results" / "7" / "batch_7.tar").unlink()
+        self.run_once(now=1_000_100.0)
+        st = json.loads(path.read_text())
+        b7 = [b for b in st["batches"] if b["id"] == 7][0]
+        self.assertTrue(b7["downloaded"])
+        self.assertFalse(b7["local"])
+        # BOINC unreachable: the last list is shown, with when the polls began to fail
+        self.cfg["boinc_url"] = "http://127.0.0.1:9/"
+        self.run_once(now=1_000_200.0)
+        st = json.loads(path.read_text())
+        self.assertEqual(st["poll_failing_since"], 1_000_200.0)
+        self.assertEqual(st["last_ok_poll"], 1_000_100.0)
+        self.assertEqual([b["id"] for b in st["batches"]], [8, 7, 3])
+
+    def test_status_before_any_list(self):
+        """BOINC down from the first run: registry batches are unknown, not shown as retired."""
+        self.cfg["boinc_url"] = "http://127.0.0.1:9/"
+        self.run_once()
+        st = json.loads((self.d / "results" / "status.json").read_text())
+        self.assertEqual([(b["id"], b["state"]) for b in st["batches"]], [(7, "unknown")])
+
+    def test_dry_run_writes_no_status(self):
+        f = fetcher.Fetcher(self.cfg, now=1_000_000.0, free_bytes=lambda p: 100 * fetcher.GB, dry_run=True)
+        f.run()
+        self.assertFalse((self.d / "results" / "status.json").exists())
+
     def test_low_disk_skips_download(self):
         rc, f = self.run_once(free=fetcher.GB // 2)
         self.assertEqual(rc, 1)

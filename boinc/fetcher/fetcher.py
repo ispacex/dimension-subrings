@@ -97,6 +97,9 @@ ALLOWED_RPCS = frozenset({"query_batches", "query_batch"})
 
 GB = 1024 ** 3
 
+# The summary the tm monitor reads through its agent (MATH-541), under results_dir.
+STATUS_FILE = "status.json"
+
 
 def log(msg: str) -> None:
     print(time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()) + " " + SCRUB(msg), flush=True)
@@ -559,12 +562,72 @@ class Fetcher:
                     self.notifier.flush()
                     self.save()
             self.check_registry_missing({b["id"] for b in batches})
+            g["listed"] = batches  # what the status file shows while BOINC cannot be queried
         self.check_disk()
         self.heartbeat()
         self.notifier.flush()
         self.state["last_run"] = self.now
         self.save()
+        if not self.dry_run:
+            try:
+                self.write_status(batches)
+            except Exception as e:  # noqa: BLE001 - the page is a convenience: never a reason to fail the run
+                log(f"cannot write {self.results / STATUS_FILE}: {e}")
         return rc
+
+    def status(self, batches: list | None) -> dict:
+        """What the tm monitor's BOINC page shows (MATH-541): every batch BOINC lists, with the
+        registry's issue and note and what this service did with it. Registry batches BOINC no
+        longer lists (retired) stay, from the state file. No secret is in any of these fields."""
+        g = self.state["global"]
+        listed = batches if batches is not None else g.get("listed")
+        # no list at all yet (BOINC down since the first run): registry batches are "unknown", not retired
+        absent = "not listed" if listed is not None else "unknown"
+        listed = listed or []
+        out, seen = [], set()
+
+        def row(sid: str, b: dict) -> dict:
+            r = self.reg(int(sid))
+            rec = self.state["batches"].get(sid, {})
+            path = rec.get("path")
+            d = {k: b.get(k) for k in ("id", "name", "app_name", "state", "njobs", "nerror_jobs",
+                                       "fraction_done", "create_time", "completion_time")}
+            d.update(registered=sid in self.registry,
+                     issue=r.get("issue"), note=r.get("note"), processed=r.get("processed"),
+                     expected_hours=r.get("expected_hours"),
+                     downloaded=rec.get("downloaded"), files=rec.get("files"), bytes=rec.get("bytes"),
+                     sha256=rec.get("sha256"), warnings=rec.get("warnings") or [],
+                     local=bool(path) and Path(path).is_file(),
+                     last_error=rec.get("last_error"), gave_up=rec.get("gave_up"),
+                     attempts=rec.get("attempts"), post_collect_rc=rec.get("post_collect_rc"))
+            return d
+
+        for b in listed:
+            sid = str(b["id"])
+            seen.add(sid)
+            out.append(row(sid, b))
+        for sid in self.registry:
+            if sid not in seen:
+                rec = self.state["batches"].get(sid, {})
+                b = {"id": int(sid), "name": rec.get("name"), "state": absent,
+                     "njobs": rec.get("njobs"), "nerror_jobs": rec.get("nerror_jobs"),
+                     "fraction_done": rec.get("fraction_done")}
+                out.append(row(sid, b))
+        out.sort(key=lambda d: -d["id"])
+        return {"version": 1, "generated": self.now, "host": os.uname().nodename,
+                "boinc_url": self.cfg["boinc_url"], "last_ok_poll": g.get("last_ok_poll"),
+                "poll_failing_since": g.get("fail_since"), "free_bytes": g.get("free_bytes"),
+                "batches": out}
+
+    def write_status(self, batches: list | None) -> None:
+        """RESULTS/status.json, world-readable, replaced atomically; scrubbed like every log line."""
+        self.results.mkdir(parents=True, exist_ok=True)
+        path = self.results / STATUS_FILE
+        tmp = path.with_name(path.name + ".tmp")
+        tmp.write_text(SCRUB(json.dumps(self.status(batches), indent=1, sort_keys=True, ensure_ascii=False)) + "\n",
+                       encoding="utf-8")
+        tmp.chmod(0o644)
+        os.replace(tmp, path)
 
     def check_registry_missing(self, seen: set) -> None:
         for sid, r in self.registry.items():

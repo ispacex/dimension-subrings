@@ -55,6 +55,17 @@ Python 3.9+ standard library only; it reuses the protocol of the `boinc-central`
    fetched after every successful poll — point it at a dead-man's-switch service
    (e.g. healthchecks.io) to get an alert from outside when the pings stop.
 
+5. **Status file** (MATH-541): after every run (not a dry run) `results_dir/status.json`
+   (world-readable, replaced atomically) lists every batch BOINC Central lists, plus registry
+   batches it no longer lists (`state: "not listed"`, i.e. retired). Each row has BOINC's fields
+   (`state`, `njobs`, `nerror_jobs`, `fraction_done`, `create_time`, `completion_time`), the
+   registry's `issue`, `note`, `processed`, and what this service did: `downloaded` (time),
+   `files`, `bytes`, `sha256`, `warnings`, `local` (the tar is still on disk), `last_error`,
+   `gave_up`. At the top: `generated`, `last_ok_poll`, `poll_failing_since` (while BOINC cannot be
+   queried the rows are the last list it gave). The tm monitor shows it as its BOINC page
+   (`tm-agent boinc`, https://task.math.tmless.org/boinc). No secret goes into it, and the text
+   is scrubbed like every log line.
+
 Undelivered notifications stay in the state file's outbox and are retried on the next runs (up to
 two days).
 
@@ -72,6 +83,7 @@ user tm jobs run as, so a job cannot read the secrets or change the code:
 | secrets | `/etc/boinc-fetcher/secrets/` (boinc-fetcher 700): `boinc-authenticator`, `telegram-bot-token`, `tracker-token`, each 600 |
 | state | `/var/lib/boinc-fetcher/state.json`, `crash-alert.json`, `lock` |
 | results | `/srv/boinc-results/<batch_id>/batch_<id>.tar`, `manifest.json` (+ `files/` with `extract`, `post_collect.log`); world-readable |
+| status | `/srv/boinc-results/status.json` (644): every batch with its issue, for the tm monitor |
 | log | `journalctl -u boinc-fetcher` |
 
 The unit is sandboxed (`ProtectSystem=strict`, `ProtectHome=yes`): the service, and a
@@ -123,7 +135,8 @@ strings):
 
 ```json
 {"batches": {
-  "194": {"issue": "MATH-478", "note": "ds473 case473 s=6 + case472 s=5"},
+  "194": {"issue": "MATH-478", "note": "ds473 case473 s=6 + case472 s=5",
+          "processed": "2026-11-20: collect.py ok=1, FAILING 0 (MATH-478, comment 8862)"},
   "201": {"issue": "MATH-500", "expected_hours": 48, "error_fraction_threshold": 0.02,
           "post_collect": "tar -xf \"$BATCH_TAR\" -C \"$BATCH_DIR\" --one-top-level=files"}
 }}
@@ -131,6 +144,11 @@ strings):
 
 - `issue` — tracker issue that gets the batch's notifications as comments (when the tracker
   channel is on) and is named in Telegram messages.
+- `note` — what the batch computes; shown on the tm monitor's BOINC page next to the issue.
+- `processed` — set by hand once the results are taken apart (date, where the outcome is
+  written). The page shows the batch as processed; a processed batch's local tar may be removed
+  (`rm -r /srv/boinc-results/<id>`): the state still says it was downloaded, so it is not
+  fetched again, and the page shows "no local copy".
 - `expected_hours` — for the "running long" alert (alert after ×`long_running_factor`).
 - `error_fraction_threshold` — overrides the global one.
 - `post_collect` — shell command run once after a verified download, in the batch directory,
@@ -168,4 +186,5 @@ A fake BOINC server on localhost: download and verification once, low disk skips
 truncated download and backoff, corrupt archive (only the latest bad copy kept), missing
 Content-Length, interrupted download, dry run leaves no state, crash alert on a broken registry,
 error-fraction and running-long alerts, the read-only guard, secret scrubbing, daily heartbeat,
-outbox retry. Nothing talks to BOINC.
+outbox retry, the status file (every batch with its issue, retired registry batches, a local copy
+removed by hand, the last list while BOINC is unreachable, none on a dry run). Nothing talks to BOINC.
