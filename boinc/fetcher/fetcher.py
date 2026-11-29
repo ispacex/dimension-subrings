@@ -99,7 +99,11 @@ DEFAULTS: dict = {
            "prefix": "boinc-results/", "access_key_file": "s3-access-key-id",
            "secret_key_file": "s3-secret-access-key", "part_mb": 32, "retry_hours": 6,
            # an S3 copy older than this many days is deleted once the batch is processed; 0: never
-           "keep_days": 7},
+           "keep_days": 7,
+           # the bucket itself expires objects under the prefix after this many days (a lifecycle
+           # rule): the fetcher then deletes nothing, warns before an unprocessed only-copy goes,
+           # notices when it went, and does not count an S3 copy as safe for removing a local tar
+           "lifecycle_days": 0},
 }
 
 # html/inc/common_defs.inc
@@ -842,6 +846,8 @@ class Fetcher:
         """The S3 copy is there and is this file: same size here, in the record and in S3 now (a
         changed bucket, prefix or a lifecycle rule would show)."""
         c = rec.get("s3")
+        if float(self.cfg["s3"].get("lifecycle_days") or 0) > 0:
+            return False  # the bucket deletes it within days: not a place to rely on
         if not c or self.s3 is None or tar.stat().st_size != c.get("bytes"):
             return False
         try:
@@ -886,9 +892,49 @@ class Fetcher:
                                  f"registry (then it is removed) or copy it elsewhere.", r.get("issue"))
             mark(rec, "keep_expired", self.now)
 
+    def lifecycle(self, sid: str, rec: dict) -> None:
+        """The bucket's own rule deletes the copy lifecycle_days after it was written (s3.at)."""
+        days = float(self.cfg["s3"].get("lifecycle_days") or 0)
+        c = rec["s3"]
+        gone_at = c.get("at", rec["downloaded"]) + days * 86400
+        r = self.reg(int(sid))
+        if self.now >= gone_at:
+            if self.s3 is None:
+                return
+            try:
+                there = self.s3.size(c["key"]) is not None
+            except S3Error as e:
+                log(f"batch {sid}: S3 check failed: {e}")
+                return
+            if not there:
+                log(f"batch {sid}: S3 copy {c.get('url')} expired by the bucket's rule")
+                if not r.get("processed") and not self.tar_path(sid).is_file():
+                    # the only copy of an unprocessed batch went (a run missed the warning, or none came)
+                    self.notifier.notify("keep_expired",
+                                         f"BOINC batch {sid} ({r.get('issue') or 'no issue'}): its only copy, "
+                                         f"{c.get('url')}, was deleted by the bucket's {days:g}-day rule and the "
+                                         f"batch is not marked processed. Fetch it again from BOINC while it is not "
+                                         f"retired there (fetcher.py --retry {sid}).", r.get("issue"))
+                rec["s3_removed"] = {"at": self.now, "url": c.get("url"), "by": "lifecycle"}
+                rec.pop("s3", None)
+                self.save()
+            return
+        # 3 days ahead: S3 counts from the start of a multipart upload, a few hours before s3.at
+        if (self.now >= gone_at - 3 * 86400 and not r.get("processed") and not self.tar_path(sid).is_file()
+                and not rec.get("lifecycle_warned")):
+            self.notifier.notify("keep_expired",
+                                 f"BOINC batch {sid} ({r.get('issue') or 'no issue'}): its only copy, {c.get('url')}, "
+                                 f"is deleted by the bucket's {days:g}-day rule about {utc(gone_at)}, and it is not "
+                                 f"marked processed. Take its results apart or copy it elsewhere before then.",
+                                 r.get("issue"))
+            rec["lifecycle_warned"] = self.now
+
     def expire_s3(self, sid: str, rec: dict) -> None:
         """The S3 copy goes s3.keep_days after the download, once the batch is processed (the
-        registry says so): unprocessed, it may be the only copy left, so it stays, said weekly."""
+        registry says so): unprocessed, it may be the only copy left, so it stays, said weekly.
+        With s3.lifecycle_days the bucket deletes it instead (lifecycle)."""
+        if float(self.cfg["s3"].get("lifecycle_days") or 0) > 0:
+            return self.lifecycle(sid, rec)
         days = float(self.cfg["s3"].get("keep_days") or 0)
         if days <= 0 or self.now - rec["downloaded"] < days * 86400:
             return
@@ -1018,7 +1064,11 @@ class Fetcher:
                      stored=rec.get("stored") or ("local" if rec.get("downloaded") else None),
                      s3=(rec.get("s3") or {}).get("url"), s3_error=rec.get("s3_error"),
                      local_removed=rec.get("local_removed"), needs_offload=rec.get("needs_offload"),
-                     s3_removed=(rec.get("s3_removed") or {}).get("at"), s3_delete_error=rec.get("s3_delete_error"))
+                     s3_removed=(rec.get("s3_removed") or {}).get("at"), s3_delete_error=rec.get("s3_delete_error"),
+                     s3_removed_by=(rec.get("s3_removed") or {}).get("by"),
+                     s3_expires=((rec.get("s3") or {}).get("at", rec.get("downloaded") or 0)
+                                 + float(self.cfg["s3"].get("lifecycle_days") or 0) * 86400)
+                     if rec.get("s3") and float(self.cfg["s3"].get("lifecycle_days") or 0) > 0 else None)
             return d
 
         for b in listed:
@@ -1038,7 +1088,8 @@ class Fetcher:
                 "poll_failing_since": g.get("fail_since"), "free_bytes": g.get("free_bytes"),
                 "local_keep_days": self.cfg.get("local_keep_days"),
                 "s3": {"enabled": bool(self.cfg["s3"].get("enabled")), "ok": self.s3 is not None,
-                       "error": self.s3_error, "keep_days": self.cfg["s3"].get("keep_days")},
+                       "error": self.s3_error, "keep_days": self.cfg["s3"].get("keep_days"),
+                       "lifecycle_days": self.cfg["s3"].get("lifecycle_days")},
                 "batches": out}
 
     def write_status(self, batches: list | None) -> None:
@@ -1266,7 +1317,7 @@ class Fetcher:
         rec.update(downloaded=self.now, path=str(final), bytes=v["bytes"], files=v["files"],
                    sha256=v["sha256"], warnings=warn, stored="local")
         for k in ("next_attempt", "last_error", "needs_offload", "s3", "s3_error", "s3_next",
-                  "s3_removed", "local_removed", "s3_upload_started"):  # a new download: the old copies are not it
+                  "s3_removed", "local_removed", "s3_upload_started", "lifecycle_warned"):  # a new download: the old copies are not it
             rec.pop(k, None)
         self.save()  # a kill during post_collect must not look like an interrupted download
         where = str(final)
@@ -1358,7 +1409,7 @@ class Fetcher:
         rec.update(downloaded=self.now, bytes=v["bytes"], files=v["files"], sha256=v["sha256"],
                    warnings=warn, stored="s3", s3={"key": key, "url": self.s3.url(key), "bytes": size, "at": self.now})
         for k in ("next_attempt", "last_error", "needs_offload", "path", "s3_error", "s3_next", "s3_removed",
-                  "local_removed"):
+                  "local_removed", "lifecycle_warned"):
             rec.pop(k, None)
         self.save()
         self.announce(b, v, f"{self.s3.url(key)} (streamed: not enough local disk)", warn, issue)
@@ -1414,7 +1465,7 @@ def main(argv=None) -> int:
             rec = st.get("batches", {}).get(str(a.retry), {})
             for k in ("attempts", "next_attempt", "gave_up", "last_error", "downloaded", "alerts", "download_started",
                       "s3", "s3_error", "s3_next", "s3_removed", "local_removed", "s3_upload_started", "stored",
-                      "needs_offload", "path"):
+                      "needs_offload", "path", "lifecycle_warned"):
                 rec.pop(k, None)
             save_json(state_dir / "state.json", st)
             log(f"batch {a.retry}: state reset; it is fetched again on the next run")
