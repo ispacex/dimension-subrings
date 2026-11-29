@@ -77,6 +77,15 @@ if [ ! -s "$out/B/in.jsonl" ]; then
   cat "$out/A/defer.jsonl" >> "$out/B/in.tmp" 2>/dev/null
   mv "$out/B/in.tmp" "$out/B/in.jsonl"
 fi
+# BIDS=skip: the id-range pieces (LIBROOT, "ids") are left to another run (moved to B/held_ids/); BIDS=only: only they are
+# run here (the other pieces of B moved to B/held_other/; then stage C has nothing).  Two such runs of the same rank
+# (each with its own stage A, which is deterministic) split the work between two machines; their sums add up.
+case ${BIDS:-} in
+  skip) mkdir -p "$out/B/held_ids"; for f in "$out"/B/in_d*; do [ -f "$f" ] && grep -q '"ids"' "$f" && mv "$f" "$out/B/held_ids/"; done;;
+  only) mkdir -p "$out/B/held_other"; for f in "$out"/B/in_*; do [ -f "$f" ] && ! grep -q '"ids"' "$f" && mv "$f" "$out/B/held_other/"; done;;
+  '') ;;
+  *) log "BIDS: skip or only"; exit 2;;
+esac
 nb=$(ls "$out/B" | grep -c '^in_')
 log "B: $(wc -l < "$out/B/in.jsonl") vertices of order < 2^$l2 and deferred steps in $nb pieces, dump at 2^$l2"
 piece_b() { # PARALLEL MEM < ids
