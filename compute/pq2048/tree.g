@@ -94,6 +94,7 @@ THMA := IsBound(GAPInfo.SystemEnvironment.PQ2048_THMA) and GAPInfo.SystemEnviron
 THMA1 := IsBound(GAPInfo.SystemEnvironment.PQ2048_THMA1) and GAPInfo.SystemEnvironment.PQ2048_THMA1 = "1";;
 TAH19 := IsBound(GAPInfo.SystemEnvironment.PQ2048_TAH19) and GAPInfo.SystemEnvironment.PQ2048_TAH19 = "1";;
 SIEVE := IsBound(GAPInfo.SystemEnvironment.PQ2048_SIEVE) and GAPInfo.SystemEnvironment.PQ2048_SIEVE = "1";;
+SIEVENEG := SIEVE and IsBound(GAPInfo.SystemEnvironment.PQ2048_SIEVENEG) and GAPInfo.SystemEnvironment.PQ2048_SIEVENEG = "1";;
 # TR_Consume(l): the list l of descendants walked as an iterator that unbinds each entry as it hands it
 # out, so a descendant and what the tests cache on it can be collected once it is handled, instead of
 # all of a vertex's descendants staying until its step is done.
@@ -287,6 +288,8 @@ TR_Run := function()
       Unbind(ds); H := fail;
       # step s gave no alive child: no larger step can (README, the step sieve)
       if alive = 0 then dead := true; fi;
+      # negative control of the checks only (sieve_test.sh): a WRONG sieve that drops every step after the first
+      if SIEVENEG then dead := true; fi;
     od;
     if sv then
       if dead then TR_Add(S.sieve, k, Length(dsteps)); else wdef(dsteps); fi;

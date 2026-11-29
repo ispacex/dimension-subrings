@@ -989,3 +989,87 @@ files per vertex (TMPDIR plus the unlinked files pq holds open; MiB), wall time:
 
 With GZ almost all that is left are pq's unlinked temporary files (the files in TMPDIR peak at 4–25 MiB).
 The time is the same.
+
+## The step sieve
+
+[MATH-40](https://math.kaiku.tech/issue/MATH-40). The heavy order-256 vertices of the $2^{12}$ walk of
+rank 4 (stage B, `m40-heavygz`, 35 vertices, 1–72+ h each) spend almost all of their time in
+`PqDescendants`. All 35 have 2-class 2 and take steps 1–3 (`steps.g`: $\nu = 6$–$10$). Step 1
+alone takes 3–5 s (`kimmy/tm/20261129-135508-m40-prepq-probe-a3bd21e`, `"steps":[1]` lines); the hours go
+to steps 2 and 3. And the larger steps give nothing alive:
+
+* 20 vertices ($V_{ab} \cong (\mathbb Z/2)^4$, $\gamma_2(V) \cong (\mathbb Z/2)^4$; the 17 of kimmy and
+  v0048_11/12/14 of ax42): every step-1 child of class $\le 3$ with cyclic $\gamma_3$ fails
+  (Г$_{12}$) (`cut` at $2^9$: 38–302), and steps 2, 3 give no child that even reaches (Г$_{12}$);
+* 12 finished vertices of ax42 ($V_{ab} \cong [2,2,2,4]$, $\gamma_2(V) \cong (\mathbb Z/2)^3$): the
+  step-1 children pass (36–275 kept, 3–22 candidates of order $2^{10}$), every step-2 child of class
+  $\le 3$ with cyclic $\gamma_3$ fails (Г$_{12}$) (`cut` at $2^{10}$: 146–1808), and step 3 gives none
+  that reaches it.
+
+So the vertices were dear only because of steps that the walk could not use. The sieve below skips
+such steps, by a proof, not by the data.
+
+A 2-group $H$ is **alive** (for the target $2^N$, `LOGQ`) if it has class $\le 3$, cyclic
+$\gamma_3(H)$, and satisfies (Г$_N$) (`PR_Data(H, N).p5b`; for a class-2 leaf `PR_Tight2`, the same
+answer). Every vertex the walk keeps is alive.
+
+**Lemma D (alive passes to Frattini quotients).** If $H$ is alive and $L \trianglelefteq H$,
+$L \le \Phi(H)$, then $H/L$ is alive.
+
+*Proof.* $\gamma_i(H/L) = \gamma_i(H)L/L$, so $H/L$ has class $\le 3$ and $\gamma_3(H/L)$ is a
+quotient of the cyclic $\gamma_3(H)$. $d(H/L) = d(H) = d$ since $L \le \Phi(H)$, so $r_{\max}(d)$ is
+the same. Let $K$ be a subgroup for which (Г$_N$) holds in $H$ and $\bar K = KL/L$. Then $\bar K$ is
+cyclic and central, $\gamma_3(H/L) = \gamma_3(H)L/L \le \bar K \le \gamma_2(H)L/L = \gamma_2(H/L)$,
+and $\gamma_2(H/L)/\bar K$ is a quotient of $\gamma_2(H)/K$, so its rank is at most
+$\mathrm{rk}(\gamma_2(H)/K) \le r_{\max}(d)$: (Г) holds with $\bar K$. In the budget,
+$|\bar K| \le |K|$; $\bar A = \gamma_2(H/L)/\bar K$ is a quotient of $A = \gamma_2(H)/K$;
+$C_H(\gamma_2(H))L/L$ centralizes $\gamma_2(H/L)$, so $\bar B = (H/L)/C_{H/L}(\gamma_2(H/L))$ is a
+quotient of $B = H/C_H(\gamma_2(H))$; $(H/L)_{ab}$ is a quotient of $H_{ab}$; and
+$|\gamma_3(H/L)| \le |\gamma_3(H)|$, so $\bar E_1$, $\bar E_2$ are quotients of $E_1$, $E_2$. A quotient
+of a finite abelian 2-group has every $\lambda_j$ not larger (Lemma B with $H_1 = H_2$), so each join
+$\bar A \vee \bar B \vee \bar E_1$, $\bar A \vee (H/L)_{ab} \vee \bar E_2$ has every $\lambda_j$ not
+larger than the join for $H$, and the left-hand side of (Г$_N$) for $H/L$ is at most the one for
+$H$, which is $\le 2^N$. $\square$ (This is the paragraph "Passing to quotients" of Theorem 2 with
+every step written out.)
+
+**Statement 6 (smaller steps under larger ones).** Let $V$ have 2-class $c$, $V^*$, $M$, $N$ as in
+Statement 4, and $H = V^*/U$ an immediate descendant of $V$ of step $s$. For every $U'$ with
+$U \le U' \le M$ and $|M : U'| = 2^t$, $1 \le t < s$, the group $H' = V^*/U'$ is an immediate
+descendant of $V$ of step $t$, and $H' \cong H/(U'/U)$ with $U'/U \le \Phi(H)$.
+
+*Proof.* $NU' \supseteq NU = M$. The terms of the lower exponent-2 central series go to images, so
+$P_{c+1}(V^*/U') = NU'/U' = M/U'$, of order $2^t > 1$, and $P_{c+2}(V^*/U') = P_{c+2}(V^*)U'/U' = 1$,
+since $P_{c+2}(V^*) = [N, V^*]N^2 \le [M, V^*]M^2 = 1$ ($M$ is central and elementary). So $H'$ has
+2-class $c + 1$, its last term $P_{c+1}(H') = M/U'$ has order $2^t$, and
+$H'/P_{c+1}(H') \cong V^*/M \cong V$: $H'$ is an immediate descendant of step $t$. Finally
+$U'/U \le M/U = NU/U = P_{c+1}(H) \le P_2(H) = \Phi(H)$, as $c \ge 1$. $\square$
+
+**Theorem S (the step sieve).** If no immediate descendant of $V$ of step $t$ is alive, then no
+immediate descendant of any step $s > t$ is alive, and the walk keeps nothing in the subtrees of the
+step-$s$ descendants of $V$.
+
+*Proof.* Let $H = V^*/U$ have step $s > t$ and be alive. Take any $U'$ between $U$ and $M$ with
+$|M:U'| = 2^t$ (it exists, $M/U$ being elementary of order $2^s$). By Statement 6, $H' = V^*/U'$ is
+an immediate descendant of step $t$ and a quotient of $H$ by a subgroup of $\Phi(H)$, so it is alive
+by Lemma D. `PqDescendants` (and the other sources of `CH_Desc`: the library for the elementary
+roots, `CH_Step1`, which omits only children of class $\ge 4$) lists every immediate descendant of
+step $t$ up to isomorphism, and being alive is invariant under isomorphism; so one listed step-$t$
+descendant is alive, a contradiction. The walk keeps only alive vertices, and a vertex below a
+step-$s$ descendant $H$ is reached only through $H$ being kept. $\square$
+
+The rule is needed for the parent of a minimal counterexample in the sense of the setup: it drops a
+step only when the walk without it would have discarded every descendant of that step (each one is
+not alive, and every vertex the walk keeps is alive), so the kept vertices, the parents, the cover
+search and the candidates are the same. What changes: steps not taken (counter `sieve`), and the
+counters `cut`, `thmB`, `thmA`, `thmA1`, `tah19` of descendants that the larger steps would have
+listed and discarded.
+
+**In the code** (`tree.g`, flag `SIEVE`, environment `PQ2048_SIEVE=1`, default off). Only for a vertex
+that chooses its own steps (no `"steps"` in its `STARTFILE` line, no `CH_FILERANGE`): its steps are
+taken in increasing order; a step-$t$ child counts as alive if it is kept, or dropped before
+(Г$_N$) by `THMA`, `THMA1`, `THMB` or `TAH19` (conservatively: those rules say nothing about
+(Г$_N$)); once a step gives no alive child, the larger steps are not taken, and with `DEFERFILE`
+their deferred lines are not written. A deferred step of a vertex (a line with `"steps":[s]`) is
+taken as before. Without the flag the walk and the stat file are unchanged (the key `sieve` is
+written only with it). For the checks only, `PQ2048_SIEVENEG=1` (with `PQ2048_SIEVE=1`) is a
+deliberately wrong sieve that drops every step after the first.
