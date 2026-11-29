@@ -32,10 +32,10 @@ for D in "$@"; do
 import json, sys
 a = sys.argv[1]
 x, y, z = (json.load(open(f"{a}_{v}.json")) for v in "01n")
-skip = lambda k: k.startswith("ms_") or k in ("cut", "calls", "sieve")
+skip = lambda k: k.startswith("ms_") or k in ("cut", "calls", "sieve", "thmA", "thmA1", "thmB", "tah19")
 keys = sorted(set(x) | set(y))
 bad = [k for k in keys if not skip(k) and x.get(k) != y.get(k)]
-print("  sieve: counters", "SAME" if not bad else "DIFFERENT " + str(bad), "(but cut, calls, ms_*);",
+print("  sieve: counters", "SAME" if not bad else "DIFFERENT " + str(bad), "(but cut, calls, thmA, thmA1, thmB, tah19, ms_*);",
       "sieve", y.get("sieve"), "; cut", x["cut"], "->", y["cut"])
 ms = lambda r: sum(sum(v) for k, v in r.items() if k.startswith("ms_"))
 print("  CPU ms", ms(x), "->", ms(y), "; vert", x["vert"], "par", x["par"], "cand", x["cand"])

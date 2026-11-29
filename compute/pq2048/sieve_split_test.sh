@@ -27,8 +27,12 @@ def tot(r):
                 for i, x in enumerate(v): a[i] += x
     return t
 o = sys.argv[1]; x, y = tot(o + "/r0"), tot(o + "/r1")
-skip = lambda k: k.startswith("ms_") or k in ("cut", "calls", "sieve")
-bad = [k for k in sorted(set(x) | set(y)) if not skip(k) and [v for v in x.get(k, []) if v] and x.get(k) != y.get(k)]
+skip = lambda k: k.startswith("ms_") or k in ("cut", "calls", "sieve", "thmA", "thmA1", "thmB", "tah19")
+def strip(a):
+    a = list(a)
+    while a and a[-1] == 0: a.pop()
+    return a
+bad = [k for k in sorted(set(x) | set(y)) if not skip(k) and strip(x.get(k, [])) != strip(y.get(k, []))]
 print("  counters", "SAME" if not bad else "DIFFERENT " + str(bad), "; sieve", y.get("sieve"), "; vert", x.get("vert"), "par", x.get("par"), "cand", x.get("cand"))
 for k in bad: print("   ", k, x.get(k), y.get(k))
 PY

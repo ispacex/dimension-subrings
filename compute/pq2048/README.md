@@ -1034,7 +1034,7 @@ $H$, which is $\le 2^N$. $\square$ (This is the paragraph "Passing to quotients"
 every step written out.)
 
 **Statement 6 (smaller steps under larger ones).** Let $V$ have 2-class $c$, $V^*$, $M$, $N$ as in
-Statement 4, and $H = V^*/U$ an immediate descendant of $V$ of step $s$. For every $U'$ with
+Statement 4 (in this section the nucleus is $N$ and the target order is $2^{N_0}$, $N_0$ = `LOGQ`, to keep them apart), and $H = V^*/U$ an immediate descendant of $V$ of step $s$. For every $U'$ with
 $U \le U' \le M$ and $|M : U'| = 2^t$, $1 \le t < s$, the group $H' = V^*/U'$ is an immediate
 descendant of $V$ of step $t$, and $H' \cong H/(U'/U)$ with $U'/U \le \Phi(H)$.
 
