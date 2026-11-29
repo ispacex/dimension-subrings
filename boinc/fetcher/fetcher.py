@@ -700,6 +700,23 @@ def mark(rec: dict, key: str, now: float) -> None:
 # ---------------------------------------------------------------- the run
 
 
+# what is kept of each batch BOINC ever listed (state "seen"), for the archive once it is retired
+SEEN_FIELDS = ("name", "app_name", "state", "njobs", "nerror_jobs", "fraction_done", "create_time", "completion_time")
+
+
+def archived(d: dict) -> bool:
+    """A status row for the archive (MATH-541): the batch is over and nothing is left to do or keep:
+    no copy is held (local or S3), nothing waits for storage, and it is processed, or nobody waits
+    for it (not registered, or aborted). A registered finished batch that is neither processed nor
+    held stays current: it still needs a download or someone to take it apart."""
+    if d.get("state") in ("init", "in_progress", "unknown") or d.get("needs_offload"):
+        return False
+    if d.get("local") or d.get("s3"):
+        return False
+    return bool(d.get("processed")) or not d.get("registered") or d.get("state") == "aborted" \
+        or d.get("boinc_state") == "aborted"
+
+
 class Fetcher:
     def __init__(self, cfg: dict, boinc: Boinc | None = None, now: float | None = None,
                  dry_run: bool = False, free_bytes=None, s3: "S3 | None" = None):
@@ -800,6 +817,10 @@ class Fetcher:
                     self.save()
             self.check_registry_missing({b["id"] for b in batches})
             g["listed"] = batches  # what the status file shows while BOINC cannot be queried
+            # every batch ever listed, so a retired one stays on the page (archive) with what BOINC said
+            seen = self.state.setdefault("seen", {})
+            for b in batches:
+                seen[str(b["id"])] = dict({k: b.get(k) for k in SEEN_FIELDS}, last_seen=self.now)
         self.check_s3_config()
         self.maintain_local()
         self.check_disk()
@@ -1052,7 +1073,7 @@ class Fetcher:
             rec = self.state["batches"].get(sid, {})
             path = rec.get("path")
             d = {k: b.get(k) for k in ("id", "name", "app_name", "state", "njobs", "nerror_jobs",
-                                       "fraction_done", "create_time", "completion_time")}
+                                       "fraction_done", "create_time", "completion_time", "boinc_state")}
             d.update(registered=sid in self.registry,
                      issue=r.get("issue"), note=r.get("note"), processed=r.get("processed"),
                      expected_hours=r.get("expected_hours"),
@@ -1075,13 +1096,18 @@ class Fetcher:
             sid = str(b["id"])
             seen.add(sid)
             out.append(row(sid, b))
-        for sid in self.registry:
+        once = self.state.get("seen", {})
+        for sid in sorted(set(self.registry) | set(once), key=int):
             if sid not in seen:
                 rec = self.state["batches"].get(sid, {})
-                b = {"id": int(sid), "name": rec.get("name"), "state": absent,
-                     "njobs": rec.get("njobs"), "nerror_jobs": rec.get("nerror_jobs"),
-                     "fraction_done": rec.get("fraction_done")}
+                b = dict(once.get(sid) or {"name": rec.get("name"), "njobs": rec.get("njobs"),
+                                           "nerror_jobs": rec.get("nerror_jobs"),
+                                           "fraction_done": rec.get("fraction_done")})
+                # the last state BOINC gave stays as boinc_state: "aborted" then "not listed" is still aborted
+                b.update(id=int(sid), state=absent, boinc_state=b.get("state"))
                 out.append(row(sid, b))
+        for d in out:
+            d["archived"] = archived(d)
         out.sort(key=lambda d: -d["id"])
         return {"version": 1, "generated": self.now, "host": os.uname().nodename,
                 "boinc_url": self.cfg["boinc_url"], "last_ok_poll": g.get("last_ok_poll"),
@@ -1097,8 +1123,9 @@ class Fetcher:
         self.results.mkdir(parents=True, exist_ok=True)
         path = self.results / STATUS_FILE
         tmp = path.with_name(path.name + ".tmp")
-        tmp.write_text(SCRUB(json.dumps(self.status(batches), indent=1, sort_keys=True, ensure_ascii=False)) + "\n",
-                       encoding="utf-8")
+        # compact: the archive only grows, and tm-agent passes at most 4 MB on
+        text = json.dumps(self.status(batches), sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+        tmp.write_text(SCRUB(text) + "\n", encoding="utf-8")
         tmp.chmod(0o644)
         os.replace(tmp, path)
 

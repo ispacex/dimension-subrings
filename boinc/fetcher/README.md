@@ -96,7 +96,12 @@ Python 3.9+ standard library only; it reuses the protocol of the `boinc-central`
      incomplete multipart uploads after a day: a run killed mid-stream leaves one behind.
 6. **Status file** (MATH-541): after every run (not a dry run) `results_dir/status.json`
    (world-readable, replaced atomically) lists every batch BOINC Central lists, plus registry
-   batches it no longer lists (`state: "not listed"`, i.e. retired). Each row has BOINC's fields
+   batches and batches it listed once but no longer lists (`state: "not listed"`, i.e. retired;
+   the state file's `seen` keeps what BOINC last said of each, and `boinc_state` is the last
+   state BOINC gave). `archived: true` marks a batch that is over with nothing left to do or
+   keep — no copy held locally or in S3, nothing waiting for storage, and processed (or not
+   registered, or aborted); the tm page shows those under «Архив», so the run is remembered
+   after its results are gone. The file is compact JSON (tm-agent passes at most 4 MB). Each row has BOINC's fields
    (`state`, `njobs`, `nerror_jobs`, `fraction_done`, `create_time`, `completion_time`), the
    registry's `issue`, `note`, `processed`, and what this service did: `downloaded` (time),
    `files`, `bytes`, `sha256`, `warnings`, `local` (the tar is still on disk), `last_error`,
