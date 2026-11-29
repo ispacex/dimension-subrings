@@ -78,6 +78,7 @@ class FakeS3Handler(BaseHTTPRequestHandler):
     objects: dict = {}
     uploads: dict = {}
     fail = False
+    fail_delete = False
     aborted: list = []
 
     def log_message(self, *a):
@@ -142,6 +143,8 @@ class FakeS3Handler(BaseHTTPRequestHandler):
 
     def do_DELETE(self):
         key, q = self._check(b"")
+        if FakeS3Handler.fail_delete:
+            return self._send(403, b"<Error><Code>AccessDenied</Code></Error>")
         if "uploadId" in q:
             FakeS3Handler.uploads.pop(q.get("uploadId"), None)
             FakeS3Handler.aborted.append(key)
@@ -459,6 +462,7 @@ class S3StorageTest(FetcherTest):
     def setUp(self):
         super().setUp()
         FakeS3Handler.objects, FakeS3Handler.uploads, FakeS3Handler.fail, FakeS3Handler.aborted = {}, {}, False, []
+        FakeS3Handler.fail_delete = False
         for name, val in (("s3-access-key-id", S3_ID), ("s3-secret-access-key", S3_SECRET)):
             p = self.d / "secrets" / name
             p.write_text(val + "\n")
@@ -622,6 +626,34 @@ class S3ReviewTest(S3StorageTest):
         f = fetcher.Fetcher(self.cfg, now=1.0, free_bytes=lambda p: 100 * fetcher.GB)
         self.assertEqual(f.s3.sink("k", 10).part, 32 << 20)
         self.assertGreater(f.s3.sink("k", 900 * fetcher.GB).part * 9000, 900 * fetcher.GB - 1)
+
+
+class S3NoDeleteTest(S3StorageTest):
+    def test_key_without_delete_right(self):
+        """A backup key that may write but not delete: said once, retried daily, the copy is kept."""
+        FakeS3Handler.fail_delete = True
+        reg = {"batches": {"7": {"issue": "MATH-1", "processed": "yes"}}}
+        (self.d / "registry.json").write_text(json.dumps(reg))
+        self.run_once(part=4096)
+        self.sent.clear()
+        self.run_once(now=1_000_000.0 + 8 * 86400)
+        self.assertIn("boinc/7/batch_7.tar", FakeS3Handler.objects)
+        self.assertEqual(sum("S3 refuses" in t[-1] for t in self.sent if t[0] == "tg"), 1)
+        b, _ = self.status()
+        self.assertIn("AccessDenied", b[7]["s3_delete_error"])
+        self.assertEqual(b[7]["s3"], "s3://bkt/boinc/7/batch_7.tar")
+        self.sent.clear()
+        self.run_once(now=1_000_000.0 + 8 * 86400 + 1800)  # next run: not tried, not said
+        self.assertFalse(any("S3 refuses" in t[-1] for t in self.sent))
+        FakeS3Handler.fail_delete = False
+        self.run_once(now=1_000_000.0 + 9 * 86400 + 1)  # a day later, allowed now: deleted
+        self.assertNotIn("boinc/7/batch_7.tar", FakeS3Handler.objects)
+        self.assertNotIn("boinc/7/manifest.json", FakeS3Handler.objects)
+        b, _ = self.status()
+        self.assertIsNone(b[7]["s3_delete_error"])
+        st = json.loads((self.d / "state" / "state.json").read_text())["batches"]["7"]
+        self.assertNotIn("s3_delete_next", st)
+        self.assertNotIn("s3_delete", st.get("alerts", {}))
 
 
 class CleanupWithoutS3Test(FetcherTest):

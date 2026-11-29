@@ -906,17 +906,31 @@ class Fetcher:
             if self.dry_run:
                 log(f"dry-run: batch {sid}: would delete {rec['s3'].get('url')}")
             return
+        if rec.get("s3_delete_next", 0) > self.now:
+            return
         try:
             tar_key = rec["s3"]["key"]
             for key in (tar_key, tar_key.rsplit("/", 1)[0] + "/manifest.json"):
                 self.s3.delete(key)
         except S3Error as e:
-            log(f"batch {sid}: deleting the S3 copy failed: {e}; tried again next run")
+            # e.g. AccessDenied: a key that may write but not delete (a backup key). Daily, not every run.
+            msg = SCRUB(str(e))
+            rec["s3_delete_error"] = msg
+            rec["s3_delete_next"] = self.now + 86400
+            log(f"batch {sid}: deleting the S3 copy failed: {msg}; tried again in a day")
+            if due(rec, "s3_delete", self.cfg["realert_hours"] * 7, self.now):
+                self.notifier.notify("s3_failed", f"BOINC batch {sid} is processed and its S3 copy "
+                                     f"{rec['s3'].get('url')} is due for deletion, but S3 refuses: {msg}. "
+                                     f"The S3 key needs the right to delete under the prefix, or delete it by hand.",
+                                     r.get("issue"))
+                mark(rec, "s3_delete", self.now)
             return
         log(f"batch {sid}: S3 copy {rec['s3'].get('url')} deleted after {days:g} days (processed)")
         rec["s3_removed"] = {"at": self.now, "url": rec["s3"].get("url")}
-        rec.pop("s3", None)
+        for k in ("s3", "s3_delete_error", "s3_delete_next"):
+            rec.pop(k, None)
         rec.get("alerts", {}).pop("s3_keep_expired", None)
+        rec.get("alerts", {}).pop("s3_delete", None)
         self.save()
 
     def s3_failed(self, sid: str, rec: dict, msg: str) -> None:
@@ -1004,7 +1018,7 @@ class Fetcher:
                      stored=rec.get("stored") or ("local" if rec.get("downloaded") else None),
                      s3=(rec.get("s3") or {}).get("url"), s3_error=rec.get("s3_error"),
                      local_removed=rec.get("local_removed"), needs_offload=rec.get("needs_offload"),
-                     s3_removed=(rec.get("s3_removed") or {}).get("at"))
+                     s3_removed=(rec.get("s3_removed") or {}).get("at"), s3_delete_error=rec.get("s3_delete_error"))
             return d
 
         for b in listed:
