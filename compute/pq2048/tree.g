@@ -50,12 +50,13 @@
 #     descendants of each step gzip-compressed (GAP_library.gz), the walk reads them from there, and pq's
 #     unread <ident>_class<n> files are not written: 5-24 times less temporary disk on the 5 order-256
 #     vertices checked (0.6-3.8 GB plain), the same walk and time (README "Compressed pq output").
-#   SIEVE1 (environment PQ2048_SIEVE1=1) — the step-1 sieve of README: when a vertex chooses its own steps
-#     (no "steps" in its STARTFILE line, no CH_FILERANGE) and none of its step-1 children is alive (class <= 3,
-#     cyclic gamma_3 and (G_N); a child dropped by THMA, THMA1, THMB or TAH19 before (G_N) counts as alive),
-#     its steps >= 2 are not taken, and with DEFERFILE their lines are not written: every immediate descendant
-#     of a larger step has an alive step-1 descendant of the same vertex as a quotient by a subgroup of its
-#     Frattini subgroup.  Counted in sieve1[k], k = log2 of the vertex's order, one per step not taken.
+#   SIEVE (environment PQ2048_SIEVE=1) — the step sieve of README: when a vertex chooses its own steps
+#     (no "steps" in its STARTFILE line, no CH_FILERANGE), they are taken in increasing order, and once a
+#     step t gives no alive child (class <= 3, cyclic gamma_3 and (G_N); a child dropped by THMA, THMA1, THMB
+#     or TAH19 before (G_N) counts as alive), the steps s > t are not taken, and with DEFERFILE their lines
+#     are not written: an immediate descendant of step s > t has an immediate descendant of step t of the
+#     same vertex as a quotient by a subgroup of its Frattini subgroup, and being alive passes to such
+#     quotients.  Counted in sieve[k], k = log2 of the vertex's order, one per step not taken.
 #   TRACE — print each vertex (order, CodePcGroup) before it is expanded, to name the one that fails.
 #   PROFILE (environment PQ2048_PROFILE=FILE) — per vertex, appended to FILE (flushed line by line):
 #     {"start":k,"code":..} before it is expanded, then {"k":..,"code":..,"steps":[..],"ms_steps":..,
@@ -92,7 +93,7 @@ NOSTAB := IsBound(GAPInfo.SystemEnvironment.PQ2048_NOSTAB) and GAPInfo.SystemEnv
 THMA := IsBound(GAPInfo.SystemEnvironment.PQ2048_THMA) and GAPInfo.SystemEnvironment.PQ2048_THMA = "1";;
 THMA1 := IsBound(GAPInfo.SystemEnvironment.PQ2048_THMA1) and GAPInfo.SystemEnvironment.PQ2048_THMA1 = "1";;
 TAH19 := IsBound(GAPInfo.SystemEnvironment.PQ2048_TAH19) and GAPInfo.SystemEnvironment.PQ2048_TAH19 = "1";;
-SIEVE1 := IsBound(GAPInfo.SystemEnvironment.PQ2048_SIEVE1) and GAPInfo.SystemEnvironment.PQ2048_SIEVE1 = "1";;
+SIEVE := IsBound(GAPInfo.SystemEnvironment.PQ2048_SIEVE) and GAPInfo.SystemEnvironment.PQ2048_SIEVE = "1";;
 # TR_Consume(l): the list l of descendants walked as an iterator that unbinds each entry as it hands it
 # out, so a descendant and what the tests cache on it can be collected once it is handled, instead of
 # all of a vertex's descendants staying until its step is done.
@@ -106,11 +107,11 @@ end;;
 TR_Live := function() local g; g := GasmanStatistics();
   if IsBound(g.full) and IsBound(g.full.livekb) then return g.full.livekb; fi; return -1; end;;
 TR_Run := function()
-  local sv, alive1, dsteps, wdef, tb, nd, prof, pv, ps, r0, r1, t1, nrej, nkept, ncut, ds, mc, dump, dlev, defer, fixed, S, stack, covers, G, k, s, H, c, t, r, cs, x, n, out, line, nm, j, st, steps, pqb;
+  local sv, dead, alive, dsteps, wdef, tb, nd, prof, pv, ps, r0, r1, t1, nrej, nkept, ncut, ds, mc, dump, dlev, defer, fixed, S, stack, covers, G, k, s, H, c, t, r, cs, x, n, out, line, nm, j, st, steps, pqb;
   S := rec(vert := [], cut := [], par := [], cand := [], fallback := [], ms_desc := [], ms_cover := [],
            ms_steps := [], calls := [], skipped := [], noexp := [], thmA := [], thmA1 := [], thmB := [], onestage := [], tah19 := []);
-  # sieve1 only with the flag, so that the stat file without it is unchanged
-  if SIEVE1 then S.sieve1 := []; fi;
+  # sieve only with the flag, so that the stat file without it is unchanged
+  if SIEVE then S.sieve := []; fi;
   if IsBound(OUTFILE) then out := OutputTextFile(OUTFILE, false); SetPrintFormattingStatus(out, false); fi;
   if IsBound(STARTFILE) then
     stack := [];
@@ -198,14 +199,16 @@ TR_Run := function()
       dsteps := Filtered(steps, s -> k + s > dlev);
       steps := Filtered(steps, s -> k + s <= dlev);
     fi;
-    # the step-1 sieve (README): only when G chose its own steps and step 1 is taken here, first
-    sv := SIEVE1 and fixed = fail and not IsBound(CH_FILERANGE) and steps <> [] and steps[1] = 1;
-    alive1 := 0;
+    # the step sieve (README): only when G chose its own steps; they are taken in increasing order
+    sv := SIEVE and fixed = fail and not IsBound(CH_FILERANGE) and steps <> [];
+    if sv then steps := SortedList(steps); fi;
+    dead := false;
     if not sv then wdef(dsteps); fi;
     t := TS_Cpu();
     covers := [];
     for s in steps do
-      if sv and s > 1 and alive1 = 0 then TR_Add(S.sieve1, k, 1); continue; fi;
+      if sv and dead then TR_Add(S.sieve, k, 1); continue; fi;
+      alive := 0;
       r0 := TR_Rt();
       # Theorem B (README): order 2^(LOGQ-2), 2-class 2, fewer than two invariants >= 4 in G_ab =>
       # every step-1 descendant passing (G_LOGQ) has class <= 2: the others skip (G_N).
@@ -229,31 +232,31 @@ TR_Run := function()
         nd := nd + 1;
         c := NilpotencyClassOfGroup(H);
         if c > 3 then nrej := nrej + 1; continue; fi;
-        if tb and c = 3 then TR_Add(S.thmB, k + s, 1); nrej := nrej + 1; if s = 1 then alive1 := alive1 + 1; fi; continue; fi;
+        if tb and c = 3 then TR_Add(S.thmB, k + s, 1); nrej := nrej + 1; alive := alive + 1; continue; fi;
         if c = 3 and not IsCyclic(LowerCentralSeriesOfGroup(H)[3]) then nrej := nrej + 1; continue; fi;
         # Theorem A (README): order 2^(LOGQ-2), 2-class 2, H_ab elementary => no step-1 descendant
         # passes (G_LOGQ); H is no parent (2-class 2) and steps >= 2 pass NMAX = LOGQ - 1.
         if THMA and k + s = LOGQ - 2 and NMAX = LOGQ - 1 and c <= 2 and MS_PClass(H) = 2
            and ForAll(AbelianInvariants(H), x -> x = 2) then
-          TR_Add(S.thmA, k + s, 1); if s = 1 then alive1 := alive1 + 1; fi; continue;
+          TR_Add(S.thmA, k + s, 1); alive := alive + 1; continue;
         fi;
         # Theorem A1 (README): the same with at most one invariant >= 4 in H_ab; its step-1 children are
         # dropped by Theorem B (class 3) and Tahara's rule (class <= 2), so H itself is.
         if THMA1 and THMB and TAH19 and k + s = LOGQ - 2 and NMAX = LOGQ - 1 and c <= 2 and MS_PClass(H) = 2
            and Number(AbelianInvariants(H), x -> x >= 4) <= 1 then
-          TR_Add(S.thmA1, k + s, 1); if s = 1 then alive1 := alive1 + 1; fi; continue;
+          TR_Add(S.thmA1, k + s, 1); alive := alive + 1; continue;
         fi;
         # Tahara 1977, Cor. 19: a leaf with at most one invariant >= 4 in H_ab has no counterexample above it.
         if TAH19 and k + s = LOGQ - 1 and NMAX = LOGQ - 1
            and Number(AbelianInvariants(H), x -> x >= 4) <= 1 then
-          TR_Add(S.tah19, k + s, 1); if s = 1 then alive1 := alive1 + 1; fi; continue;
+          TR_Add(S.tah19, k + s, 1); alive := alive + 1; continue;
         fi;
         if TIGHT and c <= 2 and k + s = LOGQ - 1 then
           # the tightness lemma: the same answer as PR_Data(H, LOGQ).p5b, about 16 times faster
           if not PR_Tight2(H, LOGQ) then TR_Add(S.cut, k + s, 1); ncut := ncut + 1; continue; fi;
         elif not PR_Data(H, LOGQ).p5b then TR_Add(S.cut, k + s, 1); ncut := ncut + 1; continue; fi;
         nkept := nkept + 1;
-        if s = 1 then alive1 := alive1 + 1; fi;
+        alive := alive + 1;
         TR_Add(S.vert, k + s, 1);
         if k + s < NMAX then
           if k + s >= dlev then
@@ -282,9 +285,11 @@ TR_Run := function()
           ",\"rej\":", String(nrej), "}"));
       fi;
       Unbind(ds); H := fail;
+      # step s gave no alive child: no larger step can (README, the step sieve)
+      if alive = 0 then dead := true; fi;
     od;
     if sv then
-      if alive1 > 0 then wdef(dsteps); else TR_Add(S.sieve1, k, Length(dsteps)); fi;
+      if dead then TR_Add(S.sieve, k, Length(dsteps)); else wdef(dsteps); fi;
     fi;
     TR_Add(S.ms_desc, k, TS_Cpu() - t);
     mc := TS_Cpu();
