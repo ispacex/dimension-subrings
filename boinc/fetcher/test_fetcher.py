@@ -676,9 +676,9 @@ class S3LifecycleTest(S3StorageTest):
         b, _ = self.status()
         self.assertEqual(b[7]["s3_expires"], 1_000_000.0 + 7 * 86400)
         self.sent.clear()
-        self.run_once(now=1_000_000.0 + 4 * 86400)
+        self.run_once(now=1_000_000.0 + 3 * 86400)
         self.assertFalse(any("deleted by the bucket" in t[-1] for t in self.sent))
-        self.run_once(now=1_000_000.0 + 5 * 86400 + 1)
+        self.run_once(now=1_000_000.0 + 4 * 86400 + 1)
         self.run_once(now=1_000_000.0 + 6 * 86400)
         self.assertEqual(sum("deleted by the bucket" in t[-1] for t in self.sent if t[0] == "tg"), 1)
         FakeS3Handler.objects.clear()  # the rule ran
@@ -687,6 +687,13 @@ class S3LifecycleTest(S3StorageTest):
         self.assertIsNone(b[7]["s3"])
         self.assertEqual(b[7]["s3_removed_by"], "lifecycle")
         self.assertIsNone(b[7]["s3_delete_error"])  # never tried to delete
+
+    def test_missed_warning_still_said_when_gone(self):
+        self.run_once(free=fetcher.GB // 2, part=4096)
+        FakeS3Handler.objects.clear()
+        self.sent.clear()
+        self.run_once(now=1_000_000.0 + 8 * 86400)  # no run in the warning window
+        self.assertTrue(any("was deleted by the bucket" in t[-1] and "--retry 7" in t[-1] for t in self.sent))
 
     def test_local_copy_kept_unless_processed(self):
         self.run_once(part=4096)

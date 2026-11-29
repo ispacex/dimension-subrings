@@ -85,9 +85,9 @@ Python 3.9+ standard library only; it reuses the protocol of the `boinc-central`
      really taken apart. With versioning on in the bucket a DELETE only adds a delete marker.
    - **Bucket lifecycle rule instead** (`s3.lifecycle_days`, kimmy: 7). When the bucket itself
      expires the objects under the prefix (a lifecycle rule; on kimmy the S3 key may write but not
-     delete), the fetcher deletes nothing in S3. It warns once, 2 days before, when the copy is the
+     delete), the fetcher deletes nothing in S3. It warns once, 3 days before, when the copy is the
      only one (streamed, no local tar) and the batch is not processed; it notices when the copy is
-     gone (`s3_removed` by `lifecycle`); and it does not count such an S3 copy as safe for removing a
+     gone (`s3_removed` by `lifecycle`; if it was the only copy and unprocessed, that is notified too, with `--retry`); and it does not count such an S3 copy as safe for removing a
      local tar, so an unprocessed local tar stays (with the weekly **keep_expired** reminder).
    - With S3 failing at run time (not only misconfigured), a batch too big for the disk is also
      marked `needs_offload`, with the **offload** notification, and retried with backoff.

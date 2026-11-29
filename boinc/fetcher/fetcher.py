@@ -908,15 +908,23 @@ class Fetcher:
                 return
             if not there:
                 log(f"batch {sid}: S3 copy {c.get('url')} expired by the bucket's rule")
+                if not r.get("processed") and not self.tar_path(sid).is_file():
+                    # the only copy of an unprocessed batch went (a run missed the warning, or none came)
+                    self.notifier.notify("keep_expired",
+                                         f"BOINC batch {sid} ({r.get('issue') or 'no issue'}): its only copy, "
+                                         f"{c.get('url')}, was deleted by the bucket's {days:g}-day rule and the "
+                                         f"batch is not marked processed. Fetch it again from BOINC while it is not "
+                                         f"retired there (fetcher.py --retry {sid}).", r.get("issue"))
                 rec["s3_removed"] = {"at": self.now, "url": c.get("url"), "by": "lifecycle"}
                 rec.pop("s3", None)
                 self.save()
             return
-        if (self.now >= gone_at - 2 * 86400 and not r.get("processed") and not self.tar_path(sid).is_file()
+        # 3 days ahead: S3 counts from the start of a multipart upload, a few hours before s3.at
+        if (self.now >= gone_at - 3 * 86400 and not r.get("processed") and not self.tar_path(sid).is_file()
                 and not rec.get("lifecycle_warned")):
             self.notifier.notify("keep_expired",
                                  f"BOINC batch {sid} ({r.get('issue') or 'no issue'}): its only copy, {c.get('url')}, "
-                                 f"is deleted by the bucket's {days:g}-day rule on {utc(gone_at)}, and it is not "
+                                 f"is deleted by the bucket's {days:g}-day rule about {utc(gone_at)}, and it is not "
                                  f"marked processed. Take its results apart or copy it elsewhere before then.",
                                  r.get("issue"))
             rec["lifecycle_warned"] = self.now
@@ -1309,7 +1317,7 @@ class Fetcher:
         rec.update(downloaded=self.now, path=str(final), bytes=v["bytes"], files=v["files"],
                    sha256=v["sha256"], warnings=warn, stored="local")
         for k in ("next_attempt", "last_error", "needs_offload", "s3", "s3_error", "s3_next",
-                  "s3_removed", "local_removed", "s3_upload_started"):  # a new download: the old copies are not it
+                  "s3_removed", "local_removed", "s3_upload_started", "lifecycle_warned"):  # a new download: the old copies are not it
             rec.pop(k, None)
         self.save()  # a kill during post_collect must not look like an interrupted download
         where = str(final)
@@ -1401,7 +1409,7 @@ class Fetcher:
         rec.update(downloaded=self.now, bytes=v["bytes"], files=v["files"], sha256=v["sha256"],
                    warnings=warn, stored="s3", s3={"key": key, "url": self.s3.url(key), "bytes": size, "at": self.now})
         for k in ("next_attempt", "last_error", "needs_offload", "path", "s3_error", "s3_next", "s3_removed",
-                  "local_removed"):
+                  "local_removed", "lifecycle_warned"):
             rec.pop(k, None)
         self.save()
         self.announce(b, v, f"{self.s3.url(key)} (streamed: not enough local disk)", warn, issue)
@@ -1457,7 +1465,7 @@ def main(argv=None) -> int:
             rec = st.get("batches", {}).get(str(a.retry), {})
             for k in ("attempts", "next_attempt", "gave_up", "last_error", "downloaded", "alerts", "download_started",
                       "s3", "s3_error", "s3_next", "s3_removed", "local_removed", "s3_upload_started", "stored",
-                      "needs_offload", "path"):
+                      "needs_offload", "path", "lifecycle_warned"):
                 rec.pop(k, None)
             save_json(state_dir / "state.json", st)
             log(f"batch {a.retry}: state reset; it is fetched again on the next run")
