@@ -261,6 +261,51 @@ class FetcherTest(unittest.TestCase):
         self.assertEqual(st["last_ok_poll"], 1_000_100.0)
         self.assertEqual([b["id"] for b in st["batches"]], [8, 7, 3])
 
+    def test_archive(self):
+        """MATH-541: a batch over, with no copy held and nothing to do, is archived; one BOINC no
+        longer lists stays (from state "seen") with what BOINC last said of it."""
+        reg = {"batches": {"7": {"issue": "MATH-1"}, "9": {"issue": "MATH-3"}}}
+        (self.d / "registry.json").write_text(json.dumps(reg))
+        other = dict(batch(), id=8, name="buda_unreg", create_time=500_000, completion_time=600_000)
+        aborted = dict(batch(state=3), id=9, name="buda_ab")
+        running = dict(batch(state=1), id=10, name="buda_run")
+        Fake.batches = [batch(), other, aborted, running]
+        self.run_once()
+        path = self.d / "results" / "status.json"
+        by = {b["id"]: b for b in json.loads(path.read_text())["batches"]}
+        self.assertFalse(by[7]["archived"])   # downloaded, the copy is held, not processed
+        self.assertFalse(by[8]["watched"])
+        self.assertTrue(by[8]["archived"])    # not registered (nor fetched: download_unregistered off), over
+        self.assertFalse(fetcher.archived(dict(state="complete", registered=False, watched=True, local=False,
+                                               s3=None, gave_up=1.0, last_error="download failed")))
+        self.assertTrue(by[9]["archived"])    # aborted
+        self.assertFalse(by[10]["archived"])  # running
+        # processed and the copy gone: archived; BOINC retires 7 and 8: both stay
+        reg["batches"]["7"]["processed"] = "MATH-1, comment 1"
+        (self.d / "registry.json").write_text(json.dumps(reg))
+        (self.d / "results" / "7" / "batch_7.tar").unlink()
+        Fake.batches = [running]
+        self.run_once(now=1_000_100.0)
+        by = {b["id"]: b for b in json.loads(path.read_text())["batches"]}
+        self.assertEqual(sorted(by), [7, 8, 9, 10])
+        if by[7]["s3"]:  # the S3 variants: the copy there is held until it expires, so not yet
+            self.assertFalse(by[7]["archived"])
+            return
+        self.assertTrue(by[7]["archived"] and by[7]["downloaded"])
+        self.assertEqual(by[8]["state"], "not listed")
+        self.assertEqual(by[8]["boinc_state"], "complete")
+        self.assertEqual((by[8]["name"], by[8]["create_time"], by[8]["completion_time"]),
+                         ("buda_unreg", 500_000, 600_000))
+        self.assertTrue(by[8]["archived"])
+        self.assertEqual(by[9]["boinc_state"], "aborted")
+        self.assertTrue(by[9]["archived"])
+        # registered, finished, not processed, no copy (deleted by hand): stays current
+        reg["batches"]["7"].pop("processed")
+        (self.d / "registry.json").write_text(json.dumps(reg))
+        self.run_once(now=1_000_200.0)
+        by = {b["id"]: b for b in json.loads(path.read_text())["batches"]}
+        self.assertFalse(by[7]["archived"])
+
     def test_status_before_any_list(self):
         """BOINC down from the first run: registry batches are unknown, not shown as retired."""
         self.cfg["boinc_url"] = "http://127.0.0.1:9/"
