@@ -648,8 +648,12 @@ class S3NoDeleteTest(S3StorageTest):
         FakeS3Handler.fail_delete = False
         self.run_once(now=1_000_000.0 + 9 * 86400 + 1)  # a day later, allowed now: deleted
         self.assertNotIn("boinc/7/batch_7.tar", FakeS3Handler.objects)
+        self.assertNotIn("boinc/7/manifest.json", FakeS3Handler.objects)
         b, _ = self.status()
         self.assertIsNone(b[7]["s3_delete_error"])
+        st = json.loads((self.d / "state" / "state.json").read_text())["batches"]["7"]
+        self.assertNotIn("s3_delete_next", st)
+        self.assertNotIn("s3_delete", st.get("alerts", {}))
 
 
 class CleanupWithoutS3Test(FetcherTest):

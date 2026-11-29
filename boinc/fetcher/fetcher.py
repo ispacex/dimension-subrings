@@ -930,6 +930,7 @@ class Fetcher:
         for k in ("s3", "s3_delete_error", "s3_delete_next"):
             rec.pop(k, None)
         rec.get("alerts", {}).pop("s3_keep_expired", None)
+        rec.get("alerts", {}).pop("s3_delete", None)
         self.save()
 
     def s3_failed(self, sid: str, rec: dict, msg: str) -> None:
