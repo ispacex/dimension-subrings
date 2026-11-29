@@ -32,6 +32,7 @@ import argparse
 import contextlib
 import fcntl
 import hashlib
+import hmac
 import html
 import json
 import os
@@ -84,9 +85,17 @@ DEFAULTS: dict = {
         "token_file": "tracker-token",
         # events that also go to the registry issue as a comment
         "events": ["complete", "download_failed", "verify_failed", "error_fraction",
-                   "long_running", "aborted", "post_collect"],
+                   "long_running", "aborted", "post_collect", "offload", "keep_expired", "s3_failed"],
     },
     "boinc_auth_file": "boinc-authenticator",
+    # MATH-541: a local batch tar older than this many days is removed once it is safe (in S3, or
+    # marked processed in the registry); 0 keeps everything
+    "local_keep_days": 7,
+    # S3-compatible storage (AWS, Cloudflare R2, MinIO...): every downloaded batch is copied there;
+    # a batch too big for the local disk is streamed there directly. Keys are files in secrets_dir.
+    "s3": {"enabled": False, "endpoint": None, "region": "auto", "bucket": None,
+           "prefix": "boinc-results/", "access_key_file": "s3-access-key-id",
+           "secret_key_file": "s3-secret-access-key", "part_mb": 32, "retry_hours": 6},
 }
 
 # html/inc/common_defs.inc
@@ -297,9 +306,211 @@ def html_text(text: str, limit: int = 300) -> str:
     return (m.group(1) if m else text)[:limit]
 
 
+# ---------------------------------------------------------------- S3 (MATH-541)
+
+
+class S3Error(Exception):
+    pass
+
+
+def _q(s: str, safe: str = "-_.~") -> str:
+    return urllib.parse.quote(s, safe=safe)
+
+
+def sigv4_authorization(method: str, host: str, path: str, query: dict, headers: dict, payload_hash: str,
+                        access_key: str, secret_key: str, region: str, amz_date: str,
+                        service: str = "s3") -> str:
+    """The Authorization header of AWS Signature Version 4. headers: every header to sign
+    (host, x-amz-date and x-amz-content-sha256 among them), names in any case."""
+    h = {k.lower(): " ".join(str(v).strip().split()) for k, v in headers.items()}
+    h["host"] = host
+    signed = ";".join(sorted(h))
+    canon = "\n".join([
+        method, _q(path, safe="/-_.~"),
+        "&".join(f"{_q(k)}={_q(str(v))}" for k, v in sorted(query.items())),
+        "".join(f"{k}:{h[k]}\n" for k in sorted(h)), signed, payload_hash])
+    day = amz_date[:8]
+    scope = f"{day}/{region}/{service}/aws4_request"
+    to_sign = "\n".join(["AWS4-HMAC-SHA256", amz_date, scope, hashlib.sha256(canon.encode()).hexdigest()])
+    k = ("AWS4" + secret_key).encode()
+    for part in (day, region, service, "aws4_request"):
+        k = hmac.new(k, part.encode(), hashlib.sha256).digest()
+    sig = hmac.new(k, to_sign.encode(), hashlib.sha256).hexdigest()
+    return f"AWS4-HMAC-SHA256 Credential={access_key}/{scope}, SignedHeaders={signed}, Signature={sig}"
+
+
+class S3:
+    """The few calls the fetcher needs, path-style addressing, standard library only."""
+
+    def __init__(self, cfg: dict, secrets: Path, timeout: float):
+        if not cfg.get("endpoint") or not cfg.get("bucket"):
+            raise S3Error("s3.endpoint and s3.bucket must be set")
+        u = urllib.parse.urlsplit(cfg["endpoint"])
+        if u.scheme not in ("https", "http") or not u.netloc:
+            raise S3Error("s3.endpoint must be an http(s) URL")
+        self.base, self.host = f"{u.scheme}://{u.netloc}", u.netloc
+        self.bucket = cfg["bucket"]
+        self.prefix = cfg.get("prefix") or ""
+        self.region = cfg.get("region") or "auto"
+        self.part = max(5, int(cfg.get("part_mb") or 32)) << 20  # S3: every part but the last >= 5 MiB
+        self.access = SCRUB.add(read_secret(secrets / cfg["access_key_file"]))
+        self.secret = SCRUB.add(read_secret(secrets / cfg["secret_key_file"]))
+        self.timeout = timeout
+        self._opener = urllib.request.build_opener(NoRedirect)
+
+    def key(self, bid, name: str) -> str:
+        return f"{self.prefix}{bid}/{name}"
+
+    def url(self, key: str) -> str:  # for people: where it is; no credentials in it
+        return f"s3://{self.bucket}/{key}"
+
+    def request(self, method: str, key: str, query: dict | None = None, body: bytes = b"",
+                headers: dict | None = None) -> tuple[int, dict, bytes]:
+        query = query or {}
+        path = f"/{self.bucket}/{key}"
+        payload = hashlib.sha256(body).hexdigest()
+        amz_date = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
+        hdr = dict(headers or {}, **{"x-amz-date": amz_date, "x-amz-content-sha256": payload})
+        if method in ("PUT", "POST"):  # else urllib adds its own form type, unsigned
+            hdr.setdefault("Content-Type", "application/octet-stream")
+        hdr["Authorization"] = sigv4_authorization(method, self.host, path, query, hdr, payload,
+                                                   self.access, self.secret, self.region, amz_date)
+        url = self.base + _q(path, safe="/-_.~")
+        if query:
+            url += "?" + "&".join(f"{_q(k)}={_q(str(v))}" for k, v in sorted(query.items()))
+        req = urllib.request.Request(url, data=body if method in ("PUT", "POST") else None,
+                                     method=method, headers=hdr)
+        try:
+            with self._opener.open(req, timeout=self.timeout) as r:
+                return r.status, dict(r.headers), r.read()
+        except urllib.error.HTTPError as e:
+            if method == "HEAD" and e.code == 404:
+                return 404, {}, b""
+            text = e.read()[:300].decode("utf-8", "replace") if e.fp else ""
+            m = re.search(r"<Code>([^<]+)</Code>", text)
+            raise S3Error(SCRUB(f"S3 {method} {key}: HTTP {e.code} {m.group(1) if m else ''}".strip())) from None
+        except (urllib.error.URLError, OSError) as e:
+            raise S3Error(SCRUB(f"S3 {method} {key}: {type(e).__name__}: {e}")) from None
+
+    def size(self, key: str) -> int | None:
+        st, h, _ = self.request("HEAD", key)
+        return int(h.get("Content-Length", -1)) if st == 200 else None
+
+    def put(self, key: str, data: bytes, ctype: str = "application/octet-stream") -> None:
+        self.request("PUT", key, body=data, headers={"Content-Type": ctype})
+
+    def sink(self, key: str) -> "S3Sink":
+        return S3Sink(self, key)
+
+
+class S3Sink:
+    """Bytes written in order go to one object: a single PUT if they fit in one part, else a
+    multipart upload, one part (self.s3.part bytes) in memory at a time."""
+
+    def __init__(self, s3: S3, key: str):
+        self.s3, self.key = s3, key
+        self.buf = bytearray()
+        self.upload_id: str | None = None
+        self.parts: list[tuple[int, str]] = []
+        self.total = 0
+
+    def write(self, data: bytes) -> None:
+        self.buf += data
+        self.total += len(data)
+        while len(self.buf) >= self.s3.part:
+            self._part(bytes(self.buf[: self.s3.part]))
+            del self.buf[: self.s3.part]
+
+    def _part(self, data: bytes) -> None:
+        if self.upload_id is None:
+            _, _, body = self.s3.request("POST", self.key, {"uploads": ""})
+            m = re.search(rb"<UploadId>([^<]+)</UploadId>", body)
+            if not m:
+                raise S3Error(f"S3 multipart {self.key}: no UploadId in the answer")
+            self.upload_id = m.group(1).decode()
+        n = len(self.parts) + 1
+        _, h, _ = self.s3.request("PUT", self.key, {"partNumber": n, "uploadId": self.upload_id}, data)
+        etag = {k.lower(): v for k, v in h.items()}.get("etag")
+        if not etag:
+            raise S3Error(f"S3 part {n} of {self.key}: no ETag")
+        self.parts.append((n, etag))
+
+    def close(self) -> None:
+        if self.upload_id is None:
+            self.s3.put(self.key, bytes(self.buf))
+            return
+        if self.buf:
+            self._part(bytes(self.buf))
+            self.buf.clear()
+        body = "<CompleteMultipartUpload>" + "".join(
+            f"<Part><PartNumber>{n}</PartNumber><ETag>{escape(e)}</ETag></Part>" for n, e in self.parts
+        ) + "</CompleteMultipartUpload>"
+        _, _, ans = self.s3.request("POST", self.key, {"uploadId": self.upload_id}, body.encode(),
+                                    {"Content-Type": "application/xml"})
+        if b"<Error>" in ans:  # S3 may answer 200 and an error in the body
+            raise S3Error(f"S3 complete {self.key}: " + SCRUB(ans[:200].decode("utf-8", "replace")))
+
+    def abort(self) -> None:
+        if self.upload_id is not None:
+            with contextlib.suppress(S3Error):
+                self.s3.request("DELETE", self.key, {"uploadId": self.upload_id})
+
+
+class TeeReader:
+    """A file object over the download for tarfile's stream mode: what is read is also hashed
+    and handed to the sink."""
+
+    def __init__(self, resp, sink: S3Sink):
+        self.resp, self.sink = resp, sink
+        self.sha = hashlib.sha256()
+        self.n = 0
+
+    def read(self, n: int = -1) -> bytes:
+        if n is None or n < 0:
+            chunks = []
+            while True:
+                c = self.read(1 << 20)
+                if not c:
+                    return b"".join(chunks)
+                chunks.append(c)
+        data = self.resp.read(n)
+        if data:
+            self.sha.update(data)
+            self.n += len(data)
+            self.sink.write(data)
+        return data
+
+
 # ---------------------------------------------------------------- verification
 
 _JOB_RE = re.compile(r"__job_(.+?)__file_")
+
+
+def _scan_tar(t: tarfile.TarFile, res: dict) -> None:
+    jobs: set[str] = set()
+    try:
+        for m in t:
+            if not m.isfile():
+                continue
+            res["files"] += 1
+            if m.size == 0:
+                res["empty_files"] += 1
+            fo = t.extractfile(m)
+            if fo is not None:  # reading the data detects truncation
+                while fo.read(1 << 20):
+                    pass
+            jm = _JOB_RE.search(os.path.basename(m.name))
+            if jm:
+                jobs.add(jm.group(1))
+        res["complete"] = True
+    except (tarfile.TarError, EOFError, OSError) as e:
+        res["error"] = f"{type(e).__name__}: {e}"
+    res["jobs_with_output"] = len(jobs)
+    res["ok"] = bool(res["complete"] and res["files"] > 0 and res["empty_files"] < res["files"])
+
+
+def _empty_result() -> dict:
+    return {"files": 0, "empty_files": 0, "jobs_with_output": 0, "complete": False, "error": None}
 
 
 def verify_tar(path: Path) -> dict:
@@ -312,29 +523,29 @@ def verify_tar(path: Path) -> dict:
     with open(path, "rb") as f:
         for chunk in iter(lambda: f.read(1 << 20), b""):
             h.update(chunk)
-    res = {"sha256": h.hexdigest(), "bytes": path.stat().st_size, "files": 0,
-           "empty_files": 0, "jobs_with_output": 0, "complete": False, "error": None}
-    jobs: set[str] = set()
+    res = dict(_empty_result(), sha256=h.hexdigest(), bytes=path.stat().st_size)
     try:
         with tarfile.open(path, "r:") as t:
-            for m in t:
-                if not m.isfile():
-                    continue
-                res["files"] += 1
-                if m.size == 0:
-                    res["empty_files"] += 1
-                fo = t.extractfile(m)
-                if fo is not None:  # reading the data detects truncation
-                    while fo.read(1 << 20):
-                        pass
-                jm = _JOB_RE.search(os.path.basename(m.name))
-                if jm:
-                    jobs.add(jm.group(1))
-        res["complete"] = True
+            _scan_tar(t, res)
     except (tarfile.TarError, EOFError, OSError) as e:
         res["error"] = f"{type(e).__name__}: {e}"
-    res["jobs_with_output"] = len(jobs)
-    res["ok"] = bool(res["complete"] and res["files"] > 0 and res["empty_files"] < res["files"])
+        res["ok"] = False
+    return res
+
+
+def verify_stream(tee: TeeReader) -> dict:
+    """The same checks as verify_tar, on the download as it passes (to S3): the tar is read in
+    stream mode, then the rest (padding) is drained, so sha256 and bytes cover all of it."""
+    res = _empty_result()
+    try:
+        with tarfile.open(fileobj=tee, mode="r|") as t:
+            _scan_tar(t, res)
+    except (tarfile.TarError, EOFError, OSError) as e:
+        res["error"] = f"{type(e).__name__}: {e}"
+        res["ok"] = False
+    while tee.read(1 << 20):
+        pass
+    res.update(sha256=tee.sha.hexdigest(), bytes=tee.n)
     return res
 
 
@@ -473,7 +684,7 @@ def mark(rec: dict, key: str, now: float) -> None:
 
 class Fetcher:
     def __init__(self, cfg: dict, boinc: Boinc | None = None, now: float | None = None,
-                 dry_run: bool = False, free_bytes=None):
+                 dry_run: bool = False, free_bytes=None, s3: "S3 | None" = None):
         self.cfg = cfg
         self.now = now if now is not None else time.time()
         self.results = Path(cfg["results_dir"]).expanduser()
@@ -491,9 +702,17 @@ class Fetcher:
         self.dry_run = dry_run
         self._free = free_bytes or (lambda p: shutil.disk_usage(p).free)
         # every secret is known to the scrubber before anything can be logged
-        for name in (cfg["boinc_auth_file"], cfg["telegram"]["token_file"], cfg["tracker"]["token_file"]):
+        for name in (cfg["boinc_auth_file"], cfg["telegram"]["token_file"], cfg["tracker"]["token_file"],
+                     cfg["s3"]["access_key_file"], cfg["s3"]["secret_key_file"]):
             with contextlib.suppress(SecretError, OSError):
                 SCRUB.add(read_secret(self.secrets / name))
+        self.s3: S3 | None = None
+        self.s3_error: str | None = None
+        if cfg["s3"].get("enabled"):
+            try:
+                self.s3 = s3 if s3 is not None else S3(cfg["s3"], self.secrets, cfg["http_timeout_s"])
+            except (S3Error, SecretError, OSError, ValueError) as e:
+                self.s3_error = SCRUB(f"S3 storage is enabled but not usable: {e}")
 
     def save(self) -> None:
         if not self.dry_run:  # a dry run leaves no trace in the state
@@ -563,6 +782,8 @@ class Fetcher:
                     self.save()
             self.check_registry_missing({b["id"] for b in batches})
             g["listed"] = batches  # what the status file shows while BOINC cannot be queried
+        self.check_s3_config()
+        self.maintain_local()
         self.check_disk()
         self.heartbeat()
         self.notifier.flush()
@@ -574,6 +795,87 @@ class Fetcher:
             except Exception as e:  # noqa: BLE001 - the page is a convenience: never a reason to fail the run
                 log(f"cannot write {self.results / STATUS_FILE}: {e}")
         return rc
+
+    def check_s3_config(self) -> None:
+        g = self.state["global"]
+        if self.s3_error:
+            if due(g, "s3_config", self.cfg["realert_hours"], self.now):
+                self.notifier.notify("s3_failed", f"boinc-fetcher on {os.uname().nodename}: {self.s3_error}")
+                mark(g, "s3_config", self.now)
+        else:
+            g.get("alerts", {}).pop("s3_config", None)
+
+    def tar_path(self, sid: str) -> Path:
+        return self.results / sid / f"batch_{sid}.tar"
+
+    def maintain_local(self) -> None:
+        """Local copies (MATH-541): copy to S3 what is not there yet; remove the tar of a batch
+        downloaded more than local_keep_days ago once that is safe — it is in S3, or the registry
+        marks it processed. One that is neither stays, and that is said (weekly)."""
+        keep_days = float(self.cfg.get("local_keep_days") or 0)
+        for sid, rec in sorted(self.state["batches"].items(), key=lambda kv: int(kv[0])):
+            tar = self.tar_path(sid)
+            if not rec.get("downloaded") or not tar.is_file():
+                continue
+            if self.s3 and not rec.get("s3") and not self.dry_run and rec.get("s3_next", 0) <= self.now:
+                self.upload_local(sid, rec, tar)
+                self.notifier.flush()
+                self.save()
+            if keep_days <= 0 or self.now - rec["downloaded"] < keep_days * 86400:
+                continue
+            r = self.reg(int(sid))
+            if rec.get("s3") or r.get("processed"):
+                if self.dry_run:
+                    log(f"dry-run: batch {sid}: would remove the local copy {tar}")
+                    continue
+                tar.unlink(missing_ok=True)
+                shutil.rmtree(tar.parent / "files", ignore_errors=True)  # an extract, if any
+                rec["local_removed"] = self.now
+                log(f"batch {sid}: local copy removed after {keep_days:g} days "
+                    f"({'in S3' if rec.get('s3') else 'processed'}); manifest.json kept")
+                self.save()
+            elif due(rec, "keep_expired", self.cfg["realert_hours"] * 7, self.now):
+                self.notifier.notify("keep_expired",
+                                     f"BOINC batch {sid} ({r.get('issue') or 'no issue'}) was downloaded "
+                                     f"{(self.now - rec['downloaded']) / 86400:.0f} days ago and is kept: it is not "
+                                     f"in S3 and not marked processed. Mark it \"processed\" in the registry "
+                                     f"(then it is removed) or copy it elsewhere.", r.get("issue"))
+                mark(rec, "keep_expired", self.now)
+
+    def upload_local(self, sid: str, rec: dict, tar: Path) -> bool:
+        """Copy a verified local batch tar and its manifest to S3; checked by size afterwards."""
+        assert self.s3 is not None
+        key = self.s3.key(sid, tar.name)
+        sink = self.s3.sink(key)
+        try:
+            with open(tar, "rb") as f:
+                for chunk in iter(lambda: f.read(1 << 20), b""):
+                    sink.write(chunk)
+            sink.close()
+            size = tar.stat().st_size
+            got = self.s3.size(key)
+            if got != size:
+                raise S3Error(f"S3 has {got} bytes of {size} for {key}")
+            man = tar.parent / "manifest.json"
+            if man.is_file():
+                self.s3.put(self.s3.key(sid, "manifest.json"), man.read_bytes(), "application/json")
+        except (S3Error, OSError) as e:
+            sink.abort()
+            msg = SCRUB(str(e))
+            rec["s3_error"] = msg
+            rec["s3_next"] = self.now + float(self.cfg["s3"].get("retry_hours") or 6) * 3600
+            log(f"batch {sid}: copy to S3 failed: {msg}")
+            if due(rec, "s3_failed", self.cfg["realert_hours"], self.now):
+                self.notifier.notify("s3_failed", f"BOINC batch {sid}: copy to S3 failed: {msg}. "
+                                     f"The local copy stays; tried again later.", self.reg(int(sid)).get("issue"))
+                mark(rec, "s3_failed", self.now)
+            return False
+        rec["s3"] = {"key": key, "url": self.s3.url(key), "bytes": size, "at": self.now}
+        for k in ("s3_error", "s3_next"):
+            rec.pop(k, None)
+        rec.get("alerts", {}).pop("s3_failed", None)
+        log(f"batch {sid}: copied to {self.s3.url(key)}")
+        return True
 
     def status(self, batches: list | None) -> dict:
         """What the tm monitor's BOINC page shows (MATH-541): every batch BOINC lists, with the
@@ -599,7 +901,10 @@ class Fetcher:
                      sha256=rec.get("sha256"), warnings=rec.get("warnings") or [],
                      local=bool(path) and Path(path).is_file(),
                      last_error=rec.get("last_error"), gave_up=rec.get("gave_up"),
-                     attempts=rec.get("attempts"), post_collect_rc=rec.get("post_collect_rc"))
+                     attempts=rec.get("attempts"), post_collect_rc=rec.get("post_collect_rc"),
+                     stored=rec.get("stored") or ("local" if rec.get("downloaded") else None),
+                     s3=(rec.get("s3") or {}).get("url"), s3_error=rec.get("s3_error"),
+                     local_removed=rec.get("local_removed"), needs_offload=rec.get("needs_offload"))
             return d
 
         for b in listed:
@@ -617,6 +922,9 @@ class Fetcher:
         return {"version": 1, "generated": self.now, "host": os.uname().nodename,
                 "boinc_url": self.cfg["boinc_url"], "last_ok_poll": g.get("last_ok_poll"),
                 "poll_failing_since": g.get("fail_since"), "free_bytes": g.get("free_bytes"),
+                "local_keep_days": self.cfg.get("local_keep_days"),
+                "s3": {"enabled": bool(self.cfg["s3"].get("enabled")), "ok": self.s3 is not None,
+                       "error": self.s3_error},
                 "batches": out}
 
     def write_status(self, batches: list | None) -> None:
@@ -777,13 +1085,23 @@ class Fetcher:
                 if free < need:
                     why = (f"needs {human(size * mult)} + {self.cfg['min_free_gb']} GB reserve, "
                            f"{human(free)} free under {self.results}")
-                    # not counted as an attempt and no backoff: checked again on the next run
+                    if self.s3 is not None:  # too big for here: straight to S3, verified on the way
+                        log(f"batch {bid}: low disk ({why}), streaming to S3")
+                        return self.download_to_s3(b, rec, issue, r, resp, size)
+                    # not counted as an attempt and no backoff: checked again on the next run.
+                    # needs_offload: the status file (tm's BOINC page) shows it as waiting for storage
                     rec["last_error"] = "low disk: " + why
+                    rec["needs_offload"] = {"since": rec.get("needs_offload", {}).get("since", self.now),
+                                            "bytes": size}
                     log(f"batch {bid}: skipped, low disk: {why}")
-                    if due(rec, "low_disk", self.cfg["low_disk_realert_hours"], self.now):
-                        self.notifier.notify("low_disk", f"{self.title(b)} is complete but NOT downloaded: low disk "
-                                             f"on {os.uname().nodename}: {why}.", issue)
-                        mark(rec, "low_disk", self.now)
+                    if due(rec, "offload", self.cfg["low_disk_realert_hours"] * 4, self.now):
+                        how = (f"S3 is enabled but not usable ({self.s3_error})" if self.s3_error
+                               else "no S3 storage is configured (config.json \"s3\")")
+                        self.notifier.notify("offload", f"{self.title(b)} is complete but NOT downloaded: not enough "
+                                             f"disk on {os.uname().nodename} ({why}), and {how}. It must be "
+                                             f"fetched to other storage — S3 or another host — before the batch "
+                                             f"is retired on BOINC.", issue)
+                        mark(rec, "offload", self.now)
                     return False
                 if self.dry_run:
                     log(f"dry-run: batch {bid}: would download {human(size)} to {final}")
@@ -822,13 +1140,7 @@ class Fetcher:
             os.replace(final, bad)
             return self._fail(b, rec, issue, "verify_failed",
                               f"archive check failed ({v['error'] or 'no non-empty files'}); kept as {bad.name}")
-        warn = []
-        if v["files"] < expected:
-            warn.append(f"only {v['files']} files for {expected} successful jobs")
-        if 0 < v["jobs_with_output"] < expected:
-            warn.append(f"output files name {v['jobs_with_output']} distinct jobs, {expected} succeeded")
-        if v["empty_files"]:
-            warn.append(f"{v['empty_files']} empty files")
+        warn = self.warnings(v, expected)
         if self.cfg["extract"]:
             try:
                 safe_extract(final, bdir / "files")
@@ -838,19 +1150,83 @@ class Fetcher:
         v["warnings"] = warn
         save_json(bdir / "manifest.json", v)
         rec.update(downloaded=self.now, path=str(final), bytes=v["bytes"], files=v["files"],
-                   sha256=v["sha256"], warnings=warn)
-        rec.pop("next_attempt", None)
-        rec.pop("last_error", None)
+                   sha256=v["sha256"], warnings=warn, stored="local")
+        for k in ("next_attempt", "last_error", "needs_offload"):
+            rec.pop(k, None)
         self.save()  # a kill during post_collect must not look like an interrupted download
-        msg = (f"{self.title(b)} downloaded on {os.uname().nodename}: {final} ({human(v['bytes'])}, "
+        where = str(final)
+        if self.s3 is not None and self.upload_local(str(bid), rec, final):
+            where += f" and {rec['s3']['url']}"
+        self.save()
+        self.announce(b, v, where, warn, issue)
+        if r.get("post_collect"):
+            self.post_collect(b, rec, issue, r["post_collect"], bdir, final)
+        return True
+
+    @staticmethod
+    def warnings(v: dict, expected: int) -> list:
+        warn = []
+        if v["files"] < expected:
+            warn.append(f"only {v['files']} files for {expected} successful jobs")
+        if 0 < v["jobs_with_output"] < expected:
+            warn.append(f"output files name {v['jobs_with_output']} distinct jobs, {expected} succeeded")
+        if v["empty_files"]:
+            warn.append(f"{v['empty_files']} empty files")
+        return warn
+
+    def announce(self, b: dict, v: dict, where: str, warn: list, issue) -> None:
+        msg = (f"{self.title(b)} downloaded on {os.uname().nodename}: {where} ({human(v['bytes'])}, "
                f"{v['files']} files, {v['jobs_with_output']} jobs with output; "
                f"{b['nerror_jobs']} of {b['njobs']} jobs failed). Archive verified (sha256 {v['sha256'][:16]}…).")
         if warn:
             msg += " WARNING: " + "; ".join(warn) + "."
         self.notifier.notify("complete", msg, issue)
         self.notifier.flush()
-        if r.get("post_collect"):
-            self.post_collect(b, rec, issue, r["post_collect"], bdir, final)
+
+    def download_to_s3(self, b: dict, rec: dict, issue, r: dict, resp, size: int) -> bool:
+        """The batch tar straight from BOINC to S3, never on the local disk: hashed and checked as
+        a tar while it passes; the upload is completed only if the check passed and the length is
+        right, else aborted. post_collect does not run (there is no local file)."""
+        assert self.s3 is not None
+        bid = b["id"]
+        if self.dry_run:
+            log(f"dry-run: batch {bid}: would stream {human(size)} to S3")
+            return True
+        key = self.s3.key(bid, f"batch_{bid}.tar")
+        sink = self.s3.sink(key)
+        rec["download_started"] = self.now
+        self.save()
+        try:
+            tee = TeeReader(resp, sink)
+            v = verify_stream(tee)
+            rec.pop("download_started", None)
+            if tee.n != size:
+                sink.abort()
+                return self._fail(b, rec, issue, "download_failed", f"download truncated: {tee.n} of {size} bytes")
+            if not v["ok"]:
+                sink.abort()
+                return self._fail(b, rec, issue, "verify_failed",
+                                  f"archive check failed ({v['error'] or 'no non-empty files'}); S3 upload aborted")
+            sink.close()
+            got = self.s3.size(key)
+            if got != size:
+                raise S3Error(f"S3 has {got} bytes of {size} for {key}")
+            expected = b["njobs"] - b["nerror_jobs"]
+            warn = self.warnings(v, expected)
+            v.update(njobs=b["njobs"], nerror_jobs=b["nerror_jobs"], expected_outputs=expected,
+                     downloaded_at=utc(self.now), batch=b, warnings=warn, stored="s3", s3=self.s3.url(key))
+            self.s3.put(self.s3.key(bid, "manifest.json"),
+                        (json.dumps(v, indent=1, sort_keys=True) + "\n").encode(), "application/json")
+        except (S3Error, BoincError, OSError) as e:
+            rec.pop("download_started", None)
+            sink.abort()
+            return self._fail(b, rec, issue, "download_failed", SCRUB(f"streaming to S3 failed: {e}"))
+        rec.update(downloaded=self.now, bytes=v["bytes"], files=v["files"], sha256=v["sha256"],
+                   warnings=warn, stored="s3", s3={"key": key, "url": self.s3.url(key), "bytes": size, "at": self.now})
+        for k in ("next_attempt", "last_error", "needs_offload", "path"):
+            rec.pop(k, None)
+        self.save()
+        self.announce(b, v, f"{self.s3.url(key)} (streamed: not enough local disk)", warn, issue)
         return True
 
     def post_collect(self, b, rec, issue, cmd: str, bdir: Path, tar: Path) -> None:

@@ -55,7 +55,29 @@ Python 3.9+ standard library only; it reuses the protocol of the `boinc-central`
    fetched after every successful poll — point it at a dead-man's-switch service
    (e.g. healthchecks.io) to get an alert from outside when the pings stop.
 
-5. **Status file** (MATH-541): after every run (not a dry run) `results_dir/status.json`
+5. **Local copies and S3** (MATH-541):
+   - **Not enough disk for a complete batch.** If S3 is configured (`"s3"` in config.json, keys
+     in `secrets/s3-access-key-id`, `secrets/s3-secret-access-key`), the batch tar goes straight
+     from BOINC to S3: a multipart upload, one part (`part_mb`, 32 MB) in memory at a time. On the
+     way it is hashed and read as a tar with the same checks as a local download. The upload is
+     completed only if the checks pass and the length is right, and then compared with the object's
+     size; otherwise it is aborted and the attempt counts as failed. `manifest.json` goes next to
+     it. `post_collect` does not run, because there is no local file. Without S3, or with S3
+     broken, the batch is marked `needs_offload` (the status file and the tm page show «не скачан:
+     не хватает места, нужно выкачать на другое хранилище»), and an **offload** notification
+     says it must be fetched to other storage before the batch is retired on BOINC (daily). It is
+     tried again every run.
+   - **Copy of every download.** With S3 on, every locally downloaded batch (tar + manifest) is
+     copied to `s3://<bucket>/<prefix><id>/` and checked by size. A failed copy is retried after
+     `retry_hours` (6) and notified as **s3_failed**.
+   - **Cleanup.** A local tar downloaded more than `local_keep_days` (7) ago is removed, together
+     with its `files/` extract, once it is safe: it is in S3, or the registry marks it
+     `processed`. `manifest.json` stays. A batch that is neither is kept and notified as
+     **keep_expired** (weekly). `local_keep_days: 0` keeps everything.
+   - S3: any S3-compatible service (AWS, Cloudflare R2, MinIO, Backblaze B2...), path-style
+     addressing, Signature V4, standard library only. Give the bucket a lifecycle rule that aborts
+     incomplete multipart uploads after a day: a run killed mid-stream leaves one behind.
+6. **Status file** (MATH-541): after every run (not a dry run) `results_dir/status.json`
    (world-readable, replaced atomically) lists every batch BOINC Central lists, plus registry
    batches it no longer lists (`state: "not listed"`, i.e. retired). Each row has BOINC's fields
    (`state`, `njobs`, `nerror_jobs`, `fraction_done`, `create_time`, `completion_time`), the
@@ -84,6 +106,7 @@ user tm jobs run as, so a job cannot read the secrets or change the code:
 | state | `/var/lib/boinc-fetcher/state.json`, `crash-alert.json`, `lock` |
 | results | `/srv/boinc-results/<batch_id>/batch_<id>.tar`, `manifest.json` (+ `files/` with `extract`, `post_collect.log`); world-readable |
 | status | `/srv/boinc-results/status.json` (644): every batch with its issue, for the tm monitor |
+| S3 keys | `/etc/boinc-fetcher/secrets/s3-access-key-id`, `s3-secret-access-key` (600, boinc-fetcher) — only with `"s3": {"enabled": true, ...}` |
 | log | `journalctl -u boinc-fetcher` |
 
 The unit is sandboxed (`ProtectSystem=strict`, `ProtectHome=yes`): the service, and a
@@ -146,9 +169,9 @@ strings):
   channel is on) and is named in Telegram messages.
 - `note` — what the batch computes; shown on the tm monitor's BOINC page next to the issue.
 - `processed` — set by hand once the results are taken apart (date, where the outcome is
-  written). The page shows the batch as processed; a processed batch's local tar may be removed
-  (`rm -r /srv/boinc-results/<id>`): the state still says it was downloaded, so it is not
-  fetched again, and the page shows "no local copy".
+  written). The page shows the batch as processed, and its local tar is removed `local_keep_days`
+  after the download even without S3 (see 5). Removing a tar by hand is safe too: the state still
+  says it was downloaded, so it is not fetched again.
 - `expected_hours` — for the "running long" alert (alert after ×`long_running_factor`).
 - `error_fraction_threshold` — overrides the global one.
 - `post_collect` — shell command run once after a verified download, in the batch directory,
@@ -187,4 +210,9 @@ truncated download and backoff, corrupt archive (only the latest bad copy kept),
 Content-Length, interrupted download, dry run leaves no state, crash alert on a broken registry,
 error-fraction and running-long alerts, the read-only guard, secret scrubbing, daily heartbeat,
 outbox retry, the status file (every batch with its issue, retired registry batches, a local copy
-removed by hand, the last list while BOINC is unreachable, none on a dry run). Nothing talks to BOINC.
+removed by hand, the last list while BOINC is unreachable, none on a dry run), and against a fake S3
+server that checks every request's SigV4 signature: the AWS documentation's signing example, a download
+copied to S3 (multipart) and removed locally a week later, a batch too big for the disk streamed to S3, a
+corrupt archive whose upload is aborted, S3 down (local copy kept, retried, removed once copied), a broken
+S3 config, low disk without S3 (needs_offload), the cleanup of processed batches without S3.
+Nothing talks to BOINC or to a real S3.

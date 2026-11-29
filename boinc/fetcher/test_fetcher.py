@@ -73,6 +73,83 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(Fake.tar[: len(Fake.tar) // 2] if Fake.truncate else Fake.tar)
 
 
+class FakeS3Handler(BaseHTTPRequestHandler):
+    """Objects and multipart uploads in memory; checks the SigV4 signature of every request."""
+    objects: dict = {}
+    uploads: dict = {}
+    fail = False
+    aborted: list = []
+
+    def log_message(self, *a):
+        pass
+
+    def _check(self, body: bytes):
+        u = urllib.parse.urlsplit(self.path)
+        q = dict(urllib.parse.parse_qsl(u.query, keep_blank_values=True))
+        h = {k: self.headers[k] for k in ("x-amz-date", "x-amz-content-sha256") }
+        if self.headers.get("Content-Type"):
+            h["Content-Type"] = self.headers["Content-Type"]
+        assert self.headers["x-amz-content-sha256"] == fetcher.hashlib.sha256(body).hexdigest()
+        want = fetcher.sigv4_authorization(self.command, self.headers["Host"], urllib.parse.unquote(u.path), q, h,
+                                           self.headers["x-amz-content-sha256"], S3_ID, S3_SECRET, "auto",
+                                           self.headers["x-amz-date"])
+        assert self.headers["Authorization"] == want, (self.headers["Authorization"], want)
+        assert u.path.startswith("/bkt/")
+        return urllib.parse.unquote(u.path)[len("/bkt/"):], q
+
+    def _send(self, code, body=b"", headers=None):
+        self.send_response(code)
+        for k, v in (headers or {}).items():
+            self.send_header(k, v)
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        if self.command != "HEAD":
+            self.wfile.write(body)
+
+    def _body(self):
+        return self.rfile.read(int(self.headers.get("Content-Length") or 0))
+
+    def do_PUT(self):
+        body = self._body()
+        key, q = self._check(body)
+        if FakeS3Handler.fail:
+            return self._send(500, b"<Error><Code>InternalError</Code></Error>")
+        if "uploadId" in q:
+            FakeS3Handler.uploads[q["uploadId"]][int(q["partNumber"])] = body
+            return self._send(200, headers={"ETag": f'"p{q["partNumber"]}"'})
+        FakeS3Handler.objects[key] = body
+        self._send(200)
+
+    def do_POST(self):
+        body = self._body()
+        key, q = self._check(body)
+        if "uploads" in q:
+            uid = f"u{len(FakeS3Handler.uploads)}"
+            FakeS3Handler.uploads[uid] = {}
+            return self._send(200, f"<InitiateMultipartUploadResult><UploadId>{uid}</UploadId>"
+                                   f"</InitiateMultipartUploadResult>".encode())
+        parts = FakeS3Handler.uploads.pop(q["uploadId"])
+        FakeS3Handler.objects[key] = b"".join(parts[n] for n in sorted(parts))
+        self._send(200, b"<CompleteMultipartUploadResult/>")
+
+    def do_HEAD(self):
+        key, _ = self._check(b"")
+        if key not in FakeS3Handler.objects:
+            return self._send(404)
+        self.send_response(200)
+        self.send_header("Content-Length", str(len(FakeS3Handler.objects[key])))
+        self.end_headers()
+
+    def do_DELETE(self):
+        key, q = self._check(b"")
+        FakeS3Handler.uploads.pop(q.get("uploadId"), None)
+        FakeS3Handler.aborted.append(key)
+        self._send(204)
+
+
+S3_ID, S3_SECRET = "AKIDTESTKEY000", "s3-secret-0123456789abcdef"
+
+
 def batch(state=2, njobs=10, nerr=0, create=1000.0):
     return {"id": 7, "name": "buda_x", "app_name": "buda", "state": state, "njobs": njobs,
             "nerror_jobs": nerr, "fraction_done": 1, "create_time": create, "completion_time": 2000}
@@ -195,11 +272,19 @@ class FetcherTest(unittest.TestCase):
         self.assertEqual(rc, 1)
         self.assertFalse((self.d / "results" / "7" / "batch_7.tar").exists())
         texts = [s[-1] for s in self.sent]
-        self.assertTrue(any("NOT downloaded: low disk" in t for t in texts))
+        self.assertTrue(any("NOT downloaded: not enough disk" in t and "other storage" in t
+                            and "no S3 storage is configured" in t for t in texts))
         self.assertTrue(any(t.startswith("boinc-fetcher") and "low disk" in t for t in texts))
+        # MATH-541: the status file shows it as waiting for storage
+        st = json.loads((self.d / "results" / "status.json").read_text())
+        self.assertEqual(st["batches"][0]["needs_offload"]["bytes"], len(Fake.tar))
+        self.assertIsNone(st["batches"][0]["downloaded"])
         # with space again the next run downloads
         self.run_once(now=1_000_100.0)
         self.assertTrue((self.d / "results" / "7" / "batch_7.tar").exists())
+        st = json.loads((self.d / "results" / "status.json").read_text())
+        self.assertIsNone(st["batches"][0]["needs_offload"])
+        self.assertEqual(st["batches"][0]["stored"], "local")
 
     def test_truncated_download_backoff(self):
         Fake.truncate = True
@@ -338,3 +423,153 @@ class FetcherTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SigV4Test(unittest.TestCase):
+    def test_aws_example(self):
+        """AWS S3 docs, 'Example: GET Object' (Signature Version 4, header-based auth)."""
+        auth = fetcher.sigv4_authorization(
+            "GET", "examplebucket.s3.amazonaws.com", "/test.txt", {},
+            {"Range": "bytes=0-9", "x-amz-date": "20130524T000000Z",
+             "x-amz-content-sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "AKIAIOSFODNN7EXAMPLE", "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY", "us-east-1", "20130524T000000Z")
+        self.assertEqual(auth, "AWS4-HMAC-SHA256 Credential=AKIAIOSFODNN7EXAMPLE/20130524/us-east-1/s3/aws4_request, "
+                               "SignedHeaders=host;range;x-amz-content-sha256;x-amz-date, "
+                               "Signature=f0e8bdb87c964420e857bd35b5d6ed310bd44f0170aba48dd91039c6036bdb41")
+
+
+class S3StorageTest(FetcherTest):
+    """MATH-541: S3 copies, streaming a batch too big for the disk, and the cleanup of local copies."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.s3srv = HTTPServer(("127.0.0.1", 0), FakeS3Handler)
+        threading.Thread(target=cls.s3srv.serve_forever, daemon=True).start()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.s3srv.shutdown()
+        super().tearDownClass()
+
+    def setUp(self):
+        super().setUp()
+        FakeS3Handler.objects, FakeS3Handler.uploads, FakeS3Handler.fail, FakeS3Handler.aborted = {}, {}, False, []
+        for name, val in (("s3-access-key-id", S3_ID), ("s3-secret-access-key", S3_SECRET)):
+            p = self.d / "secrets" / name
+            p.write_text(val + "\n")
+            p.chmod(0o600)
+        self.cfg["s3"].update(enabled=True, endpoint=f"http://127.0.0.1:{self.s3srv.server_port}", bucket="bkt",
+                              prefix="boinc/")
+
+    def run_once(self, now=1_000_000.0, free=100 * fetcher.GB, part=None):
+        f = fetcher.Fetcher(self.cfg, now=now, free_bytes=lambda p: free)
+        if part and f.s3:
+            f.s3.part = part  # small parts: the multipart path on a small tar
+        f.notifier._telegram = lambda text: self.sent.append(("tg", text))
+        f.notifier._tracker = lambda issue, text: self.sent.append(("tr", issue, text))
+        return f.run(), f
+
+    def status(self):
+        st = json.loads((self.d / "results" / "status.json").read_text())
+        return {b["id"]: b for b in st["batches"]}, st
+
+    # the FetcherTest cases run here too, with S3 on; these two expect no S3 and are covered below
+    def test_low_disk_skips_download(self):
+        pass
+
+    def test_download_verify_once(self):
+        pass
+
+    def test_local_download_copied_to_s3(self):
+        rc, _ = self.run_once(part=4096)
+        self.assertEqual(rc, 0)
+        tar = self.d / "results" / "7" / "batch_7.tar"
+        self.assertEqual(FakeS3Handler.objects["boinc/7/batch_7.tar"], tar.read_bytes())
+        self.assertIn("boinc/7/manifest.json", FakeS3Handler.objects)
+        b, st = self.status()
+        self.assertEqual((b[7]["stored"], b[7]["s3"], b[7]["local"]), ("local", "s3://bkt/boinc/7/batch_7.tar", True))
+        self.assertTrue(st["s3"]["ok"])
+        self.assertTrue(any("s3://bkt/boinc/7/batch_7.tar" in t[-1] for t in self.sent))
+        self.assertNotIn(S3_SECRET, (self.d / "results" / "status.json").read_text())
+        # 8 days later the local copy goes (it is in S3); the manifest stays
+        self.run_once(now=1_000_000.0 + 8 * 86400)
+        self.assertFalse(tar.exists())
+        self.assertTrue((tar.parent / "manifest.json").exists())
+        b, _ = self.status()
+        self.assertFalse(b[7]["local"])
+        self.assertTrue(b[7]["local_removed"])
+
+    def test_low_disk_streams_to_s3(self):
+        rc, _ = self.run_once(free=fetcher.GB // 2, part=4096)
+        self.assertEqual(rc, 0)
+        self.assertEqual(FakeS3Handler.objects["boinc/7/batch_7.tar"], Fake.tar)
+        man = json.loads(FakeS3Handler.objects["boinc/7/manifest.json"])
+        self.assertEqual((man["ok"], man["files"], man["stored"]), (True, 10, "s3"))
+        self.assertEqual(man["sha256"], fetcher.hashlib.sha256(Fake.tar).hexdigest())
+        self.assertFalse((self.d / "results" / "7" / "batch_7.tar").exists())
+        b, _ = self.status()
+        self.assertEqual((b[7]["stored"], b[7]["local"], b[7]["files"]), ("s3", False, 10))
+        self.assertIsNone(b[7]["needs_offload"])
+        self.assertTrue(any("streamed: not enough local disk" in t[-1] for t in self.sent))
+
+    def test_stream_of_a_bad_archive_is_aborted(self):
+        Fake.tar = b"\x01" * 20480
+        rc, _ = self.run_once(free=fetcher.GB // 2, part=4096)
+        self.assertEqual(rc, 1)
+        self.assertNotIn("boinc/7/batch_7.tar", FakeS3Handler.objects)
+        self.assertEqual(FakeS3Handler.uploads, {})  # the multipart upload was aborted
+        self.assertIn("boinc/7/batch_7.tar", FakeS3Handler.aborted)
+
+    def test_s3_down_keeps_local_copy(self):
+        FakeS3Handler.fail = True
+        rc, _ = self.run_once(part=1 << 30)
+        tar = self.d / "results" / "7" / "batch_7.tar"
+        self.assertTrue(tar.exists())
+        b, _ = self.status()
+        self.assertIn("HTTP 500", b[7]["s3_error"])
+        self.assertTrue(any("copy to S3 failed" in t[-1] for t in self.sent))
+        # 8 days on, S3 still down: not in S3, not processed -> kept, and said
+        self.sent.clear()
+        self.run_once(now=1_000_000.0 + 8 * 86400)
+        self.assertTrue(tar.exists())
+        self.assertTrue(any("is kept" in t[-1] for t in self.sent))
+        # S3 back: the next run (after retry_hours) copies it, the one after removes it
+        FakeS3Handler.fail = False
+        self.run_once(now=1_000_000.0 + 9 * 86400)
+        self.assertFalse(tar.exists())
+        self.assertIn("boinc/7/batch_7.tar", FakeS3Handler.objects)
+
+    def test_bad_s3_config_alerts_and_offloads(self):
+        self.cfg["s3"]["bucket"] = None
+        rc, f = self.run_once(free=fetcher.GB // 2)
+        self.assertIsNone(f.s3)
+        texts = [t[-1] for t in self.sent]
+        self.assertTrue(any("S3 storage is enabled but not usable" in t for t in texts))
+        self.assertTrue(any("other storage" in t for t in texts))
+
+
+class CleanupWithoutS3Test(FetcherTest):
+    def test_processed_batch_removed_after_a_week(self):
+        self.run_once()
+        tar = self.d / "results" / "7" / "batch_7.tar"
+        self.run_once(now=1_000_000.0 + 6 * 86400)
+        self.assertTrue(tar.exists())  # younger than a week
+        self.sent.clear()
+        self.run_once(now=1_000_000.0 + 8 * 86400)
+        self.assertTrue(tar.exists())  # not processed, no S3: kept, and said once
+        self.assertTrue(any("is kept" in t[-1] for t in self.sent))
+        reg = json.loads((self.d / "registry.json").read_text())
+        reg["batches"]["7"]["processed"] = "2026-11-29, MATH-1"
+        (self.d / "registry.json").write_text(json.dumps(reg))
+        self.run_once(now=1_000_000.0 + 8 * 86400 + 60)
+        self.assertFalse(tar.exists())
+
+    def test_keep_days_zero_keeps_everything(self):
+        self.cfg["local_keep_days"] = 0
+        reg = {"batches": {"7": {"issue": "MATH-1", "processed": "yes"}}}
+        (self.d / "registry.json").write_text(json.dumps(reg))
+        self.run_once()
+        self.run_once(now=1_000_000.0 + 30 * 86400)
+        self.assertTrue((self.d / "results" / "7" / "batch_7.tar").exists())
