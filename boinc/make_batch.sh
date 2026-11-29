@@ -41,7 +41,7 @@ for f in "$@"; do
     in_*) name=b_${b#in_} ;;
     *) name=$b ;;
   esac
-  hdr="# piece v1 name=$name rank=$rank nmax=$((logq - 1)) logq=$logq covermax=10 steprules=true"
+  hdr="# piece v1 name=$name rank=$rank nmax=$((logq - 1)) logq=$logq covermax=$((logq - 1)) steprules=true"
   [ -z "$dl" ] || hdr="$hdr dumplevel=$dl"
   [ "$compact" = false ] || hdr="$hdr compact=true"
   [ -z "$flags" ] || hdr="$hdr flags=$flags"

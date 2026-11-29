@@ -7,7 +7,7 @@ GAP=${GAP:-gap}
 for D in "$@"; do
   for v in 0 1; do
     s=$(date +%s)
-    printf "%s\n" "D:=$D;; STEPRULES:=true;; COMPACT:=true;; NMAX:=$((logq - 1));; LOGQ:=$logq;; COVERMAX:=10;; STATFILE:=\"$out/t_${logq}_${D}_$v.json\";; OUTFILE:=\"$out/t_${logq}_${D}_$v.jsonl\";;" \
+    printf "%s\n" "D:=$D;; STEPRULES:=true;; COMPACT:=true;; NMAX:=$((logq - 1));; LOGQ:=$logq;; COVERMAX:=$((logq - 1));; STATFILE:=\"$out/t_${logq}_${D}_$v.json\";; OUTFILE:=\"$out/t_${logq}_${D}_$v.jsonl\";;" \
       | cat - tree.g | PQ2048_THMA1=$v PQ2048_TAH19=1 PQ2048_NOSTAB=1 PQ2048_TIGHT=1 PQ2048_THMB=1 PQ2048_THMA=1 PQ2048_LIBROOT=1 \
         $GAP -q -b -o 6g --quitonbreak > "$out/t_${logq}_${D}_$v.log" 2>&1
     rc=$?

@@ -9,9 +9,9 @@
 #      20) per piece: their subtrees; vertices of order >= 2^L2 dumped;
 #   C  the vertices of order 2^L2 .. 2^9 (A's and B's), CHUNK (default 40) per piece: their subtrees
 #      (for L2 = 9: step 1 to the parents of order 2^10 and the cover search on them);
-#   L  the candidates of order 2^11 renumbered into OUTDIR/c2048.jsonl, the lattice (variant B,
+#   L  the candidates of order 2^LOGQ (Q = 2^LOGQ) renumbered into OUTDIR/cQ.jsonl, the lattice (variant B,
 #      ../pq1024/latb/magnus_pres.py, LJOBS processes, default PARALLEL; the lines keep their order)
-#      into OUTDIR/b2048.jsonl, the sums into OUTDIR/summary.json.
+#      into OUTDIR/bQ.jsonl, the sums into OUTDIR/summary.json.
 # A piece whose stat file exists is not run again, so the script can be restarted after a stop.
 # Batches: STOP_AFTER_A=1 stops after A and the split of B; LIMIT=N runs at most N pieces
 # not yet done (B first, then C) and stops with exit 3 while pieces remain; OUTDIR then lives
@@ -27,19 +27,25 @@ d=$1 out=$2 par=${3:-6} l1=${4:-8} l2=${5:-9} chunk=${6:-40} bchunk=${7:-20}
 GAP=${GAP:-gap}; PY=${PY:-python3}
 # LOGQ (default 11): candidates of order 2^LOGQ, NMAX = LOGQ - 1 (2^12: README "Estimate for 2^12")
 LOGQ=${LOGQ:-11}
+# COVERMAX (default LOGQ - 1 = NMAX): the cover search on every parent up to 2^NMAX, i.e. candidates up to 2^LOGQ.
+# (It was 10 for every LOGQ until MATH-40, 30.11.2026: the 2^12 runs never searched their parents of order 2^11.)
+# tree.g stops on COVERMAX < NMAX.  Every piece also writes its parents of order 2^NMAX to par_NAME.jsonl beside its stat file
+# (PARFILE; A/par_a.jsonl, B/par_ID.jsonl, C/par_ID.jsonl).
+COVERMAX=${COVERMAX:-$((LOGQ - 1))}
+Q=$((1 << LOGQ))
 STEPRULES=${STEPRULES:-true}; COMPACT=${COMPACT:-false}; GAPMEM_A=${GAPMEM_A:-10g}; GAPMEM=${GAPMEM:-6g}; GAPMEM_D=${GAPMEM_D:-4g}; PD=${PD:-3}
 # pq writes its descendants (GBs for the deferred steps) under TMPDIR: a directory per piece on disk, removed after
 # it, not the tmpfs /tmp (8 GB pq files filled kimmy's 9.8 GB /tmp in m40-pilot12-r4 and failed every later piece)
 # (with PQ2048_STREAM=1 PQ2048_STREAMFILE=1 PQ2048_GZ=1 in the environment, which tree.g reads, they are written
 # gzip-compressed: README "Compressed pq output", MATH-525)
 TMPBASE=${TMPBASE:-$out/tmp}
-export here GAP d out LOGQ STEPRULES COMPACT GAPMEM GAPMEM_D l2 TMPBASE
+export here GAP d out LOGQ COVERMAX STEPRULES COMPACT GAPMEM GAPMEM_D l2 TMPBASE
 mkdir -p "$out/A" "$out/B" "$out/C" "$out/Cin"
 log() { echo "$(date -u +%FT%TZ) $*"; }
 tree() { # NAME EXTRA — one tree.g piece into $out/NAME.{json,jsonl,log}
   [ -s "$out/$1.json" ] && return 0
   mkdir -p "$TMPBASE/a"
-  ( cd "$here" && printf '%s\n' "D:=$d;; STEPRULES:=${STEPRULES:-true};; COMPACT:=${COMPACT:-false};; NMAX:=$((LOGQ - 1));; LOGQ:=$LOGQ;; COVERMAX:=10;; $2 STATFILE:=\"$out/$1.json\";; OUTFILE:=\"$out/$1.jsonl\";;" \
+  ( cd "$here" && printf '%s\n' "D:=$d;; STEPRULES:=${STEPRULES:-true};; COMPACT:=${COMPACT:-false};; NMAX:=$((LOGQ - 1));; LOGQ:=$LOGQ;; COVERMAX:=$COVERMAX;; $2 STATFILE:=\"$out/$1.json\";; OUTFILE:=\"$out/$1.jsonl\";; PARFILE:=\"$out/${1%/*}/par_${1##*/}.jsonl\";;" \
       | cat - tree.g | TMPDIR="$TMPBASE/a" nice -n "${NICE:-15}" "$GAP" -q -b -o "$GAPMEM_A" --quitonbreak ) > "$out/$1.log" 2>&1
   rc=$?; rm -rf "$TMPBASE/a"; return $rc
 }
@@ -80,7 +86,7 @@ piece_b() { # PARALLEL MEM < ids
   dl="DUMPLEVEL:=$l2;; DUMPFILE:=\"$out/B/dump_{}.jsonl\";;"
   # an id-range piece (LIBROOT) walks its vertices of order 2^l2 itself: no dump, no stage C for them
   grep -q "\"ids\"" "$out/B/in_{}" && dl=""
-  cd "$here" && printf "%s\n" "D:=$d;; STEPRULES:=${STEPRULES:-true};; COMPACT:=${COMPACT:-false};; NMAX:=$((LOGQ - 1));; LOGQ:=$LOGQ;; COVERMAX:=10;; STARTFILE:=\"$out/B/in_{}\";; $dl STATFILE:=\"$out/B/b_{}.json\";; OUTFILE:=\"$out/B/b_{}.jsonl\";;" \
+  cd "$here" && printf "%s\n" "D:=$d;; STEPRULES:=${STEPRULES:-true};; COMPACT:=${COMPACT:-false};; NMAX:=$((LOGQ - 1));; LOGQ:=$LOGQ;; COVERMAX:=$COVERMAX;; STARTFILE:=\"$out/B/in_{}\";; $dl STATFILE:=\"$out/B/b_{}.json\";; OUTFILE:=\"$out/B/b_{}.jsonl\";; PARFILE:=\"$out/B/par_{}.jsonl\";;" \
     | cat - tree.g | TMPDIR="$TMPBASE/b_{}" nice -n "${NICE:-15}" "$GAP" -q -b -o "$M" --quitonbreak > "$out/B/b_{}.log" 2>&1
   rm -rf "$TMPBASE/b_{}"'
 }
@@ -110,22 +116,22 @@ ids=$(ls "$out/Cin" | grep '^c_' | todo "$out/C" ""); left=$((left - $(echo "$id
 echo "$ids" | grep . | xargs -P "$par" -I{} sh -c '
   [ -s "$out/C/{}.json" ] && exit 0
   mkdir -p "$TMPBASE/c_{}"
-  cd "$here" && printf "%s\n" "D:=$d;; STEPRULES:=${STEPRULES:-true};; COMPACT:=${COMPACT:-false};; NMAX:=$((LOGQ - 1));; LOGQ:=$LOGQ;; COVERMAX:=10;; STARTFILE:=\"$out/Cin/{}\";; STATFILE:=\"$out/C/{}.json\";; OUTFILE:=\"$out/C/{}.jsonl\";;" \
+  cd "$here" && printf "%s\n" "D:=$d;; STEPRULES:=${STEPRULES:-true};; COMPACT:=${COMPACT:-false};; NMAX:=$((LOGQ - 1));; LOGQ:=$LOGQ;; COVERMAX:=$COVERMAX;; STARTFILE:=\"$out/Cin/{}\";; STATFILE:=\"$out/C/{}.json\";; OUTFILE:=\"$out/C/{}.jsonl\";; PARFILE:=\"$out/C/par_{}.jsonl\";;" \
     | cat - tree.g | TMPDIR="$TMPBASE/c_{}" nice -n "${NICE:-15}" "$GAP" -q -b -o "$GAPMEM" --quitonbreak > "$out/C/{}.log" 2>&1
   rm -rf "$TMPBASE/c_{}"'
 ncd=$(ls "$out/C"/c_*.json 2>/dev/null | wc -l)
 [ "$ncd" -lt "$nc" ] && [ "$left" -le 0 ] && { log "batch done (LIMIT=$LIMIT): C $ncd of $nc"; exit 3; }
 [ "$ncd" -eq "$nc" ] || { log "C: $ncd of $nc pieces done"; exit 1; }
 log "L: candidates and the lattice"
-"$PY" "$here/rank_sum.py" "$out" > "$out/summary.json" || exit 1
-cfull="$out/c2048.jsonl"
+"$PY" "$here/rank_sum.py" "$out" "$LOGQ" > "$out/summary.json" || exit 1
+cfull="$out/c$Q.jsonl"
 if [ "$COMPACT" = true ]; then
-  cfull="$out/c2048full.jsonl"
-  [ -s "$cfull" ] || ( cd "$here" && printf '%s\n' "INFILE:=\"$out/c2048.jsonl\";; OUTFILE:=\"$cfull\";;" \
+  cfull="$out/c${Q}full.jsonl"
+  [ -s "$cfull" ] || ( cd "$here" && printf '%s\n' "INFILE:=\"$out/c$Q.jsonl\";; OUTFILE:=\"$cfull\";;" \
     | cat - expand_compact.g | "$GAP" -q -b -o "$GAPMEM" --quitonbreak ) || { log "expand failed"; exit 1; }
 fi
-( cd "$here/../pq1024/latb" && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 "$PY" magnus_pres.py --jobs "${LJOBS:-$par}" < "$cfull" > "$out/b2048.jsonl" 2> "$out/lat.log" ) || { log "lattice failed"; exit 1; }
-"$PY" "$here/rank_sum.py" "$out" > "$out/summary.json" || exit 1
+( cd "$here/../pq1024/latb" && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 "$PY" magnus_pres.py --jobs "${LJOBS:-$par}" < "$cfull" > "$out/b$Q.jsonl" 2> "$out/lat.log" ) || { log "lattice failed"; exit 1; }
+"$PY" "$here/rank_sum.py" "$out" "$LOGQ" > "$out/summary.json" || exit 1
 [ -n "${JOB_ROOT:-}" ] && echo "$((1 + nb + nc))/$((1 + nb + nc))" > "$JOB_ROOT/progress"
 cat "$out/summary.json"
 log "done, wall $(( $(date +%s) - t0 )) s"
