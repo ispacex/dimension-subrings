@@ -1075,6 +1075,28 @@ taken as before. Without the flag the walk and the stat file are unchanged (the 
 written only with it). For the checks only, `PQ2048_SIEVENEG=1` (with `PQ2048_SIEVE=1`) is a
 deliberately wrong sieve that drops every step after the first.
 
+**Checks** (29.11.2026; code 650708c–0e217e4, the walk code as in 10f65a1).
+
+* *The walk with and without the sieve* (`sieve_test.sh`: `tree.g` whole from $2^d$; candidate lines compared byte
+  for byte, counters without `cut`, `calls`, `thmA`, `thmA1`, `thmB`, `tah19`, `ms_*`):
+
+  | | plain (step rules only) | with the flags of the $2^{12}$ run |
+  |---|---|---|
+  | $2^8$, ranks 2/3/4 | 19 / 50 / 9, same | 16 / 13 / 0, same |
+  | $2^9$, ranks 2–6 | 40 / 178 / 159 / 9 / 0, same | 37 / 113 / 20 / 0 / 0, same |
+  | $2^{10}$, ranks 2/3/4 | 55 / 479 / 2915, same; the sieve took away 134 steps in rank 4 | see MATH-40 |
+
+  The plain counts are those of SmallGroups and of the $2^{10}$ run (rank 4 at $2^{10}$: 9 + 150 + 2756). Jobs
+  `ax42/tm/20261129-140808-m40-sieve-ctl89-650708c`, `kimmy/tm/20261129-145430-m40-sieve-ctl10-0e217e4`.
+* *Negative controls*: `PQ2048_SIEVENEG=1` (every step after the first dropped) gives 0 candidates in every case
+  with candidates; two subtly wrong sieves (a step with $\le 2$, or $\le 5$, alive children taken as dead) are
+  reported DIFFERENT by the same comparison (2^10 rank 2: 55 → 51 candidates for $\le 2$),
+  `ax42/tm/20261129-152018-m40-sieve-mutant-0e217e4`.
+* *The heavy vertices themselves* (`sieve_vertex_check.sh` against the results without the sieve): all 17 of kimmy
+  (`kimmy/tm/20261129-141644-m40-sieve-vcheck-km-379ed72`, 10 s each instead of 1–28 h) and the 14 finished of ax42
+  (`ax42/tm/20261129-143851-m40-sieve-vcheck-ax-0e217e4`, 10–162 s instead of 1.5–43 h; 12 of them with 36–275
+  dumped vertices and 3–22 candidates) agree: the stat counts, the candidate lines and the dump lines.
+
 **Across deferred pieces** (`sieve_deferred.py OUTDIR`). A deferred step is a piece of its own, so
 `tree.g` does not sieve it; but Theorem S applies all the same: if a finished piece of a vertex with
 step $t$ has no alive child (at level $k + t$ the counters `vert`, `thmA`, `thmA1`, `thmB`, `tah19`
