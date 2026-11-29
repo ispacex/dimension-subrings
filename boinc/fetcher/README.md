@@ -80,7 +80,9 @@ Python 3.9+ standard library only; it reuses the protocol of the `boinc-central`
    - **S3 copies expire too.** An S3 copy is deleted `s3.keep_days` (7) after the download once the
      batch is marked `processed`. An unprocessed one stays (it may be the only copy left once the
      batch is retired on BOINC) and is notified as **keep_expired** weekly. Deleted copies are not
-     uploaded again.
+     uploaded again. **`processed` is the only guard**: for a batch streamed to S3 (too big for
+     the disk) the S3 copy is the only one, so mark a batch processed only when its results are
+     really taken apart. With versioning on in the bucket a DELETE only adds a delete marker.
    - With S3 failing at run time (not only misconfigured), a batch too big for the disk is also
      marked `needs_offload`, with the **offload** notification, and retried with backoff.
    - S3: any S3-compatible service (AWS, Cloudflare R2, MinIO, Backblaze B2...), path-style

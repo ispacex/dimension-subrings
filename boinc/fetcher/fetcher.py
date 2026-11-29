@@ -907,8 +907,9 @@ class Fetcher:
                 log(f"dry-run: batch {sid}: would delete {rec['s3'].get('url')}")
             return
         try:
-            for name in (f"batch_{sid}.tar", "manifest.json"):
-                self.s3.delete(self.s3.key(sid, name) if name != f"batch_{sid}.tar" else rec["s3"]["key"])
+            tar_key = rec["s3"]["key"]
+            for key in (tar_key, tar_key.rsplit("/", 1)[0] + "/manifest.json"):
+                self.s3.delete(key)
         except S3Error as e:
             log(f"batch {sid}: deleting the S3 copy failed: {e}; tried again next run")
             return
@@ -965,6 +966,7 @@ class Fetcher:
             if not done:
                 sink.abort()
             rec.pop("s3_upload_started", None)
+            rec["s3_next"] = self.now + float(self.cfg["s3"].get("retry_hours") or 6) * 3600
             raise
         rec.pop("s3_upload_started", None)
         rec["s3"] = {"key": key, "url": self.s3.url(key), "bytes": size, "at": self.now}
@@ -1316,8 +1318,11 @@ class Fetcher:
             warn = self.warnings(v, expected)
             v.update(njobs=b["njobs"], nerror_jobs=b["nerror_jobs"], expected_outputs=expected,
                      downloaded_at=utc(self.now), batch=b, warnings=warn, stored="s3", s3=self.s3.url(key))
-            self.s3.put(self.s3.key(bid, "manifest.json"),
-                        (json.dumps(v, indent=1, sort_keys=True) + "\n").encode(), "application/json")
+            try:  # the tar is in S3 and checked: a failed manifest is a warning, not a failed download
+                self.s3.put(self.s3.key(bid, "manifest.json"),
+                            (json.dumps(v, indent=1, sort_keys=True) + "\n").encode(), "application/json")
+            except S3Error as e:
+                warn.append(SCRUB(f"manifest.json not stored in S3: {e}"))
         except S3Error as e:
             rec.pop("download_started", None)
             if not completed:
