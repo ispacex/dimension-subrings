@@ -34,7 +34,7 @@ jobs:
         run: |
           tag="ghcr.io/${GITHUB_REPOSITORY,,}-boinc:${GITHUB_REF_NAME}-${{ matrix.arch }}"
           mkdir -p pilot && cd pilot
-          { echo '# piece v1 name=b_dL10 rank=4 nmax=11 logq=12 covermax=10 steprules=true compact=true flags=THMA,THMA1,THMB,TAH19,TIGHT,LIBROOT,NOSTAB,STREAM,STREAMFILE'
+          { echo '# piece v1 name=b_dL10 rank=4 nmax=11 logq=12 covermax=11 steprules=true compact=true flags=THMA,THMA1,THMB,TAH19,TIGHT,LIBROOT,NOSTAB,STREAM,STREAMFILE'
             echo '{"order":16,"code":0,"steps":[5],"ids":[60904,60913]}'; } > piece.txt
           docker run --rm --cpus 1 -v "$PWD:/app" "$tag" piece.txt result.txt 2> stderr.txt || { cat stderr.txt; exit 1; }
           tail -3 stderr.txt

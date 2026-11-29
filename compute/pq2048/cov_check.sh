@@ -46,6 +46,7 @@ for p in pieces:
     if not os.path.exists(w + ".json"): print(p, "FAILED: no stat"); bad += 1; continue
     x, y = json.load(open(ref + ".json")), json.load(open(w + ".json"))
     errs = []
+    if y.get("covermax") != 11: errs.append(f"covermax {y.get('covermax')}")
     for k in ("vert", "par", "skipped", "noexp"):
         if lst(x, k, 12) != lst(y, k, 12): errs.append(k)
     for k, n in (("cand", 11), ("fallback", 10)):   # index i is order 2^(i+1)

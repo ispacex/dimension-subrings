@@ -1,14 +1,14 @@
 #!/bin/sh
 # run_rank.sh D OUTDIR [PARALLEL] [L1] [L2] [CHUNK] [BCHUNK] — tree.g for rank D up to parents of order
-# 2^10 (candidates of order 2^11, LOGQ = 11), split into pieces that run PARALLEL at a time
+# 2^(LOGQ-1) (candidates of order 2^LOGQ; LOGQ from the environment, default 11), split into pieces that run PARALLEL at a time
 # (README.ru.md «Ранг 4 на 2^11»):
 #   A  one process from 2^D; vertices of order >= 2^L1 (default 8) are dumped, not expanded, and a
 #      step that would go past 2^L1 is deferred (tree.g DEFERFILE): A's own lists stay small;
 #   B  first every deferred (vertex, step) on its own, PD at a time (default 3) with GAP memory
 #      GAPMEM_D (default 4g); then the dumped vertices of order < 2^L2 (default 9), BCHUNK (default
 #      20) per piece: their subtrees; vertices of order >= 2^L2 dumped;
-#   C  the vertices of order 2^L2 .. 2^9 (A's and B's), CHUNK (default 40) per piece: their subtrees
-#      (for L2 = 9: step 1 to the parents of order 2^10 and the cover search on them);
+#   C  the dumped vertices of order >= 2^L2 (A's and B's), CHUNK (default 40) per piece: their subtrees
+#      (for LOGQ = 11, L2 = 9: step 1 to the parents of order 2^10 and the cover search on them);
 #   L  the candidates of order 2^LOGQ (Q = 2^LOGQ) renumbered into OUTDIR/cQ.jsonl, the lattice (variant B,
 #      ../pq1024/latb/magnus_pres.py, LJOBS processes, default PARALLEL; the lines keep their order)
 #      into OUTDIR/bQ.jsonl, the sums into OUTDIR/summary.json.
@@ -77,15 +77,27 @@ if [ ! -s "$out/B/in.jsonl" ]; then
   cat "$out/A/defer.jsonl" >> "$out/B/in.tmp" 2>/dev/null
   mv "$out/B/in.tmp" "$out/B/in.jsonl"
 fi
-# BIDS=skip: the id-range pieces (LIBROOT, "ids") are left to another run (moved to B/held_ids/); BIDS=only: only they are
-# run here (the other pieces of B moved to B/held_other/; then stage C has nothing).  Two such runs of the same rank
-# (each with its own stage A, which is deterministic) split the work between two machines; their sums add up.
-case ${BIDS:-} in
-  skip) mkdir -p "$out/B/held_ids"; for f in "$out"/B/in_d*; do [ -f "$f" ] && grep -q '"ids"' "$f" && mv "$f" "$out/B/held_ids/"; done;;
-  only) mkdir -p "$out/B/held_other"; for f in "$out"/B/in_*; do [ -f "$f" ] && ! grep -q '"ids"' "$f" && mv "$f" "$out/B/held_other/"; done;;
-  '') ;;
-  *) log "BIDS: skip or only"; exit 2;;
-esac
+# BIDS=skip: the id-range pieces (LIBROOT, "ids") are left to another run: each moved, with whatever results it already
+# has here (b_ID.*, dump_ID.jsonl, par_ID.jsonl), to B/held_ids/.  BIDS=only: only they are run here, the other pieces
+# of B moved likewise to B/held_other/ (stage C then has nothing: needs L1 < L2, so that A dumps nothing of order
+# >= 2^L2), and the sums leave stage A out (rank_sum.py --no-a: the BIDS=skip run counts it).  So two runs of the same
+# rank on two machines, each with its own stage A (deterministic), add up to one run: their summary levels add, their
+# candidate lists join (renumber the ids).  The mode is kept in B/bids; another mode on the same OUTDIR is refused.
+bmode=${BIDS:-none}
+case $bmode in skip|only|none) ;; *) log "BIDS: skip or only"; exit 2;; esac
+if [ -s "$out/B/bids" ] && [ "$(cat "$out/B/bids")" != "$bmode" ]; then
+  log "BIDS=$bmode, but $out/B was run with BIDS=$(cat "$out/B/bids")"; exit 2
+fi
+echo "$bmode" > "$out/B/bids"
+[ "$bmode" != none ] && [ "$l1" -ge "$l2" ] && { log "BIDS needs L1 < L2"; exit 2; }
+hold() { # DIR ID — the piece ID of B and its results into B/DIR
+  mkdir -p "$out/B/$1"
+  for f in "$out/B/in_$2" "$out/B/b_$2".* "$out/B/dump_$2.jsonl" "$out/B/par_$2.jsonl"; do [ -e "$f" ] && mv "$f" "$out/B/$1/"; done
+}
+for f in "$out"/B/in_*; do
+  [ -f "$f" ] || continue; id=${f##*/in_}
+  if grep -q '"ids"' "$f"; then [ "$bmode" = skip ] && hold held_ids "$id"; else [ "$bmode" = only ] && hold held_other "$id"; fi
+done
 nb=$(ls "$out/B" | grep -c '^in_')
 log "B: $(wc -l < "$out/B/in.jsonl") vertices of order < 2^$l2 and deferred steps in $nb pieces, dump at 2^$l2"
 piece_b() { # PARALLEL MEM < ids
@@ -100,6 +112,9 @@ piece_b() { # PARALLEL MEM < ids
   rm -rf "$TMPBASE/b_{}"'
 }
 [ -n "${STOP_AFTER_A:-}" ] && { log "stop after A: $nb pieces in B"; exit 0; }
+# results of an older run in OUTDIR (e.g. covermax 10 at 2^12) are not taken as done
+rsa=""; [ "$bmode" = only ] && rsa="--no-a"
+"$PY" "$here/rank_sum.py" --check $rsa "$out" "$LOGQ" || { log "OUTDIR has results of another LOGQ or with covermax < nmax"; exit 1; }
 if [ "${PQ2048_SIEVE:-0}" = 1 ]; then
   # the step sieve across the deferred pieces (README "The step sieve", Theorem S; sieve_deferred.py): the deferred
   # steps in increasing order, and a piece that a finished smaller step of the same vertex closes (no alive child) is
@@ -119,11 +134,13 @@ else
 fi
 ids=$(ls "$out/B" | grep '^in_[0-9]' | sed 's/^in_//' | todo "$out/B" b_); left=$((left - $(echo "$ids" | grep -c .)))
 echo "$ids" | grep . | piece_b "$par" "$GAPMEM"
-nbd=$(ls "$out/B" | grep -c '^b_.*\.json$\|^b_.*\.sieved$')
+# done = the pieces of B (an in_ file here) with a stat file or a .sieved mark
+nbd=$(ls "$out/B" | sed -n 's/^in_//p' | while read -r id; do { [ -s "$out/B/b_$id.json" ] || [ -s "$out/B/b_$id.sieved" ]; } && echo; done | wc -l)
 if [ "$nbd" -lt "$nb" ]; then
   [ "$left" -le 0 ] && { log "batch done (LIMIT=$LIMIT): B $nbd of $nb"; exit 3; }
   log "B: $nbd of $nb pieces done"; exit 1
 fi
+"$PY" "$here/rank_sum.py" --check $rsa "$out" "$LOGQ" || { log "B has results of another LOGQ or with covermax < nmax"; exit 1; }
 # C: the vertices of order >= 2^l2, CHUNK per piece
 if [ ! -s "$out/Cin/all.jsonl" ]; then
   { awk -v lim="$lim" -F'[:,]' '$2 >= lim' "$out/A/dump.jsonl"; cat "$out/B"/dump_*.jsonl 2>/dev/null; } > "$out/Cin/all.tmp"
@@ -147,7 +164,7 @@ ncd=$(ls "$out/C"/c_*.json 2>/dev/null | wc -l)
 [ "$ncd" -lt "$nc" ] && [ "$left" -le 0 ] && { log "batch done (LIMIT=$LIMIT): C $ncd of $nc"; exit 3; }
 [ "$ncd" -eq "$nc" ] || { log "C: $ncd of $nc pieces done"; exit 1; }
 log "L: candidates and the lattice"
-"$PY" "$here/rank_sum.py" "$out" "$LOGQ" > "$out/summary.json" || exit 1
+"$PY" "$here/rank_sum.py" $rsa "$out" "$LOGQ" > "$out/summary.json" || exit 1
 cfull="$out/c$Q.jsonl"
 if [ "$COMPACT" = true ]; then
   cfull="$out/c${Q}full.jsonl"
@@ -155,7 +172,7 @@ if [ "$COMPACT" = true ]; then
     | cat - expand_compact.g | "$GAP" -q -b -o "$GAPMEM" --quitonbreak ) || { log "expand failed"; exit 1; }
 fi
 ( cd "$here/../pq1024/latb" && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 "$PY" magnus_pres.py --jobs "${LJOBS:-$par}" < "$cfull" > "$out/b$Q.jsonl" 2> "$out/lat.log" ) || { log "lattice failed"; exit 1; }
-"$PY" "$here/rank_sum.py" "$out" "$LOGQ" > "$out/summary.json" || exit 1
+"$PY" "$here/rank_sum.py" $rsa "$out" "$LOGQ" > "$out/summary.json" || exit 1
 [ -n "${JOB_ROOT:-}" ] && echo "$((1 + nb + nc))/$((1 + nb + nc))" > "$JOB_ROOT/progress"
 cat "$out/summary.json"
 log "done, wall $(( $(date +%s) - t0 )) s"

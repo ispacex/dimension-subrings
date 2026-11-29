@@ -1149,3 +1149,27 @@ it is what makes dropping the leaf before its cover search sound; `TIGHT` gives 
 (rule 3 drops only children of 2-class 2, which are no parents). `NOSTAB`'s one-stage path is
 reached only at $k = 9$, $k + 1 \ge N_{\max}$, i.e. not at $2^{12}$. The cover search rebuilds every
 parent from its code (`PcGroupCode`, `PrimePGroup`), so nothing of pq's automorphism data is used.
+
+**Safeguards and helpers added with the fix** (review of #199):
+
+* `rank_sum.py` reads `logq` from the stat files (all must agree, and with the `LOGQ` given) and refuses a
+  stat file with `covermax < nmax` whose `par[2^nmax]` is not 0; `--check` only checks. `run_rank.sh` calls
+  it before stage B and before stage C, so an OUTDIR (or BOINC results merged into it) with pieces of the
+  old $2^{12}$ runs is not taken as done: such pieces must be removed and run again.
+* `rerun_pieces.sh`, `run_parts.sh` take `LOGQ` and `COVERMAX` from the environment as `run_rank.sh` (they
+  had `LOGQ 11` written in); `boinc/run_piece.sh` defaults `covermax` to the header's `nmax` and accepts the
+  flag `SIEVE`.
+* `.github/workflows/boinc-image.yml`: the pilot header has `covermax=11`. **Its reference
+  (`boinc/pilot12/b_dL10.stat.json` and the candidate sha256) is of `covermax=10` and must be made again
+  with `covermax=11` before the next `boinc-v*` tag**, or the pilot fails and nothing is pushed. A BOINC
+  piece writes no `PARFILE` (the result format of `run_piece.sh` has no section for it).
+* `BIDS=skip|only` (`run_rank.sh`): the id-range (LIBROOT) pieces of stage B run apart, e.g. on another
+  machine. `skip` moves them, with whatever results they have, to `B/held_ids/`; `only` runs just them
+  (the rest to `B/held_other/`), needs `L1 < L2` (then stage C has nothing) and sums without stage A
+  (`rank_sum.py --no-a`). The two runs, each with its own (deterministic) stage A, add up to one run:
+  their summary levels add and their candidate lists join (the ids are to be renumbered). The mode is
+  kept in `B/bids`; another mode on the same OUTDIR is refused. Stage B counts as done only over the
+  pieces that have an `in_` file in `B/`.
+* `gz_compare.sh`/`sieve_vertex_check.sh` against results of `COVERMAX` 10 now report the stat as
+  different (the key `covermax`, and the new candidates of order $2^{12}$): those references are of the
+  old search.

@@ -13,7 +13,7 @@
 out=$1 ref=$2 mode=$3; shift 3; mkdir -p "$out"
 here=$(cd "$(dirname "$0")" && pwd); GAP=${GAP:-gap}; rc=0
 case $mode in
-  plain) fl="PQ2048_GZ=0 PQ2048_STREAM=0 PQ2048_STREAMFILE=0";;
+  plain) fl="PQ2048_GZ=0 PQ2048_STREAM=0 PQ2048_STREAMFILE=0 PQ2048_THMA=0 PQ2048_THMA1=0 PQ2048_THMB=0 PQ2048_TAH19=0 PQ2048_TIGHT=0 PQ2048_LIBROOT=0 PQ2048_NOSTAB=0";;
   run) fl="PQ2048_THMA=1 PQ2048_THMA1=1 PQ2048_THMB=1 PQ2048_TAH19=1 PQ2048_TIGHT=1 PQ2048_LIBROOT=1 PQ2048_NOSTAB=1 PQ2048_STREAM=1 PQ2048_STREAMFILE=1 PQ2048_GZ=${PQ2048_GZ:-0}";;
   *) echo "MODE: plain or run"; exit 2;;
 esac
@@ -49,6 +49,14 @@ say(c9 == ref, f"c9: candidate lines equal to the reference byte for byte ({len(
 par9 = (s9["par"] + [0] * 10)[8]
 say(len(L(b + "_c9.par")) == par9, f"c9: PARFILE {len(L(b + '_c9.par'))} lines = par[2^9] {par9}")
 say(noid(c8) == noid([l for l in ref if order(l) < 1024]), f"c8: exactly the candidates of order < 2^10 ({len(c8)}), lost {len(ref) - len(c8)} of order 2^10")
+# the known answer (plain = step rules only: SmallGroups and the 2^10 run of MATH-37): candidates by order
+known = {2: [3, 4, 12, 21, 15], 3: [7, 43, 128, 301], 4: [9, 150, 2756]}
+D = int(b.rsplit("_", 1)[1])
+if b.rsplit("/", 1)[1].startswith("plain") and D in known:
+    by = [sum(order(l) == 1 << e for l in c9) for e in range(6, 11)]
+    want = ([0] * 5 + known[D])[-5:]
+    say(by == want, f"c9: candidates of orders 2^6..2^10 {by}, known {want}")
+    say(len(ref) - len(c8) > 0, "c8: the negative control lost something")
 g8log = open(b + "_g8.log").read()
 say(not os.path.exists(b + "_g8.json") and "COVERMAX = 8 < NMAX = 9" in g8log, "g8: tree.g stopped with its error")
 sys.exit(0 if ok else 1)

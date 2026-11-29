@@ -45,7 +45,7 @@ num() { # NAME [DEFAULT] — a non-negative integer field
 }
 name=$(field name)
 case $name in ''|*[!A-Za-z0-9_.-]*) fail 2 "header field name must be [A-Za-z0-9_.-]+" ;; esac
-rank=$(num rank); nmax=$(num nmax 10); logq=$(num logq 11); covermax=$(num covermax 10)
+rank=$(num rank); nmax=$(num nmax 10); logq=$(num logq 11); covermax=$(num covermax "$nmax")
 steprules=$(field steprules); [ -n "$steprules" ] || steprules=true
 case $steprules in true|false) ;; *) fail 2 "steprules must be true or false" ;; esac
 compact=$(field compact); [ -n "$compact" ] || compact=false
@@ -58,7 +58,7 @@ flags=$(field flags)
 pre=""
 for f in $(printf '%s\n' "$flags" | tr ',' ' '); do
   case $f in
-    TAH19|NOSTAB|TIGHT|THMA|THMA1|THMB|LIBROOT|OWNCOVER|OWNDESC|STREAM|STREAMFILE) export "PQ2048_$f=1" ;;
+    TAH19|NOSTAB|TIGHT|THMA|THMA1|THMB|LIBROOT|OWNCOVER|OWNDESC|STREAM|STREAMFILE|SIEVE) export "PQ2048_$f=1" ;;
     *) fail 2 "unknown flag '$f'" ;;
   esac
 done
