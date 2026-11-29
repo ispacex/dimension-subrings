@@ -700,6 +700,8 @@ def mark(rec: dict, key: str, now: float) -> None:
 # ---------------------------------------------------------------- the run
 
 
+STATUS_WARN_BYTES = 3 << 20  # tm-agent passes at most 4 MB of status.json on
+
 # what is kept of each batch BOINC ever listed (state "seen"), for the archive once it is retired
 SEEN_FIELDS = ("name", "app_name", "state", "njobs", "nerror_jobs", "fraction_done", "create_time", "completion_time")
 
@@ -713,6 +715,8 @@ def archived(d: dict) -> bool:
         return False
     if d.get("local") or d.get("s3"):
         return False
+    if d.get("state") == "complete" and d.get("watched") and not d.get("downloaded"):
+        return False  # still to be fetched (or failing to be: backoff, gave up, a bad tar kept aside)
     return bool(d.get("processed")) or not d.get("registered") or d.get("state") == "aborted" \
         or d.get("boinc_state") == "aborted"
 
@@ -1074,7 +1078,7 @@ class Fetcher:
             path = rec.get("path")
             d = {k: b.get(k) for k in ("id", "name", "app_name", "state", "njobs", "nerror_jobs",
                                        "fraction_done", "create_time", "completion_time", "boinc_state")}
-            d.update(registered=sid in self.registry,
+            d.update(registered=sid in self.registry, watched=self.watched({"id": int(sid)}),
                      issue=r.get("issue"), note=r.get("note"), processed=r.get("processed"),
                      expected_hours=r.get("expected_hours"),
                      downloaded=rec.get("downloaded"), files=rec.get("files"), bytes=rec.get("bytes"),
@@ -1125,6 +1129,8 @@ class Fetcher:
         tmp = path.with_name(path.name + ".tmp")
         # compact: the archive only grows, and tm-agent passes at most 4 MB on
         text = json.dumps(self.status(batches), sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+        if len(text.encode()) > STATUS_WARN_BYTES:
+            log(f"{path}: {len(text.encode())} bytes, near tm-agent's 4 MB limit: prune state 'seen' of old archived batches")
         tmp.write_text(SCRUB(text) + "\n", encoding="utf-8")
         tmp.chmod(0o644)
         os.replace(tmp, path)

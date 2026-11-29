@@ -274,7 +274,10 @@ class FetcherTest(unittest.TestCase):
         path = self.d / "results" / "status.json"
         by = {b["id"]: b for b in json.loads(path.read_text())["batches"]}
         self.assertFalse(by[7]["archived"])   # downloaded, the copy is held, not processed
-        self.assertTrue(by[8]["archived"])    # not registered, over, nothing held
+        self.assertFalse(by[8]["watched"])
+        self.assertTrue(by[8]["archived"])    # not registered (nor fetched: download_unregistered off), over
+        self.assertFalse(fetcher.archived(dict(state="complete", registered=False, watched=True, local=False,
+                                               s3=None, gave_up=1.0, last_error="download failed")))
         self.assertTrue(by[9]["archived"])    # aborted
         self.assertFalse(by[10]["archived"])  # running
         # processed and the copy gone: archived; BOINC retires 7 and 8: both stay
