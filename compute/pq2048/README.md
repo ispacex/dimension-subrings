@@ -215,6 +215,7 @@ non-trivial $\gamma_3$ at large rank (Corollary 1), and on the parent itself it 
 | `run_rank.sh`, `rank_sum.py` | the runs by rank: `tree.g` for one rank up to $2^{11}$ in pieces A/B/C (`DUMPLEVEL`, `STARTFILE`, `DEFERFILE`, the `steps.g` rules) and the lattice by variant B; batches, compact candidates, shuffled stage C (section "One rank in pieces"); progress in `$JOB_ROOT/progress` |
 | `expand_compact.g`, `shuffle_split.py`, `run_r8.sh` | compact candidate lines → full ones; the seeded shuffle and split of stage C; rank 8 from the groups of order 512 |
 | `split_ids.sh`, `split_library.sh`, `run_parts.sh`, `merge_parts.py` | heavy pieces of stage B: an id-range piece cut into smaller ranges; one deferred step walked in parts from pq's file of its descendants, the parts' results joined (section "One rank in pieces") |
+| `sieve_test.sh`, `sieve_split_test.sh`, `prepq_probe.g`, `prepq_alive.g`, `results/heavy256_12.txt` | the step sieve (flag `SIEVE` of `tree.g`): its checks against the walk without it, whole and split, with a deliberately wrong sieve as the negative control; invariants and alive step-1 children of the 35 heavy order-256 vertices of the $2^{12}$ walk (section "The step sieve") |
 | `results/` | stat files of the runs (`small/`, `s512/`, `est/`, `trees/`, `steps/`, `check1024/`) |
 
 `../pq1024/desc1c.g` has an optional parameter `PFILTER` (a function of the parent; `false` means
