@@ -212,10 +212,11 @@ non-trivial $\gamma_3$ at large rank (Corollary 1), and on the parent itself it 
 | `steps.g`, `verify_steps.g`, `run_verify.sh` | the step rules: which steps of a vertex can give the descendants we need, from its $p$-cover; check against full `PqDescendants` (section "Vertices without descendants") |
 | `run_check1024.sh`, `chunks1024.txt` | the check on $2^{10}$: `../pq1024/desc1c.g` with `PFILTER` = (Г$_{10}$) over the 858 chunks of the $2^{10}$ run |
 | `cmp37.sh`, `cmp37.g`, `cmp37.py` | the check on $2^{10}$: comparison with `../pq1024/results/candidates.csv` parent by parent (the same pc code, otherwise the ANUPQ standard presentation) |
-| `run_rank.sh`, `rank_sum.py` | the runs by rank: `tree.g` for one rank up to $2^{11}$ in pieces A/B/C (`DUMPLEVEL`, `STARTFILE`, `DEFERFILE`, the `steps.g` rules) and the lattice by variant B; batches, compact candidates, shuffled stage C (section "One rank in pieces"); progress in `$JOB_ROOT/progress` |
+| `run_rank.sh`, `rank_sum.py` | the runs by rank: `tree.g` for one rank up to $2^{\mathtt{LOGQ}}$ (`COVERMAX` = `LOGQ - 1`, `PARFILE`; section "$2^{12}$: the cover search on the parents of order $2^{11}$") in pieces A/B/C (`DUMPLEVEL`, `STARTFILE`, `DEFERFILE`, the `steps.g` rules) and the lattice by variant B; batches, compact candidates, shuffled stage C (section "One rank in pieces"); progress in `$JOB_ROOT/progress` |
 | `expand_compact.g`, `shuffle_split.py`, `run_r8.sh` | compact candidate lines → full ones; the seeded shuffle and split of stage C; rank 8 from the groups of order 512 |
 | `split_ids.sh`, `split_library.sh`, `run_parts.sh`, `merge_parts.py` | heavy pieces of stage B: an id-range piece cut into smaller ranges; one deferred step walked in parts from pq's file of its descendants, the parts' results joined (section "One rank in pieces") |
 | `sieve_test.sh`, `sieve_split_test.sh`, `sieve_vertex_check.sh`, `sieve_deferred.py`, `prepq_probe.g`, `prepq_alive.g`, `results/heavy256_12.txt` | the step sieve (flag `SIEVE` of `tree.g`): its checks against the walk without it, whole and split, with a deliberately wrong sieve as the negative control; invariants and alive step-1 children of the 35 heavy order-256 vertices of the $2^{12}$ walk (section "The step sieve") |
+| `cov_control.sh`, `cov_check.sh` | `COVERMAX = LOGQ - 1`: the check on $2^{10}$ against the known candidates with `COVERMAX - 1` as the negative control; pieces of the $2^{12}$ run again with `COVERMAX` 11 against the old ones (section "$2^{12}$: the cover search on the parents of order $2^{11}$") |
 | `results/` | stat files of the runs (`small/`, `s512/`, `est/`, `trees/`, `steps/`, `check1024/`) |
 
 `../pq1024/desc1c.g` has an optional parameter `PFILTER` (a function of the parent; `false` means
@@ -1105,3 +1106,73 @@ are 0), the pieces of the same vertex with larger steps give nothing. In the $2^
 empty, as the theorem says (no kept vertex, no candidate, empty dump: 0 violations); the other 5 are
 the 5 open step-4 pieces of order 128 (d00020, d00157, d00183 by an empty step 2; d00266, d00288 by
 an empty step 3).
+
+## $2^{12}$: the cover search on the parents of order $2^{11}$ (`COVERMAX`)
+
+[MATH-40](https://math.kaiku.tech/issue/MATH-40), 30.11.2026. **The $2^{12}$ runs up to here searched no
+candidate of order $2^{12}$.** `tree.g` runs the cover search only on parents of order
+$\le 2^{\mathtt{COVERMAX}}$ and gives candidates of order $2|R|$; vertices of order $2^{N_{\max}}$ are leaves.
+For the minimal counterexample $Q$ of order $2^{12}$ the parent is $R = Q/\langle n\rangle$ of order $2^{11}$,
+a leaf. `run_rank.sh` took `LOGQ` from the environment since 090494d (`NMAX = LOGQ - 1`) but kept
+`COVERMAX:=10` in its three `tree.g` calls; so did `gz_vertex.sh`, `boinc/make_batch.sh` (the header
+`covermax=10` of batch 195), `sieve_test.sh` and `thma1_test.sh`. Every candidate of the rank-4 run
+`$JOB_CACHE/m40-r4-12` (52 339, stage L of 27.11) has order $2^{11}$ — closed already (MATH-76) — and
+its parents of order $2^{11}$ (106 308 kept leaves in the LIBROOT pieces of batch 195 alone) were
+counted in `par[11]` and dropped. The intent was $2^{12}$: `steps.g` rule 3 ("a child of order
+$2^{N_{\max}}$ … only matters as a parent"), `TAH19` ("dropped before (G_N) and the cover search") and
+the $2^{12}$ estimate (cover search on the parents of order $2^{11}$) all assume it.
+
+**The fix.**
+
+* `run_rank.sh`: `COVERMAX` from the environment, default `LOGQ - 1` = `NMAX`; `gz_vertex.sh` 11;
+  `sieve_test.sh`, `thma1_test.sh` `LOGQ - 1`; `boinc/make_batch.sh` writes `covermax=LOGQ-1`
+  (`run_piece.sh` of every image already reads it from the header).
+* `tree.g` stops with an error when `COVERMAX < NMAX`, unless `COVERLOW := true` (for the negative
+  control only): the mistake cannot repeat silently.
+* `PARFILE` (`tree.g`; `run_rank.sh` writes `A/par_a.jsonl`, `B/par_ID.jsonl`, `C/par_ID.jsonl`,
+  `gz_vertex.sh` `par_NAME.jsonl`): a line `{"order","code"}` for every parent of order $2^{N_{\max}}$,
+  so that the cover search on the leaves can be redone without the walk.
+* `rank_sum.py OUTDIR LOGQ`: the candidates of order $Q = 2^{\mathtt{LOGQ}}$ into `OUTDIR/cQ.jsonl`, the
+  lattice into `bQ.jsonl` (before: order 2048 whatever `LOGQ`; `run_rank.sh` passes `LOGQ`).
+* With `PQ2048_SIEVE=1`, `run_rank.sh` takes the deferred pieces of stage B in increasing step and
+  marks a piece closed by Theorem S across pieces (`sieve_deferred.py --closed`: a finished smaller
+  step of the same vertex with no alive child) as `B/b_ID.sieved` instead of running it; at the end
+  `sieve_deferred.py` checks that every finished closed piece is empty.
+
+**The rules at `COVERMAX = NMAX = LOGQ - 1`.** Every pruning rule of the run is stated for candidates of
+order $2^{\mathtt{LOGQ}}$, i.e. for exactly this search; none relied on the leaves not being searched:
+(Г$_N$) and the sieve's "alive" with $N = $ `LOGQ`; Theorems A, A1, B at order $2^{\mathtt{LOGQ}-2}$
+(the children they drop fail (Г$_{\mathtt{LOGQ}}$) or are leaves dropped by `TAH19`); `TAH19` is a
+statement about the candidates $Q$ over a leaf ($Q_{ab} = H_{ab}$, Tahara: $D_4(Q) = \gamma_4(Q)$), so
+it is what makes dropping the leaf before its cover search sound; `TIGHT` gives the answer of
+`PR_Data(H, LOGQ)` on class-2 leaves; the step rules are for candidates of order $\le 2^{\mathtt{LOGQ}}$
+(rule 3 drops only children of 2-class 2, which are no parents). `NOSTAB`'s one-stage path is
+reached only at $k = 9$, $k + 1 \ge N_{\max}$, i.e. not at $2^{12}$. The cover search rebuilds every
+parent from its code (`PcGroupCode`, `PrimePGroup`), so nothing of pq's automorphism data is used.
+
+**Safeguards and helpers added with the fix** (review of #199):
+
+* `rank_sum.py` reads `logq` from the stat files (all must agree, and with the `LOGQ` given) and refuses a
+  stat file with `covermax < nmax` whose `par[2^nmax]` is not 0; `--check` only checks. `run_rank.sh` calls
+  it before stage B and before stage C, so an OUTDIR (or BOINC results merged into it) with pieces of the
+  old $2^{12}$ runs is not taken as done: such pieces must be removed and run again.
+* `rerun_pieces.sh`, `run_parts.sh` take `LOGQ` and `COVERMAX` from the environment as `run_rank.sh` (they
+  had `LOGQ 11` written in); `boinc/run_piece.sh` defaults `covermax` to the header's `nmax` and accepts the
+  flag `SIEVE`.
+* `.github/workflows/boinc-image.yml`: the pilot header has `covermax=11`. **Its reference
+  (`boinc/pilot12/b_dL10.stat.json` and the candidate sha256) is of `covermax=10` and must be made again
+  with `covermax=11` before the next `boinc-v*` tag**, or the pilot fails and nothing is pushed. Done: the new
+  reference is the same piece through `run_piece.sh` natively (pq 0690fc2, `kimmy/tm/20261129-210648-m40-cov-pilotref-8ba829c`,
+  5060 s): every counter of the old one unchanged, plus `cand` 312 of order $2^{12}$ and `fallback` 219 at $2^{11}$; 430 candidate
+  lines, sha256 `f01c922d…`. A BOINC
+  piece writes no `PARFILE` (the result format of `run_piece.sh` has no section for it).
+* `BIDS=skip|only` (`run_rank.sh`): the id-range (LIBROOT) pieces of stage B run apart, e.g. on another
+  machine. `skip` moves them, with whatever results they have, to `B/held_ids/`; `only` runs just them
+  (the rest to `B/held_other/`), needs `L1 < L2` (then stage C has nothing) and sums without stage A
+  (`rank_sum.py --no-a`). The two runs, each with its own (deterministic) stage A, add up to one run:
+  their summary levels add and their candidate lists join (the ids are to be renumbered). The mode is
+  kept in `B/bids`; another mode on the same OUTDIR is refused. Stage B counts as done only over the
+  pieces that have an `in_` file in `B/`.
+* `gz_compare.sh`/`sieve_vertex_check.sh` against results of `COVERMAX` 10 now report the stat as
+  different (the key `covermax`, and the new candidates of order $2^{12}$): those references are of the
+  old search.

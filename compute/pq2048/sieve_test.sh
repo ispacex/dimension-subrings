@@ -1,6 +1,6 @@
 #!/bin/bash
 # The step sieve (PQ2048_SIEVE, README "The step sieve") against the walk without it: sieve_test.sh OUT MODE LOGQ D...
-# tree.g from the root 2^D, whole, NMAX = LOGQ - 1, COVERMAX 10 (every parent up to 2^NMAX searched for LOGQ <= 11),
+# tree.g from the root 2^D, whole, NMAX = LOGQ - 1, COVERMAX = NMAX (every parent up to 2^NMAX searched),
 # DUMPLEVEL none, three runs: without the sieve (0), with it (1), and with the deliberately wrong sieve PQ2048_SIEVENEG
 # (n: every step after the first dropped) as a negative control.  MODE plain: only the step rules; MODE run: the
 # flags of the 2^12 rank-4 run (THMA THMA1 THMB TAH19 TIGHT LIBROOT NOSTAB STREAM STREAMFILE GZ; under pqrun.sh with
@@ -17,7 +17,7 @@ for D in "$@"; do
   for v in 0 1 n; do
     case $v in 0) sv="PQ2048_SIEVE=0";; 1) sv="PQ2048_SIEVE=1";; n) sv="PQ2048_SIEVE=1 PQ2048_SIEVENEG=1";; esac
     b=$out/t_${mode}_${logq}_${D}_$v; s=$(date +%s); mkdir -p "$b.tmp"
-    ( cd "$here" && printf "%s\n" "D:=$D;; STEPRULES:=true;; COMPACT:=true;; NMAX:=$((logq - 1));; LOGQ:=$logq;; COVERMAX:=10;; STATFILE:=\"$b.json\";; OUTFILE:=\"$b.jsonl\";;" \
+    ( cd "$here" && printf "%s\n" "D:=$D;; STEPRULES:=true;; COMPACT:=true;; NMAX:=$((logq - 1));; LOGQ:=$logq;; COVERMAX:=$((logq - 1));; STATFILE:=\"$b.json\";; OUTFILE:=\"$b.jsonl\";;" \
       | cat - tree.g | env $fl $sv TMPDIR="$b.tmp" "$GAP" -q -b -o 6g --quitonbreak > "$b.log" 2>&1 )
     r=$?; rm -rf "$b.tmp"
     [ -s "$b.json" ] || { echo "$mode 2^$logq rank $D sieve $v: FAILED rc $r"; tail -5 "$b.log"; exit 1; }

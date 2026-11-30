@@ -326,7 +326,9 @@ part of rank 4 that suits volunteer hosts: on the pilot (kimmy, `m40-heavy-test`
   architectures and pushes only if `pilot12/check.py` finds the stat counters (without `ms_*`) and
   the sha256 of the candidate lines equal to the reference run on kimmy
   (`kimmy/tm/20261122-193259-m40-heavy-test-8cc20e4`: 118 candidates, `00af71cd…`, the counters in
-  `pilot12/b_dL10.stat.json`). A failed pilot publishes no image of that architecture (the other
+  `pilot12/b_dL10.stat.json`; since MATH-40 of 30.11.2026 the header has `covermax=11` and the reference is
+  `kimmy/tm/20261129-210648-m40-cov-pilotref-8ba829c`: the same counters plus 312 candidates of order $2^{12}$, 430 lines,
+  `f01c922d…`; `boinc-v6` itself was built against the old one). A failed pilot publishes no image of that architecture (the other
 one may already be pushed: then redo the tag; BUDA needs both digests). Every later tag runs the same
   check: a code change that alters this piece needs a new reference.
 

@@ -34,12 +34,12 @@ jobs:
         run: |
           tag="ghcr.io/${GITHUB_REPOSITORY,,}-boinc:${GITHUB_REF_NAME}-${{ matrix.arch }}"
           mkdir -p pilot && cd pilot
-          { echo '# piece v1 name=b_dL10 rank=4 nmax=11 logq=12 covermax=10 steprules=true compact=true flags=THMA,THMA1,THMB,TAH19,TIGHT,LIBROOT,NOSTAB,STREAM,STREAMFILE'
+          { echo '# piece v1 name=b_dL10 rank=4 nmax=11 logq=12 covermax=11 steprules=true compact=true flags=THMA,THMA1,THMB,TAH19,TIGHT,LIBROOT,NOSTAB,STREAM,STREAMFILE'
             echo '{"order":16,"code":0,"steps":[5],"ids":[60904,60913]}'; } > piece.txt
           docker run --rm --cpus 1 -v "$PWD:/app" "$tag" piece.txt result.txt 2> stderr.txt || { cat stderr.txt; exit 1; }
           tail -3 stderr.txt
           rc=0; python3 ../boinc/pilot12/check.py result.txt ../boinc/pilot12/b_dL10.stat.json \
-            00af71cd1e60a69bda8573a589f0068453bd41779cbc807a5038ae5d291d1d59 > check.txt 2>&1 || rc=$?
+            f01c922df790b87b1fdcb0f19749953a07bd7b9ec7d3c033e940d117e8d2a3df > check.txt 2>&1 || rc=$?
           cat check.txt
           echo "pilot b_dL10 ${{ matrix.arch }}: $(head -1 check.txt) (check exit $rc)" >> "$GITHUB_STEP_SUMMARY"
           exit $rc

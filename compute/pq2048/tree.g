@@ -57,6 +57,10 @@
 #     are not written: an immediate descendant of step s > t has an immediate descendant of step t of the
 #     same vertex as a quotient by a subgroup of its Frattini subgroup, and being alive passes to such
 #     quotients.  Counted in sieve[k], k = log2 of the vertex's order, one per step not taken.
+#   PARFILE — every parent of order 2^NMAX (a leaf: stored nowhere else) also gets a line {"order":..,"code":..}
+#     there, whether or not COVERMAX reaches it, so that its cover search can be redone without the walk.
+#   COVERMAX < NMAX is an error unless COVERLOW := true (a negative control only): the parents of order
+#     2^NMAX are then counted in par[] but never searched, and no candidate of order 2^LOGQ is found.
 #   TRACE — print each vertex (order, CodePcGroup) before it is expanded, to name the one that fails.
 #   PROFILE (environment PQ2048_PROFILE=FILE) — per vertex, appended to FILE (flushed line by line):
 #     {"start":k,"code":..} before it is expanded, then {"k":..,"code":..,"steps":[..],"ms_steps":..,
@@ -108,12 +112,17 @@ end;;
 TR_Live := function() local g; g := GasmanStatistics();
   if IsBound(g.full) and IsBound(g.full.livekb) then return g.full.livekb; fi; return -1; end;;
 TR_Run := function()
-  local sv, dead, alive, dsteps, wdef, tb, nd, prof, pv, ps, r0, r1, t1, nrej, nkept, ncut, ds, mc, dump, dlev, defer, fixed, S, stack, covers, G, k, s, H, c, t, r, cs, x, n, out, line, nm, j, st, steps, pqb;
+  local parf, sv, dead, alive, dsteps, wdef, tb, nd, prof, pv, ps, r0, r1, t1, nrej, nkept, ncut, ds, mc, dump, dlev, defer, fixed, S, stack, covers, G, k, s, H, c, t, r, cs, x, n, out, line, nm, j, st, steps, pqb;
   S := rec(vert := [], cut := [], par := [], cand := [], fallback := [], ms_desc := [], ms_cover := [],
            ms_steps := [], calls := [], skipped := [], noexp := [], thmA := [], thmA1 := [], thmB := [], onestage := [], tah19 := []);
   # sieve only with the flag, so that the stat file without it is unchanged
   if SIEVE then S.sieve := []; fi;
+  if COVERMAX < NMAX and not (IsBound(COVERLOW) and COVERLOW = true) then
+    Error("tree.g: COVERMAX = ", COVERMAX, " < NMAX = ", NMAX, ": the parents of order 2^NMAX would not be searched");
+  fi;
   if IsBound(OUTFILE) then out := OutputTextFile(OUTFILE, false); SetPrintFormattingStatus(out, false); fi;
+  parf := fail;
+  if IsBound(PARFILE) then parf := OutputTextFile(ValueGlobal("PARFILE"), false); SetPrintFormattingStatus(parf, false); fi;
   if IsBound(STARTFILE) then
     stack := [];
     nm := InputTextFile(ValueGlobal("STARTFILE"));
@@ -273,6 +282,9 @@ TR_Run := function()
         fi;
         if c >= 2 and MS_PClass(H) >= 3 then
           TR_Add(S.par, k + s, 1);
+          if parf <> fail and k + s = NMAX then
+            WriteAll(parf, Concatenation("{\"order\":", String(Size(H)), ",\"code\":", String(CodePcGroup(H)), "}\n"));
+          fi;
           if k + s <= COVERMAX then
             # kept as its code, like the stack: rebuilt for the cover search below
             Add(covers, rec(code := CodePcGroup(H), order := Size(H)));
@@ -342,6 +354,7 @@ TR_Run := function()
     fi;
   od;
   if IsBound(OUTFILE) then CloseStream(out); fi;
+  if parf <> fail then CloseStream(parf); fi;
   if dlev < infinity then CloseStream(dump); fi;
   if defer <> fail then CloseStream(defer); fi;
   out := OutputTextFile(STATFILE, false); SetPrintFormattingStatus(out, false);

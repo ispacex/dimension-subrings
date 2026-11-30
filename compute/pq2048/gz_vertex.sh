@@ -1,9 +1,9 @@
 #!/bin/bash
 # gz_vertex.sh LIST OUTDIR MODE [PAR] [TIMEOUT] — the stage-B walk of single vertices (as m40-vertices40:
-# tree.g, D = 4, LOGQ = 12, DUMPLEVEL 9, all rules, STREAM + STREAMFILE) with GZ off (MODE plain) or on
+# tree.g, D = 4, LOGQ = 12, COVERMAX 11 (default; it was 10 before MATH-40, 30.11.2026: no candidate of order 2^12), DUMPLEVEL 9, all rules, STREAM + STREAMFILE) with GZ off (MODE plain) or on
 # (MODE gz), PAR at a time (default 1), each under timeout TIMEOUT (default 24h); for MATH-525.
 # LIST: lines "NAME {"order":..,"code":..}".  Into OUTDIR/MODE: b_NAME.json (STATFILE), b_NAME.jsonl
-# (OUTFILE), dump_NAME.jsonl (DUMPFILE), time_NAME (/usr/bin/time -v), r_NAME — one line
+# (OUTFILE), dump_NAME.jsonl (DUMPFILE), par_NAME.jsonl (PARFILE: the parents of order 2^11), time_NAME (/usr/bin/time -v), r_NAME — one line
 #   NAME MODE rc RC wall S peak_du_M M peak_tmp_M M
 # where peak_du is the largest size of the vertex's TMPDIR and peak_tmp that plus the deleted files the
 # pq processes in it hold open (sampled every 10 s).  A vertex starts only with MINFREE_G (default 40)
@@ -24,7 +24,7 @@ one() {
   [ -s "$w/r_$n" ] && return 0
   while [ "$(df --output=avail -BG "$out" | tail -1 | tr -dc 0-9)" -lt "$MINFREE_G" ]; do sleep 60; done
   rm -rf "$t"; mkdir -p "$t"
-  printf '%s\n' "D:=4;; STEPRULES:=true;; COMPACT:=true;; NMAX:=11;; LOGQ:=12;; COVERMAX:=10;; STARTFILE:=\"$w/in/$n\";; DUMPLEVEL:=9;; DUMPFILE:=\"$w/dump_$n.jsonl\";; STATFILE:=\"$w/b_$n.json\";; OUTFILE:=\"$w/b_$n.jsonl\";;" > "$t.head"
+  printf '%s\n' "D:=4;; STEPRULES:=true;; COMPACT:=true;; NMAX:=11;; LOGQ:=12;; COVERMAX:=${COVERMAX:-11};; STARTFILE:=\"$w/in/$n\";; DUMPLEVEL:=9;; DUMPFILE:=\"$w/dump_$n.jsonl\";; STATFILE:=\"$w/b_$n.json\";; OUTFILE:=\"$w/b_$n.jsonl\";; PARFILE:=\"$w/par_$n.jsonl\";;" > "$t.head"
   s=$(date +%s)
   setsid bash -c "cd '$here' && cat '$t.head' tree.g | TMPDIR='$t' timeout $to /usr/bin/time -v -o '$w/time_$n' '$GAP' -q -b -o $GAPMEM --quitonbreak > '$w/b_$n.log' 2>&1" & pid=$!
   pd=0 pt=0 cap=
