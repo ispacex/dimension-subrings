@@ -1,5 +1,5 @@
 {
-  "checked": "2026-11-26",
+  "checked": "2026-12-02",
   "notes": [
     {
       "problem": "20.84",
@@ -539,86 +539,6 @@
       ]
     },
     {
-      "problem": "4.13",
-      "kind": "recent",
-      "date": "2026-11-22",
-      "text": {
-        "ru": "М. Й. Кызмаз: доказана гипотеза Берковича (у всякой конечной неабелевой $p$-группы есть невнутренний автоморфизм порядка $p$). Автор использовал языковые модели для поиска стратегий доказательства, проверки рассуждений, правки текста, поиска литературы и подготовки вычислений в GAP. Ещё не в тетради.",
-        "en": "M. Y. Kızmaz: proof of Berkovich's conjecture (every finite nonabelian $p$-group has a noninner automorphism of order $p$). The author used LLMs to explore proof strategies, examine arguments, revise the text, search the literature and prepare GAP computations. Not yet in the Notebook."
-      },
-      "sources": [
-        {
-          "text": "arXiv:2611.29482",
-          "url": "https://arxiv.org/abs/2611.29482"
-        }
-      ],
-      "ai": true
-    },
-    {
-      "problem": "18.62",
-      "kind": "recent",
-      "date": "2026-11-13",
-      "text": {
-        "ru": "И. С. Ннуга Монго: заявлены ответы (для 18.62 — часть a)); подготовке рукописи помогала языковая модель. Нами не проверено; ещё не в тетради.",
-        "en": "I. S. Nnuga Mongo: claimed answers (part a) for 18.62); an AI language model assisted with the initial manuscript. Not checked by us; not yet in the Notebook."
-      },
-      "sources": [
-        {
-          "text": "arXiv:2611.18465",
-          "url": "https://arxiv.org/abs/2611.18465"
-        }
-      ],
-      "ai": true
-    },
-    {
-      "problem": "18.63",
-      "kind": "recent",
-      "date": "2026-11-13",
-      "text": {
-        "ru": "И. С. Ннуга Монго: заявлены ответы (для 18.62 — часть a)); подготовке рукописи помогала языковая модель. Нами не проверено; ещё не в тетради.",
-        "en": "I. S. Nnuga Mongo: claimed answers (part a) for 18.62); an AI language model assisted with the initial manuscript. Not checked by us; not yet in the Notebook."
-      },
-      "sources": [
-        {
-          "text": "arXiv:2611.18465",
-          "url": "https://arxiv.org/abs/2611.18465"
-        }
-      ],
-      "ai": true
-    },
-    {
-      "problem": "18.65",
-      "kind": "recent",
-      "date": "2026-11-13",
-      "text": {
-        "ru": "И. С. Ннуга Монго: заявлены ответы (для 18.62 — часть a)); подготовке рукописи помогала языковая модель. Нами не проверено; ещё не в тетради.",
-        "en": "I. S. Nnuga Mongo: claimed answers (part a) for 18.62); an AI language model assisted with the initial manuscript. Not checked by us; not yet in the Notebook."
-      },
-      "sources": [
-        {
-          "text": "arXiv:2611.18465",
-          "url": "https://arxiv.org/abs/2611.18465"
-        }
-      ],
-      "ai": true
-    },
-    {
-      "problem": "20.120",
-      "kind": "recent",
-      "date": "2026-11-13",
-      "text": {
-        "ru": "И. С. Ннуга Монго: заявлены ответы (для 18.62 — часть a)); подготовке рукописи помогала языковая модель. Нами не проверено; ещё не в тетради.",
-        "en": "I. S. Nnuga Mongo: claimed answers (part a) for 18.62); an AI language model assisted with the initial manuscript. Not checked by us; not yet in the Notebook."
-      },
-      "sources": [
-        {
-          "text": "arXiv:2611.18465",
-          "url": "https://arxiv.org/abs/2611.18465"
-        }
-      ],
-      "ai": true
-    },
-    {
       "problem": "13.30",
       "kind": "recent",
       "date": "2026-10-18",
@@ -718,21 +638,6 @@
       ]
     },
     {
-      "problem": "20.126",
-      "kind": "recent",
-      "date": "2026-11-11",
-      "text": {
-        "ru": "Люй Гун: решены обе части (левая скоба со свободной мультипликативной группой). Ещё не в тетради.",
-        "en": "Lü Gong: both parts solved (a left brace with free multiplicative group). Not yet in the Notebook."
-      },
-      "sources": [
-        {
-          "text": "arXiv:2611.14972",
-          "url": "https://arxiv.org/abs/2611.14972"
-        }
-      ]
-    },
-    {
       "problem": "21.7",
       "kind": "recent",
       "date": "2026-11-10",
@@ -744,21 +649,6 @@
         {
           "text": "arXiv:2611.13792",
           "url": "https://arxiv.org/abs/2611.13792"
-        }
-      ]
-    },
-    {
-      "problem": "14.81",
-      "kind": "recent",
-      "date": "2026-10-27",
-      "text": {
-        "ru": "Чэньсяо Линь: отрицательный ответ. Ещё не в тетради.",
-        "en": "Chenxiao Lin: a negative answer. Not yet in the Notebook."
-      },
-      "sources": [
-        {
-          "text": "arXiv:2610.37462",
-          "url": "https://arxiv.org/abs/2610.37462"
         }
       ]
     },
@@ -789,6 +679,269 @@
         {
           "text": "arXiv:2601.01080",
           "url": "https://arxiv.org/abs/2601.01080"
+        }
+      ]
+    },
+    {
+      "problem": "4.13",
+      "kind": "ai",
+      "date": "2026-11-24",
+      "text": {
+        "ru": "Тетрадь (v51) приводит два доказательства, оба без пометки ИИ. М. Й. Кызмаз использовал языковые модели для поиска стратегий доказательства, проверки отдельных рассуждений, правки текста, поиска литературы и подготовки вычислений в GAP. Л. Гун, Ц. Чэнь, Ц. У, Э. Косме-Льопес: OpenAI Codex (GPT-6.2) — правка текста, проверка шагов доказательства и ссылок, вычисления с конечными группами.",
+        "en": "The Notebook (v51) cites two proofs, both without an AI mark. M. Y. Kızmaz used LLMs to explore proof strategies, examine individual arguments, revise the text, search the literature and prepare GAP computations. L. Gong, J. Chen, J. Wu, E. Cosme-Llópez: OpenAI Codex (GPT-6.2) to revise the exposition, check proof steps and references, and run computations on finite groups."
+      },
+      "sources": [
+        {
+          "text": "arXiv:2611.29482",
+          "url": "https://arxiv.org/abs/2611.29482"
+        },
+        {
+          "text": "doi:10.5281/zenodo.24498173",
+          "url": "https://doi.org/10.5281/zenodo.24498173"
+        }
+      ]
+    },
+    {
+      "problem": "20.120",
+      "kind": "ai",
+      "date": "2026-11-13",
+      "text": {
+        "ru": "Тетрадь (v51) отвечает теоремой D Ф. Холла (1962), как заметил И. С. Ннуга Монго; в его препринте подготовке рукописи помогала языковая модель. Решения 18.62(a), 18.63 и 18.65 из того же препринта тетрадь отмечает как подтверждённые решения ИИ, а 20.120 — без пометки ИИ.",
+        "en": "The Notebook (v51) answers it by P. Hall's Theorem D (1962), as noted by I. S. Nnuga Mongo, whose preprint says an AI language model assisted with the initial manuscript. The Notebook marks 18.62(a), 18.63 and 18.65 from the same preprint as confirmed AI solutions, and 20.120 without an AI mark."
+      },
+      "sources": [
+        {
+          "text": "arXiv:2611.18465",
+          "url": "https://arxiv.org/abs/2611.18465"
+        }
+      ]
+    },
+    {
+      "problem": "20.40",
+      "kind": "ai",
+      "date": "2026-11-30",
+      "text": {
+        "ru": "М. Бреша: независимо от Корсона–Шелаха (их решение в тетради) — контрпримеры, являющиеся полными группами ($\\mathrm{Aut}=\\mathrm{Inn}$), для всякого несчётного регулярного $\\kappa$. По словам автора, ключевой комбинаторный аргумент (близкий к лемме 4.6) предложила GPT-6.2, что сняло условие $2^\\kappa=\\kappa^+$; до того GPT-5.6 помогала закрывать пробелы и упрощать доказательства (использовалась и GPT-6). Тетрадь эту работу не цитирует.",
+        "en": "M. Brescia: independently of Corson–Shelah (whose answer the Notebook records), counterexamples that are complete groups ($\\mathrm{Aut}=\\mathrm{Inn}$), for every uncountable regular $\\kappa$. Per the author, GPT-6.2 proposed the key combinatorial argument (close to Lemma 4.6), which removed the assumption $2^\\kappa=\\kappa^+$; earlier GPT-5.6 had helped close gaps and simplify proofs (GPT-6 was also used). The Notebook does not cite this paper."
+      },
+      "sources": [
+        {
+          "text": "arXiv:2612.00501",
+          "url": "https://arxiv.org/abs/2612.00501"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "15.96",
+      "kind": "ai",
+      "date": "2026-11-28",
+      "text": {
+        "ru": "Ц. Ян (в тетради v51 — ответ на (a) по препринту на ResearchGate, без пометки ИИ; здесь — версия на arXiv): подход придуман автором, ChatGPT (Codex) помогал ему с вычислениями для построения и с правкой английского текста.",
+        "en": "J. Yang (credited for (a) in the Notebook v51 via a ResearchGate preprint, without an AI mark; cited here: the arXiv version): the approach is the author's; ChatGPT (Codex) assisted with the calculations needed for the construction and with revising the English text."
+      },
+      "sources": [
+        {
+          "text": "arXiv:2611.38799",
+          "url": "https://arxiv.org/abs/2611.38799"
+        }
+      ]
+    },
+    {
+      "problem": "20.31",
+      "kind": "ai",
+      "date": "2026-11-19",
+      "text": {
+        "ru": "Тетрадь (v51) отвечает на (a) по препринту Д. В. Лыткиной и В. Д. Мазурова (и диссертации Ф. Скотта), без пометки ИИ; в препринте сказано, что работа выполнена с помощью ChatGPT (OpenAI), GPT-6 — при подготовке текущей версии.",
+        "en": "The Notebook (v51) answers (a) citing the preprint of D. V. Lytkina and V. D. Mazurov (and F. Scott's thesis), without an AI mark; the preprint says the work was carried out with the assistance of ChatGPT (OpenAI), GPT-6 for the present version."
+      },
+      "sources": [
+        {
+          "text": "arXiv:2611.25766",
+          "url": "https://arxiv.org/abs/2611.25766"
+        }
+      ]
+    },
+    {
+      "problem": "20.75",
+      "kind": "ai",
+      "date": "2026-09",
+      "text": {
+        "ru": "К. Мулярчик: в конце текста — «работа выполнена с помощью ChatGPT». В тетради записано без пометки ИИ.",
+        "en": "K. Muliarchyk: the text ends “This work was carried out with assistance from ChatGPT”. The Notebook credits it without an AI mark."
+      },
+      "sources": [
+        {
+          "text": "kourovka_20.75_solution.pdf",
+          "url": "https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka_20.75_solution.pdf"
+        },
+        {
+          "text": "kourovka_20_75-20_76_solution.pdf",
+          "url": "https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka_20_75-20_76_solution.pdf"
+        }
+      ]
+    },
+    {
+      "problem": "20.76",
+      "kind": "ai",
+      "date": "2026-09",
+      "text": {
+        "ru": "К. Мулярчик: в конце текста — «работа выполнена с помощью ChatGPT». В тетради записано без пометки ИИ.",
+        "en": "K. Muliarchyk: the text ends “This work was carried out with assistance from ChatGPT”. The Notebook credits it without an AI mark."
+      },
+      "sources": [
+        {
+          "text": "kourovka_20_75-20_76_solution.pdf",
+          "url": "https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka_20_75-20_76_solution.pdf"
+        }
+      ]
+    },
+    {
+      "problem": "10.46",
+      "kind": "ai",
+      "date": "2026-09",
+      "text": {
+        "ru": "К. Мулярчик: в конце текста — «работа выполнена с помощью ChatGPT». В тетради записано без пометки ИИ.",
+        "en": "K. Muliarchyk: the text ends “This work was carried out with assistance from ChatGPT”. The Notebook credits it without an AI mark."
+      },
+      "sources": [
+        {
+          "text": "kourovka_10.46_solution.pdf",
+          "url": "https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka_10.46_solution.pdf"
+        }
+      ]
+    },
+    {
+      "problem": "20.75",
+      "kind": "formal",
+      "date": "2026-11-27",
+      "text": {
+        "ru": "Препринт Р. Патела: Lean 4 / Mathlib — доказаны формулировка 20.76 из formal-conjectures и формальная формулировка 20.75 на конструкции Мулярчика; контрпример порядка $2^{141}$ (у Мулярчика $2^{145}$), минимальность не заявлена. По раскрытию в записи Zenodo, Lean-файл и первый черновик сделаны ИИ-агентами (конвейер Avon Labs на основе Gemini), текст доработан Claude Sonnet 5.5 и проверен Claude Opus 5.5; ни математика, ни Lean-код людьми не рецензированы. Первое Lean-доказательство той же формулировки 20.76 (через группу порядка $2^{145}$) — раньше, в open-math-agents (PR #2860).",
+        "en": "R. Patel's preprint: Lean 4 / Mathlib proofs of the formal-conjectures statement of 20.76 and of a formal statement of 20.75 via Muliarchyk's construction; a counterexample of order $2^{141}$ (Muliarchyk's has $2^{145}$), with no minimality claim. Per the Zenodo record's disclosure, the Lean file and a first draft were produced by AI agents (an Avon Labs pipeline, Gemini-based), the text revised by Claude Sonnet 5.5 and reviewed by Claude Opus 5.5; no human has reviewed the mathematics or the Lean sources. The first Lean proof of the same 20.76 statement (through the $2^{145}$ group) came earlier, in open-math-agents (PR #2860)."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24609056",
+          "url": "https://doi.org/10.5281/zenodo.24609056"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "20.76",
+      "kind": "formal",
+      "date": "2026-11-27",
+      "text": {
+        "ru": "Препринт Р. Патела: Lean 4 / Mathlib — доказаны формулировка 20.76 из formal-conjectures и формальная формулировка 20.75 на конструкции Мулярчика; контрпример порядка $2^{141}$ (у Мулярчика $2^{145}$), минимальность не заявлена. По раскрытию в записи Zenodo, Lean-файл и первый черновик сделаны ИИ-агентами (конвейер Avon Labs на основе Gemini), текст доработан Claude Sonnet 5.5 и проверен Claude Opus 5.5; ни математика, ни Lean-код людьми не рецензированы. Первое Lean-доказательство той же формулировки 20.76 (через группу порядка $2^{145}$) — раньше, в open-math-agents (PR #2860).",
+        "en": "R. Patel's preprint: Lean 4 / Mathlib proofs of the formal-conjectures statement of 20.76 and of a formal statement of 20.75 via Muliarchyk's construction; a counterexample of order $2^{141}$ (Muliarchyk's has $2^{145}$), with no minimality claim. Per the Zenodo record's disclosure, the Lean file and a first draft were produced by AI agents (an Avon Labs pipeline, Gemini-based), the text revised by Claude Sonnet 5.5 and reviewed by Claude Opus 5.5; no human has reviewed the mathematics or the Lean sources. The first Lean proof of the same 20.76 statement (through the $2^{145}$ group) came earlier, in open-math-agents (PR #2860)."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24609056",
+          "url": "https://doi.org/10.5281/zenodo.24609056"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "21.61",
+      "kind": "formal",
+      "date": "2026-11-26",
+      "text": {
+        "ru": "Т. Штенгель (в тетради — ♯, непроверенное решение ИИ): основное утверждение проверено в Lean 4 / Mathlib со стандартными аксиомами и одной явной аксиомой (теорема Мориты). Работа сделана при существенной помощи Claude (Anthropic); не рецензирована. (Тетрадь ссылается на первую версию той же записи Zenodo.)",
+        "en": "T. Stengel (♯ in the Notebook, an unverified AI solution): the core statement is verified in Lean 4 / Mathlib with the standard axioms and one explicit axiom (Morita's theorem). Developed with substantial assistance from Claude (Anthropic); not peer reviewed. (The Notebook cites the first version of the same Zenodo record.)"
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24559827",
+          "url": "https://doi.org/10.5281/zenodo.24559827"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "21.51",
+      "kind": "ai",
+      "date": "2026-11-25",
+      "text": {
+        "ru": "Тетрадь (v51) записала в комментарии ответ «да» при $p=5$, $n=6$ для обоих пунктов (Л. Гун, Ц. Чэнь, Б. Ли), без пометки ИИ. В статье: OpenAI Codex (GPT-6.2) — правка текста, проверка шагов доказательства и ссылок, вычисления с конечными группами.",
+        "en": "The Notebook (v51) records in a comment the answer “yes” for $p=5$, $n=6$ in both parts (L. Gong, J. Chen, B. Li), without an AI mark. The paper: OpenAI Codex (GPT-6.2) to revise the exposition, check proof steps and references, and run computations on finite groups."
+      },
+      "sources": [
+        {
+          "text": "arXiv:2611.34205",
+          "url": "https://arxiv.org/abs/2611.34205"
+        }
+      ]
+    },
+    {
+      "problem": "1.5",
+      "kind": "partial",
+      "date": "2026-11-26",
+      "text": {
+        "ru": "Н. Мгирби, С. Дуглас: ответ для групповых алгебр над полями положительной характеристики — для каждого простого $p$ конечно определённая гиперболическая группа без кручения, групповая алгебра которой — область над любым полем, но в характеристике $p$ не вкладывается ни в какое тело. Для целочисленных групповых колец и характеристики $0$ вопрос остаётся открытым. Невложимость проверена в Lean 4; работе помогали Claude Opus 5.5, GPT-6.1 Sol, GPT-6.2 Sol и GPT-6.2 Astra. Нами не проверено; в тетради нет.",
+        "en": "N. Mghirbi, S. Douglas: an answer for group algebras over fields of positive characteristic — for each prime $p$, a finitely presented torsion-free hyperbolic group whose group algebra is a domain over every field but embeds in no division ring in characteristic $p$. The integral and characteristic-$0$ questions remain open. The non-embedding is verified in Lean 4; Claude Opus 5.5, GPT-6.1 Sol, GPT-6.2 Sol and GPT-6.2 Astra assisted. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "arXiv:2611.36189",
+          "url": "https://arxiv.org/abs/2611.36189"
+        },
+        {
+          "text": "doi:10.5281/zenodo.24381987",
+          "url": "https://doi.org/10.5281/zenodo.24381987"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "20.37",
+      "kind": "partial",
+      "date": "2026-12-01",
+      "text": {
+        "ru": "Г. Ж. Дутли: закрыт оставшийся случай $M_{12}$, $(a,b)=(270,352)$; доказано свойство для $L_2(p)$, когда $p$ и $(p+1)/2$ простые; граница порядков композиционных факторов поднята с $10\\,000$ до $58\\,800$ (факторизации приложены как сертификаты). Сделано с ИИ-системой Claude (Anthropic): агенты искали факторизации и общие рассуждения, доказательства проверяли другие агенты. Нами не проверено; в тетради нет.",
+        "en": "G. J. Dutli: the remaining case of $M_{12}$, $(a,b)=(270,352)$, is settled; the property is proved for $L_2(p)$ when $p$ and $(p+1)/2$ are prime; the bound on the composition factors is raised from $10\\,000$ to $58\\,800$ (factorizations attached as certificates). Done with an AI system, Claude (Anthropic): agents searched for factorizations and general arguments, and other agents reviewed the proofs. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24729028",
+          "url": "https://doi.org/10.5281/zenodo.24729028"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "16.95",
+      "kind": "partial",
+      "date": "2026-11-25",
+      "text": {
+        "ru": "Б. У. Джона: случай $GL(4,2)$ — у каждой обратимой $4\\times4$ матрицы над $\\mathbb F_2$ не меньше шести циклических перестановок столбцов (из $24$); проверено в Lean 4. Помогали ChatGPT и Claude (анализ, перебор, текст, ИИ-рецензия). Общая гипотеза открыта.",
+        "en": "B. W. Jonah: the case $GL(4,2)$ — every invertible $4\\times4$ matrix over $\\mathbb F_2$ has at least six cyclic column orderings out of $24$; checked in Lean 4. ChatGPT and Claude assisted (analysis, finite verification, drafting, AI review). The general conjecture remains open."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24548659",
+          "url": "https://doi.org/10.5281/zenodo.24548659"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "20.52",
+      "kind": "ai",
+      "date": "2026-11-27",
+      "text": {
+        "ru": "Тетрадь (v51) записала в комментарии частичный результат М. Мартина Сальвадора (без пометки ИИ). По его репозиторию, доказательство найдено и написано моделью Claude Fable 5.2 (Anthropic) в Claude Code и проверено в Lean 4; автор задал рамки работы, прочитал результат и разобрал это доказательство сам. Задача остаётся открытой.",
+        "en": "The Notebook (v51) records M. Martín Salvador's partial result in a comment (without an AI mark). Per his repository, the proof was found and written by Anthropic's Claude Fable 5.2 in Claude Code and checked in Lean 4; the author set up the work, read the results and has studied this proof himself. The problem remains open."
+      },
+      "sources": [
+        {
+          "text": "github.com/marcosmartinsalvador/conjecture-proofs",
+          "url": "https://github.com/marcosmartinsalvador/conjecture-proofs"
+        },
+        {
+          "text": "PALOMAR-2026-11-27-000085",
+          "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000085&version=1"
         }
       ]
     }
@@ -966,6 +1119,51 @@
       "date": "2026-11-26",
       "ru": "Заметки: участие ИИ в 28 задачах по статьям авторов (часть из них в тетради без пометки ИИ: 21.10, 21.29, 21.142, 20.2, задачи Aristotle и др.); 15 задач с решениями после v50; кто стоит за решениями ИИ.",
       "en": "Notes: AI involvement in 28 problems per the authors' papers (some credited in the Notebook without an AI mark: 21.10, 21.29, 21.142, 20.2, the Aristotle problems and others); 15 problems with solutions after v50; who is behind the AI solutions."
+    },
+    {
+      "date": "2026-12-02",
+      "ru": "Тетрадь: source arXiv:1401.0300v50 -> arXiv:1401.0300v51; 4.13: open -> solved; 6.55: AI - -> ai_unverified; 10.57: AI - -> ai_unverified; 14.81: open -> solved; 15.30: AI - -> ai_unverified; 15.42: open -> solved; 15.42: AI - -> ai_confirmed; 15.47: AI - -> ai_unverified; 15.96: open -> partial; 16.60: open -> solved; 16.60: AI ai_unverified -> ai_confirmed; 17.71: partial -> solved; 17.91: AI - -> ai_unverified; 18.25: AI - -> ai_unverified; 18.62: open -> partial; 18.62: AI - -> ai_confirmed; 18.63: open -> solved; 18.63: AI - -> ai_confirmed; 18.65: open -> solved; 18.65: AI - -> ai_confirmed; 18.81: AI - -> ai_unverified; 19.47: AI - -> ai_unverified; 19.106: AI - -> ai_unverified; 20.31: open -> partial; 20.66: AI - -> ai_unverified; 20.120: open -> solved; 20.126: open -> solved; 21.55: AI - -> ai_unverified; 21.61: AI - -> ai_unverified.",
+      "en": "Notebook: source arXiv:1401.0300v50 -> arXiv:1401.0300v51; 4.13: open -> solved; 6.55: AI - -> ai_unverified; 10.57: AI - -> ai_unverified; 14.81: open -> solved; 15.30: AI - -> ai_unverified; 15.42: open -> solved; 15.42: AI - -> ai_confirmed; 15.47: AI - -> ai_unverified; 15.96: open -> partial; 16.60: open -> solved; 16.60: AI ai_unverified -> ai_confirmed; 17.71: partial -> solved; 17.91: AI - -> ai_unverified; 18.25: AI - -> ai_unverified; 18.62: open -> partial; 18.62: AI - -> ai_confirmed; 18.63: open -> solved; 18.63: AI - -> ai_confirmed; 18.65: open -> solved; 18.65: AI - -> ai_confirmed; 18.81: AI - -> ai_unverified; 19.47: AI - -> ai_unverified; 19.106: AI - -> ai_unverified; 20.31: open -> partial; 20.66: AI - -> ai_unverified; 20.120: open -> solved; 20.126: open -> solved; 21.55: AI - -> ai_unverified; 21.61: AI - -> ai_unverified."
+    },
+    {
+      "date": "2026-12-02",
+      "ru": "Убраны заметки «решение вне тетради» по 4.13, 14.81, 18.62, 18.63, 18.65, 20.120, 20.126 — эти решения теперь в тетради (v51); для 4.13 и 20.120 участие ИИ, которое тетрадь не отмечает, перенесено в заметки «ИИ: подробности». Новые заметки: ИИ — 20.40 (Бреша), 15.96, 20.31, 21.51, 20.52, 20.75, 20.76, 10.46 (Мулярчик); формализация — 20.75, 20.76 (Пател), 21.61 (Штенгель); частичные результаты — 1.5, 16.95, 20.37.",
+      "en": "Removed the “solution not yet in the Notebook” notes on 4.13, 14.81, 18.62, 18.63, 18.65, 20.120, 20.126 — these solutions are now in the Notebook (v51); for 4.13 and 20.120 the AI involvement the Notebook does not mark moved to “AI: details” notes. New notes: AI — 20.40 (Brescia), 15.96, 20.31, 21.51, 20.52, 20.75, 20.76, 10.46 (Muliarchyk); formalization — 20.75, 20.76 (Patel), 21.61 (Stengel); partial results — 1.5, 16.95, 20.37."
+    },
+    {
+      "date": "2026-12-02",
+      "ru": "У решённых задач показано, когда они решены: по первой ссылке с датой в ответе тетради (дата письма или препринта, номер arXiv, месяц выкладки файла на сайте тетради, дата записи Zenodo или год публикации); источник даты хранится в kourovka-problems.json.",
+      "en": "Solved problems now show when they were solved: from the first dated reference in the Notebook's answer (the date of a letter or preprint, the arXiv id, the month a file was uploaded to the Notebook's site, the date of a Zenodo record, or the year of publication); the source of each date is kept in kourovka-problems.json."
     }
-  ]
+  ],
+  "zenodo_dates": {
+    "22721223": "2026-09-12",
+    "22721349": "2026-09-12",
+    "22722075": "2026-09-12",
+    "22722077": "2026-09-12",
+    "22722079": "2026-09-12",
+    "22722085": "2026-09-12",
+    "22723520": "2026-09-12",
+    "22729301": "2026-09-12",
+    "22729504": "2026-09-12",
+    "22750727": "2026-09-14",
+    "22750993": "2026-09-14",
+    "22751423": "2026-09-14",
+    "22752789": "2026-09-14",
+    "22820770": "2026-09-18",
+    "22821641": "2026-09-18",
+    "22822596": "2026-09-18",
+    "22838025": "2026-09-19",
+    "22846603": "2026-09-19",
+    "22847755": "2026-09-19",
+    "22861469": "2026-09-20",
+    "22863019": "2026-09-21",
+    "22909420": "2026-09-23",
+    "22910914": "2026-09-23",
+    "22929486": "2026-09-23",
+    "23445966": "2026-10-18",
+    "23445980": "2026-10-18",
+    "23453462": "2026-10-18",
+    "24498173": "2026-11-24"
+  }
 }
