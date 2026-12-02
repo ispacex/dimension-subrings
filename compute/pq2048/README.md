@@ -818,8 +818,8 @@ $2$-class 2, $H$ a step-1 descendant of $V$ and $P_3(H) = \langle z \rangle$.
 * **Tightness** (`TIGHT`): (Г$_N$) of a class-2 vertex of order $2^{N-1}$ by `PR_Tight2` (`prune.g`)
   instead of `PR_Data`; 0 differences on 5120 descendants of rank-5 vertices and on all class-2
   groups of orders 128 and 256 ([D5-3](https://math.kaiku.tech/issue/D5-3)).
-* **No automorphism groups for leaves** (`NOSTAB`): the step 1 of a vertex of order $2^{N-2}$, whose
-  children are leaves, runs pq with `PQ_NOSTAB`. Check: for the 283 groups of SmallGroups of rank
+* **No automorphism groups for leaves** (`NOSTAB`): every step into the leaves (until 2.12.2026 only the step 1
+  of a vertex of order $2^{N-2}$; see below) runs pq with `PQ_NOSTAB`. Check: for the 283 groups of SmallGroups of rank
   $\le 3$ and orders $2^2$–$2^6$, $3^2$–$3^4$, $5^2$–$5^3$, the descendants of one more class with and
   without `PQ_NOSTAB` are the same (35 213 descendants, by `CodePcGroup`), on ispacex/anupq
   `uf-nostab` ecdf1a7, the build of the rank-5 run ([D5-3](https://math.kaiku.tech/issue/D5-3)). The upstream form of
@@ -827,7 +827,7 @@ $2$-class 2, $H$ a step-1 descendant of $V$ and $P_3(H) = \langle z \rangle$.
 
   *Every step into the leaves (MATH-40, 2.12.2026).* The gate was `k = 9 and s = 1`, written for $N = 11$; at
   $2^{12}$ (leaves of order $2^{11}$) it never fired. Now every step $s$ of a vertex of order $2^k$ with
-  $k + s = N_{\max}$ runs pq with `PQ_NOSTAB` (`nostab[k]`); one stage (`RankInitialSegmentSubgroups := 100`)
+  $k + s = N_{\max}$ runs pq with `PQ_NOSTAB` (no counter of its own, so that stat files compare with older runs); one stage (`RankInitialSegmentSubgroups := 100`)
   stays where `TR_OneStage` was calibrated, $k = 9$, $s = 1$ (`onestage[k]`). *Why it is safe.* `PQ_NOSTAB`
   (`setup_reps.c` of the fork) skips only the stabilisers of the final stage, i.e. the automorphism groups of the
   descendants written out; the orbit computation that chooses them is unchanged. The leaves are never expanded
@@ -841,9 +841,11 @@ $2$-class 2, $H$ a step-1 descendant of $V$ and $P_3(H) = \langle z \rangle$.
   318/3230, 12/911; 54/102, 826/5846 candidates/parents), with one stage the same up to isomorphism (one stage
   changes pq's orbit representatives, hence the presentations); 8 TAHV-kept rank-5 LIBROOT ids at $2^{12}$
   (`ax42/tm/20261202-165254-m40-nostab12-lib5-0e53ebc`; 420521, 420744, 420850, 420945, 421054, 421084, 421089,
-  421159): byte for byte the same (candidates 4/0/…/0, 1686–66 352 parents each). *Gain:* small — CPU
-  ×1.04 (pq ×1.08) on the 8 ids, ×1.04/×1.07 on the walks. One stage at order 1024, step 1, (`TR_OneStage` as at
-  512) gained nothing (pq ×1.03), so it is not used; one stage also for the step 2 of the order-512 group
+  421159): byte for byte the same (candidates 4/0/…/0, 1686–66 352 parents each). At $2^{12}$ this reaches the leaf
+  steps from $k = 9$ ($s = 2$) and $k = 10$ ($s = 1$); leaf steps from $k \le 8$ are checked only on the $2^{10}$, $2^{11}$
+  walks (the same pq path). *Gain:* small — CPU ×1.04 (`ms_desc`, pq with the descendant filters, ×1.08) on the 8 ids,
+  ×1.04/×1.07 on the walks. One stage at order 1024, step 1 (`TR_OneStage` as at 512; checked at $2^{12}$ by the
+  counters only, the lines differ in presentation), gained nothing (`ms_desc` ×1.03), so it is not used; one stage also for the step 2 of the order-512 group
   ("always") gave pq ×1.38 in sum but ranged from ×8 faster to ×3 slower per id, so it would need its own threshold.
 
 ANUPQ: ranks 5 and 6 ran on ispacex/anupq `correctness` (the audit fixes) with union-find and
@@ -1231,7 +1233,8 @@ statement about the candidates $Q$ over a leaf ($Q_{ab} = H_{ab}$, Tahara: $D_4(
 it is what makes dropping the leaf before its cover search sound; `TIGHT` gives the answer of
 `PR_Data(H, LOGQ)` on class-2 leaves; the step rules are for candidates of order $\le 2^{\mathtt{LOGQ}}$
 (rule 3 drops only children of 2-class 2, which are no parents). `NOSTAB`'s one-stage path is
-reached only at $k = 9$, $k + 1 \ge N_{\max}$, i.e. not at $2^{12}$. The cover search rebuilds every
+reached only at $k = 9$, $k + 1 = N_{\max}$, i.e. not at $2^{12}$; its plain path (every step into the leaves, since
+2.12.2026) does run there and leaves the walk the same ("No automorphism groups for leaves"). The cover search rebuilds every
 parent from its code (`PcGroupCode`, `PrimePGroup`), so nothing of pq's automorphism data is used.
 
 **Safeguards and helpers added with the fix** (review of #199):

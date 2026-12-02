@@ -320,7 +320,8 @@ part of rank 4 that suits volunteer hosts: on the pilot (kimmy, `m40-heavy-test`
   (`boinc-v5` has the `correctness` line, `c05b729`, used for $2^{11}$.)
 * **`run_piece.sh`** accepts the `"ids":[a,b]` field after `"steps"`, and the flags `THMA1`,
   `STREAM`, `STREAMFILE`; `PQ_BINARY` names the pq behind `binary_nostab` for a run outside the
-  image (at $2^{12}$ the one-stage NOSTAB path is not reached: `onestage` stays empty).
+  image (at $2^{12}$ the one-stage NOSTAB path is not reached: `onestage` stays empty; since MATH-40, 2.12.2026, every step
+  into the leaves runs with PQ_NOSTAB, which leaves the pieces byte for byte the same and adds no stat key).
 * **`make_batch.sh -q 12`** writes `nmax=11 logq=12` into the header (the default stays 11).
 * **The workflow** builds the image, runs the pilot piece (ids 60904–60913) in it on both
   architectures and pushes only if `pilot12/check.py` finds the stat counters (without `ms_*`) and

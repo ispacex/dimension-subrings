@@ -18,6 +18,10 @@ export here out GAP
 export PQ2048_THMA=1 PQ2048_THMA1=1 PQ2048_THMB=1 PQ2048_TAH19=1 PQ2048_TIGHT=1 PQ2048_LIBROOT=1 PQ2048_STREAM=1 \
   PQ2048_STREAMFILE=1 PQ2048_SIEVE=1 PQ2048_TAHV=${PQ2048_TAHV:-1} PQ2048_GZ=${PQ2048_GZ:-0}
 jobs=$out/jobs.txt; : > "$jobs"
+# results are reused only for the same tree.g/children.g/nostab12_test.sh (a rerun into OUT after a code change stops)
+stamp=$(cat "$here/tree.g" "$here/children.g" "$0" | sha256sum | cut -c1-16)
+if [ -s "$out/code.stamp" ] && [ "$(cat "$out/code.stamp")" != "$stamp" ]; then echo "OUT holds results of other code: use a new OUT"; exit 2; fi
+echo "$stamp" > "$out/code.stamp"
 case $mode in
   walk)
     logq=$1; shift; tlim=0
@@ -113,7 +117,7 @@ for n in names:
         if e: bad += 1
         print(n, v, ("SAME " + how) if not e else "DIFFERENT " + "; ".join(e), "| cand", len(r[1]), "par", len(r[2]),
               "| CPU s", round(ms(r0[0]) / 1000), "->", round(ms(r[0]) / 1000),
-              "ms_desc", sum(r0[0].get("ms_desc", [])), "->", sum(r[0].get("ms_desc", [])),
+              "ms_desc (pq + filters)", sum(r0[0].get("ms_desc", [])), "->", sum(r[0].get("ms_desc", [])),
               "| nostab", r[0].get("nostab"), "onestage", r[0].get("onestage"))
         rows.append({"name": n, "v": v, "same": not e, "ms0": ms(r0[0]), "ms": ms(r[0]),
                      "desc0": sum(r0[0].get("ms_desc", [])), "desc": sum(r[0].get("ms_desc", []))})
@@ -125,6 +129,8 @@ for v in variants:
         print(f"variant {v}: {sum(r['same'] for r in rr)}/{len(rr)} SAME; CPU s {sum(r['ms0'] for r in rr)/1000:.0f} -> {sum(r['ms'] for r in rr)/1000:.0f}"
               f" (x{sum(r['ms0'] for r in rr)/max(1,sum(r['ms'] for r in rr)):.2f}); ms_desc x{sum(r['desc0'] for r in rr)/max(1,sum(r['desc'] for r in rr)):.2f}")
 ni = os.path.join(out, "neg.iso")
+if not os.path.exists(ni) and os.path.exists(os.path.join(out, "iso.todo")) and open(os.path.join(out, "iso.todo")).read().strip():
+    print("negative control of the isomorphism comparison: NOT RUN (no candidate file with >= 2 lines)"); bad += 1
 if os.path.exists(ni):
     t = open(ni).read().split()
     ok = "DIFFERENT" in t

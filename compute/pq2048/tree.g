@@ -45,7 +45,8 @@
 #     (prune.g, the tightness lemma) instead of PR_Data.
 #   NOSTAB (environment PQ2048_NOSTAB=1) — every step s of a vertex G of order 2^k with k + s = NMAX (the
 #     children are leaves) calls pq with PQ_NOSTAB set (ANUPQData.binary_nostab, pqrun.sh): no automorphism
-#     groups of the children (counted in nostab[k]); a step 1 of a vertex of order 512 (LOGQ = 11) with
+#     groups of the children (no counter of its own: the stat file stays as before, so that pieces, the BOINC
+#     pilot and lib_check.sh compare with older runs); a step 1 of a vertex of order 512 (LOGQ = 11) with
 #     TR_OneStage(G) moreover in one stage (RankInitialSegmentSubgroups := 100; counted in onestage[k]).  The default stages compute stabilisers
 #     of the reduced p-covers, in GAP one by one when Aut(G) is insoluble: 3/4 of the time of a heavy vertex
 #     of order 512.  (Until MATH-40, 2.12.2026, only k = 9, s = 1, and only with TR_OneStage: at LOGQ = 12
@@ -136,8 +137,6 @@ TR_Run := function()
   # sieve only with the flag, so that the stat file without it is unchanged
   if SIEVE then S.sieve := []; fi;
   if TAHV then S.tahV := []; S.tahV0 := []; fi;
-  # nostab[k]: steps of vertices of order 2^k into leaves taken with PQ_NOSTAB (onestage[k]: of them in one stage)
-  if NOSTAB then S.nostab := []; fi;
   if COVERMAX < NMAX and not (IsBound(COVERLOW) and COVERLOW = true) then
     Error("tree.g: COVERMAX = ", COVERMAX, " < NMAX = ", NMAX, ": the parents of order 2^NMAX would not be searched");
   fi;
@@ -260,7 +259,6 @@ TR_Run := function()
         ds := CH_Desc(G, s);
         if ost then PopOptions(); TR_Add(S.onestage, k, 1); fi;
         ANUPQData.binary := pqb;
-        TR_Add(S.nostab, k, 1);
       else
         ds := CH_Desc(G, s);
       fi;
