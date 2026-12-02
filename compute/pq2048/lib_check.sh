@@ -4,7 +4,7 @@
 # 2.12.2026: the fork's GAP library, not only its binary) and the PQ2048_* flags in the environment (give the run's own),
 # and compared with the old result exactly: every counter of the stat file except the timings ms_*, the candidate lines,
 # the dump and the PARFILE (each sorted).  A random sample (python random, SEED, default 1) of NORD ordinary pieces of B
-# (B/in_NNNN), NDEF deferred ones (B/in_dNNNNN, not closed by the sieve), NLIB id-range (LIBROOT) ones (B/in_dLNNNN) and
+# (B/in_NNNN), NDEF deferred ones (B/in_dNNNNN, not closed by the sieve), NLIB id-range (LIBROOT) ones (B/in_dNNNNN or in_dLNNNN with "ids") and
 # NC pieces of C (Cin/c_NNNN), among those with an old stat file; PAR at a time, each at most TLIM seconds (one that
 # runs out is reported as unchecked, not as a difference).  The run's parameters (D, LOGQ, COVERMAX, COMPACT, DUMPLEVEL
 # of B = L2) are read from RUN: D and LOGQ from the environment (default 4 and 12), COMPACT=true, L2=9, as in m40-r4-12c.
@@ -19,8 +19,9 @@ run, nord, ndef, nlib, nc, seed = sys.argv[1], *map(int, sys.argv[2:7])
 B = os.listdir(os.path.join(run, "B")); C = set(os.listdir(os.path.join(run, "C"))) if os.path.isdir(os.path.join(run, "C")) else set()
 done = lambda i: ("b_" + i + ".json") in B
 ordi = sorted(f[3:] for f in B if re.fullmatch(r"in_\d+", f) and done(f[3:]))
-dfr = sorted(f[3:] for f in B if re.fullmatch(r"in_d\d+", f) and done(f[3:]))
-lib = sorted(f[3:] for f in B if re.fullmatch(r"in_dL\d+", f) and done(f[3:]))
+ids = lambda f: '"ids"' in open(os.path.join(run, "B", f)).read()   # an id-range (LIBROOT) piece
+dfr = sorted(f[3:] for f in B if re.fullmatch(r"in_dL?\d+", f) and done(f[3:]) and not ids(f))
+lib = sorted(f[3:] for f in B if re.fullmatch(r"in_dL?\d+", f) and done(f[3:]) and ids(f))
 cs = sorted(f for f in os.listdir(os.path.join(run, "Cin")) if re.fullmatch(r"c_\d+", f) and f + ".json" in C) \
      if os.path.isdir(os.path.join(run, "Cin")) else []
 r = random.Random(seed)
