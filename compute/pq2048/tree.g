@@ -108,7 +108,10 @@ SIEVE := IsBound(GAPInfo.SystemEnvironment.PQ2048_SIEVE) and GAPInfo.SystemEnvir
 # H is dropped before (G_N) (counted in tahV[k]; counts as alive for the sieve).  Every immediate descendant has
 # 2-class >= 2.  TAHV also drops such a vertex read from STARTFILE before it is expanded (tahV0[k]).
 TAHV := IsBound(GAPInfo.SystemEnvironment.PQ2048_TAHV) and GAPInfo.SystemEnvironment.PQ2048_TAHV = "1";;
-TR_Few4 := H -> Number(AbelianInvariants(H), x -> x >= 4) <= 1;;
+# TAHVNEG (environment PQ2048_TAHVNEG=1, with TAHV): negative control of the checks only — a WRONG rule (<= 2 invariants)
+TAHVNEG := TAHV and IsBound(GAPInfo.SystemEnvironment.PQ2048_TAHVNEG) and GAPInfo.SystemEnvironment.PQ2048_TAHVNEG = "1";;
+if TAHVNEG then TR_Few4 := H -> Number(AbelianInvariants(H), x -> x >= 4) <= 2;
+else TR_Few4 := H -> Number(AbelianInvariants(H), x -> x >= 4) <= 1; fi;
 SIEVENEG := SIEVE and IsBound(GAPInfo.SystemEnvironment.PQ2048_SIEVENEG) and GAPInfo.SystemEnvironment.PQ2048_SIEVENEG = "1";;
 # TR_Consume(l): the list l of descendants walked as an iterator that unbinds each entry as it hands it
 # out, so a descendant and what the tests cache on it can be collected once it is handled, instead of

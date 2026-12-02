@@ -34,7 +34,7 @@ for f in sorted(os.listdir(B)):
 
 def alive_at(stat, lev):
     tot = 0
-    for key in ("vert", "thmA", "thmA1", "thmB", "tah19"):
+    for key in ("vert", "thmA", "thmA1", "thmB", "tah19", "tahV"):   # tahV: dropped by TAHV before (G_N), alive
         a = stat.get(key, [])
         if len(a) >= lev:          # TR_List: position lev (1-based) is the order 2^lev
             tot += a[lev - 1]
