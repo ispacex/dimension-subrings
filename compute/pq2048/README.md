@@ -1176,3 +1176,39 @@ parent from its code (`PcGroupCode`, `PrimePGroup`), so nothing of pq's automorp
 * `gz_compare.sh`/`sieve_vertex_check.sh` against results of `COVERMAX` 10 now report the stat as
   different (the key `covermax`, and the new candidates of order $2^{12}$): those references are of the
   old search.
+
+## ANUPQ's GAP library (`pqrun.sh`, `PQ2048_ANUPQLIB`)
+
+[MATH-40](https://math.kaiku.tech/issue/MATH-40), comment 32023. Up to 2.12.2026 the runs on our machines
+used the fork's pq *binary* but the *GAP library* of the anupq 3.3.2 release in `$JOB_CACHE/gap/pkg/anupq`,
+which lacks the GAP-side audit fixes (0018fb5, automorphisms handed to pq in its own pcp; 246cbf9, 3eca834,
+b030061); the BOINC image has the fork for both. Now `pqrun.sh` puts the built fork as `pkg/anupq` into a
+GAP root of its own, first in the list (`-l "root;"`). `LoadPackage("anupq")` takes it because its version
+3.3.3dev is higher (GAP ranks a "dev" version above the release; the order of the roots decides only
+between equal versions), and the wrapper stops if GAP reports another library or none.
+
+`PQ2048_ANUPQLIB` is `fork` or `release`. Default: `fork` for the GZ build (0690fc2) and for `anupq-src`,
+`release` for the plain build (`nostab` 3ea52b4, now pinned: master + `PQ_NOSTAB`, without the fixes in
+binary or library, never compared with the runs, so it stays as it was).
+
+**Check** (`lib_check.sh`: a random sample of finished pieces walked again and compared exactly — every
+counter but `ms_*`, the candidate lines, the dump, PARFILE — plus a negative control that every single
+change to a result is reported). On the $2^{12}$ rank-4 run `m40-r4-12c`, made with 3.3.2:
+
+| | pieces | identical |
+|---|---|---|
+| fork library, kimmy (`m40-anupqlib-check-0571468`) | 40 ordinary + 20 deferred of B, 40 of C | 100 |
+| release library, the same job (control) | 25 | 25 |
+| fork library, ax42, LIBROOT (`m40-anupqlib-check-lib-0571468`) | 10 | 9; d00096 over the 2 h limit, unchecked |
+
+The time of pq with the fork's library: within ±10 % on kimmy's pieces, up to +39 % on short LIBROOT pieces.
+
+## Split widths (`run_rank.sh`)
+
+`split`'s suffix width grows with the number of pieces (at least 4 digits, 5 for deferred steps, as
+`shuffle_split.py`). With the fixed `-a 4`/`-a 5`, stage A of ranks 5 and 6 at $2^{12}$ (582 922 and
+294 884 deferred steps) ran out of suffixes at $10^5$ pieces and B was silently cut. `run_rank.sh` now
+stops on a failed split and, on every start, checks that the pieces hold `B/in.jsonl` (`Cin/all.jsonl`)
+exactly: the lines of `B/in_*`, `B/held_*/in_*` and `B/*.removed` (lines taken out of a piece by hand); an
+OUTDIR split by the old script, or split twice with two widths, is refused (remove `B/` and rerun; A is
+kept).

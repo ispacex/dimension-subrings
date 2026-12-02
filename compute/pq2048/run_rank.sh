@@ -42,6 +42,9 @@ TMPBASE=${TMPBASE:-$out/tmp}
 export here GAP d out LOGQ COVERMAX STEPRULES COMPACT GAPMEM GAPMEM_D l2 TMPBASE
 mkdir -p "$out/A" "$out/B" "$out/C" "$out/Cin"
 log() { echo "$(date -u +%FT%TZ) $*"; }
+sw() { # FILE CHUNK MIN — split's suffix width for FILE in pieces of CHUNK lines: at least MIN digits
+  m=$(( ($(wc -l < "$1") + $2 - 1) / $2 - 1 )); [ "$m" -lt 0 ] && m=0; w=${#m}; [ "$w" -lt "$3" ] && w=$3; echo "$w"
+}
 tree() { # NAME EXTRA — one tree.g piece into $out/NAME.{json,jsonl,log}
   [ -s "$out/$1.json" ] && return 0
   mkdir -p "$TMPBASE/a"
@@ -72,11 +75,18 @@ tree A/a "DUMPLEVEL:=$l1;; DUMPFILE:=\"$out/A/dump.jsonl\";; DEFERFILE:=\"$out/A
 lim=$((1 << l2))
 if [ ! -s "$out/B/in.jsonl" ]; then
   awk -v lim="$lim" -F'[:,]' '$2 < lim' "$out/A/dump.jsonl" > "$out/B/in.tmp"
-  [ -s "$out/B/in.tmp" ] && split -l "$bchunk" -a 4 -d "$out/B/in.tmp" "$out/B/in_"
-  [ -s "$out/A/defer.jsonl" ] && split -l 1 -a 5 -d "$out/A/defer.jsonl" "$out/B/in_d"
+  # suffix width: at least 4 (5 for deferred), more when there are more pieces, as shuffle_split.py (a fixed width ran out
+  # at 10^5 deferred pieces of rank 6 at 2^12, MATH-40: split stopped and the rest of B was silently missing)
+  if [ -s "$out/B/in.tmp" ]; then split -l "$bchunk" -a "$(sw "$out/B/in.tmp" "$bchunk" 4)" -d "$out/B/in.tmp" "$out/B/in_" || { log "split of B failed"; exit 1; }; fi
+  if [ -s "$out/A/defer.jsonl" ]; then split -l 1 -a "$(sw "$out/A/defer.jsonl" 1 5)" -d "$out/A/defer.jsonl" "$out/B/in_d" || { log "split of the deferred steps failed"; exit 1; }; fi
   cat "$out/A/defer.jsonl" >> "$out/B/in.tmp" 2>/dev/null
   mv "$out/B/in.tmp" "$out/B/in.jsonl"
 fi
+# The pieces must hold in.jsonl exactly, also on a resume: an OUTDIR split by an older run_rank.sh whose split ran out
+# of suffixes (it still wrote in.jsonl), or split twice with two widths, would lose or double pieces silently.  Counted:
+# the lines of B/in_* and B/held_*/in_*, and of B/*.removed (lines taken out of a piece by hand, one per line).
+nl=$(find "$out/B" -maxdepth 2 -type f \( -name 'in_*' -o -name '*.removed' \) -exec cat {} + | wc -l)
+[ "$nl" -eq "$(wc -l < "$out/B/in.jsonl")" ] || { log "B: the pieces hold $nl lines, B/in.jsonl $(wc -l < "$out/B/in.jsonl"): an incomplete or doubled split; remove B/ and rerun (A is kept)"; exit 1; }
 # BIDS=skip: the id-range pieces (LIBROOT, "ids") are left to another run: each moved, with whatever results it already
 # has here (b_ID.*, dump_ID.jsonl, par_ID.jsonl), to B/held_ids/.  BIDS=only: only they are run here, the other pieces
 # of B moved likewise to B/held_other/ (stage C then has nothing: needs L1 < L2, so that A dumps nothing of order
@@ -147,10 +157,12 @@ if [ ! -s "$out/Cin/all.jsonl" ]; then
   if [ -n "${CSEED:-}" ]; then
     "$PY" "$here/shuffle_split.py" "$CSEED" "$chunk" "$out/Cin/all.tmp" "$out/Cin/c_" > "$out/Cin/split.json" || exit 1
   else
-    split -l "$chunk" -a 4 -d "$out/Cin/all.tmp" "$out/Cin/c_"
+    split -l "$chunk" -a "$(sw "$out/Cin/all.tmp" "$chunk" 4)" -d "$out/Cin/all.tmp" "$out/Cin/c_" || { log "split of C failed"; exit 1; }
   fi
   mv "$out/Cin/all.tmp" "$out/Cin/all.jsonl"
 fi
+nl=$(find "$out/Cin" -maxdepth 1 -type f -name 'c_*' -exec cat {} + | wc -l)
+[ "$nl" -eq "$(wc -l < "$out/Cin/all.jsonl")" ] || { log "C: the pieces hold $nl lines, Cin/all.jsonl $(wc -l < "$out/Cin/all.jsonl"): an incomplete or doubled split; remove Cin/ and rerun"; exit 1; }
 nc=$(ls "$out/Cin" | grep -c '^c_')
 log "C: $(wc -l < "$out/Cin/all.jsonl") vertices of order >= 2^$l2 in $nc pieces"
 ids=$(ls "$out/Cin" | grep '^c_' | todo "$out/C" ""); left=$((left - $(echo "$ids" | grep -c .)))
