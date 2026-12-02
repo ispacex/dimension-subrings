@@ -19,7 +19,7 @@
 #      --job JOB skips this and reuses a finished job (built from the same commits: step 3 checks).
 #   3. tm fetch; check that manifest.txt names the commits of step 1; unpack site.tar.gz into a fresh
 #      directory; check every file against files.sha256, and the guard: index.html, paper.html,
-#      blueprint/index.html, ru/index.html, kernel.html, search-index.json non-empty.
+#      blueprint/index.html, ru/index.html, kernel.html, kourovka.html, ru/kourovka.html, search-index.json non-empty.
 #   4. rsync --delete into a clean clone of ispacex/d5 (D5_CLONE, default ~/.cache/d5-publish/d5);
 #      stop if a file would be deleted (renames count as deletions; --allow-deletions if meant), stop
 #      with "no difference" if nothing changed; print what changed. --dry-run stops here and leaves
@@ -146,7 +146,7 @@ tar -xzf "$S/fetch/out/site.tar.gz" -C "$S/site"
 (cd "$S/site" && shasum -a 256 -c --quiet "$S/fetch/out/files.sha256")
 [ "$(cd "$S/site" && find . -type f | wc -l | tr -d ' ')" = "$(wc -l <"$S/fetch/out/files.sha256" | tr -d ' ')" ] \
   || die "site.tar.gz has files that files.sha256 does not list"
-for f in index.html paper.html blueprint/index.html ru/index.html kernel.html search-index.json; do
+for f in index.html paper.html blueprint/index.html ru/index.html kernel.html kourovka.html ru/kourovka.html search-index.json; do
   test -s "$S/site/$f" || die "GUARD: $f missing or empty"
 done
 GROUPS_SHA=$(awk '$1 == "groups" {print $2}' "$M")

@@ -1,5 +1,5 @@
 {
-"source":"arXiv:1401.0300v50",
+"source":"arXiv:1401.0300v51",
 "file":"21tkt.tex",
 "macros":{
 "\\goth":"\\mathfrak",
@@ -1396,7 +1396,7 @@
 "ai":[],
 "authors":"V. P. Platonov",
 "statement":"<p>(N. Aronszajn). Let $G$ be a connected topological group locally satisfying some identical relation $f|_U= 1$, where $U$ is a neighborhood of the identity element of $G$. Is it then true that $f|_G=1$?</p>",
-"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> No, not necessarily: for any odd integer $n\\geq 10^{10}$ there is a connected topological group such that the identity $x^n=1$ holds in some neighborhood of unity, but not in the entire group (E. Reznichenko, I. Zyabrev, <i>Preprint</i>, 2024, <a href=\"https://arxiv.org/abs/2406.05203\">https://arxiv.org/abs/2406.05203</a>).</p>"
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> No, not necessarily: for any odd integer $n\\geq 665$ there is a connected topological group such that the identity $x^n=1$ holds in some neighborhood of unity, but not in the entire group (E. Reznichenko, I. Zyabrev, <i>Preprint</i>, 2024, <a href=\"https://arxiv.org/abs/2406.05203\">https://arxiv.org/abs/2406.05203</a>).</p>"
 },
 {
 "n":"2.49",
@@ -2538,12 +2538,12 @@
 "n":"4.13",
 "ed":4,
 "archive":false,
-"status":"open",
-"mark":"",
+"status":"solved",
+"mark":"*",
 "ai":[],
 "authors":"Ya. G. Berkovich",
 "statement":"<p>Prove that every finite non-abelian $p $-group admits an automorphism of order $p$ which is not an inner one.</p>",
-"answer":""
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> This is proved (M. Y. Kizmaz, <i>Preprint of 22 November, 2026</i>, <a href=\"https://arxiv.org/abs/2611.29482\">https://arxiv.org/abs/2611.29482</a>; L. Gong, J. Chen, J. Wua, E. Cosme-Llópez, <i>Preprint of 24 November, 2026</i>, <a href=\"https://zenodo.org/records/24498173\">https://zenodo.org/records/24498173</a>).</p>"
 },
 {
 "n":"4.14",
@@ -4487,11 +4487,13 @@
 "ed":6,
 "archive":false,
 "status":"open",
-"mark":"",
-"ai":[],
+"mark":"♯",
+"ai":[
+"ai_unverified"
+],
 "authors":"V. P. Shunkov",
 "statement":"<p>A group $G$ of the form $G=F\\leftthreetimes H$ is said to be a <i>Frobenius group with kernel $F$ and complement</i> $H$ if $H \\cap H^g=1$ for any $g \\in G\\setminus H$ and $F\\setminus \\{ 1\\} =G\\setminus \\bigcup\\limits_{g\\in G} H^g$. Do there exist Frobenius $p $-groups?</p>",
-"answer":""
+"answer":"<p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span> Yes, they do exist (unverified AI solution: B. G. Di Siena, <i>Preprint</i>, 2026, <a href=\"https://www.proofforum.org/abs/PF:2026.000032\">https://www.proofforum.org/abs/PF:2026.000032</a>).</p>"
 },
 {
 "n":"6.56",
@@ -7595,11 +7597,13 @@
 "ed":10,
 "archive":false,
 "status":"open",
-"mark":"",
-"ai":[],
+"mark":"♯",
+"ai":[
+"ai_unverified"
+],
 "authors":"A. N. Skiba",
 "statement":"<p>What are the minimal non-$A $-formations? An <i>$A $-formation</i> is, by definition, the formation of the finite groups all of whose Sylow subgroups are abelian.</p>",
-"answer":""
+"answer":"<p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span> A classification is proposed (unverified AI solution: B. G. Di Siena, <i>Preprint</i>, 2026, <a href=\"https://www.proofforum.org/abs/PF:2026.000037\">https://www.proofforum.org/abs/PF:2026.000037</a>).</p>"
 },
 {
 "n":"10.58",
@@ -9500,7 +9504,7 @@
 ],
 "authors":"R. I. Grigorchuk",
 "statement":"<p>(Well-known problem). Is R. Thompson's group $$F=\\left\\lt x_0,\\, x_1,\\ldots \\mid x_n^{x_i}= x_{n+1}, \\; \\; i \\lt n,\\;\\;n=1, \\, 2, \\ldots \\right\\gt =$$</p><p>$$= \\left\\lt x_0,\\ldots ,x_4\\mid x_1^{x_0}=x_2, \\; \\; x_2^{x_0}=x_3, \\; \\; x_2^{x_1}=x_3, \\; \\; x_3^{x_1}=x_4, \\; \\; x_3^{x_2}=x_4\\right\\gt $$ amenable?</p>",
-"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> No, it is not amenable (AI solution confirmed by S.-H. Kim and Y. Lodha: OpenAI, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/10/12-20.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/10/12-20.pdf</a>; S.-H. Kim and Y. Lodha, <i>Preprint</i>, 2026, <a href=\"https://arxiv.org/abs/2610.18360\">https://arxiv.org/abs/2610.18360</a>).</p>"
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> No, it is not amenable (AI solution confirmed by S.-H. Kim and Y. Lodha and by M. de la Salle: OpenAI, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/10/12-20.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/10/12-20.pdf</a>; S.-H. Kim and Y. Lodha, <i>Preprint</i>, 2026, <a href=\"https://arxiv.org/abs/2610.18360\">https://arxiv.org/abs/2610.18360</a>; M. de la Salle, <i>Preprint</i>, 2026, <a href=\"http://math.univ-lyon1.fr/homes-www/delasalle/thompson.pdf\">http://math.univ-lyon1.fr/homes-www/delasalle/thompson.pdf</a>).</p>"
 },
 {
 "n":"12.21",
@@ -12039,12 +12043,12 @@
 "n":"14.81",
 "ed":14,
 "archive":false,
-"status":"open",
-"mark":"",
+"status":"solved",
+"mark":"*",
 "ai":[],
 "authors":"A. N. Skiba, L. A. Shemetkov",
 "statement":"<p>Prove that the formation generated by a finite group has only finitely many $S_{n}$-closed subformations.</p>",
-"answer":""
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> A counterexample is constructed (C. Lin, <i>Preprint</i>, 2026, <a href=\"https://arxiv.org/abs/2610.37462\">https://arxiv.org/abs/2610.37462</a>).</p>"
 },
 {
 "n":"14.82",
@@ -12630,11 +12634,13 @@
 "ed":15,
 "archive":false,
 "status":"open",
-"mark":"",
-"ai":[],
+"mark":"♯",
+"ai":[
+"ai_unverified"
+],
 "authors":"Ya. G. Berkovich",
-"statement":"<p>Is it true that every finite abelian $p\\hs$-group is isomorphic to the Schur multiplier of some nonabelian finite $p\\hs$-group?</p>",
-"answer":""
+"statement":"<p>Is it true that every finite abelian $p$-group is isomorphic to the Schur multiplier of some nonabelian finite $p$-group?</p>",
+"answer":"<p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span> Yes, it is true (unverified AI solution: S. Cao, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/11/15_30.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/11/15_30.pdf</a>).</p>"
 },
 {
 "n":"15.31",
@@ -12763,12 +12769,14 @@
 "n":"15.42",
 "ed":15,
 "archive":false,
-"status":"open",
-"mark":"",
-"ai":[],
+"status":"solved",
+"mark":"*",
+"ai":[
+"ai_confirmed"
+],
 "authors":"V. S. Guba",
 "statement":"<p>Is it true that the group algebra $k[F]$ of R. Thompson's group $F$ (see 12.20) over a field $k$ satisfies the Ore condition, that is, for any $a,b \\in k[F]$ there exist $u,v \\in k[F]$ such that $au=bv$ and either $u$ or $v$ is nonzero? If the answer is negative, then $F$ is not amenable.</p><p><i>Comment of 2026</i>: If the answer is positive, then $F$ is amenable (so problem 15.42 is equivalent to 12.20), because the “if and only if” statement holds for groups satisfying Kaplansky's zero-divisor conjecture (D. Kielak, <i>Prepint</i>, 2026, <a href=\"https://arxiv.org/pdf/1605.09133v2\">https://arxiv.org/pdf/1605.09133v2</a>), and $F$ does satisfy it.</p>",
-"answer":""
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> No, it is not true because R. Thompson's group $F$ is not amenable (AI solution confirmed by S.-H. Kim and Y. Lodha and by M. de la Salle: OpenAI, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/10/12-20.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/10/12-20.pdf</a>; S.-H. Kim and Y. Lodha, <i>Preprint</i>, 2026, <a href=\"https://arxiv.org/abs/2610.18360\">https://arxiv.org/abs/2610.18360</a>; M. de la Salle, <i>Preprint</i>, 2026, <a href=\"http://math.univ-lyon1.fr/homes-www/delasalle/thompson.pdf\">http://math.univ-lyon1.fr/homes-www/delasalle/thompson.pdf</a>).</p>"
 },
 {
 "n":"15.43",
@@ -12823,11 +12831,13 @@
 "ed":15,
 "archive":false,
 "status":"open",
-"mark":"",
-"ai":[],
+"mark":"♯",
+"ai":[
+"ai_unverified"
+],
 "authors":"C. H. Li, C. E. Praeger",
 "statement":"<p>Let $M\\lt G\\leq {\\rm Sym}(\\Omega)$, where $\\Omega$ is finite, be such that $M$ is transitive on $\\Omega$ and there is a $G$-invariant partition $\\cal{P}$ of $\\Omega\\times\\Omega\\setminus\\{(\\alpha,\\alpha)\\mid \\alpha\\in\\Omega\\}$ such that $G$ is transitive on the set of parts of $\\cal{P}$ and $M$ fixes each part of $\\cal{P}$ setwise. (Here $\\cal{P}$ can be identified with a decomposition of the complete directed graph with vertex set $\\Omega$ into edge-disjoint isomorphic directed graphs.) If $G$ induces a cyclic permutation group on $\\cal{P}$, then we showed (!<i>Trans. Amer. Math. Soc.</i>, <b>355</b>, no. 2 (2003), 637–653) that the numbers $n=|\\Omega|$ and $k=|\\cal{P}|$ are such that the $r$-part $n_r$ of $n$ satisfies $n_r\\equiv 1\\pmod{k}$ for each prime $r$. Are there examples with $G$ inducing a non-cyclic permutation group on $\\cal{P}$ for any $n, k$ not satisfying this congruence condition?</p>",
-"answer":""
+"answer":"<p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span> No, there are no such examples (unverified AI solution: B. G. Di Siena, <i>Preprint</i>, 2026, <a href=\"https://www.proofforum.org/abs/PF:2026.000036\">https://www.proofforum.org/abs/PF:2026.000036</a>).</p>"
 },
 {
 "n":"15.48",
@@ -13385,12 +13395,12 @@
 "n":"15.96",
 "ed":15,
 "archive":false,
-"status":"open",
+"status":"partial",
 "mark":"",
 "ai":[],
 "authors":"E. I. Khukhro",
-"statement":"<p>An automorphism $\\f $ of a group $G$ is called a <i>splitting automorphism of order $n$</i> if $\\f ^n=1$ and $xx^{\\f}x^{\\f ^{2}}\\cdots x^{\\f ^{n-1}}=1$ for any $x\\in G$.</p><p>a) Is it true that the derived length of a $d$-generated nilpotent $p\\hs$-group admitting a splitting automorphism of order $p^n$ is bounded by a function of $d$, $p$, and $n$? This is true for $n=1$, see Archive, 7.53.</p><p>b) The same question for $p^n=4$.</p>",
-"answer":""
+"statement":"<p>An automorphism $\\f $ of a group $G$ is called a <i>splitting automorphism of order $n$</i> if $\\f ^n=1$ and $xx^{\\f}x^{\\f ^{2}}\\cdots x^{\\f ^{n-1}}=1$ for any $x\\in G$.</p><p><span class=\"kmark solved\" title=\"solved\">*</span>a) Is it true that the derived length of a $d$-generated nilpotent $p$-group admitting a splitting automorphism of order $p^n$ is bounded by a function of $d$, $p$, and $n$? This is true for $n=1$, see Archive, 7.53.</p><p>b) The same question for $p^n=4$.</p>",
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> (a) No, not always (J. Yang, <i>Preprint</i>, 2026, <a href=\"https://doi.org/10.13140/RG.2.2.34838.10568\">https://doi.org/10.13140/RG.2.2.34838.10568</a>).</p>"
 },
 {
 "n":"15.97",
@@ -13916,7 +13926,7 @@
 ],
 "authors":"F. de Giovanni",
 "statement":"<p>Let $G$ be a soluble group, and let $A$ and $B$ be periodic subgroups of $G$. Is it true that any subgroup of $G$ contained in the set $AB=\\{ ab\\;|\\; a\\in A,\\; b\\in B\\}$ is periodic? This is known to be true if $AB$ is a subgroup of $G$.</p>",
-"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> Yes, it is true (AI solution confirmed by B. Amberg: M. Kinyon, J. Urban, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a>).</p>"
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> Yes, it is true (AI solution confirmed by M. De Falco: M. Kinyon, J. Urban, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a>).</p>"
 },
 {
 "n":"16.39",
@@ -14155,14 +14165,14 @@
 "n":"16.60",
 "ed":16,
 "archive":false,
-"status":"open",
-"mark":"♯",
+"status":"solved",
+"mark":"*",
 "ai":[
-"ai_unverified"
+"ai_confirmed"
 ],
 "authors":"D. MacHale",
 "statement":"<p>If $G$ is a finite group, let $T(G)$ be the sum of the degrees of the irreducible complex representations of $G$, $T(G)=\\sum\\limits_{i=1}^{k(G)}d_i$, where $G$ has $k(G)$ conjugacy classes. If $\\alpha \\in {\\rm Aut\\,} G$, let $S_{\\alpha }=\\{g\\in G\\mid \\alpha (g)=g^{-1}\\}$. Is it true that $T(G)\\geq |S_{\\alpha }|$ for all $\\alpha \\in {\\rm Aut\\,} G$?</p>",
-"answer":"<p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span> Yes, it is true (unverified AI solution: A. Ferudun, <i>Preprint</i>, 2026, <a href=\"https://doi.org/10.5281/zenodo.23445966\">https://doi.org/10.5281/zenodo.23445966</a>).</p>"
+"answer":"<p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span> Yes, it is true (AI solution confirmed by T. Wilde: A. Ferudun, <i>Preprint</i>, 2026, <a href=\"https://doi.org/10.5281/zenodo.23445966\">https://doi.org/10.5281/zenodo.23445966</a>).</p>"
 },
 {
 "n":"16.61",
@@ -15524,12 +15534,12 @@
 "n":"17.71",
 "ed":17,
 "archive":false,
-"status":"partial",
-"mark":"",
+"status":"solved",
+"mark":"*",
 "ai":[],
 "authors":"V. D. Mazurov",
 "statement":"<p>b) Let $\\alpha$ be a fixed-point-free automorphism of prime order $p$ of a periodic group $G$. Suppose that $G$ does not contain a non-trivial $p$-element. Is $\\alpha$ a splitting automorphism?</p>",
-"answer":"",
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> No, not always (V. S. Atabekyan, <i>Preprint</i>, 2026, <a href=\"https://arxiv.org/abs/2610.15360\">https://arxiv.org/abs/2610.15360</a>).</p>",
 "archived_parts":{
 "statement":"<p>a) Let $\\alpha$ be a fixed-point-free automorphism of prime order $p$ of a periodic group $G$. Is it true that $G$ does not contain a non-trivial $p$-element?</p>",
 "answer":"<p>a) No, it may contain a non-trivial $p$-element (E. B. Durakov, A. I. Sozutov, <i>Algebra Logic</i>, <b>52</b>, no. 5 (2013), 422–425).</p>"
@@ -15757,11 +15767,13 @@
 "ed":17,
 "archive":false,
 "status":"open",
-"mark":"",
-"ai":[],
+"mark":"♯",
+"ai":[
+"ai_unverified"
+],
 "authors":"V. S. Monakhov",
 "statement":"<p>Let $d(X)$ denote the derived length of a group $X$.</p><p>a) Does there exist an absolute constant $k$ such that $d(G)-d(M)\\leq k$ for every finite soluble group $G$ and any maximal subgroup $M$?</p><p>b) Find the minimum $k$ with this property.</p>",
-"answer":""
+"answer":"<p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span> No, there is no such constant (unverified AI solution: L. Sabatini, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/11/17-91-1.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/11/17-91-1.pdf</a>).</p>"
 },
 {
 "n":"17.92",
@@ -16440,11 +16452,13 @@
 "ed":18,
 "archive":false,
 "status":"open",
-"mark":"",
-"ai":[],
+"mark":"♯",
+"ai":[
+"ai_unverified"
+],
 "authors":"V. P. Burichenko",
 "statement":"<p>Let ${\\rm form}(G)$ be the formation generated by a finite group $G$. Suppose that $G$ has a unique composition series $ 1\\vartriangleleft G_1\\vartriangleleft G_2\\vartriangleleft G$ and the consecutive factors of this series are $Z_p$, $X$, $Z_q$, where $p$ and $q$ are primes and $X$ is a non-abelian simple group. Is it true that ${\\rm form}(G)$ has infinitely many subformations if and only if $p=q$?</p>",
-"answer":""
+"answer":"<p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span> No, it is not true (unverified AI solution: B. G. Di Siena, <i>Preprint</i>, 2026, <a href=\"https://www.proofforum.org/abs/PF:2026.000038\">https://www.proofforum.org/abs/PF:2026.000038</a>).</p>"
 },
 {
 "n":"18.26",
@@ -16848,23 +16862,27 @@
 "n":"18.62",
 "ed":18,
 "archive":false,
-"status":"open",
+"status":"partial",
 "mark":"",
-"ai":[],
+"ai":[
+"ai_confirmed"
+],
 "authors":"V. D. Mazurov",
-"statement":"<p>The <i>spectrum</i> of a finite group is the set of orders of its elements. Let $\\omega$ be a finite set of positive integers. A group $G$ is said to be <i>$\\omega$-critical</i> if the spectrum of $G$ coincides with $\\omega$, but the spectrum of every proper section of $G$ is not equal to $\\omega$.</p><p>a) Does there exist a number $n$ such that for every finite simple group $G$ the number of $\\omega(G)$-critical groups is less than $n$?</p><p>b) For every finite simple group $G$, find all $\\omega(G)$-critical groups.</p>",
-"answer":""
+"statement":"<p>The <i>spectrum</i> of a finite group is the set of orders of its elements. Let $\\omega$ be a finite set of positive integers. A group $G$ is said to be <i>$\\omega$-critical</i> if the spectrum of $G$ coincides with $\\omega$, but the spectrum of every proper section of $G$ is not equal to $\\omega$.</p><p><span class=\"kmark solved\" title=\"solved\">*</span>a) Does there exist a number $n$ such that for every finite simple group $G$ the number of $\\omega(G)$-critical groups is less than $n$?</p><p>b) For every finite simple group $G$, find all $\\omega(G)$-critical groups.</p>",
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> a) No, there is no such number (AI solution confirmed by V. D. Mazurov: I. S. Nnuga Mongo, <i>Preprint</i>, 2026, <a href=\"https://arxiv.org/abs/2611.18465\">https://arxiv.org/abs/2611.18465</a>).</p>"
 },
 {
 "n":"18.63",
 "ed":18,
 "archive":false,
-"status":"open",
-"mark":"",
-"ai":[],
+"status":"solved",
+"mark":"*",
+"ai":[
+"ai_confirmed"
+],
 "authors":"V. D. Mazurov",
 "statement":"<p>Let $G$ be a periodic group generated by two fixed-point-free automorphisms of order 5 of an abelian group. Is $G$ finite?</p>",
-"answer":""
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> No, not necessarily (AI solution confirmed by V. D. Mazurov: I. S. Nnuga Mongo, <i>Preprint</i>, 2026, <a href=\"https://arxiv.org/abs/2611.18465\">https://arxiv.org/abs/2611.18465</a>).</p>"
 },
 {
 "n":"18.64",
@@ -16881,12 +16899,14 @@
 "n":"18.65",
 "ed":18,
 "archive":false,
-"status":"open",
-"mark":"",
-"ai":[],
+"status":"solved",
+"mark":"*",
+"ai":[
+"ai_confirmed"
+],
 "authors":"V. D. Mazurov",
-"statement":"<p>(R. Guralnick, G. Malle). <i>Conjecture</i>: Let $p$ be a prime different from 5, and $C$ a class of conjugate $p$-elements in a finite group $G$. If $[c,d]$ is a $p$-element for any $c,d\\in C$, then $C\\subseteq O_p(G)$.</p>",
-"answer":""
+"statement":"<p>(R. Guralnick, G. Malle). <i>Conjecture</i>: Let $p$ be a prime different from 5, and $C$ a class of conjugate $p$-elements in a finite group $G$. If $[c,d]$ is a $p$-element for any $c,d\\in C$, then $C\\subseteq O_p(G)$.</p>",
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> Conjecture is refuted (AI solution confirmed by G. Malle: I. S. Nnuga Mongo, <i>Preprint</i>, 2026, <a href=\"https://arxiv.org/abs/2611.18465\">https://arxiv.org/abs/2611.18465</a>).</p>"
 },
 {
 "n":"18.66",
@@ -17066,11 +17086,13 @@
 "ed":18,
 "archive":false,
 "status":"open",
-"mark":"",
-"ai":[],
+"mark":"♯",
+"ai":[
+"ai_unverified"
+],
 "authors":"D. S. Passman",
 "statement":"<p>Let $G$ be a finitely generated $p$-group that is residually finite. Are all maximal subgroups of $G$ necessarily normal?</p>",
-"answer":""
+"answer":"<p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span> No, not always (unverified AI solution: B. G. Di Siena, <i>Preprint</i>, 2026, <a href=\"https://www.proofforum.org/abs/PF:2026.000030\">https://www.proofforum.org/abs/PF:2026.000030</a>).</p>"
 },
 {
 "n":"18.82",
@@ -18013,11 +18035,13 @@
 "ed":19,
 "archive":false,
 "status":"open",
-"mark":"",
-"ai":[],
+"mark":"♯",
+"ai":[
+"ai_unverified"
+],
 "authors":"V. A. Koĭbaev",
 "statement":"<p>Let $K$ be a finite extension of degree $n$ of a field $k$ of odd characteristic. The multiplicative group $K^{*}$ embeds into the group of all $k$-linear automorphisms $\\mathrm{Aut}_{k}(K)$ by the rule $t(x) = tx$ for all $x\\in K$. For a fixed basis of $K$ over $k$, the group $\\mathrm{Aut}_k(K)$ is isomorphic to $GL(n,k)$. The image of $K^{*}$ is called a <i>nonsplit maximal torus</i> corresponding to the extension $K/k$ and is denoted by $T(K/k)$. A subgroup of $GL(n,k)$ is said to be <i>rich in transvections</i> if it contains all elementary transvections.</p><p>Let $H$ be a subgroup of $GL(n, k)$ which contains $T(K/k)$ and a one-dimensional transformation. Is $H$ rich in transvections?</p>",
-"answer":""
+"answer":"<p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span> No, not always (unverified AI solution: B. G. Di Siena, <i>Preprint</i>, 2026, <a href=\"https://www.proofforum.org/abs/PF:2026.000035\">https://www.proofforum.org/abs/PF:2026.000035</a>).</p>"
 },
 {
 "n":"19.48",
@@ -18680,11 +18704,13 @@
 "ed":19,
 "archive":false,
 "status":"open",
-"mark":"",
-"ai":[],
+"mark":"♯",
+"ai":[
+"ai_unverified"
+],
 "authors":"F. Wagner",
 "statement":"<p>Let $G$ be a uniformly locally finite group (which means that there is a function $f$ on the natural numbers such that any subgroup generated by $n$ elements has size at most $f(n)$). Suppose that for any two definable subgroups $H$ and $K$, the intersection $H\\cap K$ has finite index either in $H$ or in $K$. Is $G$ necessarily nilpotent-by-finite? Or even finite-by-abelian-by-finite?</p>",
-"answer":""
+"answer":"<p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span> No, it is not always nilpotent-by-finite or finite-by-abelian-by-finite (unverified AI solution: B. G. Di Siena, <i>Preprint</i>, 2026, <a href=\"https://www.proofforum.org/abs/PF:2026.000031\">https://www.proofforum.org/abs/PF:2026.000031</a>).</p>"
 },
 {
 "n":"19.107",
@@ -19068,12 +19094,12 @@
 "n":"20.31",
 "ed":20,
 "archive":false,
-"status":"open",
+"status":"partial",
 "mark":"",
 "ai":[],
 "authors":"M. A. Grechkoseeva, A. V. Vasil'ev",
-"statement":"<p>Let $\\omega(G)$ denote the set of element orders of a finite group $G$, and $h(G)$ the number of pairwise nonisomorphic finite groups $H$ with $\\omega(H)=\\omega(G)$. Find $h(L)$, where</p><p>a); $L$ is the symmetric group of degree $10$;</p><p>b); $L$ is the automorphism group of the simple sporadic Janko group $J_2$;</p><p>c); $PSL(2,q)\\lt L\\leq \\operatorname{Aut}(PSL(2,q))$.</p><p>See the current status in (M. A. Grechkoseeva, V. D. Mazurov, W. J. Shi, A. V. Vasil'ev, N. Yang, <i>Commun. Math. Stat.</i>, <b>11</b>, no. 2 (2023), 169–194; Subsection 4.2).</p>",
-"answer":""
+"statement":"<p>Let $\\omega(G)$ denote the set of element orders of a finite group $G$, and $h(G)$ the number of pairwise nonisomorphic finite groups $H$ with $\\omega(H)=\\omega(G)$. Find $h(L)$, where</p><p><span class=\"kmark solved\" title=\"solved\">*</span>(a); $L$ is the symmetric group of degree $10$;</p><p>(b); $L$ is the automorphism group of the simple sporadic Janko group $J_2$;</p><p>(c); $PSL(2,q)\\lt L\\leq \\operatorname{Aut}(PSL(2,q))$.</p><p>See the current status in (M. A. Grechkoseeva, V. D. Mazurov, W. J. Shi, A. V. Vasil'ev, N. Yang, <i>Commun. Math. Stat.</i>, <b>11</b>, no. 2 (2023), 169–194; Subsection 4.2).</p>",
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> (a) $h(S_{10})=\\infty$ (D. V. Lytkina, V. D. Mazurov, <i>Preprint</i>, 2026, <a href=\"https://arxiv.org/abs/2611.25766\">https://arxiv.org/abs/2611.25766</a>; F. Scott, <i>PhD Thesis</i>, Univ. of New South Wales, 2026,</p><p><a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/11/20-31a.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/11/20-31a.pdf</a>).</p>"
 },
 {
 "n":"20.32",
@@ -19305,7 +19331,7 @@
 "mark":"",
 "ai":[],
 "authors":"D. MacHale",
-"statement":"<p>A famous result of Burnside states that if $k(G)$ is the number of conjugacy classes of a finite group $G$ of odd order, then $|G|- k(G)$ is divisible by 16. Is it true that for every integer $m \\gt 0$ there exists a finite non-abelian group $G(m)$ of odd order such that $|G(m)| - k(G(m)) = 16m$?</p>",
+"statement":"<p>A famous result of Burnside states that if $k(G)$ is the number of conjugacy classes of a finite group $G$ of odd order, then $|G|- k(G)$ is divisible by 16. Is it true that for every integer $m \\gt 0$ there exists a finite non-abelian group $G(m)$ of odd order such that $|G(m)| - k(G(m)) = 16m$?</p><p><i>Comment of 2026</i>: The existence of such a group $G(m)$ is shown for every odd $m$ and for every $m$ in which $2$ occurs to an odd power (M.  Martí Salvador, <i>Preprint</i>, 2026, <a href=\"https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000085&amp;version=1\">https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000085&amp;version=1</a>; <a href=\"https://github.com/marcosmartinsalvador/conjecture-proofs\">https://github.com/marcosmartinsalvador/conjecture-proofs</a>).</p>",
 "answer":""
 },
 {
@@ -19462,11 +19488,13 @@
 "ed":20,
 "archive":false,
 "status":"open",
-"mark":"",
-"ai":[],
+"mark":"♯",
+"ai":[
+"ai_unverified"
+],
 "authors":"V. I. Murashka, A. F. Vasil'ev",
 "statement":"<p>A Schmidt $(p, q)$-group is a finite non-nilpotent group all of whose proper subgroups are nilpotent and whose Sylow $p$-subgroup is normal. The $N$-critical graph $\\Gamma_{Nc}(G)$ of a finite group $G$ is a directed graph on the vertex set of all prime divisors of $|G|$ in which $(p, q)$ is an edge of $\\Gamma_{Nc}(G)$ if and only if $G$ has a Schmidt $(p, q)$-subgroup. Suppose that a finite group $ G$ is such that $G=AB=AC=BC$, where $ A, B, C$ are subgroups of $G$. Is $\\Gamma_{Nc}(G)=\\Gamma_{Nc}(A)\\cup\\Gamma_{Nc}(B)\\cup\\Gamma_{Nc}(C)$? This is true if $A, B, C$ are soluble.</p>",
-"answer":""
+"answer":"<p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span> No, not always (unverified AI solution: B. G. Di Siena, <i>Preprint</i>, 2026, <a href=\"https://www.proofforum.org/abs/PF:2026.000034\">https://www.proofforum.org/abs/PF:2026.000034</a>).</p>"
 },
 {
 "n":"20.67",
@@ -20065,12 +20093,12 @@
 "n":"20.120",
 "ed":20,
 "archive":false,
-"status":"open",
-"mark":"",
+"status":"solved",
+"mark":"*",
 "ai":[],
 "authors":"E. I. Zelmanov",
 "statement":"<p>Let $G$ be a locally nilpotent group with an automorphism (of infinite order). Can $G$ be simple as a group with automorphism?</p>",
-"answer":""
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> Yes, it can; as noted by I. S. Nnuga Mongo in (<i>Preprint</i>, 2026, <a href=\"https://arxiv.org/abs/2611.18465\">https://arxiv.org/abs/2611.18465</a>), an example is provided by Theorem D in (P. Hall, <i>Proc. Cambridge Philos. Soc.</i>, <b>58</b> (1962), 170–184): for the cyclic group $C_p$ of prime order $p$, the wreath power $W=\\operatorname{Wr}C_p^{\\Z}$ admits an infinite cyclic group of automorphisms $\\langle\\f\\rangle$ induced by the order-preserving permutations of $\\Z$, the derived subgroup $W'$ has no normal $\\f$-invariant subgroups, and $W'$ is a locally finite $p$-group.</p>"
 },
 {
 "n":"20.121",
@@ -20135,12 +20163,12 @@
 "n":"20.126",
 "ed":20,
 "archive":false,
-"status":"open",
-"mark":"",
+"status":"solved",
+"mark":"*",
 "ai":[],
 "authors":"V. G. Bardakov, M. V. Neshchadim, M. K. Yadav",
-"statement":"<p>A <i>brace</i> $(G; +, \\circ)$ is non-empty set $G$ with two binary operations $+$, $\\circ$ such that $(G, +)$ is an additively written abelian group, $(G, \\circ)$ is a multiplicatively written group, and $a \\circ (b + c) + a = (a \\circ b) + (a \\circ c)$ for all $a, b, c \\in G$. Does there exist a brace with finitely generated group $(G, +)$ such that</p><p>a) the group $(G, \\circ)$ is non-solvable?</p><p>b) the group $(G, \\circ)$ contains a non-abelian free group?</p>",
-"answer":""
+"statement":"<p>A <i>brace</i> $(G; +, \\circ)$ is non-empty set $G$ with two binary operations $+$, $\\circ$ such that $(G, +)$ is an additively written abelian group, $(G, \\circ)$ is a multiplicatively written group, and $a \\circ (b + c) + a = (a \\circ b) + (a \\circ c)$ for all $a, b, c \\in G$. Does there exist a brace with finitely generated group $(G, +)$ such that</p><p>(a) the group $(G, \\circ)$ is non-solvable?</p><p>(b) the group $(G, \\circ)$ contains a non-abelian free group?</p>",
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> (a) and (b) Yes, such a brace does exist (L. Gong, <i>Preprint</i>, 2026, <a href=\"https://arxiv.org/abs/2611.14972\">https://arxiv.org/abs/2611.14972</a>).</p>"
 },
 {
 "n":"21.1",
@@ -20714,7 +20742,7 @@
 "mark":"",
 "ai":[],
 "authors":"G. Glauberman",
-"statement":"<p>Let $p$ be a prime, and $P$ a finite $p$-group.</p><p>(a) Suppose that $P$ has an abelian subgroup of order $p^n$. For which $n$ does $P$ necessarily have a normal abelian subgroup of order $p^n$?</p><p>(b) Suppose that $P$ has an elementary abelian subgroup of order $p^n$. For which $n$ does $P$ necessarily have a normal elementary abelian subgroup of order $p^n$?</p><p>It is easy to see that for $p=2$, the answer to (b) is “yes” only for $n=1$. The answer to both questions is “yes” for $n \\lt (p+2)/2$ (G. G. Glauberman, <i>J. Algebra</i>, <b>319</b>, no. 2 (2008), 800–805), as well as for $n\\leq 5$ when $p\\ne 2$ (M. Konvisser, D. Jonah, <i>J. Algebra</i>, <b>34</b> (1975), 309–330). The answer to both questions is “no” for $n\\geq (p+9)/2$ when $p\\geq 5$ (for $p\\geq 7$ due to G. Glauberman, <i>Contemp. Math.</i>, <b>524</b> (2010), 61–65; for $p=3, 5$ due to Ya. G. Berkovich, <i>J. Algebra</i>, <b>248</b>, no. 2 (2002), 472–553). Thus, the only open cases for $p\\geq 5$ are $n= 6$ for $p =5$ , and $n=(p+3)/2$, $(p+5)/2$, $(p+7)/2$ for $p \\gt 5$.</p>",
+"statement":"<p>Let $p$ be a prime, and $P$ a finite $p$-group.</p><p>(a) Suppose that $P$ has an abelian subgroup of order $p^n$. For which $n$ does $P$ necessarily have a normal abelian subgroup of order $p^n$?</p><p>(b) Suppose that $P$ has an elementary abelian subgroup of order $p^n$. For which $n$ does $P$ necessarily have a normal elementary abelian subgroup of order $p^n$?</p><p>It is easy to see that for $p=2$, the answer to (b) is “yes” only for $n=1$. The answer to both questions is “yes” for $n \\lt (p+2)/2$ (G. G. Glauberman, <i>J. Algebra</i>, <b>319</b>, no. 2 (2008), 800–805), as well as for $n\\leq 5$ when $p\\ne 2$ (M. Konvisser, D. Jonah, <i>J. Algebra</i>, <b>34</b> (1975), 309–330). The answer to both questions is “no” for $n\\geq (p+9)/2$ when $p\\geq 5$ (for $p\\geq 7$ due to G. Glauberman, <i>Contemp. Math.</i>, <b>524</b> (2010), 61–65; for $p=3, 5$ due to Ya. G. Berkovich, <i>J. Algebra</i>, <b>248</b>, no. 2 (2002), 472–553). Thus, the only open cases for $p\\geq 5$ are $n= 6$ for $p =5$ , and $n=(p+3)/2$, $(p+5)/2$, $(p+7)/2$ for $p \\gt 5$.</p><p><i>Comment of 2026</i>: The answer is “yes” for $p=5$ and $n=6$ for both parts (a) and (b) (L. Gong, J. Chen, B. Li, <i>Preprint</i>, 2026, <a href=\"https://arxiv.org/abs/2611.34205\">https://arxiv.org/abs/2611.34205</a>).</p>",
 "answer":""
 },
 {
@@ -20757,11 +20785,13 @@
 "ed":21,
 "archive":false,
 "status":"open",
-"mark":"",
-"ai":[],
+"mark":"♯",
+"ai":[
+"ai_unverified"
+],
 "authors":"İ. Güloğlu",
 "statement":"<p>Let $q$ be a power of a prime $p$, and let $m_n(q)$ be the maximum $p$-length of $p$-solvable subgroups of $GL(n,q)$. Is it true that $\\displaystyle\\lim_{n\\to\\infty} m_n(q)/\\log_2n=1$?</p>",
-"answer":""
+"answer":"<p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span> No, it is not true (unverified AI solution: B. G. Di Siena, <i>Preprint</i>, 2026, <a href=\"https://www.proofforum.org/abs/PF:2026.000033\">https://www.proofforum.org/abs/PF:2026.000033</a>).</p>"
 },
 {
 "n":"21.56",
@@ -20827,11 +20857,13 @@
 "ed":21,
 "archive":false,
 "status":"open",
-"mark":"",
-"ai":[],
+"mark":"♯",
+"ai":[
+"ai_unverified"
+],
 "authors":"I. Kapovich",
 "statement":"<p>For a fixed (finitely generated free)-by-cyclic group $G=F_n\\rtimes \\mathbb Z$, is there an algorithm that, given a finite subset $S$ of $G$, finds a finite presentation for the subgroup $H=\\langle S\\rangle$? Cf. 4.8 in Archive.</p>",
-"answer":""
+"answer":"<p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span> No, there is no such algorithm (unverified AI solution: T. Stengel, <i>Preprint</i>, 2026, <a href=\"https://doi.org/10.5281/zenodo.24557836\">https://doi.org/10.5281/zenodo.24557836</a>).</p>"
 },
 {
 "n":"21.62",
@@ -21233,7 +21265,7 @@
 "ai":[],
 "authors":"R. Molinier",
 "statement":"<p>(M. Tărnăuceanu). Is it true that for every positive rational number $r$ there exists a finite group $G$ such that ${|\\operatorname{Aut}(G)|}/{|G|}=r$?</p><p>A similar question is answered in the positive for graphs, monoids, partial groups, and posets (R. Molinier, <i>Preprint</i>, 2025, <a href=\"https://arxiv.org/abs/2504.21059\">https://arxiv.org/abs/2504.21059</a>). It is also known that the set $\\{|\\operatorname{Aut}(G)| / |G|\\mid G\\text{ is a finite abelian group}\\}$ is dense in $[0, +\\infty)$ (M. Tărnăuceanu, <i>Elemente Math.</i> (2025), <a href=\"https://ems.press/journals/em/articles/14298544\">https://ems.press/journals/em/articles/14298544</a>).</p>",
-"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> Yes, it is true (S. Sureaux, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/08/21.97-solution.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/08/21.97-solution.pdf</a>).</p>"
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> Yes, it is true (S. Sureaux, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/08/21.97-solution.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/08/21.97-solution.pdf</a>); later also with abelian groups $G$ (R. McCulloch, <i>J. Algebra Appl.</i>, 2026, <a href=\"https://doi.org/10.1142/S0219498828500077\">https://doi.org/10.1142/S0219498828500077</a>).</p>"
 },
 {
 "n":"21.98",

@@ -390,7 +390,11 @@ def parse(tex):
     for m in re.finditer(r"\\bmp(?![A-Za-z])(.*?)(?:\\emp|\\rmp)(?![A-Za-z])", tex, re.S):
         # one minipage may hold two problems sharing an answer (11.54 and 11.55): split at an inner
         # heading; a piece with no answer of its own gets the next piece's
-        pieces = re.split(r"\n\s*(?=(?:\\textbf\{|\{\\bf)\s*(?:\\zva?|\\ai)?\s*\d+\.\d+\.?\s*\})", m.group(1))
+        # TeX comments go first: html_of breaks lines before \otv, which would bring a commented-out
+        # answer back to life ("%\otv No, not always ..." under 21.7 in v51, MATH-543); flags() too
+        # must not read the editors' drafts
+        text = re.sub(r"(?<!\\)%[^\n]*\n?", "", m.group(1))  # as TeX.run: the line end goes too
+        pieces = re.split(r"\n\s*(?=(?:\\textbf\{|\{\\bf)\s*(?:\\zva?|\\ai)?\s*\d+\.\d+\.?\s*\})", text)
         pieces = [x for x in pieces if x.strip()]
         for k, piece in enumerate(pieces):
             blocks.append((m.start(), piece, k + 1 < len(pieces)))
@@ -466,11 +470,18 @@ def fetch(dirpath):
     d = pathlib.Path(dirpath)
     d.mkdir(parents=True, exist_ok=True)
     req = urllib.request.Request(f"https://arxiv.org/e-print/{ARXIV}", headers={"User-Agent": "kourovka-tracker/1.0"})
-    data = urllib.request.urlopen(req, timeout=120).read()
-    meta = urllib.request.urlopen(urllib.request.Request(f"https://export.arxiv.org/abs/{ARXIV}",
-                                                         headers={"User-Agent": "kourovka-tracker/1.0"}), timeout=60).read().decode()
-    vers = re.findall(r"\[v(\d+)\]", meta)
-    version = f"v{max(map(int, vers))}" if vers else "?"
+    with urllib.request.urlopen(req, timeout=120) as resp:
+        data = resp.read()
+        # The version is the one of the bytes we got (arXiv-1401.0300v51.tar.gz): export.arxiv.org/abs
+        # lags behind arxiv.org by a day or more, and once named v50 for the v51 source (MATH-543).
+        got = re.search(r"v(\d+)\.tar", resp.headers.get("Content-Disposition") or "")
+    if got:
+        version = f"v{got.group(1)}"
+    else:
+        meta = urllib.request.urlopen(urllib.request.Request(f"https://arxiv.org/abs/{ARXIV}",
+                                                             headers={"User-Agent": "kourovka-tracker/1.0"}), timeout=60).read().decode()
+        vers = re.findall(r"\[v(\d+)\]", meta)
+        version = f"v{max(map(int, vers))}" if vers else "?"
     with tarfile.open(fileobj=io.BytesIO(data)) as tf:
         names = [m for m in tf.getmembers() if m.name.endswith(".tex") and m.isfile() and "/" not in m.name.strip("./")]
         for mem in names:
