@@ -828,6 +828,43 @@ ANUPQ: ranks 5 and 6 ran on ispacex/anupq `correctness` (the audit fixes) with u
 ([D5-3](https://math.kaiku.tech/issue/D5-3)): ranks 2–4, 7 and 8 give the same candidates, and the $2^{10}$ search the same
 858 chunk tables, 3400 candidates and lattice answers (`../pq1024/results`, up to the time columns).
 
+## Tahara's rule on subtrees (`TAHV`, prototype, MATH-40)
+
+**Lemma T.** Let $V$ be a finite 2-group of 2-class $c \ge 2$ and $R$ a finite 2-group with
+$R/P_{c+1}(R) \cong V$ (that is, $R$ is $V$ or lies in the subtree of $V$ in the generation tree). Then
+$R_{ab}$ and $V_{ab}$ have the same number of invariants $\ge 4$.
+
+*Proof.* A surjective homomorphism $\varphi$ maps $P_i$ onto $P_i$ (induction on
+$P_{i+1} = [P_i, G]P_i^2$). For an abelian 2-group $A$, $P_i(A) = 2^{i-1}A$. Applied to $R \to R_{ab}$:
+the image of $P_{c+1}(R)$ in $R_{ab}$ is $2^cR_{ab}$, so $V_{ab} = R/\gamma_2(R)P_{c+1}(R) \cong R_{ab}/2^cR_{ab}$.
+Then $2V_{ab} \cong 2R_{ab}/2^cR_{ab}$, and since $c \ge 2$, $2^cR_{ab} \le 4R_{ab} = \Phi(2R_{ab})$, so
+$\mathrm{rk}\,2V_{ab} = \mathrm{rk}\,2R_{ab}$. The number of invariants $\ge 4$ of an abelian 2-group $A$
+is $\mathrm{rk}\,2A$. $\square$
+
+**Theorem T.** If $V$ has 2-class $\ge 2$ and $V_{ab}$ has at most one invariant $\ge 4$, then no
+candidate $Q$ whose parent $R = Q/P_c(Q)$ lies in the subtree of $V$ (or is $V$) is a counterexample.
+
+*Proof.* $Q_{ab} = R_{ab}$ ($n \in \gamma_3(Q) \le \gamma_2(Q)$), which by Lemma T has at most one
+invariant $\ge 4$; $Q$ has class 3, so $D_4(Q) = \gamma_4(Q) = 1$ by Tahara's Cor. 19 (see Tahara's rule
+above) and $D_5(Q) = 1$. $\square$
+
+Every immediate descendant has 2-class $\ge 2$, so `tree.g` (`PQ2048_TAHV=1`) drops such an $H$
+before (Г$_N$), at any order (`tahV[k]`), and a vertex of a STARTFILE that is not elementary abelian
+likewise before it is expanded (`tahV0[k]`). A dropped child counts as alive for the step sieve.
+
+*How it relates to rule 1.* The condition "$\ge 2$ invariants $\ge 4$ in the abelianization" does
+not pass to arbitrary quotients, but along the tree it is *constant* from 2-class 2 on (Lemma T);
+every parent $R$ of 2-class $\ge 3$ lies in exactly one subtree of a 2-class-2 vertex, $R/P_3(R)$.
+So the cut is lossless for counterexamples, exactly like Tahara's rule and Theorem A1, which are
+special cases of it (a leaf; a vertex of order $2^{N-2}$ and 2-class 2). Like Tahara's rule it drops
+candidates with $D_5 = 1$, of every order: the check compares the candidates with the rule against
+those without it whose $Q_{ab}$ has $\ge 2$ invariants $\ge 4$ (`tahv_test.sh`, `tahv_piece_check.sh`,
+`tahv_filter.g`).
+
+*For the LIBROOT step $2^d \to 512$* ($V$ of 2-class 2, $|\Phi(V)| = 2^{9-d}$,
+$V_{ab} \cong (\mathbb Z/4)^a \times (\mathbb Z/2)^{d-a}$, $a = 9 - d - \log_2|\gamma_2(V)|$): $V$ is kept
+only if $|\gamma_2(V)| \le 2^{7-d}$, i.e. $\le 8$, $4$, $2$ for $d = 4, 5, 6$ (`tahv_scan.g`).
+
 ## Not proved
 
 The statements that stood here were analysed on 17.10.2026: one is false, one gave a
