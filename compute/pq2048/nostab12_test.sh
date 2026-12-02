@@ -69,7 +69,7 @@ for n in $(cut -d' ' -f1 "$jobs" | sort -u); do
     cmp -s <(sort "$b0.par" 2>/dev/null) <(sort "$b.par" 2>/dev/null) || [ -s "$b.isop" ] || echo "$b0.par $b.par $b.isop"
   done
 done > "$out/iso.todo"
-xargs -P "$par" -L 1 bash -c 'iso "$@"' _ < "$out/iso.todo"
+xargs -r -P "$par" -L 1 bash -c 'iso "$@"' _ < "$out/iso.todo"
 # negative control of the isomorphism comparison: the first candidate file with >= 2 lines against itself with its first
 # line replaced by a copy of its second (same count, one class missing, one doubled): must be DIFFERENT
 for f in "$out"/*_0.jsonl; do
