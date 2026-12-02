@@ -42,6 +42,9 @@ TMPBASE=${TMPBASE:-$out/tmp}
 export here GAP d out LOGQ COVERMAX STEPRULES COMPACT GAPMEM GAPMEM_D l2 TMPBASE
 mkdir -p "$out/A" "$out/B" "$out/C" "$out/Cin"
 log() { echo "$(date -u +%FT%TZ) $*"; }
+sw() { # FILE CHUNK MIN — split's suffix width for FILE in pieces of CHUNK lines: at least MIN digits
+  m=$(( ($(wc -l < "$1") + $2 - 1) / $2 - 1 )); [ "$m" -lt 0 ] && m=0; w=${#m}; [ "$w" -lt "$3" ] && w=$3; echo "$w"
+}
 tree() { # NAME EXTRA — one tree.g piece into $out/NAME.{json,jsonl,log}
   [ -s "$out/$1.json" ] && return 0
   mkdir -p "$TMPBASE/a"
@@ -72,8 +75,10 @@ tree A/a "DUMPLEVEL:=$l1;; DUMPFILE:=\"$out/A/dump.jsonl\";; DEFERFILE:=\"$out/A
 lim=$((1 << l2))
 if [ ! -s "$out/B/in.jsonl" ]; then
   awk -v lim="$lim" -F'[:,]' '$2 < lim' "$out/A/dump.jsonl" > "$out/B/in.tmp"
-  [ -s "$out/B/in.tmp" ] && split -l "$bchunk" -a 4 -d "$out/B/in.tmp" "$out/B/in_"
-  [ -s "$out/A/defer.jsonl" ] && split -l 1 -a 5 -d "$out/A/defer.jsonl" "$out/B/in_d"
+  # suffix width: at least 4 (5 for deferred), more when there are more pieces, as shuffle_split.py (a fixed width ran out
+  # at 10^5 deferred pieces of rank 6 at 2^12, MATH-40: split stopped and the rest of B was silently missing)
+  if [ -s "$out/B/in.tmp" ]; then split -l "$bchunk" -a "$(sw "$out/B/in.tmp" "$bchunk" 4)" -d "$out/B/in.tmp" "$out/B/in_" || { log "split of B failed"; exit 1; }; fi
+  if [ -s "$out/A/defer.jsonl" ]; then split -l 1 -a "$(sw "$out/A/defer.jsonl" 1 5)" -d "$out/A/defer.jsonl" "$out/B/in_d" || { log "split of the deferred steps failed"; exit 1; }; fi
   cat "$out/A/defer.jsonl" >> "$out/B/in.tmp" 2>/dev/null
   mv "$out/B/in.tmp" "$out/B/in.jsonl"
 fi
@@ -147,7 +152,7 @@ if [ ! -s "$out/Cin/all.jsonl" ]; then
   if [ -n "${CSEED:-}" ]; then
     "$PY" "$here/shuffle_split.py" "$CSEED" "$chunk" "$out/Cin/all.tmp" "$out/Cin/c_" > "$out/Cin/split.json" || exit 1
   else
-    split -l "$chunk" -a 4 -d "$out/Cin/all.tmp" "$out/Cin/c_"
+    split -l "$chunk" -a "$(sw "$out/Cin/all.tmp" "$chunk" 4)" -d "$out/Cin/all.tmp" "$out/Cin/c_" || { log "split of C failed"; exit 1; }
   fi
   mv "$out/Cin/all.tmp" "$out/Cin/all.jsonl"
 fi
