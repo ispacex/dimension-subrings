@@ -531,7 +531,10 @@ function ed(p){return T.ed[p.ed]||''}
 function noteAI(p){return (NOTES[p.n]||[]).some(function(n){return n.ai})}
 function nbAI(p){return p.ai.some(function(a){return a!=='ai_cited'})}
 function human(p){return p.status==='solved'&&!nbAI(p)&&!noteAI(p)}
-function badge(p){var s='<span class="tag kst-'+p.status+'">'+T.status[p.status]+'</span>';
+function when(p){var r=p.solved_on;if(!r)return '';var y=r.date.slice(0,4),d=r.date.length===7&&y>='2026'?T.months[+r.date.slice(5)-1]+' '+y:y;
+  var esc=function(x){return x.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')};
+  return ' <span class="muted kwhen" title="'+esc(T.solved_src[r.source]+': '+r.ref)+'">'+T.solved_on.replace('{d}',d)+'</span>'}
+function badge(p){var s='<span class="tag kst-'+p.status+'">'+T.status[p.status]+'</span>'+when(p);
   if(p.ai.indexOf('ai_confirmed')>=0)s+=' <span class="tag kai-ok" title="'+T.ai_confirmed_t+'">'+T.ai_confirmed+'</span>';
   if(p.ai.indexOf('ai_unverified')>=0)s+=' <span class="tag kai-un" title="'+T.ai_unverified_t+'">♯ '+T.ai_unverified+'</span>';
   if(p.ai.indexOf('ai_cited')>=0)s+=' <span class="tag kai-m" title="'+T.ai_cited_t+'">'+T.ai_cited+'</span>';
@@ -622,6 +625,14 @@ def kourovka_page(lang):
           "answer": t("Ответ", "Answer"), "comments": t("Комментарии", "Comments"),
           "archived_parts": t("Решённые части (архив)", "Solved parts (Archive)"),
           "found": t("Найдено: {n} из {all}", "{n} of {all} problems"),
+          "months": t(["январь", "февраль", "март", "апрель", "май", "июнь", "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь"],
+                      ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]),
+          "solved_on": t("решена: {d}", "solved {d}"),
+          "solved_src": {"notebook": t("дата из текста тетради", "date from the Notebook's text"),
+                         "arxiv-id": t("год и месяц из номера arXiv", "year and month from the arXiv id"),
+                         "notebook-upload": t("месяц выкладки файла на сайте тетради", "month the file was uploaded to the Notebook's site"),
+                         "journal": t("год публикации", "year of publication"),
+                         "note-source": t("дата источника нашей заметки", "date of the source of our note")},
           "kinds": {k: v[li] for k, v in NOTE_KINDS.items()},
           "ed": {str(k): t(f"{k}-й выпуск, {y}", f"issue {k}, {y}") for k, y in EDITIONS.items()}}
     opts_ed = "".join(f'<option value="{k}">{t(f"{k}-й выпуск ({y})", f"Issue {k} ({y})")}</option>' for k, y in EDITIONS.items())
@@ -679,14 +690,21 @@ Last checked: <b>{d["checked"]}</b>; updated weekly.</p></div>""")
 попадают в журнал ниже; затем поиск по arXiv, <a href="{KOUROVKA_SITE}">сайту тетради</a>, блогам и MathOverflow по запросам ниже.
 Заметка добавляется только после чтения первоисточника. Знаете о решении, которого здесь нет? Напишите в
 <a href="{REPO}/issues">issues</a>. Данные: {kgh("site/kourovka.json")}, {kgh("site/kourovka-problems.json")}.
-Формулировки&nbsp;— автоматическое преобразование LaTeX тетради; при расхождении верен PDF на arXiv.</p>
+Формулировки&nbsp;— автоматическое преобразование LaTeX тетради; при расхождении верен PDF на arXiv.
+Когда решена задача: из ответа тетради, по первой ссылке с датой&nbsp;— дата письма или препринта в тексте тетради, номер arXiv
+(год и месяц), месяц выкладки файла на сайте тетради или год публикации (наведите на дату, чтобы увидеть источник); с 2026&nbsp;г.
+показаны год и месяц, раньше&nbsp;— год; где для 2026&nbsp;г. известен только год, показан год. Если даты в ответе нет, ничего не показано.</p>
 <details><summary>Поисковые запросы</summary><ul>{queries}</ul></details>
 <h2>Журнал обновлений</h2><ul class="klog">{log}</ul>""", f"""<h2>How it is kept</h2>
 <p>Weekly: the latest source of the Notebook is fetched from arXiv and parsed again ({kgh("site/kourovka.py")}), changes of
 status go into the log below; then a search of arXiv, the <a href="{KOUROVKA_SITE}">Notebook's site</a>, blogs and MathOverflow with the
 queries below. A note is added only after its primary source has been read. Know of a solution that is missing? Open an
 <a href="{REPO}/issues">issue</a>. The data: {kgh("site/kourovka.json")}, {kgh("site/kourovka-problems.json")}.
-The statements are converted from the Notebook's LaTeX automatically; where they differ, the PDF on arXiv is right.</p>
+The statements are converted from the Notebook's LaTeX automatically; where they differ, the PDF on arXiv is right.
+When a problem was solved is read off the Notebook's answer, from the first reference that carries a date: the date of a letter
+or preprint in the Notebook's text, the arXiv id (year and month), the month the file was uploaded to the Notebook's site, or the
+year of publication (hover over the date to see its source); from 2026 on the year and month are shown, before that the year;
+where only the year of a 2026 solution is known, the year is shown. Where the answer has no date, none is shown.</p>
 <details><summary>Search queries</summary><ul>{queries}</ul></details>
 <h2>Update log</h2><ul class="klog">{log}</ul>""")
     body += KOUROVKA_JS

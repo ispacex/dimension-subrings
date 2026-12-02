@@ -393,7 +393,9 @@ def parse(tex):
         # TeX comments go first: html_of breaks lines before \otv, which would bring a commented-out
         # answer back to life ("%\otv No, not always ..." under 21.7 in v51, MATH-543); flags() too
         # must not read the editors' drafts
-        text = re.sub(r"(?<!\\)%[^\n]*\n?", "", m.group(1))  # as TeX.run: the line end goes too
+        # as TeX.run, the line end goes too, except before a problem heading (the split below needs it);
+        # \% is a percent sign, \\% a line break and then a comment
+        text = re.sub(r"(?<!\\)((?:\\\\)*)%[^\n]*(?:\n(?!\s*(?:\\textbf\{|\{\\bf)))?", r"\1", m.group(1))
         pieces = re.split(r"\n\s*(?=(?:\\textbf\{|\{\\bf)\s*(?:\\zva?|\\ai)?\s*\d+\.\d+\.?\s*\})", text)
         pieces = [x for x in pieces if x.strip()]
         for k, piece in enumerate(pieces):
@@ -452,6 +454,121 @@ def parse(tex):
         out.append(p)
     out.sort(key=lambda p: tuple(int(x) for x in p["n"].split(".")))
     return out, unknown
+
+
+
+# When a solved problem was solved (MATH-543): read off the answer, never guessed. The answer is cut
+# into references at ";" and ")"; the first piece that carries a date is the solution's reference
+# (the Notebook names the solver first; later pieces are "see also" and improvements). In that piece:
+#   notebook        "Preprint of 22 November, 2026", "Letter of March, 10, 1994", "Preprint, July 2026"
+#                   (year and month), or "Preprint, 2026", "Thesis ..., 2026" (year only);
+#   arxiv-id        an arXiv identifier, 2611.29482 or math/0601234: year and month of first posting;
+#   notebook-upload a file on kourovkanotebookorg.wordpress.com, .../uploads/2026/08/...: year and month;
+#   journal         a publication year, "(1961)" or ", 1993,": year only.
+# Year and month win over a year; among those of equal precision the order above. note-source: no
+# date in the answer, but one of our notes cites a URL the answer cites too: the note's date (the date
+# of that source). Conflicts (a stated year that is not the arXiv year, a journal year before the
+# arXiv posting) are kept in the record and printed.
+MONTHS = {m: i + 1 for i, m in enumerate(["january", "february", "march", "april", "may", "june", "july", "august",
+                                          "september", "october", "november", "december"])}
+_MON = "(" + "|".join(MONTHS) + ")"
+
+
+def _plain_refs(answer_html):
+    t = re.sub(r'<a href="([^"]*)">[^<]*</a>', r" \1 ", answer_html)  # the URL, not its shortened text
+    t = html.unescape(re.sub(r"<[^>]+>", " ", t))
+    t = re.sub(r"\$[^$]*\$", " ", t)  # no years out of formulas
+    t = re.sub(r"\s+([,.;:)])", r"\1", re.sub(r"\s+", " ", t))  # "Soc. ,  1993 ," as printed: "Soc., 1993,"
+    return [x for x in re.split(r"[;)]", t)]
+
+
+def _dates_in(piece):
+    """(kind, YYYY or YYYY-MM, matched text) found in one reference."""
+    out = []
+    low = piece.lower()
+    for m in re.finditer(r"(?:preprint|letter|thesis|talk|lecture|report)[^,()]*?\b(?:of\s+)?(?:\d{1,2}\s+)?" + _MON
+                         + r",?\s+(?:\d{1,2}(?:st|nd|rd|th)?,?\s+)?((?:19|20)\d\d)\b", low):
+        out.append(("notebook", f"{m.group(2)}-{MONTHS[m.group(1)]:02d}", m.group(0)))
+    for m in re.finditer(r"(?:arxiv\.org/(?:abs|pdf)/|arxiv:\s*)(\d{2})(\d{2})\.\d{4,5}", low):
+        if 1 <= int(m.group(2)) <= 12:
+            out.append(("arxiv-id", f"20{m.group(1)}-{m.group(2)}", m.group(0)))
+    for m in re.finditer(r"(?:arxiv\.org/(?:abs|pdf)/|arxiv:\s*)[a-z\-]+(?:\.[a-z]{2})?/(\d{2})(\d{2})\d{3}", low):
+        yy = int(m.group(1))
+        if 1 <= int(m.group(2)) <= 12:
+            out.append(("arxiv-id", f"{1900 + yy if yy >= 91 else 2000 + yy}-{m.group(2)}", m.group(0)))
+    for m in re.finditer(r"kourovkanotebookorg\.wordpress\.com/wp-content/uploads/((?:19|20)\d\d)/(\d\d)/", low):
+        out.append(("notebook-upload", f"{m.group(1)}-{m.group(2)}", m.group(0)))
+    if not any(k == "notebook" for k, _, _ in out):
+        for m in re.finditer(r"(?:preprint|letter|thesis|talk|lecture|report|manuscript)[^()]*?,\s*((?:19|20)\d\d)\b(?![\d–-])", low):
+            out.append(("notebook", m.group(1), m.group(0)))
+    nb = [x[2] for x in out]
+    for m in re.finditer(r"(?:\(|,\s)((?:19|20)\d\d)(?=\s*(?:[),.;]|\(|$))", piece):
+        if not any(m.group(0).strip(", (") in t for t in nb):
+            out.append(("journal", m.group(1), m.group(0).strip()))
+    return out
+
+
+def solved_date(p, notes=()):
+    """{"date", "source", "ref"} (and "conflict") for a solved problem, or None."""
+    if p["status"] != "solved":
+        return None
+    for piece in _plain_refs(p["answer"]):
+        found = _dates_in(piece)
+        if not found:
+            continue
+        rank = {"notebook": 0, "arxiv-id": 1, "notebook-upload": 2, "journal": 3}
+        best = min(found, key=lambda x: (len(x[1]) != 7, rank[x[0]]))
+        rec = {"date": best[1], "source": best[0], "ref": re.sub(r"\s+", " ", best[2]).strip(" ,(")}
+        arx = [x[1] for x in found if x[0] == "arxiv-id"]
+        stated = [x[1] for x in found if x[0] == "notebook"]
+        jour = [x[1] for x in found if x[0] == "journal"]
+        why = []
+        if arx and any(y[:4] != arx[0][:4] for y in stated):
+            why.append(f"the Notebook says {stated[0]}, the arXiv id {arx[0]}")
+        if arx and any(y < arx[0][:4] for y in jour):
+            why.append(f"journal year {min(jour)} before the arXiv posting {arx[0]}")
+        if why:
+            rec["conflict"] = "; ".join(why)
+        if len(rec["date"]) == 4 and int(rec["date"]) >= 2026:
+            better = _note_date(p, notes)
+            if better and better["date"][:4] == rec["date"]:
+                better["year_from"] = rec
+                return better
+        return rec
+    return _note_date(p, notes)
+
+
+def _note_date(p, notes):
+    urls = set(re.findall(r'href="([^"]+)"', p["answer"]))
+    for e in notes:
+        if e["problem"] != p["n"] or e["kind"] not in ("recent", "ai") or len(e["date"]) < 7:
+            continue
+        for x in e["sources"]:
+            if x["url"] in urls:
+                return {"date": e["date"][:7], "source": "note-source", "ref": x["url"]}
+    return None
+
+
+def add_solved_dates(probs, notes_path):
+    import pathlib
+    path = pathlib.Path(notes_path)
+    notes = json.loads(path.read_text(encoding="utf-8"))["notes"] if path.exists() else []
+    stat = {}
+    for p in probs:
+        p.pop("solved_on", None)
+        r = solved_date(p, notes)
+        if p["status"] != "solved":
+            continue
+        if r:
+            p["solved_on"] = r
+            key = ("year+month" if len(r["date"]) == 7 else "year") + " " + r["source"]
+        else:
+            key = "none"
+        stat[key] = stat.get(key, 0) + 1
+        if r and r.get("conflict"):
+            print(f"date conflict {p['n']}: {r['conflict']}")
+    print("solved dates:", ", ".join(f"{k}: {v}" for k, v in sorted(stat.items())))
+    return stat
 
 
 def read_tex(path):
@@ -520,6 +637,7 @@ def update():
         tex = max(pathlib.Path(tmp).glob("*.tex"), key=lambda f: f.stat().st_size)
         ver = (pathlib.Path(tmp) / "version").read_text().strip()
         probs, unknown = parse(read_tex(tex))
+    add_solved_dates(probs, here / "kourovka.json")
     new = {"source": f"arXiv:{ARXIV}{ver}", "file": tex.name, "macros": MACROS, "problems": probs}
     path = here / "kourovka-problems.json"
     old = json.loads(path.read_text(encoding="utf-8"))
@@ -537,6 +655,12 @@ def update():
     notes.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(new["source"], len(probs), "problems;", len(changes), "changes")
     print("\n".join(changes) or "no changes in the Notebook")
+    # new answers and comments that change no status or AI flag (a comment of 2026 on 21.51 in v51) are not
+    # logged on the page, but the search for notes has to look at them (MATH-543)
+    o = {q["n"]: q for q in old["problems"]}
+    text = [p["n"] for p in probs if p["n"] in o and (o[p["n"]]["statement"], o[p["n"]]["answer"]) != (p["statement"], p["answer"])]
+    if text:
+        print("text changed (read these for notes):", " ".join(text))
     if unknown:
         print("unknown commands (dropped):", " ".join(sorted(unknown)))
 
@@ -549,6 +673,7 @@ def main():
         import pathlib
         tex = pathlib.Path(sys.argv[2])
         probs, unknown = parse(read_tex(tex))
+        add_solved_dates(probs, pathlib.Path(__file__).resolve().parent / "kourovka.json")
         ver = (tex.parent / "version").read_text().strip() if (tex.parent / "version").exists() else "?"
         doc = {"source": f"arXiv:{ARXIV}{ver}", "file": tex.name, "macros": MACROS, "problems": probs}
         pathlib.Path(sys.argv[3]).write_text(json.dumps(doc, ensure_ascii=False, indent=0, separators=(",", ":")) + "\n",

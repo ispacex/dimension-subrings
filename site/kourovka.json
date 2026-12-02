@@ -687,7 +687,7 @@
       "kind": "ai",
       "date": "2026-11-24",
       "text": {
-        "ru": "Тетрадь (v51) приводит два доказательства, оба без пометки ИИ. М. Й. Кызмаз использовал языковые модели для поиска стратегий доказательства, проверки отдельных рассуждений, правки текста, поиска литературы и подготовки вычислений в GAP. Л. Гун, Ц. Чэнь, Ц. Ву, Э. Косме-Льопес: OpenAI Codex (GPT-6.2) — правка текста, проверка шагов доказательства и ссылок, вычисления с конечными группами.",
+        "ru": "Тетрадь (v51) приводит два доказательства, оба без пометки ИИ. М. Й. Кызмаз использовал языковые модели для поиска стратегий доказательства, проверки отдельных рассуждений, правки текста, поиска литературы и подготовки вычислений в GAP. Л. Гун, Ц. Чэнь, Ц. У, Э. Косме-Льопес: OpenAI Codex (GPT-6.2) — правка текста, проверка шагов доказательства и ссылок, вычисления с конечными группами.",
         "en": "The Notebook (v51) cites two proofs, both without an AI mark. M. Y. Kızmaz used LLMs to explore proof strategies, examine individual arguments, revise the text, search the literature and prepare GAP computations. L. Gong, J. Chen, J. Wu, E. Cosme-Llópez: OpenAI Codex (GPT-6.2) to revise the exposition, check proof steps and references, and run computations on finite groups."
       },
       "sources": [
@@ -721,8 +721,8 @@
       "kind": "ai",
       "date": "2026-11-30",
       "text": {
-        "ru": "М. Бреша: независимо от Корсона–Шелаха (их решение в тетради) — полные контрпримеры для всякого несчётного регулярного $\\kappa$. По словам автора, ключевой комбинаторный аргумент (близкий к лемме 4.6) предложила GPT-6.2, которая сняла условие $2^\\kappa=\\kappa^+$; GPT-5.6 и GPT-6 до того помогали закрывать пробелы и упрощать доказательства. Тетрадь эту работу не цитирует.",
-        "en": "M. Brescia: independently of Corson–Shelah (whose answer the Notebook records), complete counterexamples for every uncountable regular $\\kappa$. Per the author, GPT-6.2 proposed the key combinatorial argument (close to Lemma 4.6) that removed the assumption $2^\\kappa=\\kappa^+$; GPT-5.6 and GPT-6 had earlier helped close gaps and simplify proofs. The Notebook does not cite this paper."
+        "ru": "М. Бреша: независимо от Корсона–Шелаха (их решение в тетради) — контрпримеры, являющиеся полными группами ($\\mathrm{Aut}=\\mathrm{Inn}$), для всякого несчётного регулярного $\\kappa$. По словам автора, ключевой комбинаторный аргумент (близкий к лемме 4.6) предложила GPT-6.2, что сняло условие $2^\\kappa=\\kappa^+$; до того GPT-5.6 помогала закрывать пробелы и упрощать доказательства (использовалась и GPT-6). Тетрадь эту работу не цитирует.",
+        "en": "M. Brescia: independently of Corson–Shelah (whose answer the Notebook records), counterexamples that are complete groups ($\\mathrm{Aut}=\\mathrm{Inn}$), for every uncountable regular $\\kappa$. Per the author, GPT-6.2 proposed the key combinatorial argument (close to Lemma 4.6), which removed the assumption $2^\\kappa=\\kappa^+$; earlier GPT-5.6 had helped close gaps and simplify proofs (GPT-6 was also used). The Notebook does not cite this paper."
       },
       "sources": [
         {
@@ -737,8 +737,8 @@
       "kind": "ai",
       "date": "2026-11-28",
       "text": {
-        "ru": "Ц. Ян (в тетради v51 — ответ на (a), без пометки ИИ): подход придуман автором, вычисления для построения провёл ChatGPT (Codex); им же правился английский текст.",
-        "en": "J. Yang (credited for (a) in the Notebook v51, without an AI mark): the approach is the author's; ChatGPT (Codex) did the calculations needed for the construction and helped revise the English text."
+        "ru": "Ц. Ян (в тетради v51 — ответ на (a) по препринту на ResearchGate, без пометки ИИ; здесь — версия на arXiv): подход придуман автором, ChatGPT (Codex) помогал ему с вычислениями для построения и с правкой английского текста.",
+        "en": "J. Yang (credited for (a) in the Notebook v51 via a ResearchGate preprint, without an AI mark; cited here: the arXiv version): the approach is the author's; ChatGPT (Codex) assisted with the calculations needed for the construction and with revising the English text."
       },
       "sources": [
         {
@@ -816,8 +816,8 @@
       "kind": "formal",
       "date": "2026-11-27",
       "text": {
-        "ru": "Р. Пател: Lean 4 / Mathlib — доказаны формулировка 20.76 из formal-conjectures и формальная формулировка 20.75 на конструкции Мулярчика; найден контрпример порядка $2^{141}$ (у Мулярчика $2^{145}$), минимальность не заявлена. Первое Lean-доказательство той же формулировки 20.76 (через группу порядка $2^{145}$) — раньше, в open-math-agents (PR #2860). Текст заметки подготовлен с помощью ИИ, математиками не рецензирован.",
-        "en": "R. Patel: Lean 4 / Mathlib proofs of the formal-conjectures statement of 20.76 and of a formal statement of 20.75 via Muliarchyk's construction; a counterexample of order $2^{141}$ (Muliarchyk's has $2^{145}$), with no minimality claim. The first Lean proof of the same 20.76 statement (through the $2^{145}$ group) came earlier, in open-math-agents (PR #2860). The note was prepared with AI assistance and has had no human review."
+        "ru": "Препринт Р. Патела: Lean 4 / Mathlib — доказаны формулировка 20.76 из formal-conjectures и формальная формулировка 20.75 на конструкции Мулярчика; контрпример порядка $2^{141}$ (у Мулярчика $2^{145}$), минимальность не заявлена. По раскрытию в записи Zenodo, Lean-файл и первый черновик сделаны ИИ-агентами (конвейер Avon Labs на основе Gemini), текст доработан Claude Sonnet 5.5 и проверен Claude Opus 5.5; ни математика, ни Lean-код людьми не рецензированы. Первое Lean-доказательство той же формулировки 20.76 (через группу порядка $2^{145}$) — раньше, в open-math-agents (PR #2860).",
+        "en": "R. Patel's preprint: Lean 4 / Mathlib proofs of the formal-conjectures statement of 20.76 and of a formal statement of 20.75 via Muliarchyk's construction; a counterexample of order $2^{141}$ (Muliarchyk's has $2^{145}$), with no minimality claim. Per the Zenodo record's disclosure, the Lean file and a first draft were produced by AI agents (an Avon Labs pipeline, Gemini-based), the text revised by Claude Sonnet 5.5 and reviewed by Claude Opus 5.5; no human has reviewed the mathematics or the Lean sources. The first Lean proof of the same 20.76 statement (through the $2^{145}$ group) came earlier, in open-math-agents (PR #2860)."
       },
       "sources": [
         {
@@ -832,8 +832,8 @@
       "kind": "formal",
       "date": "2026-11-27",
       "text": {
-        "ru": "Р. Пател: Lean 4 / Mathlib — доказаны формулировка 20.76 из formal-conjectures и формальная формулировка 20.75 на конструкции Мулярчика; найден контрпример порядка $2^{141}$ (у Мулярчика $2^{145}$), минимальность не заявлена. Первое Lean-доказательство той же формулировки 20.76 (через группу порядка $2^{145}$) — раньше, в open-math-agents (PR #2860). Текст заметки подготовлен с помощью ИИ, математиками не рецензирован.",
-        "en": "R. Patel: Lean 4 / Mathlib proofs of the formal-conjectures statement of 20.76 and of a formal statement of 20.75 via Muliarchyk's construction; a counterexample of order $2^{141}$ (Muliarchyk's has $2^{145}$), with no minimality claim. The first Lean proof of the same 20.76 statement (through the $2^{145}$ group) came earlier, in open-math-agents (PR #2860). The note was prepared with AI assistance and has had no human review."
+        "ru": "Препринт Р. Патела: Lean 4 / Mathlib — доказаны формулировка 20.76 из formal-conjectures и формальная формулировка 20.75 на конструкции Мулярчика; контрпример порядка $2^{141}$ (у Мулярчика $2^{145}$), минимальность не заявлена. По раскрытию в записи Zenodo, Lean-файл и первый черновик сделаны ИИ-агентами (конвейер Avon Labs на основе Gemini), текст доработан Claude Sonnet 5.5 и проверен Claude Opus 5.5; ни математика, ни Lean-код людьми не рецензированы. Первое Lean-доказательство той же формулировки 20.76 (через группу порядка $2^{145}$) — раньше, в open-math-agents (PR #2860).",
+        "en": "R. Patel's preprint: Lean 4 / Mathlib proofs of the formal-conjectures statement of 20.76 and of a formal statement of 20.75 via Muliarchyk's construction; a counterexample of order $2^{141}$ (Muliarchyk's has $2^{145}$), with no minimality claim. Per the Zenodo record's disclosure, the Lean file and a first draft were produced by AI agents (an Avon Labs pipeline, Gemini-based), the text revised by Claude Sonnet 5.5 and reviewed by Claude Opus 5.5; no human has reviewed the mathematics or the Lean sources. The first Lean proof of the same 20.76 statement (through the $2^{145}$ group) came earlier, in open-math-agents (PR #2860)."
       },
       "sources": [
         {
@@ -848,8 +848,8 @@
       "kind": "formal",
       "date": "2026-11-26",
       "text": {
-        "ru": "Т. Штенгель (в тетради — ♯, непроверенное решение ИИ): основное утверждение проверено в Lean 4 / Mathlib со стандартными аксиомами и одной явной аксиомой (теорема Мориты). Работа сделана при существенной помощи Claude (Anthropic); не рецензирована.",
-        "en": "T. Stengel (♯ in the Notebook, an unverified AI solution): the core statement is verified in Lean 4 / Mathlib with the standard axioms and one explicit axiom (Morita's theorem). Developed with substantial assistance from Claude (Anthropic); not peer reviewed."
+        "ru": "Т. Штенгель (в тетради — ♯, непроверенное решение ИИ): основное утверждение проверено в Lean 4 / Mathlib со стандартными аксиомами и одной явной аксиомой (теорема Мориты). Работа сделана при существенной помощи Claude (Anthropic); не рецензирована. (Тетрадь ссылается на первую версию той же записи Zenodo.)",
+        "en": "T. Stengel (♯ in the Notebook, an unverified AI solution): the core statement is verified in Lean 4 / Mathlib with the standard axioms and one explicit axiom (Morita's theorem). Developed with substantial assistance from Claude (Anthropic); not peer reviewed. (The Notebook cites the first version of the same Zenodo record.)"
       },
       "sources": [
         {
@@ -861,19 +861,18 @@
     },
     {
       "problem": "21.51",
-      "kind": "partial",
+      "kind": "ai",
       "date": "2026-11-25",
       "text": {
-        "ru": "Л. Гун, Ц. Чэнь, Б. Ли: для $p=5$ закрыт последний открытый случай $n=6$ обоих пунктов, так что при $p=5$ ответ «да» ровно для $1\\le n\\le6$. OpenAI Codex (GPT-6.2) — правка текста, проверка шагов доказательства и ссылок, вычисления. Нами не проверено; в тетради нет.",
-        "en": "L. Gong, J. Chen, B. Li: for $p=5$, the last open case $n=6$ of both parts, so that for $p=5$ the answer is “yes” exactly for $1\\le n\\le6$. OpenAI Codex (GPT-6.2) to revise the exposition, check proof steps and references, and run computations. Not checked by us; not in the Notebook."
+        "ru": "Тетрадь (v51) записала в комментарии ответ «да» при $p=5$, $n=6$ для обоих пунктов (Л. Гун, Ц. Чэнь, Б. Ли), без пометки ИИ. В статье: OpenAI Codex (GPT-6.2) — правка текста, проверка шагов доказательства и ссылок, вычисления с конечными группами.",
+        "en": "The Notebook (v51) records in a comment the answer “yes” for $p=5$, $n=6$ in both parts (L. Gong, J. Chen, B. Li), without an AI mark. The paper: OpenAI Codex (GPT-6.2) to revise the exposition, check proof steps and references, and run computations on finite groups."
       },
       "sources": [
         {
           "text": "arXiv:2611.34205",
           "url": "https://arxiv.org/abs/2611.34205"
         }
-      ],
-      "ai": true
+      ]
     },
     {
       "problem": "1.5",
@@ -926,6 +925,25 @@
         }
       ],
       "ai": true
+    },
+    {
+      "problem": "20.52",
+      "kind": "ai",
+      "date": "2026-11-27",
+      "text": {
+        "ru": "Тетрадь (v51) записала в комментарии частичный результат М. Мартина Сальвадора (без пометки ИИ). По его репозиторию, доказательство найдено и написано моделью Claude Fable 5.2 (Anthropic) в Claude Code и проверено в Lean 4; автор задал рамки работы, прочитал результат и разобрал это доказательство сам. Задача остаётся открытой.",
+        "en": "The Notebook (v51) records M. Martín Salvador's partial result in a comment (without an AI mark). Per his repository, the proof was found and written by Anthropic's Claude Fable 5.2 in Claude Code and checked in Lean 4; the author set up the work, read the results and has studied this proof himself. The problem remains open."
+      },
+      "sources": [
+        {
+          "text": "github.com/marcosmartinsalvador/conjecture-proofs",
+          "url": "https://github.com/marcosmartinsalvador/conjecture-proofs"
+        },
+        {
+          "text": "PALOMAR-2026-11-27-000085",
+          "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000085&version=1"
+        }
+      ]
     }
   ],
   "ai_groups": [
@@ -1109,8 +1127,13 @@
     },
     {
       "date": "2026-12-02",
-      "ru": "Убраны заметки «решение вне тетради» по 4.13, 14.81, 18.62, 18.63, 18.65, 20.120, 20.126 — эти решения теперь в тетради (v51); для 4.13 и 20.120 участие ИИ, которое тетрадь не отмечает, перенесено в заметки «ИИ: подробности». Новые заметки: ИИ — 20.40 (Бреша), 15.96, 20.31, 20.75, 20.76, 10.46 (Мулярчик); формализация — 20.75, 20.76 (Пател), 21.61 (Штенгель); частичные результаты — 1.5, 16.95, 20.37, 21.51.",
-      "en": "Removed the “solution not yet in the Notebook” notes on 4.13, 14.81, 18.62, 18.63, 18.65, 20.120, 20.126 — these solutions are now in the Notebook (v51); for 4.13 and 20.120 the AI involvement the Notebook does not mark moved to “AI: details” notes. New notes: AI — 20.40 (Brescia), 15.96, 20.31, 20.75, 20.76, 10.46 (Muliarchyk); formalization — 20.75, 20.76 (Patel), 21.61 (Stengel); partial results — 1.5, 16.95, 20.37, 21.51."
+      "ru": "Убраны заметки «решение вне тетради» по 4.13, 14.81, 18.62, 18.63, 18.65, 20.120, 20.126 — эти решения теперь в тетради (v51); для 4.13 и 20.120 участие ИИ, которое тетрадь не отмечает, перенесено в заметки «ИИ: подробности». Новые заметки: ИИ — 20.40 (Бреша), 15.96, 20.31, 21.51, 20.52, 20.75, 20.76, 10.46 (Мулярчик); формализация — 20.75, 20.76 (Пател), 21.61 (Штенгель); частичные результаты — 1.5, 16.95, 20.37.",
+      "en": "Removed the “solution not yet in the Notebook” notes on 4.13, 14.81, 18.62, 18.63, 18.65, 20.120, 20.126 — these solutions are now in the Notebook (v51); for 4.13 and 20.120 the AI involvement the Notebook does not mark moved to “AI: details” notes. New notes: AI — 20.40 (Brescia), 15.96, 20.31, 21.51, 20.52, 20.75, 20.76, 10.46 (Muliarchyk); formalization — 20.75, 20.76 (Patel), 21.61 (Stengel); partial results — 1.5, 16.95, 20.37."
+    },
+    {
+      "date": "2026-12-02",
+      "ru": "У решённых задач показано, когда они решены: по первой ссылке с датой в ответе тетради (дата письма или препринта, номер arXiv, месяц выкладки файла на сайте тетради или год публикации); источник даты хранится в kourovka-problems.json.",
+      "en": "Solved problems now show when they were solved: from the first dated reference in the Notebook's answer (the date of a letter or preprint, the arXiv id, the month a file was uploaded to the Notebook's site, or the year of publication); the source of each date is kept in kourovka-problems.json."
     }
   ]
 }
