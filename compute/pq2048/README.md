@@ -882,6 +882,14 @@ rank 4: 386 of 6 709; rank 5: 681 of 5 829 109; rank 6: 26 of 2 948 829 (all at 
 every kept one passes (Г$_{12}$)). Rank 7 would keep only the abelian $(\mathbb Z/4)^2 \times (\mathbb Z/2)^5$,
 rank 8 nothing.
 
+*Checks after the review (703) of #202* (`kimmy/tm/20261202-165520-m40-tahv-check2-ad1ef29`): the negative control
+`PQ2048_TAHVNEG=1` (a WRONG rule, $\le 2$ invariants $\ge 4$) compares DIFFERENT wherever the filtered list is not empty
+($2^9$ ranks 2–4: 28, 66, 11 lost; $2^{10}$ ranks 2–3: 40, 289 lost); ranks 5–6 at $2^9$ have no candidate either way,
+so there the check is vacuous. `tahv_piece_check.sh` on 15 random ordinary B pieces and 15 random C pieces of
+`m40-r4-12c` (kimmy; STARTFILE vertices of order 256 and 512, so `tahV0` acts: 19 of the 30): 29 SAME, one C piece
+(2627) not finished in 1 h; piece 0020 had 37 candidates, none with $\ge 2$ invariants $\ge 4$, and has none with the rule.
+The checks reach LIBROOT only through the 31 rank-4 pieces above; the $2^9$/$2^{10}$ walks do not.
+
 ## Not proved
 
 The statements that stood here were analysed on 17.10.2026: one is false, one gave a
