@@ -833,8 +833,8 @@ $2$-class 2, $H$ a step-1 descendant of $V$ and $P_3(H) = \langle z \rangle$.
   descendants written out; the orbit computation that chooses them is unchanged. The leaves are never expanded
   (`k + s < NMAX` to be pushed), nothing else reads their automorphisms or `IsCapable` (the cover search and
   (Г$_N$) rebuild or recompute; `cover.g` takes `AutomorphismGroupPGroup` of a group rebuilt from its code).
-  *Checks* (`nostab12_test.sh`: candidates without "id", PARFILE and every counter except `ms_*`, `onestage`,
-  `nostab`, against `PQ2048_NOSTAB=0`, run flags + sieve + TAHV; negative controls: a mutated reference must
+  *Checks* (`nostab12_test.sh`: candidates without "id", PARFILE and every counter except `ms_*` and
+  `onestage`, against `PQ2048_NOSTAB=0`, run flags + sieve + TAHV; negative controls: a mutated reference must
   compare DIFFERENT, and the isomorphism comparison (`cmpcands.g`) on a file with one class replaced):
   whole walks $2^{10}$ ranks 2–5 and $2^{11}$ ranks 2–3 (`kimmy/tm/20261202-165216-m40-nostab12-walk-0e53ebc`,
   `kimmy/tm/20261202-174947-m40-nostab12-walk2-d4e324b`) — without one stage the same byte for byte (40/60, 305/1343,
@@ -846,7 +846,7 @@ $2$-class 2, $H$ a step-1 descendant of $V$ and $P_3(H) = \langle z \rangle$.
   walks (the same pq path). *Gain:* small — CPU ×1.04 (`ms_desc`, pq with the descendant filters, ×1.08) on the 8 ids,
   ×1.04/×1.07 on the walks. One stage at order 1024, step 1 (`TR_OneStage` as at 512; checked at $2^{12}$ by the
   counters only, the lines differ in presentation), gained nothing (`ms_desc` ×1.03), so it is not used; one stage also for the step 2 of the order-512 group
-  ("always") gave pq ×1.38 in sum but ranged from ×8 faster to ×3 slower per id, so it would need its own threshold.
+  ("always") gave `ms_desc` ×1.38 in sum but ranged from ×8 faster to ×3 slower per id, so it would need its own threshold.
 
 ANUPQ: ranks 5 and 6 ran on ispacex/anupq `correctness` (the audit fixes) with union-find and
 `PQ_NOSTAB`. Ranks 2–4 and 7, and the $2^{10}$ search in `../pq1024`, ran before those fixes;
