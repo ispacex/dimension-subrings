@@ -82,6 +82,11 @@ if [ ! -s "$out/B/in.jsonl" ]; then
   cat "$out/A/defer.jsonl" >> "$out/B/in.tmp" 2>/dev/null
   mv "$out/B/in.tmp" "$out/B/in.jsonl"
 fi
+# The pieces must hold in.jsonl exactly, also on a resume: an OUTDIR split by an older run_rank.sh whose split ran out
+# of suffixes (it still wrote in.jsonl), or split twice with two widths, would lose or double pieces silently.  Counted:
+# the lines of B/in_* and B/held_*/in_*, and of B/*.removed (lines taken out of a piece by hand, one per line).
+nl=$(find "$out/B" -maxdepth 2 -type f \( -name 'in_*' -o -name '*.removed' \) -exec cat {} + | wc -l)
+[ "$nl" -eq "$(wc -l < "$out/B/in.jsonl")" ] || { log "B: the pieces hold $nl lines, B/in.jsonl $(wc -l < "$out/B/in.jsonl"): an incomplete or doubled split; remove B/ and rerun (A is kept)"; exit 1; }
 # BIDS=skip: the id-range pieces (LIBROOT, "ids") are left to another run: each moved, with whatever results it already
 # has here (b_ID.*, dump_ID.jsonl, par_ID.jsonl), to B/held_ids/.  BIDS=only: only they are run here, the other pieces
 # of B moved likewise to B/held_other/ (stage C then has nothing: needs L1 < L2, so that A dumps nothing of order
@@ -156,6 +161,8 @@ if [ ! -s "$out/Cin/all.jsonl" ]; then
   fi
   mv "$out/Cin/all.tmp" "$out/Cin/all.jsonl"
 fi
+nl=$(find "$out/Cin" -maxdepth 1 -type f -name 'c_*' -exec cat {} + | wc -l)
+[ "$nl" -eq "$(wc -l < "$out/Cin/all.jsonl")" ] || { log "C: the pieces hold $nl lines, Cin/all.jsonl $(wc -l < "$out/Cin/all.jsonl"): an incomplete or doubled split; remove Cin/ and rerun"; exit 1; }
 nc=$(ls "$out/Cin" | grep -c '^c_')
 log "C: $(wc -l < "$out/Cin/all.jsonl") vertices of order >= 2^$l2 in $nc pieces"
 ids=$(ls "$out/Cin" | grep '^c_' | todo "$out/C" ""); left=$((left - $(echo "$ids" | grep -c .)))
