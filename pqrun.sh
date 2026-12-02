@@ -24,7 +24,20 @@ printf '#!/bin/sh\nPQ_GZ=1 PQ_NOCLASSFILE=1 exec "%s" "$@"\n' "$pq" > "$JOB_ROOT
 printf '#!/bin/sh\nPQ_GZ=1 PQ_NOCLASSFILE=1 PQ_NOSTAB=1 exec "%s" "$@"\n' "$pq" > "$JOB_ROOT/pq-nostab-gz"; chmod +x "$JOB_ROOT/pq-nostab-gz"
 printf 'LoadPackage("anupq");; ANUPQData.binary := "%s";; ANUPQData.binary_nostab := "%s";; ANUPQData.binary_gz := "%s";; ANUPQData.binary_nostab_gz := "%s";;\n' "$pq" "$JOB_ROOT/pq-nostab" "$JOB_ROOT/pq-gz" "$JOB_ROOT/pq-nostab-gz" > "$JOB_ROOT/pqbin.g"
 realgap=$(command -v "${GAP:-gap}")
-printf '#!/bin/sh\nexec "%s" "$@" "%s"\n' "$realgap" "$JOB_ROOT/pqbin.g" > "$JOB_ROOT/gap"; chmod +x "$JOB_ROOT/gap"
-echo 'Print(ANUPQData.binary, "\n");' | "$JOB_ROOT/gap" -q -b
+# The fork's GAP library as well, not only its binary (MATH-40, comment 32023): the built tree $s is a whole anupq
+# package, put as pkg/anupq into a GAP root of our own that GAP searches first ("-l path;" prepends to the roots);
+# LoadPackage then takes it over the release in $JOB_CACHE/gap/pkg/anupq (3.3.2), which lacks the GAP-side audit fixes
+# (0018fb5 automorphisms in pq's own pcp, 246cbf9, 3eca834, b030061).  PQ2048_ANUPQLIB=release keeps the release's
+# library (the runs before this change), to compare against.
+if [ "${PQ2048_ANUPQLIB:-fork}" = release ]; then lroot=""; want=""
+else mkdir -p "$JOB_ROOT/gaproot/pkg"; ln -sfn "$s" "$JOB_ROOT/gaproot/pkg/anupq"; lroot="-l \"$JOB_ROOT/gaproot;\""; want="$s"; fi
+printf '#!/bin/sh\nexec "%s" %s "$@" "%s"\n' "$realgap" "$lroot" "$JOB_ROOT/pqbin.g" > "$JOB_ROOT/gap"; chmod +x "$JOB_ROOT/gap"
+# which binary and which library: stop if the fork's library was asked for and another one was loaded
+lib=$(echo 'Print("anupq ", GAPInfo.PackagesLoaded.anupq[2], " ", GAPInfo.PackagesLoaded.anupq[1], "\n", ANUPQData.binary, "\n");' \
+  | "$JOB_ROOT/gap" -q -b); echo "$lib"
+if [ -n "$want" ]; then
+  got=$(echo "$lib" | sed -n 's/^anupq [^ ]* //p' | sed 's:/*$::')
+  [ "$(cd "$got" 2>/dev/null && pwd -P)" = "$(cd "$want" && pwd -P)" ] || { echo "pqrun.sh: anupq library $got is not the fork's $want"; exit 1; }
+fi
 export GAP="$JOB_ROOT/gap"
 cd "$top"; "$@"
