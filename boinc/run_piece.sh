@@ -58,7 +58,7 @@ flags=$(field flags)
 pre=""
 for f in $(printf '%s\n' "$flags" | tr ',' ' '); do
   case $f in
-    TAH19|NOSTAB|TIGHT|THMA|THMA1|THMB|LIBROOT|OWNCOVER|OWNDESC|STREAM|STREAMFILE|SIEVE) export "PQ2048_$f=1" ;;
+    TAH19|TAHV|NOSTAB|TIGHT|THMA|THMA1|THMB|LIBROOT|OWNCOVER|OWNDESC|STREAM|STREAMFILE|SIEVE) export "PQ2048_$f=1" ;;
     *) fail 2 "unknown flag '$f'" ;;
   esac
 done

@@ -39,6 +39,8 @@
 #     most one invariant >= 4 is dropped before (G_N) and the cover search (counted in tah19[k]): a candidate Q
 #     over it has Q_ab = H_ab (n lies in gamma_2(Q)), so D_4(Q) = gamma_4(Q) = 1 by Tahara, J. Algebra 45
 #     (1977), Corollary 19 (Passi, LNM 715, Theorem 10.1), hence D_5(Q) = 1: Q is no counterexample.
+#   TAHV (environment PQ2048_TAHV=1) — Tahara's rule on subtrees (README): a vertex of 2-class >= 2 whose
+#     abelianization has at most one invariant >= 4 is dropped with its whole subtree (tahV[k], tahV0[k]); below.
 #   TIGHT (environment PQ2048_TIGHT=1) — (G_N) of a class-2 vertex of order 2^(LOGQ-1) by PR_Tight2
 #     (prune.g, the tightness lemma) instead of PR_Data.
 #   NOSTAB (environment PQ2048_NOSTAB=1) — the step 1 of a vertex G of order 512 = 2^(NMAX-1) (the children
@@ -98,7 +100,7 @@ THMA := IsBound(GAPInfo.SystemEnvironment.PQ2048_THMA) and GAPInfo.SystemEnviron
 THMA1 := IsBound(GAPInfo.SystemEnvironment.PQ2048_THMA1) and GAPInfo.SystemEnvironment.PQ2048_THMA1 = "1";;
 TAH19 := IsBound(GAPInfo.SystemEnvironment.PQ2048_TAH19) and GAPInfo.SystemEnvironment.PQ2048_TAH19 = "1";;
 SIEVE := IsBound(GAPInfo.SystemEnvironment.PQ2048_SIEVE) and GAPInfo.SystemEnvironment.PQ2048_SIEVE = "1";;
-# TAHV (environment PQ2048_TAHV=1; prototype, MATH-40 LIBROOT research): Tahara's rule on every vertex of 2-class >= 2
+# TAHV (environment PQ2048_TAHV=1; MATH-40): Tahara's rule on every vertex of 2-class >= 2
 # (README "Tahara's rule on subtrees"): for H of 2-class c >= 2 and any descendant R of H, H = R/P_(c+1)(R), so
 # H_ab = R_ab/2^c R_ab and 2H_ab = 2R_ab/2^c R_ab has the rank of 2R_ab: the number of invariants >= 4 of the
 # abelianization is the same along the whole subtree under H.  A candidate Q over a parent R has Q_ab = R_ab, so

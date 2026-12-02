@@ -828,7 +828,7 @@ ANUPQ: ranks 5 and 6 ran on ispacex/anupq `correctness` (the audit fixes) with u
 ([D5-3](https://math.kaiku.tech/issue/D5-3)): ranks 2–4, 7 and 8 give the same candidates, and the $2^{10}$ search the same
 858 chunk tables, 3400 candidates and lattice answers (`../pq1024/results`, up to the time columns).
 
-## Tahara's rule on subtrees (`TAHV`, prototype, MATH-40)
+## Tahara's rule on subtrees (`TAHV`, MATH-40)
 
 **Lemma T.** Let $V$ be a finite 2-group of 2-class $c \ge 2$ and $R$ a finite 2-group with
 $R/P_{c+1}(R) \cong V$ (that is, $R$ is $V$ or lies in the subtree of $V$ in the generation tree). Then

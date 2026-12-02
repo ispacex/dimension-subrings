@@ -17,6 +17,8 @@ case $mode in plain) gz=0;; gz) gz=1;; *) echo "MODE: plain or gz"; exit 2;; esa
 export here out mode gz to MINFREE_G=${MINFREE_G:-40} CAP_M=${CAP_M:-71680} TMPBASE=${TMPBASE:-$out/tmp} GAPMEM=${GAPMEM:-2g}
 export PQ2048_THMA=1 PQ2048_THMA1=1 PQ2048_THMB=1 PQ2048_TAH19=1 PQ2048_TIGHT=1 PQ2048_LIBROOT=1 PQ2048_NOSTAB=1
 export PQ2048_STREAM=1 PQ2048_STREAMFILE=1 PQ2048_GZ=$gz
+# PQ2048_TAHV (Tahara's rule on subtrees) and PQ2048_SIEVE are taken from the caller's environment as they are
+export PQ2048_TAHV=${PQ2048_TAHV:-0} PQ2048_SIEVE=${PQ2048_SIEVE:-0}
 mkdir -p "$out/$mode/in" "$TMPBASE"
 while read -r n j; do [ -n "$n" ] && echo "$j" > "$out/$mode/in/$n"; done < "$list"
 one() {
