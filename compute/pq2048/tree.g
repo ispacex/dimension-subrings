@@ -43,11 +43,13 @@
 #     abelianization has at most one invariant >= 4 is dropped with its whole subtree (tahV[k], tahV0[k]); below.
 #   TIGHT (environment PQ2048_TIGHT=1) — (G_N) of a class-2 vertex of order 2^(LOGQ-1) by PR_Tight2
 #     (prune.g, the tightness lemma) instead of PR_Data.
-#   NOSTAB (environment PQ2048_NOSTAB=1) — the step 1 of a vertex G of order 512 = 2^(NMAX-1) (the children
-#     are leaves) with TR_OneStage(G) calls PqDescendants in one stage (RankInitialSegmentSubgroups := 100)
-#     and pq with PQ_NOSTAB set (ANUPQData.binary_nostab, pqrun.sh): no automorphism groups of the
-#     children.  The default stages compute stabilisers of the reduced p-covers, in GAP one by one
-#     when Aut(G) is insoluble: 3/4 of the time of a heavy vertex of order 512 (counted in onestage[k]).
+#   NOSTAB (environment PQ2048_NOSTAB=1) — every step s of a vertex G of order 2^k with k + s = NMAX (the
+#     children are leaves) calls pq with PQ_NOSTAB set (ANUPQData.binary_nostab, pqrun.sh): no automorphism
+#     groups of the children (counted in nostab[k]); a step 1 with TR_OneStage(G) moreover in one stage
+#     (RankInitialSegmentSubgroups := 100; counted in onestage[k]).  The default stages compute stabilisers
+#     of the reduced p-covers, in GAP one by one when Aut(G) is insoluble: 3/4 of the time of a heavy vertex
+#     of order 512.  (Until MATH-40, 2.12.2026, only k = 9, s = 1, and only with TR_OneStage: at LOGQ = 12
+#     it never fired.)
 #   GZ (environment PQ2048_GZ=1, with PQ2048_STREAM=1 and PQ2048_STREAMFILE=1; children.g) — pq writes the
 #     descendants of each step gzip-compressed (GAP_library.gz), the walk reads them from there, and pq's
 #     unread <ident>_class<n> files are not written: 5-24 times less temporary disk on the 5 order-256
@@ -96,6 +98,8 @@ TR_OneStage := function(G)
   return m <= 19 or (m = 20 and AutomorphismGroupPGroup(G).size <= 810000000);
 end;;
 NOSTAB := IsBound(GAPInfo.SystemEnvironment.PQ2048_NOSTAB) and GAPInfo.SystemEnvironment.PQ2048_NOSTAB = "1";;
+# NOSTAB_ONESTAGE (measurements only): "auto" (default: step 1 with TR_OneStage), "never", "always" (every step of a leaf).
+if not IsBound(NOSTAB_ONESTAGE) then NOSTAB_ONESTAGE := "auto"; fi;
 THMA := IsBound(GAPInfo.SystemEnvironment.PQ2048_THMA) and GAPInfo.SystemEnvironment.PQ2048_THMA = "1";;
 THMA1 := IsBound(GAPInfo.SystemEnvironment.PQ2048_THMA1) and GAPInfo.SystemEnvironment.PQ2048_THMA1 = "1";;
 TAH19 := IsBound(GAPInfo.SystemEnvironment.PQ2048_TAH19) and GAPInfo.SystemEnvironment.PQ2048_TAH19 = "1";;
@@ -123,12 +127,14 @@ end;;
 TR_Live := function() local g; g := GasmanStatistics();
   if IsBound(g.full) and IsBound(g.full.livekb) then return g.full.livekb; fi; return -1; end;;
 TR_Run := function()
-  local parf, sv, dead, alive, dsteps, wdef, tb, nd, prof, pv, ps, r0, r1, t1, nrej, nkept, ncut, ds, mc, dump, dlev, defer, fixed, S, stack, covers, G, k, s, H, c, t, r, cs, x, n, out, line, nm, j, st, steps, pqb;
+  local parf, sv, dead, alive, dsteps, wdef, tb, nd, prof, pv, ps, r0, r1, t1, nrej, nkept, ncut, ds, mc, dump, dlev, defer, fixed, S, stack, covers, G, k, s, H, c, t, r, cs, x, n, out, line, nm, j, st, steps, pqb, ost;
   S := rec(vert := [], cut := [], par := [], cand := [], fallback := [], ms_desc := [], ms_cover := [],
            ms_steps := [], calls := [], skipped := [], noexp := [], thmA := [], thmA1 := [], thmB := [], onestage := [], tah19 := []);
   # sieve only with the flag, so that the stat file without it is unchanged
   if SIEVE then S.sieve := []; fi;
   if TAHV then S.tahV := []; S.tahV0 := []; fi;
+  # nostab[k]: steps of vertices of order 2^k into leaves taken with PQ_NOSTAB (onestage[k]: of them in one stage)
+  if NOSTAB then S.nostab := []; fi;
   if COVERMAX < NMAX and not (IsBound(COVERLOW) and COVERLOW = true) then
     Error("tree.g: COVERMAX = ", COVERMAX, " < NMAX = ", NMAX, ": the parents of order 2^NMAX would not be searched");
   fi;
@@ -237,15 +243,20 @@ TR_Run := function()
       # every step-1 descendant passing (G_LOGQ) has class <= 2: the others skip (G_N).
       tb := THMB and s = 1 and k = LOGQ - 2 and MS_PClass(G) = 2
             and Number(AbelianInvariants(G), x -> x >= 4) < 2;
-      if k = 9 and s = 1 and k + s >= NMAX and NOSTAB and IsBound(ANUPQData.binary_nostab) and TR_OneStage(G) then
-        # the children are leaves: in one stage (no reduced p-covers, whose stabilisers GAP computes
-        # one by one when Aut(G) is insoluble) pq need not compute their automorphism groups (PQ_NOSTAB)
+      if NOSTAB and k + s = NMAX and IsBound(ANUPQData.binary_nostab) then
+        # the children are leaves (order 2^NMAX, never expanded): pq need not compute their automorphism
+        # groups (PQ_NOSTAB: the stabilisers of the final stage only, setup_reps.c; the descendants are the
+        # same).  Step 1 in one stage (no reduced p-covers, whose stabilisers GAP computes one by one when
+        # Aut(G) is insoluble) when TR_OneStage(G) says it is faster (README "No automorphism groups for leaves").
+        ost := false;
+        if NOSTAB_ONESTAGE = "always" then ost := true;
+        elif NOSTAB_ONESTAGE = "auto" then ost := s = 1 and TR_OneStage(G); fi;
         pqb := ANUPQData.binary; ANUPQData.binary := ANUPQData.binary_nostab;
-        PushOptions(rec(RankInitialSegmentSubgroups := 100));
+        if ost then PushOptions(rec(RankInitialSegmentSubgroups := 100)); fi;
         ds := CH_Desc(G, s);
-        PopOptions();
+        if ost then PopOptions(); TR_Add(S.onestage, k, 1); fi;
         ANUPQData.binary := pqb;
-        TR_Add(S.onestage, k, 1);
+        TR_Add(S.nostab, k, 1);
       else
         ds := CH_Desc(G, s);
       fi;
