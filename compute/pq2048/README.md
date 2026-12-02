@@ -865,6 +865,17 @@ those without it whose $Q_{ab}$ has $\ge 2$ invariants $\ge 4$ (`tahv_test.sh`, 
 $V_{ab} \cong (\mathbb Z/4)^a \times (\mathbb Z/2)^{d-a}$, $a = 9 - d - \log_2|\gamma_2(V)|$): $V$ is kept
 only if $|\gamma_2(V)| \le 2^{7-d}$, i.e. $\le 8$, $4$, $2$ for $d = 4, 5, 6$ (`tahv_scan.g`).
 
+*Checks (MATH-40, 2.12.2026).* `tahv_test.sh` (whole walks, run flags + sieve; `ax42/tm/20261202-080707-m40-libroot-tahv-check1-33d9493`):
+$2^9$ ranks 2–6 and $2^{10}$ ranks 2–3 — the candidates with the rule are exactly those without it with $\ge 2$
+invariants $\ge 4$ (28/37, 69/113, 11/20, 0/0, 0/0; 40/52, 305/414), the order-$2^{\rm LOGQ}$ ones the same
+unfiltered (18, 63, 11; 12, 236), and the lists of lower orders differ (the rule acts). `tahv_piece_check.sh` on
+31 finished LIBROOT pieces of the rank-4 $2^{12}$ run `m40-r4-12c` (ax42): 31/31 the same, the 4096-candidates
+unchanged; 29 pieces (no kept id) take 1–3 s instead of 35–4587 s, the two with kept ids (d00020, d00028) the same
+time. LIBROOT ids kept (`tahv_scan.g`, all ids, `ax42/tm/20261202-080635-m40-libroot-tahv-scan-33d9493`):
+rank 4: 386 of 6 709; rank 5: 681 of 5 829 109; rank 6: 26 of 2 948 829 (all at the start of the ranges;
+every kept one passes (Г$_{12}$)). Rank 7 would keep only the abelian $(\mathbb Z/4)^2 \times (\mathbb Z/2)^5$,
+rank 8 nothing.
+
 ## Not proved
 
 The statements that stood here were analysed on 17.10.2026: one is false, one gave a
