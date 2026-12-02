@@ -2,8 +2,8 @@
 """sieve_deferred.py [--closed] OUTDIR — the step sieve (README "The step sieve", Theorem S) across the deferred pieces of a
 run_rank.sh run: the pieces B/in_dNNNNN are single steps {"order","code","steps":[s]} of a vertex; when a FINISHED
 piece (stat file present) of the same vertex with a smaller step t has no alive child — at its level k + t the
-counters vert, thmA, thmA1, thmB, tah19 are all 0 (a child cut by (G_N) or rejected for class / gamma_3 is not
-alive; THMA, THMA1, THMB, TAH19 drops count as alive, as in tree.g) — then no larger step of that vertex has an
+counters vert, thmA, thmA1, thmB, tah19, tahV are all 0 (a child cut by (G_N) or rejected for class / gamma_3 is
+not alive; THMA, THMA1, THMB, TAH19, TAHV drops count as alive, as in tree.g) — then no larger step of that vertex has an
 alive child, and its pieces give no kept vertex, no parent and no candidate.  Prints those pieces (open or not)
 with the piece that closes them; writes nothing.  For a closed piece that is done, it also checks what the theorem
 says: no kept vertex (vert, par, cand all 0), empty candidate and dump files; a violation is printed as VIOLATION

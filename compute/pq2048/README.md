@@ -885,9 +885,10 @@ rank 8 nothing.
 *Checks after the review (703) of #202* (`kimmy/tm/20261202-165520-m40-tahv-check2-ad1ef29`): the negative control
 `PQ2048_TAHVNEG=1` (a WRONG rule, $\le 2$ invariants $\ge 4$) compares DIFFERENT wherever the filtered list is not empty
 ($2^9$ ranks 2–4: 28, 66, 11 lost; $2^{10}$ ranks 2–3: 40, 289 lost); ranks 5–6 at $2^9$ have no candidate either way,
-so there the check is vacuous. `tahv_piece_check.sh` on 15 random ordinary B pieces and 15 random C pieces of
-`m40-r4-12c` (kimmy; STARTFILE vertices of order 256 and 512, so `tahV0` acts: 19 of the 30): 29 SAME, one C piece
-(2627) not finished in 1 h; piece 0020 had 37 candidates, none with $\ge 2$ invariants $\ge 4$, and has none with the rule.
+so there the check is vacuous. `tahv_piece_check.sh` on 15 random B pieces (12 ordinary, 3 deferred) and 15 random C pieces of
+`m40-r4-12c` (kimmy; STARTFILE vertices of order 256 and 512, so `tahV0` acts: 20 of the 30): 29 SAME, one C piece
+(2627) not finished in 1 h; piece 0020 had 37 candidates, none with $\ge 2$ invariants $\ge 4$, and has none with the rule
+(the only piece where `tahV0` met candidates; in the others it acted on pieces already empty without the rule).
 The checks reach LIBROOT only through the 31 rank-4 pieces above; the $2^9$/$2^{10}$ walks do not.
 
 ## Not proved
@@ -1162,8 +1163,8 @@ deliberately wrong sieve that drops every step after the first.
 
 **Across deferred pieces** (`sieve_deferred.py OUTDIR`). A deferred step is a piece of its own, so
 `tree.g` does not sieve it; but Theorem S applies all the same: if a finished piece of a vertex with
-step $t$ has no alive child (at level $k + t$ the counters `vert`, `thmA`, `thmA1`, `thmB`, `tah19`
-are 0), the pieces of the same vertex with larger steps give nothing. In the $2^{12}$ run of rank 4
+step $t$ has no alive child (at level $k + t$ the counters `vert`, `thmA`, `thmA1`, `thmB`, `tah19`,
+`tahV` are 0), the pieces of the same vertex with larger steps give nothing. In the $2^{12}$ run of rank 4
 (`$JOB_CACHE/m40-r4-12`, 29.11.2026) this closes 63 deferred pieces: 58 were done, and all 58 are
 empty, as the theorem says (no kept vertex, no candidate, empty dump: 0 violations); the other 5 are
 the 5 open step-4 pieces of order 128 (d00020, d00157, d00183 by an empty step 2; d00266, d00288 by
