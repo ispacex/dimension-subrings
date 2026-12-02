@@ -464,11 +464,14 @@ def parse(tex):
 #                   (year and month), or "Preprint, 2026", "Thesis ..., 2026" (year only);
 #   arxiv-id        an arXiv identifier, 2611.29482 or math/0601234: year and month of first posting;
 #   notebook-upload a file on kourovkanotebookorg.wordpress.com, .../uploads/2026/08/...: year and month;
-#   journal         a publication year, "(1961)" or ", 1993,": year only.
+#   zenodo          a Zenodo record: its publication_date (year and month), cached in kourovka.json by update;
+#   journal         a publication year, "(1961)", ", 1993," or "(1969/70)": year only.
+# A year-only reference whose link was cut off at ";" ("... 2026 (Russian); https://...uploads/2026/10/...")
+# takes the month of that link. An answer with several solved parts (several *) takes the date of its
+# latest part, and none if a part has no date.
 # Year and month win over a year; among those of equal precision the order above. note-source: no
 # date in the answer, but one of our notes cites a URL the answer cites too: the note's date (the date
-# of that source). Conflicts (a stated year that is not the arXiv year, a journal year before the
-# arXiv posting) are kept in the record and printed.
+# of that source). Conflicts (a stated year that is not the arXiv year) are kept in the record and printed.
 MONTHS = {m: i + 1 for i, m in enumerate(["january", "february", "march", "april", "may", "june", "july", "august",
                                           "september", "october", "november", "december"])}
 _MON = "(" + "|".join(MONTHS) + ")"
@@ -482,60 +485,92 @@ def _plain_refs(answer_html):
     return [x for x in re.split(r"[;)]", t)]
 
 
-def _dates_in(piece):
+def _dates_in(piece, zenodo=None):
     """(kind, YYYY or YYYY-MM, matched text) found in one reference."""
     out = []
-    low = piece.lower()
-    for m in re.finditer(r"(?:preprint|letter|thesis|talk|lecture|report)[^,()]*?\b(?:of\s+)?(?:\d{1,2}\s+)?" + _MON
-                         + r",?\s+(?:\d{1,2}(?:st|nd|rd|th)?,?\s+)?((?:19|20)\d\d)\b", low):
-        out.append(("notebook", f"{m.group(2)}-{MONTHS[m.group(1)]:02d}", m.group(0)))
-    for m in re.finditer(r"(?:arxiv\.org/(?:abs|pdf)/|arxiv:\s*)(\d{2})(\d{2})\.\d{4,5}", low):
+    I = re.I
+    word = r"(?:preprint|letter|thesis|talk|lecture|report|manuscript)"
+    day = r"(?:\d{1,2}(?:st|nd|rd|th)?,?\s+)?"
+    for m in re.finditer(word + r"(?:[^,()]*?\b(?:of\s+)?|\s*,\s*)(?:\d{1,2}\s+)?" + _MON + r",?\s+" + day
+                         + r"((?:19|20)\d\d)\b", piece, I):  # "Letter of March, 10, 1994", "Preprint, July 2026"
+        out.append(("notebook", f"{m.group(2)}-{MONTHS[m.group(1).lower()]:02d}", m.group(0)))
+    for m in re.finditer(r"(?:arxiv\.org/(?:abs|pdf)/|arxiv:\s*)(\d{2})(\d{2})\.\d{4,5}", piece, I):
         if 1 <= int(m.group(2)) <= 12:
             out.append(("arxiv-id", f"20{m.group(1)}-{m.group(2)}", m.group(0)))
-    for m in re.finditer(r"(?:arxiv\.org/(?:abs|pdf)/|arxiv:\s*)[a-z\-]+(?:\.[a-z]{2})?/(\d{2})(\d{2})\d{3}", low):
+    for m in re.finditer(r"(?:arxiv\.org/(?:abs|pdf)/|arxiv:\s*)[a-z\-]+(?:\.[a-z]{2})?/(\d{2})(\d{2})\d{3}", piece, I):
         yy = int(m.group(1))
         if 1 <= int(m.group(2)) <= 12:
             out.append(("arxiv-id", f"{1900 + yy if yy >= 91 else 2000 + yy}-{m.group(2)}", m.group(0)))
-    for m in re.finditer(r"kourovkanotebookorg\.wordpress\.com/wp-content/uploads/((?:19|20)\d\d)/(\d\d)/", low):
+    for m in re.finditer(r"kourovkanotebookorg\.wordpress\.com/wp-content/uploads/((?:19|20)\d\d)/(\d\d)/\S*", piece, I):
         out.append(("notebook-upload", f"{m.group(1)}-{m.group(2)}", m.group(0)))
+    for m in re.finditer(r"zenodo\.org/records/(\d+)|10\.5281/zenodo\.(\d+)", piece, I):
+        rid = m.group(1) or m.group(2)
+        if zenodo and zenodo.get(rid):
+            out.append(("zenodo", zenodo[rid][:7], m.group(0)))
     if not any(k == "notebook" for k, _, _ in out):
-        for m in re.finditer(r"(?:preprint|letter|thesis|talk|lecture|report|manuscript)[^()]*?,\s*((?:19|20)\d\d)\b(?![\d–-])", low):
+        for m in re.finditer(word + r"(?:[^()]*?,\s*|\s+of\s+)((?:19|20)\d\d)\b(?![\d–-])", piece, I):
             out.append(("notebook", m.group(1), m.group(0)))
     nb = [x[2] for x in out]
-    for m in re.finditer(r"(?:\(|,\s)((?:19|20)\d\d)(?=\s*(?:[),.;]|\(|$))", piece):
+    for m in re.finditer(r"(?:\(|,\s)((?:19|20)\d\d)(?=\s*(?:[),.;]|\(|/\d\d\b|$))", piece):  # "(1969/70)": 1969
         if not any(m.group(0).strip(", (") in t for t in nb):
-            out.append(("journal", m.group(1), m.group(0).strip()))
+            out.append(("journal", m.group(1), m.group(0)))
     return out
 
 
-def solved_date(p, notes=()):
-    """{"date", "source", "ref"} (and "conflict") for a solved problem, or None."""
-    if p["status"] != "solved":
-        return None
-    for piece in _plain_refs(p["answer"]):
-        found = _dates_in(piece)
+RANK = {"notebook": 0, "arxiv-id": 1, "notebook-upload": 2, "zenodo": 3, "journal": 4}
+
+
+def _first_dated(answer_html, zenodo):
+    """The date of the first dated reference of one answer (or one solved part of it)."""
+    pieces = _plain_refs(answer_html)
+    for i, piece in enumerate(pieces):
+        found = _dates_in(piece, zenodo)
         if not found:
             continue
-        rank = {"notebook": 0, "arxiv-id": 1, "notebook-upload": 2, "journal": 3}
-        best = min(found, key=lambda x: (len(x[1]) != 7, rank[x[0]]))
+        best = min(found, key=lambda x: (len(x[1]) != 7, RANK[x[0]]))
+        if len(best[1]) == 4:
+            # the rest of the same reference, cut off at ";" or ")": "... 2026, 123–125 (Russian); https://...uploads/2026/10/..."
+            for nxt in pieces[i + 1:]:
+                more = _dates_in(nxt, zenodo)
+                if more:
+                    if all(len(x[1]) == 7 and x[1][:4] == best[1] and x[0] != "journal" for x in more) and \
+                            not re.search(r"[A-Z]\.\s*[A-Z][a-z]", nxt):  # no new author: a bare link
+                        found += more
+                        best = min(more, key=lambda x: RANK[x[0]])
+                    break
         rec = {"date": best[1], "source": best[0], "ref": re.sub(r"\s+", " ", best[2]).strip(" ,(")}
         arx = [x[1] for x in found if x[0] == "arxiv-id"]
         stated = [x[1] for x in found if x[0] == "notebook"]
-        jour = [x[1] for x in found if x[0] == "journal"]
-        why = []
         if arx and any(y[:4] != arx[0][:4] for y in stated):
-            why.append(f"the Notebook says {stated[0]}, the arXiv id {arx[0]}")
-        if arx and any(y < arx[0][:4] for y in jour):
-            why.append(f"journal year {min(jour)} before the arXiv posting {arx[0]}")
-        if why:
-            rec["conflict"] = "; ".join(why)
-        if len(rec["date"]) == 4 and int(rec["date"]) >= 2026:
-            better = _note_date(p, notes)
-            if better and better["date"][:4] == rec["date"]:
-                better["year_from"] = rec
-                return better
+            rec["conflict"] = f"the Notebook says {stated[0]}, the arXiv id {arx[0]}"
         return rec
-    return _note_date(p, notes)
+    return None
+
+
+def solved_date(p, notes=(), zenodo=None):
+    """{"date", "source", "ref"[, "conflict", "parts"]} for a solved problem, or None. An answer whose
+    parts are solved separately (several *) was solved when its last part was: the latest part's date."""
+    if p["status"] != "solved":
+        return None
+    star = '<span class="kmark solved"'
+    parts = [x for x in p["answer"].split(star)[1:]] if p["answer"].count(star) >= 2 else [p["answer"]]
+    recs = [r for r in (_first_dated(x, zenodo) for x in parts) if r]
+    if len(parts) > 1:
+        if len(recs) < len(parts):
+            recs = []  # a part with no date: when the whole was solved is unknown
+        rec = max(recs, key=lambda r: r["date"]) if recs else None
+        if rec:
+            rec["parts"] = len(parts)
+    else:
+        rec = recs[0] if recs else None
+    if rec is None:
+        return _note_date(p, notes)
+    if len(rec["date"]) == 4 and int(rec["date"]) >= 2026:
+        better = _note_date(p, notes)
+        if better and better["date"][:4] == rec["date"]:
+            better["year_from"] = rec
+            return better
+    return rec
 
 
 def _note_date(p, notes):
@@ -549,14 +584,34 @@ def _note_date(p, notes):
     return None
 
 
+def refresh_zenodo(probs, notes_path):
+    """publication_date of every Zenodo record cited in a solved answer, kept in kourovka.json
+    ("zenodo_dates"), so that parse needs no network; only records not yet there are asked for."""
+    import pathlib
+    path = pathlib.Path(notes_path)
+    d = json.loads(path.read_text(encoding="utf-8"))
+    have = d.setdefault("zenodo_dates", {})
+    ids = sorted({a or b for p in probs if p["status"] == "solved"
+                  for a, b in re.findall(r"zenodo\.org/records/(\d+)|10\.5281/zenodo\.(\d+)", p["answer"])} - set(have))
+    for rid in ids:
+        try:
+            req = urllib.request.Request(f"https://zenodo.org/api/records/{rid}", headers={"User-Agent": "kourovka-tracker/1.0"})
+            have[rid] = json.loads(urllib.request.urlopen(req, timeout=60).read())["metadata"]["publication_date"]
+        except Exception as e:  # no date rather than a guess; asked again next week
+            print(f"zenodo {rid}: {e}")
+    d["zenodo_dates"] = dict(sorted(have.items()))
+    path.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 def add_solved_dates(probs, notes_path):
     import pathlib
     path = pathlib.Path(notes_path)
-    notes = json.loads(path.read_text(encoding="utf-8"))["notes"] if path.exists() else []
+    d = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    notes, zenodo = d.get("notes", []), d.get("zenodo_dates", {})
     stat = {}
     for p in probs:
         p.pop("solved_on", None)
-        r = solved_date(p, notes)
+        r = solved_date(p, notes, zenodo)
         if p["status"] != "solved":
             continue
         if r:
@@ -637,6 +692,7 @@ def update():
         tex = max(pathlib.Path(tmp).glob("*.tex"), key=lambda f: f.stat().st_size)
         ver = (pathlib.Path(tmp) / "version").read_text().strip()
         probs, unknown = parse(read_tex(tex))
+    refresh_zenodo(probs, here / "kourovka.json")
     add_solved_dates(probs, here / "kourovka.json")
     new = {"source": f"arXiv:{ARXIV}{ver}", "file": tex.name, "macros": MACROS, "problems": probs}
     path = here / "kourovka-problems.json"

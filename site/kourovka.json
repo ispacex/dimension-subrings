@@ -1132,8 +1132,38 @@
     },
     {
       "date": "2026-12-02",
-      "ru": "У решённых задач показано, когда они решены: по первой ссылке с датой в ответе тетради (дата письма или препринта, номер arXiv, месяц выкладки файла на сайте тетради или год публикации); источник даты хранится в kourovka-problems.json.",
-      "en": "Solved problems now show when they were solved: from the first dated reference in the Notebook's answer (the date of a letter or preprint, the arXiv id, the month a file was uploaded to the Notebook's site, or the year of publication); the source of each date is kept in kourovka-problems.json."
+      "ru": "У решённых задач показано, когда они решены: по первой ссылке с датой в ответе тетради (дата письма или препринта, номер arXiv, месяц выкладки файла на сайте тетради, дата записи Zenodo или год публикации); источник даты хранится в kourovka-problems.json.",
+      "en": "Solved problems now show when they were solved: from the first dated reference in the Notebook's answer (the date of a letter or preprint, the arXiv id, the month a file was uploaded to the Notebook's site, the date of a Zenodo record, or the year of publication); the source of each date is kept in kourovka-problems.json."
     }
-  ]
+  ],
+  "zenodo_dates": {
+    "22721223": "2026-09-12",
+    "22721349": "2026-09-12",
+    "22722075": "2026-09-12",
+    "22722077": "2026-09-12",
+    "22722079": "2026-09-12",
+    "22722085": "2026-09-12",
+    "22723520": "2026-09-12",
+    "22729301": "2026-09-12",
+    "22729504": "2026-09-12",
+    "22750727": "2026-09-14",
+    "22750993": "2026-09-14",
+    "22751423": "2026-09-14",
+    "22752789": "2026-09-14",
+    "22820770": "2026-09-18",
+    "22821641": "2026-09-18",
+    "22822596": "2026-09-18",
+    "22838025": "2026-09-19",
+    "22846603": "2026-09-19",
+    "22847755": "2026-09-19",
+    "22861469": "2026-09-20",
+    "22863019": "2026-09-21",
+    "22909420": "2026-09-23",
+    "22910914": "2026-09-23",
+    "22929486": "2026-09-23",
+    "23445966": "2026-10-18",
+    "23445980": "2026-10-18",
+    "23453462": "2026-10-18",
+    "24498173": "2026-11-24"
+  }
 }

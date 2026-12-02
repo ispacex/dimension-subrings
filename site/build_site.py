@@ -631,6 +631,7 @@ def kourovka_page(lang):
           "solved_src": {"notebook": t("дата из текста тетради", "date from the Notebook's text"),
                          "arxiv-id": t("год и месяц из номера arXiv", "year and month from the arXiv id"),
                          "notebook-upload": t("месяц выкладки файла на сайте тетради", "month the file was uploaded to the Notebook's site"),
+                         "zenodo": t("дата записи Zenodo", "date of the Zenodo record"),
                          "journal": t("год публикации", "year of publication"),
                          "note-source": t("дата источника нашей заметки", "date of the source of our note")},
           "kinds": {k: v[li] for k, v in NOTE_KINDS.items()},
@@ -692,8 +693,8 @@ Last checked: <b>{d["checked"]}</b>; updated weekly.</p></div>""")
 <a href="{REPO}/issues">issues</a>. Данные: {kgh("site/kourovka.json")}, {kgh("site/kourovka-problems.json")}.
 Формулировки&nbsp;— автоматическое преобразование LaTeX тетради; при расхождении верен PDF на arXiv.
 Когда решена задача: из ответа тетради, по первой ссылке с датой&nbsp;— дата письма или препринта в тексте тетради, номер arXiv
-(год и месяц), месяц выкладки файла на сайте тетради или год публикации (наведите на дату, чтобы увидеть источник); с 2026&nbsp;г.
-показаны год и месяц, раньше&nbsp;— год; где для 2026&nbsp;г. известен только год, показан год. Если даты в ответе нет, ничего не показано.</p>
+(год и месяц), месяц выкладки файла на сайте тетради, дата записи Zenodo или год публикации (наведите на дату, чтобы увидеть источник); с 2026&nbsp;г.
+показаны год и месяц, раньше&nbsp;— год; где для 2026&nbsp;г. известен только год, показан год. Задача, решённая по частям,&nbsp;— по дате последней части. Если даты в ответе нет, ничего не показано.</p>
 <details><summary>Поисковые запросы</summary><ul>{queries}</ul></details>
 <h2>Журнал обновлений</h2><ul class="klog">{log}</ul>""", f"""<h2>How it is kept</h2>
 <p>Weekly: the latest source of the Notebook is fetched from arXiv and parsed again ({kgh("site/kourovka.py")}), changes of
@@ -702,9 +703,9 @@ queries below. A note is added only after its primary source has been read. Know
 <a href="{REPO}/issues">issue</a>. The data: {kgh("site/kourovka.json")}, {kgh("site/kourovka-problems.json")}.
 The statements are converted from the Notebook's LaTeX automatically; where they differ, the PDF on arXiv is right.
 When a problem was solved is read off the Notebook's answer, from the first reference that carries a date: the date of a letter
-or preprint in the Notebook's text, the arXiv id (year and month), the month the file was uploaded to the Notebook's site, or the
+or preprint in the Notebook's text, the arXiv id (year and month), the month the file was uploaded to the Notebook's site, the date of a Zenodo record, or the
 year of publication (hover over the date to see its source); from 2026 on the year and month are shown, before that the year;
-where only the year of a 2026 solution is known, the year is shown. Where the answer has no date, none is shown.</p>
+where only the year of a 2026 solution is known, the year is shown. A problem solved in parts takes the date of its last part. Where the answer has no date, none is shown.</p>
 <details><summary>Search queries</summary><ul>{queries}</ul></details>
 <h2>Update log</h2><ul class="klog">{log}</ul>""")
     body += KOUROVKA_JS

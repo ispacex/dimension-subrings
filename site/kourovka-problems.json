@@ -1580,7 +1580,7 @@
 "solved_on":{
 "date":"1974-06",
 "source":"notebook",
-"ref":"letter of june, 17, 1974"
+"ref":"Letter of June, 17, 1974"
 }
 },
 {
@@ -1592,7 +1592,12 @@
 "ai":[],
 "authors":"P. G. Kontorovich, A. L. Starostin",
 "statement":"<p>Does there exist a finite group in which a Sylow $p\\hs$-subgroup is covered by other Sylow $p\\hs$-subgroups?</p>",
-"answer":"<p>Yes, there does, for any prime $p$ (V. D. Mazurov, <i>Ural Gos. Univ. Mat. Zap.</i>, <b>7</b>, no. 3 (1969/70), 129–132 (Russian)).</p>"
+"answer":"<p>Yes, there does, for any prime $p$ (V. D. Mazurov, <i>Ural Gos. Univ. Mat. Zap.</i>, <b>7</b>, no. 3 (1969/70), 129–132 (Russian)).</p>",
+"solved_on":{
+"date":"1969",
+"source":"journal",
+"ref":"1969"
+}
 },
 {
 "n":"2.31",
@@ -1777,7 +1782,7 @@
 "solved_on":{
 "date":"1967-06",
 "source":"notebook",
-"ref":"talk of june 21, 1967"
+"ref":"Talk of June 21, 1967"
 }
 },
 {
@@ -1822,9 +1827,9 @@
 "statement":"<p>In which abelian groups is the lattice of all fully invariant subgroups a chain?</p>",
 "answer":"<p>Such groups were characterized (M.-P. Brameret, <i>Séminaire P. Dubreil, M.-L. Dubreil-Jacotin, L. Lesieur, et C. Pisot</i>, <b>16</b> (1962/63), no. 13, Paris, 1967).</p>",
 "solved_on":{
-"date":"1967",
+"date":"1962",
 "source":"journal",
-"ref":"1967"
+"ref":"1962"
 }
 },
 {
@@ -2290,9 +2295,9 @@
 "statement":"<p>a) Does there exist an axiomatizable class of lattices $ {\\goth K}$ such that the lattice of all subsemigroups of a semigroup $S$ is isomorphic to some lattice in ${\\goth K}$ if and only if $S$ is a free group?</p><p>b) The same question for free abelian groups.</p><p>Analogous questions have affirmative answers for torsion-free groups, for non-periodic groups, for abelian torsion-free groups, for abelian non-periodic groups, for orderable groups (the corresponding classes of lattices are even finitely axiomatizable). Thus, in posed questions one may assume from the outset that the semigroup $S$ is a torsion-free group (respectively, a torsion-free abelian group).</p>",
 "answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> a), b) Yes, there are such classes (AI solution confirmed by O. G. Kharlampovich: Achyuth Jayadevan, <i>Preprint</i>, 2026, <a href=\"https://zenodo.org/records/22721223\">https://zenodo.org/records/22721223</a>).</p>",
 "solved_on":{
-"date":"2026",
-"source":"notebook",
-"ref":"preprint, 2026"
+"date":"2026-09",
+"source":"zenodo",
+"ref":"zenodo.org/records/22721223"
 }
 },
 {
@@ -2512,9 +2517,9 @@
 "statement":"<p>(Well-known problem). Is a locally finite group with a full Sylow basis locally soluble?</p>",
 "answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> No, not always (AI solution confirmed by A. A. Buturlakin: Achyuth Jayadevan, <i>Preprint</i>, 2026, <a href=\"https://zenodo.org/records/22721349\">https://zenodo.org/records/22721349</a>).</p>",
 "solved_on":{
-"date":"2026",
-"source":"notebook",
-"ref":"preprint, 2026"
+"date":"2026-09",
+"source":"zenodo",
+"ref":"zenodo.org/records/22721349"
 }
 },
 {
@@ -2949,7 +2954,7 @@
 "solved_on":{
 "date":"2026-06",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/06/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/06/3_46.pdf"
 }
 },
 {
@@ -3357,7 +3362,7 @@
 "solved_on":{
 "date":"2026-11",
 "source":"notebook",
-"ref":"preprint of 22 november, 2026"
+"ref":"Preprint of 22 November, 2026"
 }
 },
 {
@@ -3488,7 +3493,7 @@
 "solved_on":{
 "date":"1975-09",
 "source":"notebook",
-"ref":"letter of september, 3, 1975"
+"ref":"Letter of September, 3, 1975"
 }
 },
 {
@@ -3891,7 +3896,7 @@
 "solved_on":{
 "date":"1979",
 "source":"notebook",
-"ref":"thesis, cambridge, 1979"
+"ref":"Thesis, Cambridge, 1979"
 }
 },
 {
@@ -3910,7 +3915,7 @@
 "solved_on":{
 "date":"2026-09",
 "source":"notebook",
-"ref":"preprint of 14 september 2026"
+"ref":"Preprint of 14 September 2026"
 }
 },
 {
@@ -4211,7 +4216,7 @@
 "solved_on":{
 "date":"2026-09",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf"
 }
 },
 {
@@ -4397,7 +4402,7 @@
 "solved_on":{
 "date":"1995-07",
 "source":"notebook",
-"ref":"letter of july, 27, 1995"
+"ref":"Letter of July, 27, 1995"
 }
 },
 {
@@ -4445,7 +4450,7 @@
 "solved_on":{
 "date":"1981-10",
 "source":"notebook",
-"ref":"letter of october, 10, 1981"
+"ref":"Letter of October, 10, 1981"
 }
 },
 {
@@ -4763,9 +4768,9 @@
 "statement":"<p>Is it the case that if $A, B$ are finitely generated soluble Hopfian groups then $A \\times B$ is Hopfian?</p>",
 "answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> Yes, it is (AI solution confirmed by M. Trombetti: Achyuth Jayadevan, <i>Preprint</i>, 2026, <a href=\"https://zenodo.org/records/22729301\">https://zenodo.org/records/22729301</a>).</p>",
 "solved_on":{
-"date":"2026",
-"source":"notebook",
-"ref":"preprint, 2026"
+"date":"2026-09",
+"source":"zenodo",
+"ref":"zenodo.org/records/22729301"
 }
 },
 {
@@ -5284,9 +5289,9 @@
 "statement":"<p>Is the derived subgroup of any locally normal group decomposable into a product of at most countable subgroups which commute elementwise?</p>",
 "answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> Yes, it is (AI solution confirmed by M. Dixon: Achyuth Jayadevan, <i>Preprint</i>, 2026, <a href=\"https://zenodo.org/records/22729504\">https://zenodo.org/records/22729504</a>).</p>",
 "solved_on":{
-"date":"2026",
-"source":"notebook",
-"ref":"preprint, 2026"
+"date":"2026-09",
+"source":"zenodo",
+"ref":"zenodo.org/records/22729504"
 }
 },
 {
@@ -5436,7 +5441,7 @@
 "solved_on":{
 "date":"1979-07",
 "source":"notebook",
-"ref":"letter of july, 23, 1979"
+"ref":"Letter of July, 23, 1979"
 }
 },
 {
@@ -6146,9 +6151,9 @@
 "statement":"<p>Prove that if $F^{\\displaystyle{*}} (G)$ is quasisimple and $\\alpha \\in {\\rm Aut}\\, G$, $|\\alpha |=2$, then $C_G(\\alpha )$ contains an involution outside $Z(F^{\\displaystyle{*}}(G))$, except when $F ^{\\displaystyle{*}}(G)$ has quaternion Sylow 2-subgroups.</p>",
 "answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> This is not always true (AI solution confirmed by A. Rizzoli: Achyuth Jayadevan, <i>Preprint</i>, 2026, <a href=\"https://zenodo.org/records/22750993\">https://zenodo.org/records/22750993</a>).</p>",
 "solved_on":{
-"date":"2026",
-"source":"notebook",
-"ref":"preprint, 2026"
+"date":"2026-09",
+"source":"zenodo",
+"ref":"zenodo.org/records/22750993"
 }
 },
 {
@@ -6283,9 +6288,9 @@
 "statement":"<p>Is it true that the group $SL_n(q)$ contains, for sufficiently large $q$, a diagonal matrix which is not contained in any proper irreducible subgroup of $SL_n(q)$ with the exception of block-monomial ones? For $n=2,\\, 3$ the answer is known to be affirmative (V. M. Levchuk, <i>in: Some problems of the theory of groups and rings</i>, Inst. of Physics SO AN SSSR, Krasnoyarsk, 1973 (Russian)). Similar problems are interesting for other Chevalley groups.</p>",
 "answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> Yes, it is true, as follows from the density theorems of J. Fulman and R. Guralnick (AI solution confirmed by R. Guralnick: A. Ferudun, <i>Preprint</i>, 2026, <a href=\"https://doi.org/10.5281/zenodo.23445980\">https://doi.org/10.5281/zenodo.23445980</a>).</p>",
 "solved_on":{
-"date":"2026",
-"source":"notebook",
-"ref":"preprint, 2026"
+"date":"2026-10",
+"source":"zenodo",
+"ref":"10.5281/zenodo.23445980"
 }
 },
 {
@@ -6847,9 +6852,9 @@
 "statement":"<p>Is the class of all $\\,\\overline{\\! Z} $-groups closed under taking normal subgroups?</p>",
 "answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> No, it is not (AI solution confirmed by J. S. Wilson: Achyuth Jayadevan, <i>Preprint</i>, 2026, <a href=\"https://zenodo.org/records/22821641\">https://zenodo.org/records/22821641</a>).</p>",
 "solved_on":{
-"date":"2026",
-"source":"notebook",
-"ref":"preprint, 2026"
+"date":"2026-09",
+"source":"zenodo",
+"ref":"zenodo.org/records/22821641"
 }
 },
 {
@@ -7542,7 +7547,7 @@
 "solved_on":{
 "date":"1984",
 "source":"notebook",
-"ref":"preprint 84-515, comp. centre, novosibirsk, 1984"
+"ref":"Preprint 84-515, Comp. Centre, Novosibirsk, 1984"
 }
 },
 {
@@ -7587,7 +7592,7 @@
 "solved_on":{
 "date":"2026-09",
 "source":"notebook",
-"ref":"preprint of 14 september 2026"
+"ref":"Preprint of 14 September 2026"
 }
 },
 {
@@ -7821,7 +7826,7 @@
 "solved_on":{
 "date":"2026-09",
 "source":"notebook",
-"ref":"preprint of 17 september 2026"
+"ref":"Preprint of 17 September 2026"
 }
 },
 {
@@ -8374,7 +8379,7 @@
 "solved_on":{
 "date":"2026-09",
 "source":"notebook",
-"ref":"preprint of 18 september 2026"
+"ref":"Preprint of 18 September 2026"
 }
 },
 {
@@ -8897,7 +8902,7 @@
 "solved_on":{
 "date":"1999",
 "source":"notebook",
-"ref":"preprint, chelyabinsk, 1999"
+"ref":"Preprint, Chelyabinsk, 1999"
 }
 },
 {
@@ -8935,9 +8940,9 @@
 "statement":"<p>Let $p$ be a prime number. Is it true that a mixed variety of groups generated by an arbitrary finite $p $-group of sufficiently large nilpotency class is a variety of groups?</p>",
 "answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> No, not always (AI solution confirmed by K. Muliarchyk: Achyuth Jayadevan, <i>Preprint</i>, 2026, <a href=\"https://zenodo.org/records/22847755\">https://zenodo.org/records/22847755</a>).</p>",
 "solved_on":{
-"date":"2026",
-"source":"notebook",
-"ref":"preprint, 2026"
+"date":"2026-09",
+"source":"zenodo",
+"ref":"zenodo.org/records/22847755"
 }
 },
 {
@@ -9311,7 +9316,7 @@
 "solved_on":{
 "date":"2026-08",
 "source":"notebook",
-"ref":"preprint of 6 august 2026"
+"ref":"Preprint of 6 August 2026"
 }
 },
 {
@@ -9462,7 +9467,7 @@
 "solved_on":{
 "date":"2026-09",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka_10.46_solution.pdf"
 }
 },
 {
@@ -9659,7 +9664,7 @@
 "solved_on":{
 "date":"2026-09",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf"
 }
 },
 {
@@ -9718,7 +9723,7 @@
 "solved_on":{
 "date":"1997-02",
 "source":"notebook",
-"ref":"letter of february, 12, 1997"
+"ref":"Letter of February, 12, 1997"
 }
 },
 {
@@ -9940,9 +9945,9 @@
 "statement":"<p>Let $k$ be a commutative ring and let $G$ be a torsion-free almost polycyclic group. Suppose that $ P$ is a finitely generated projective module over the group ring $kG$ and $P$ contains two elements independent over $kG$. Is $P$ a free module?</p>",
 "answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> No, not always (AI solution confirmed by D. Segal: Achyuth Jayadevan, <i>Preprint</i>, 2026, <a href=\"https://zenodo.org/records/22846603\">https://zenodo.org/records/22846603</a>).</p>",
 "solved_on":{
-"date":"2026",
-"source":"notebook",
-"ref":"preprint, 2026"
+"date":"2026-09",
+"source":"zenodo",
+"ref":"zenodo.org/records/22846603"
 }
 },
 {
@@ -10185,7 +10190,7 @@
 "solved_on":{
 "date":"2026-09",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka_11_23_solution.pdf"
 }
 },
 {
@@ -10594,7 +10599,7 @@
 "solved_on":{
 "date":"1990-10",
 "source":"notebook",
-"ref":"letter of october, 3, 1990"
+"ref":"Letter of October, 3, 1990"
 }
 },
 {
@@ -10610,7 +10615,7 @@
 "solved_on":{
 "date":"1990-10",
 "source":"notebook",
-"ref":"letter of october, 3, 1990"
+"ref":"Letter of October, 3, 1990"
 }
 },
 {
@@ -10719,7 +10724,7 @@
 "solved_on":{
 "date":"1994-03",
 "source":"notebook",
-"ref":"letter of march, 10, 1994"
+"ref":"Letter of March, 10, 1994"
 }
 },
 {
@@ -11130,7 +11135,8 @@
 "solved_on":{
 "date":"2024",
 "source":"journal",
-"ref":"2024"
+"ref":"2024",
+"parts":2
 }
 },
 {
@@ -11401,7 +11407,7 @@
 "solved_on":{
 "date":"2026-09",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf"
 }
 },
 {
@@ -11747,7 +11753,7 @@
 "solved_on":{
 "date":"2026-08",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/08/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/08/kourovka_12_15_counterexample.pdf"
 }
 },
 {
@@ -11798,7 +11804,7 @@
 "solved_on":{
 "date":"2026-10",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/10/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/10/12-20.pdf"
 }
 },
 {
@@ -11868,7 +11874,7 @@
 "solved_on":{
 "date":"1994-02",
 "source":"notebook",
-"ref":"letter of february, 11, 1994"
+"ref":"Letter of February, 11, 1994"
 }
 },
 {
@@ -12586,7 +12592,7 @@
 "solved_on":{
 "date":"1996-05",
 "source":"notebook",
-"ref":"letter of may, 27, 1996"
+"ref":"Letter of May, 27, 1996"
 }
 },
 {
@@ -13095,9 +13101,9 @@
 "statement":"<p>Suppose that both a group $Q$ and its normal subgroup $H$ are subgroups of the direct product $G_1\\times \\cdots \\times G_n$ such that for each $i$ the projections of both $Q$ and $H$ onto $G_i$ coincide with $G_i$. If $Q/H$ is a $p $-group, is $Q/H$ a regular $p $-group?</p>",
 "answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> No, not always; moreover, $Q/H$ can be any nilpotent group of class $n-1$ (AI solution confirmed by E. I. Khukhro: A. Ferudun, <i>Preprint</i>, 2026, <a href=\"https://doi.org/10.5281/zenodo.23453462\">https://doi.org/10.5281/zenodo.23453462</a>).</p>",
 "solved_on":{
-"date":"2026",
-"source":"notebook",
-"ref":"preprint, 2026"
+"date":"2026-10",
+"source":"zenodo",
+"ref":"10.5281/zenodo.23453462"
 }
 },
 {
@@ -13349,7 +13355,7 @@
 "solved_on":{
 "date":"1999-02",
 "source":"notebook",
-"ref":"letter of february, 28, 1999"
+"ref":"Letter of February, 28, 1999"
 }
 },
 {
@@ -13409,7 +13415,7 @@
 "solved_on":{
 "date":"2026-09",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf"
 }
 },
 {
@@ -13538,9 +13544,9 @@
 "statement":"<p>Is every finite modular lattice embeddable in the lattice of formations of finite groups?</p>",
 "answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> No, not every (AI solution confirmed by A. N. Skiba: Achyuth Jayadevan, <i>Preprint</i>, 2026, <a href=\"https://zenodo.org/records/22863019\">https://zenodo.org/records/22863019</a>).</p>",
 "solved_on":{
-"date":"2026",
-"source":"notebook",
-"ref":"preprint, 2026"
+"date":"2026-09",
+"source":"zenodo",
+"ref":"zenodo.org/records/22863019"
 }
 },
 {
@@ -13669,7 +13675,7 @@
 "solved_on":{
 "date":"1998",
 "source":"notebook",
-"ref":"preprint, novosibirsk, 1998"
+"ref":"Preprint, Novosibirsk, 1998"
 }
 },
 {
@@ -13802,9 +13808,10 @@
 "statement":"<p>a) Is it true that there exists a nilpotent group $G$ for which the lattice ${\\cal L}(G)$ of all group topologies is not modular? (It is known that for abelian groups the lattice ${\\cal L}(G)$ is modular and that there are groups for which this lattice is not modular: V. I. Arnautov, A. G. Topale, <i>Izv. Akad. Nauk Moldova Mat.</i>, <b>1997</b>, no. 1, 84–92 (Russian).)</p><p>b) Is it true that for every countable nilpotent non-abelian group $G$ the lattice ${\\cal L}(G)$ of all group topologies is not modular?</p>",
 "answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> a) Yes, it is true (V. Arnautov, A. Topală, <i>Bul. Acad. Ştiinţ. Repub. Moldova, Mat.</i>, 1998, no. 2(27), 130–131).</p><p><span class=\"kmark solved\" title=\"solved\">*</span> b) No, there are such groups with modular ${\\cal L}(G)$ (Dekui Peng, <i>Preprint</i>, 2023, <a href=\"https://arxiv.org/abs/2310.08269\">https://arxiv.org/abs/2310.08269</a>).</p>",
 "solved_on":{
-"date":"1998",
-"source":"journal",
-"ref":"1998"
+"date":"2023-10",
+"source":"arxiv-id",
+"ref":"arxiv.org/abs/2310.08269",
+"parts":2
 }
 },
 {
@@ -14034,7 +14041,7 @@
 "solved_on":{
 "date":"2026-09",
 "source":"notebook",
-"ref":"preprint of 9 september 2026"
+"ref":"Preprint of 9 September 2026"
 }
 },
 {
@@ -14050,7 +14057,7 @@
 "solved_on":{
 "date":"2026-08",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/08/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/08/kourovka_14_23_uniform_counterexample.pdf"
 }
 },
 {
@@ -14619,9 +14626,9 @@
 "statement":"<p>Suppose that $a$ is a non-trivial element of a finite group $G$ such that $|C_{G}(a)| \\geq |C_{G}(x)|$ for every non-trivial element $x\\in G$, and let $H$ be a nilpotent subgroup of $G$ which is normalized by $C_{G}(a)$. Is it true that $H \\leq C_{G}(a)$? This is true if $H$ is abelian, or if $H$ is a $p'$-group for some prime number $p\\in \\pi(Z(C_G(a)))$.</p>",
 "answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> No, not always (AI solution confirmed by K. Muliarchyk: Achyuth Jayadevan, <i>Preprint</i>, 2026, <a href=\"https://zenodo.org/records/22861469\">https://zenodo.org/records/22861469</a>).</p>",
 "solved_on":{
-"date":"2026",
-"source":"notebook",
-"ref":"preprint, 2026"
+"date":"2026-09",
+"source":"zenodo",
+"ref":"zenodo.org/records/22861469"
 }
 },
 {
@@ -14688,7 +14695,7 @@
 "solved_on":{
 "date":"2026-09",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf"
 }
 },
 {
@@ -15068,10 +15075,10 @@
 "answer":"<p>Yes, it does; moreover, every braid group $B_n$ is residually torsion-free nilpotent-by-finite (P. Linnell, T. Schick, <i>J. Amer. Math. Soc.</i>, <b>20</b>, no. 4 (2007), 1003–1051).</p>"
 },
 "solved_on":{
-"date":"2019-10",
-"source":"arxiv-id",
-"ref":"arxiv.org/abs/1910.00712",
-"conflict":"journal year 2016 before the arXiv posting 2019-10"
+"date":"2024",
+"source":"journal",
+"ref":"2024",
+"parts":2
 }
 },
 {
@@ -15083,7 +15090,12 @@
 "ai":[],
 "authors":"V. P. Shunkov",
 "statement":"<p>Let $H$ be a proper subgroup of a group $G$ and let elements $a,b\\in H$ have distinct prime orders $p, q$. Suppose that, for every $g\\in G\\setminus H$, the subgroup $\\langle a,b^g\\rangle$ is a finite Frobenius group with complement of order $pq$. Does the subgroup generated by the union of the kernels of all Frobenius subgroups of $G$ with complement $\\langle a\\rangle$ intersect $\\langle a\\rangle$ trivially? The case where all groups $\\langle a,b^g\\rangle$, $g\\in G$, are finite is of special interest.</p>",
-"answer":"<p>No, in general case not necessarily. As a counter-example one can take $G=\\langle x,y,z,a,b\\mid x^7=y^7=[x,y,y]=[x,y,x]=a^3=b^2=[a,b]=1,\\;\\; x^a=x^2,\\;\\; y^a=y^2,\\;\\; x^b=x^{-1},\\;\\; y^b=y^{-1} \\rangle$ with $H=\\langle a,b\\rangle$. Analogous examples exist also for $p=2$ and every odd prime $q$. (A. I. Sozutov, <i>Letter of 2002.</i>)</p>"
+"answer":"<p>No, in general case not necessarily. As a counter-example one can take $G=\\langle x,y,z,a,b\\mid x^7=y^7=[x,y,y]=[x,y,x]=a^3=b^2=[a,b]=1,\\;\\; x^a=x^2,\\;\\; y^a=y^2,\\;\\; x^b=x^{-1},\\;\\; y^b=y^{-1} \\rangle$ with $H=\\langle a,b\\rangle$. Analogous examples exist also for $p=2$ and every odd prime $q$. (A. I. Sozutov, <i>Letter of 2002.</i>)</p>",
+"solved_on":{
+"date":"2002",
+"source":"notebook",
+"ref":"Letter of 2002"
+}
 },
 {
 "n":"14.104",
@@ -15098,7 +15110,7 @@
 "solved_on":{
 "date":"2001-11",
 "source":"notebook",
-"ref":"letter of november, 20, 2001"
+"ref":"Letter of November, 20, 2001"
 }
 },
 {
@@ -15237,7 +15249,7 @@
 "solved_on":{
 "date":"2006",
 "source":"notebook",
-"ref":"thesis, 2006"
+"ref":"Thesis, 2006"
 }
 },
 {
@@ -15420,7 +15432,7 @@
 "solved_on":{
 "date":"2002-10",
 "source":"notebook",
-"ref":"letter of 1 october 2002"
+"ref":"Letter of 1 October 2002"
 }
 },
 {
@@ -15454,7 +15466,7 @@
 "solved_on":{
 "date":"2026-08",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/08/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/08/kourovka_15-26-ai.pdf"
 }
 },
 {
@@ -15532,9 +15544,9 @@
 "statement":"<p>Does there exist a function $f(k)$ (possibly depending also on $p$) such that if a finite $p\\hs$-group $G$ of order $p^m$ with $m\\geq f(k)$ has an automorphism of order $p^{m-k}$, then $G$ possesses a cyclic subgroup of index $p^k$?</p>",
 "answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> Yes, one can take $f(k)=64k+2$ (AI solution confirmed by A. Caranti: Achyuth Jayadevan, <i>Preprint</i>, 2026, <a href=\"https://zenodo.org/records/22910914\">https://zenodo.org/records/22910914</a>).</p>",
 "solved_on":{
-"date":"2026",
-"source":"notebook",
-"ref":"preprint, 2026"
+"date":"2026-09",
+"source":"zenodo",
+"ref":"zenodo.org/records/22910914"
 }
 },
 {
@@ -15681,7 +15693,7 @@
 "solved_on":{
 "date":"2026-10",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/10/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/10/12-20.pdf"
 }
 },
 {
@@ -15792,7 +15804,7 @@
 "solved_on":{
 "date":"2026-10",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/10/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/10/15-50.pdf"
 }
 },
 {
@@ -16130,9 +16142,9 @@
 "statement":"<p>Elements $a,b$ of a group $G$ are said to be <i>symmetric with respect to an element</i> $ g\\in G$ if $a=gb^{-1}g$. Let $G$ be an infinite abelian group, $\\alpha$ a cardinal, $\\alpha \\lt |G|$. Is it true that for any $n$-colouring $\\chi : G\\rightarrow\\{ 0,\\,1,\\ldots ,n-1\\}$ there exists a monochrome subset of cardinality $\\alpha$ that is symmetric with respect to some element of $G$? This is known to be true for $n\\leq 3$.</p>",
 "answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> Yes, it is true (AI solution confirmed by I. V. Protasov: Achyuth Jayadevan, <i>Preprint</i>, 2026, <a href=\"https://zenodo.org/records/22909420\">https://zenodo.org/records/22909420</a>).</p>",
 "solved_on":{
-"date":"2026",
-"source":"notebook",
-"ref":"preprint, 2026"
+"date":"2026-09",
+"source":"zenodo",
+"ref":"zenodo.org/records/22909420"
 }
 },
 {
@@ -16175,7 +16187,7 @@
 "solved_on":{
 "date":"2025-05",
 "source":"notebook",
-"ref":"letter of s. corson of 19 may 2025"
+"ref":"Letter of S. Corson of 19 May 2025"
 }
 },
 {
@@ -16289,9 +16301,9 @@
 "statement":"<p>Let $\\Gamma$ be an infinite undirected connected vertex-symmetric graph of finite valency without loops or multiple edges. Is it true that every complex number is an eigenvalue of the adjacency matrix of $\\Gamma$ under its natural action as a linear operator on the complex vector space of all complex-valued functions on the vertex set of $\\Gamma$?</p>",
 "answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> No, not always (AI solution confirmed by V. I. Trofimov: Achyuth Jayadevan, <i>Preprint</i>, 2026, <a href=\"https://zenodo.org/records/22722077\">https://zenodo.org/records/22722077</a>).</p>",
 "solved_on":{
-"date":"2026",
-"source":"notebook",
-"ref":"preprint, 2026"
+"date":"2026-09",
+"source":"zenodo",
+"ref":"zenodo.org/records/22722077"
 }
 },
 {
@@ -16331,7 +16343,7 @@
 "solved_on":{
 "date":"2026-09",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf"
 }
 },
 {
@@ -16584,7 +16596,7 @@
 "solved_on":{
 "date":"2026-10",
 "source":"notebook",
-"ref":"preprint of 10 october 2026"
+"ref":"Preprint of 10 October 2026"
 }
 },
 {
@@ -16696,7 +16708,7 @@
 "solved_on":{
 "date":"2006-03",
 "source":"notebook",
-"ref":"letter of 30 march 2006"
+"ref":"Letter of 30 March 2006"
 }
 },
 {
@@ -16736,7 +16748,7 @@
 "solved_on":{
 "date":"2026-09",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf"
 }
 },
 {
@@ -16936,7 +16948,7 @@
 "solved_on":{
 "date":"2007-04",
 "source":"notebook",
-"ref":"letter of 27 april 2007"
+"ref":"Letter of 27 April 2007"
 }
 },
 {
@@ -16986,7 +16998,7 @@
 "solved_on":{
 "date":"2026-09",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf"
 }
 },
 {
@@ -17078,9 +17090,9 @@
 "statement":"<p>Let $G$ be a permutation group on a set $\\Omega$. A sequence of points of $\\Omega$ is a <i>base</i> for $G$ if its pointwise stabilizer in $G$ is the identity; it is <i>minimal</i> if no point may be removed. Let $b(G)$ be the maximum, over all permutation representations of the finite group $G$, of the maximum size of a minimal base for $G$. Let $\\mu'(G)$ be the maximum size of an <i>independent set</i> in $G$, a set of elements with the property that no element belongs to the subgroup generated by the others. Is it true that $b(G)=\\mu'(G)$? (It is known that $b(G)\\le\\mu'(G)$, and that equality holds for the symmetric groups.)</p><p><i>Remark.</i> An equivalent question is the following. Suppose that the Boolean lattice $B(n)$ of subsets of an $n$-element set is embeddable as a meet-semilattice of the subgroup lattice of $G$, and suppose that $n$ is maximal with this property. Is it true that then there is such an embedding of $B(n)$ with the property that the least element of $B(n)$ is a normal subgroup of $G$?</p>",
 "answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> No, not always (AI solution confirmed by P. J. Cameron: A. Kriebel, <i>Preprint</i>, 2026, <a href=\"https://zenodo.org/records/22929486\">https://zenodo.org/records/22929486</a>).</p>",
 "solved_on":{
-"date":"2026",
-"source":"notebook",
-"ref":"preprint, 2026"
+"date":"2026-09",
+"source":"zenodo",
+"ref":"zenodo.org/records/22929486"
 }
 },
 {
@@ -17180,9 +17192,9 @@
 "statement":"<p>Is every finitely presented elementary amenable group solvable-by-finite?</p>",
 "answer":"<p>No, not every. I. Belegradek and Y. Cornulier have pointed out that the groups in (C. H. Houghton, <i>Arch. Math. (Basel)</i>, <b>31</b>, no. 3 (1978/79), 254–258) are finitely presented as shown in (K. S. Brown, <i>J. Pure Appl. Algebra</i>, <b>44</b>, no. 1–3 (1987), 45–75) and elementary amenable, but not virtually solvable; <a href=\"http://mathoverflow.net/questions/107996\">http://mathoverflow.net/questions/107996</a>.</p>",
 "solved_on":{
-"date":"1987",
+"date":"1978",
 "source":"journal",
-"ref":"1987"
+"ref":"1978"
 }
 },
 {
@@ -17198,7 +17210,7 @@
 "solved_on":{
 "date":"2026-09",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka_16_53_solution.pdf"
 }
 },
 {
@@ -17273,7 +17285,7 @@
 "solved_on":{
 "date":"2013-07",
 "source":"notebook",
-"ref":"letter of 16 july 2013"
+"ref":"Letter of 16 July 2013"
 }
 },
 {
@@ -17300,9 +17312,9 @@
 "statement":"<p>If $G$ is a finite group, let $T(G)$ be the sum of the degrees of the irreducible complex representations of $G$, $T(G)=\\sum\\limits_{i=1}^{k(G)}d_i$, where $G$ has $k(G)$ conjugacy classes. If $\\alpha \\in {\\rm Aut\\,} G$, let $S_{\\alpha }=\\{g\\in G\\mid \\alpha (g)=g^{-1}\\}$. Is it true that $T(G)\\geq |S_{\\alpha }|$ for all $\\alpha \\in {\\rm Aut\\,} G$?</p>",
 "answer":"<p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span> Yes, it is true (AI solution confirmed by T. Wilde: A. Ferudun, <i>Preprint</i>, 2026, <a href=\"https://doi.org/10.5281/zenodo.23445966\">https://doi.org/10.5281/zenodo.23445966</a>).</p>",
 "solved_on":{
-"date":"2026",
-"source":"notebook",
-"ref":"preprint, 2026"
+"date":"2026-10",
+"source":"zenodo",
+"ref":"10.5281/zenodo.23445966"
 }
 },
 {
@@ -17318,7 +17330,7 @@
 "solved_on":{
 "date":"2009-03",
 "source":"notebook",
-"ref":"letter of 4 march 2009"
+"ref":"Letter of 4 March 2009"
 }
 },
 {
@@ -17332,9 +17344,9 @@
 "statement":"<p>Let $G$ be a group such that every $\\alpha \\in {\\rm Aut\\,} G$ fixes every conjugacy class of $G$ (setwise). Must ${\\rm Aut\\,} G ={\\rm Inn\\,}G$?</p>",
 "answer":"<p>Not necessarily: the paper (H. Heineken, <i>Arch. Math. $($Basel$)$</i>, <b>33</b> (1979/80), no. 6, 497–503), in particular, produces finite $p$-groups all of whose automorphisms preserve all the conjugacy classes, while by Gaschütz' theorem every finite $p$-group has outer automorphisms (A. Mann, <i>Letter of 20 April 2006</i>).</p>",
 "solved_on":{
-"date":"2006-04",
-"source":"notebook",
-"ref":"letter of 20 april 2006"
+"date":"1979",
+"source":"journal",
+"ref":"1979"
 }
 },
 {
@@ -17419,7 +17431,7 @@
 "solved_on":{
 "date":"2026-09",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/nilradical-kourovka-16-68-69.pdf"
 }
 },
 {
@@ -17437,7 +17449,8 @@
 "solved_on":{
 "date":"2026-09",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/nilradical-kourovka-16-68-69.pdf",
+"parts":2
 }
 },
 {
@@ -17675,7 +17688,7 @@
 "solved_on":{
 "date":"2026-09",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf"
 }
 },
 {
@@ -18403,7 +18416,7 @@
 "solved_on":{
 "date":"2026-09",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf"
 }
 },
 {
@@ -18419,9 +18432,9 @@
 "statement":"<p>Let $N_c$ be the quasivariety of nilpotent torsion-free groups of class at most $c$. Is it true that the dominion in $N_c$ (see the definition in 16.20) of a divisible subgroup in every group in $N_c$ is equal to this subgroup?</p>",
 "answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> Yes, it is true (AI solution confirmed by A. I. Budkin: Achyuth Jayadevan, <i>Preprint</i>, 2026, <a href=\"https://zenodo.org/records/22752789\">https://zenodo.org/records/22752789</a>).</p>",
 "solved_on":{
-"date":"2026",
-"source":"notebook",
-"ref":"preprint, 2026"
+"date":"2026-09",
+"source":"zenodo",
+"ref":"zenodo.org/records/22752789"
 }
 },
 {
@@ -19223,7 +19236,7 @@
 "solved_on":{
 "date":"2026-10",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/10/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/10/17-94.pdf"
 }
 },
 {
@@ -19450,7 +19463,7 @@
 "solved_on":{
 "date":"2026-10",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/10/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/10/17.113.pdf"
 }
 },
 {
@@ -19758,9 +19771,9 @@
 "statement":"<p>Let $G$ and $H$ be subgroups of the automorphism group $Aut (F_n)$ of a free group $F_n$ of rank $n \\geq 2$. Is it true that the free product $G * H$ embeds in the automorphism group $Aut (F_m)$ for some $m$?</p>",
 "answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> Yes, it is true (AI solution confirmed by V. G. Bardakov: Achyuth Jayadevan, <i>Preprint</i>, 2026, <a href=\"https://zenodo.org/records/22722085\">https://zenodo.org/records/22722085</a>).</p>",
 "solved_on":{
-"date":"2026",
-"source":"notebook",
-"ref":"preprint, 2026"
+"date":"2026-09",
+"source":"zenodo",
+"ref":"zenodo.org/records/22722085"
 }
 },
 {
@@ -19864,7 +19877,7 @@
 "solved_on":{
 "date":"2026-09",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf"
 }
 },
 {
@@ -20275,7 +20288,7 @@
 "solved_on":{
 "date":"2026-05",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/05/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/05/18_50.pdf"
 }
 },
 {
@@ -20389,7 +20402,7 @@
 "solved_on":{
 "date":"2026-09",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka_18_59-18_60_solution.pdf"
 }
 },
 {
@@ -20405,7 +20418,7 @@
 "solved_on":{
 "date":"2026-09",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka_18_59-18_60_solution.pdf"
 }
 },
 {
@@ -20620,7 +20633,7 @@
 "solved_on":{
 "date":"2026-09",
 "source":"notebook",
-"ref":"preprint of 14 september 2026"
+"ref":"Preprint of 14 September 2026"
 }
 },
 {
@@ -20829,7 +20842,7 @@
 "solved_on":{
 "date":"2026-09",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf"
 }
 },
 {
@@ -21380,7 +21393,7 @@
 "solved_on":{
 "date":"2026-09",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka_19.20_solution.pdf"
 }
 },
 {
@@ -21457,7 +21470,7 @@
 "solved_on":{
 "date":"2026-05",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/05/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/05/19_25.pdf"
 }
 },
 {
@@ -21577,7 +21590,7 @@
 "solved_on":{
 "date":"2019-12",
 "source":"notebook",
-"ref":"letter of 19 december 2019"
+"ref":"Letter of 19 December 2019"
 }
 },
 {
@@ -21760,7 +21773,7 @@
 "solved_on":{
 "date":"2026-10",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/10/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/10/19-48.pdf"
 }
 },
 {
@@ -21792,7 +21805,7 @@
 "solved_on":{
 "date":"2018-04",
 "source":"notebook",
-"ref":"letter of 21 april 2018"
+"ref":"Letter of 21 April 2018"
 }
 },
 {
@@ -21883,7 +21896,7 @@
 "solved_on":{
 "date":"2026-09",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-19-57-19-58-v1.2.1.pdf"
 }
 },
 {
@@ -21901,7 +21914,7 @@
 "solved_on":{
 "date":"2026-09",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-19-57-19-58-v1.2.1.pdf"
 }
 },
 {
@@ -21941,7 +21954,7 @@
 "solved_on":{
 "date":"2026-09",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf"
 }
 },
 {
@@ -21959,7 +21972,7 @@
 "solved_on":{
 "date":"2026-09",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf"
 }
 },
 {
@@ -22236,7 +22249,7 @@
 "solved_on":{
 "date":"2019-08",
 "source":"notebook",
-"ref":"letter of 28 august 2019"
+"ref":"Letter of 28 August 2019"
 }
 },
 {
@@ -22456,9 +22469,9 @@
 "statement":"<p>Suppose that a finite group $G$ admits a factorization $G=AB=BC=CA$, where $A, B, C$ are abnormal supersoluble subgroups. Is $G$ supersoluble?</p>",
 "answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> Yes, it is (L. S. Kazarin, V. N. Tyutyanov, in: <i>Collection of surveys to the 50th anniversary of the Mathematical Faculty of Yaroslavl' University</i>, 2026, 123–125 (Russian); <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/10/19.100.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/10/19.100.pdf</a>).</p>",
 "solved_on":{
-"date":"2026",
-"source":"journal",
-"ref":"2026"
+"date":"2026-10",
+"source":"notebook-upload",
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/10/19.100.pdf"
 }
 },
 {
@@ -22589,7 +22602,7 @@
 "solved_on":{
 "date":"2018-11",
 "source":"notebook",
-"ref":"letter of 23 november 2018"
+"ref":"Letter of 23 November 2018"
 }
 },
 {
@@ -22629,7 +22642,7 @@
 "solved_on":{
 "date":"2026-09",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf"
 }
 },
 {
@@ -22762,7 +22775,8 @@
 "solved_on":{
 "date":"2025-03",
 "source":"arxiv-id",
-"ref":"arxiv.org/pdf/2503.09228"
+"ref":"arxiv.org/pdf/2503.09228",
+"parts":2
 }
 },
 {
@@ -22931,7 +22945,7 @@
 "solved_on":{
 "date":"2022-02",
 "source":"notebook",
-"ref":"letter of 16 february 2022"
+"ref":"Letter of 16 February 2022"
 }
 },
 {
@@ -22969,7 +22983,7 @@
 "solved_on":{
 "date":"2026-09",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka_20_30_solution.pdf"
 }
 },
 {
@@ -23009,7 +23023,7 @@
 "solved_on":{
 "date":"2026-10",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/10/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/10/20.33.pdf"
 }
 },
 {
@@ -23279,7 +23293,7 @@
 "solved_on":{
 "date":"2026-10",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/10/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/10/20-56.pdf"
 }
 },
 {
@@ -23297,7 +23311,7 @@
 "solved_on":{
 "date":"2026-10",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/10/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/10/20.57.pdf"
 }
 },
 {
@@ -23489,7 +23503,7 @@
 "solved_on":{
 "date":"2026-10",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/10/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/10/20.73.pdf"
 }
 },
 {
@@ -23505,7 +23519,8 @@
 "solved_on":{
 "date":"2026-09",
 "source":"arxiv-id",
-"ref":"arxiv.org/abs/2609.22004"
+"ref":"arxiv.org/abs/2609.22004",
+"parts":2
 }
 },
 {
@@ -23521,7 +23536,7 @@
 "solved_on":{
 "date":"2026-09",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka_20.75_solution.pdf"
 }
 },
 {
@@ -23537,7 +23552,7 @@
 "solved_on":{
 "date":"2026-09",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka_20_75-20_76_solution.pdf"
 }
 },
 {
@@ -23705,7 +23720,7 @@
 "solved_on":{
 "date":"2026-09",
 "source":"notebook",
-"ref":"preprint of 17 september 2026"
+"ref":"Preprint of 17 September 2026"
 }
 },
 {
@@ -24098,7 +24113,7 @@
 "solved_on":{
 "date":"2026-09",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf"
 }
 },
 {
@@ -24138,7 +24153,7 @@
 "solved_on":{
 "date":"2026-03",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/03/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/03/20_125-1.pdf"
 }
 },
 {
@@ -24251,7 +24266,7 @@
 "solved_on":{
 "date":"2026-04",
 "source":"notebook",
-"ref":"preprint of 14 april 2026"
+"ref":"Preprint of 14 April 2026"
 }
 },
 {
@@ -24459,7 +24474,7 @@
 "solved_on":{
 "date":"2026-01",
 "source":"notebook",
-"ref":"preprint of 30 january 2026"
+"ref":"Preprint of 30 January 2026"
 }
 },
 {
@@ -24632,7 +24647,7 @@
 "solved_on":{
 "date":"2026-09",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/nilradical-kourovka-21-38.pdf"
 }
 },
 {
@@ -24694,7 +24709,7 @@
 "solved_on":{
 "date":"2026-01",
 "source":"notebook",
-"ref":"letter of 9 january 2026"
+"ref":"Letter of 9 January 2026"
 }
 },
 {
@@ -24712,7 +24727,7 @@
 "solved_on":{
 "date":"2026-09",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/nilradical-kourovka-21-44.pdf"
 }
 },
 {
@@ -24818,7 +24833,7 @@
 "solved_on":{
 "date":"2026-09",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/nilradical-kourovka-21-53.pdf"
 }
 },
 {
@@ -24881,8 +24896,8 @@
 "answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> No, there are no such groups (M. I. Kabenyuk, <i>Preprint</i>, February 2026, <a href=\"https://arxiv.org/abs/2602.22876\">https://arxiv.org/abs/2602.22876</a>; M. H. Hooshmand, <i>Preprint</i>, April 2026, <a href=\"https://arxiv.org/abs/2604.08724\">https://arxiv.org/abs/2604.08724</a>, Remark 1.16).</p>",
 "solved_on":{
 "date":"2026-02",
-"source":"arxiv-id",
-"ref":"arxiv.org/abs/2602.22876"
+"source":"notebook",
+"ref":"Preprint, February 2026"
 }
 },
 {
@@ -24911,7 +24926,7 @@
 "solved_on":{
 "date":"2026-09",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf"
 }
 },
 {
@@ -25006,7 +25021,7 @@
 "solved_on":{
 "date":"2026-09",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka_21_68.pdf"
 }
 },
 {
@@ -25237,9 +25252,9 @@
 "statement":"<p>Assume that a finite group $G$ has a family of $d$-generator subgroups whose indices have no common divisor. Is it true that $G$ can be generated by $d + 1$ elements?</p><p>The answer is positive if $G$ is solvable (L. G. Kovács, H.-S. Sim, <i>Indag. Math.</i>, <b>2</b> (1991), 229–232). For an arbitrary finite group $G$ it is proved that $G$ can be generated by $d+2$ elements (A. Lucchini, <i>Commun. Algebra</i>, <b>28</b>, no. 4 (2000), 1875–1880).</p>",
 "answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> Yes, it is true (AI solutions confirmed by A. Lucchini: J. DeCaro, <i>Preprint</i>, July 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/08/21-97-decaro-op-0717-preprint.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/08/21-97-decaro-op-0717-preprint.pdf</a>);</p><p>R. Sater, <i>Preprint</i>, August 2026, <a href=\"https://arxiv.org/abs/2608.12432\">https://arxiv.org/abs/2608.12432</a>).</p>",
 "solved_on":{
-"date":"2026-08",
-"source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/08/"
+"date":"2026-07",
+"source":"notebook",
+"ref":"Preprint, July 2026"
 }
 },
 {
@@ -25304,7 +25319,7 @@
 "solved_on":{
 "date":"2026-10",
 "source":"notebook",
-"ref":"letter of 28 october 2026"
+"ref":"Letter of 28 October 2026"
 }
 },
 {
@@ -25355,7 +25370,7 @@
 "solved_on":{
 "date":"2026-10",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/10/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/10/21-96.pdf"
 }
 },
 {
@@ -25371,7 +25386,7 @@
 "solved_on":{
 "date":"2026-08",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/08/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/08/21.97-solution.pdf"
 }
 },
 {
@@ -25398,7 +25413,7 @@
 "solved_on":{
 "date":"2026-09",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka_21.99_solution.pdf"
 }
 },
 {
@@ -25485,7 +25500,7 @@
 "solved_on":{
 "date":"2026-09",
 "source":"notebook",
-"ref":"preprint of 12 september 2026"
+"ref":"Preprint of 12 September 2026"
 }
 },
 {
@@ -25589,9 +25604,9 @@
 "statement":"<p>Let $C_1,\\ldots,C_n$ be (left or right) cosets of a finite group $G$ such that $U:=C_1\\cup\\cdots\\cup C_n$ is not $G$. Is it always true that $|G\\setminus U|\\ge |G|/2^n$?</p><p>Affirmative answers are known in some special cases (B. Sambale, M. Tărnăuceanu, <i>J. Algebraic Combin.</i>, <b>55</b> (2022), 979–987).</p>",
 "answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> Yes, it is true (Anonymous AI-proof confirmed by B. Sambale: <i>Preprint</i>, August 2026, <a href=\"https://www.unsolvedmath.com/problems/KOU-21.115\">https://www.unsolvedmath.com/problems/KOU-21.115</a>; B. Sambale, <i>Preprint</i>, September 2026, <a href=\"https://arxiv.org/abs/2609.09052\">https://arxiv.org/abs/2609.09052</a>).</p>",
 "solved_on":{
-"date":"2026-09",
-"source":"arxiv-id",
-"ref":"arxiv.org/abs/2609.09052"
+"date":"2026-08",
+"source":"notebook",
+"ref":"Preprint, August 2026"
 }
 },
 {
@@ -25850,7 +25865,7 @@
 "solved_on":{
 "date":"2026-08",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/08/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/08/kourovka_21_137_counterexample.pdf"
 }
 },
 {
@@ -25910,7 +25925,7 @@
 "solved_on":{
 "date":"2026-08",
 "source":"notebook",
-"ref":"preprint of 1 august 2026"
+"ref":"Preprint of 1 August 2026"
 }
 },
 {
@@ -25972,7 +25987,7 @@
 "solved_on":{
 "date":"2026-06",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/06/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/06/21_147.pdf"
 }
 },
 {
@@ -25988,7 +26003,7 @@
 "solved_on":{
 "date":"2026-09",
 "source":"notebook-upload",
-"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/"
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka_21.148_solution.pdf"
 }
 },
 {
@@ -26015,7 +26030,7 @@
 "solved_on":{
 "date":"2026-03",
 "source":"notebook",
-"ref":"letter of 21 march 2026"
+"ref":"Letter of 21 March 2026"
 }
 }
 ]
