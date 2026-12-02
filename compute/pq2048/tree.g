@@ -45,8 +45,8 @@
 #     (prune.g, the tightness lemma) instead of PR_Data.
 #   NOSTAB (environment PQ2048_NOSTAB=1) — every step s of a vertex G of order 2^k with k + s = NMAX (the
 #     children are leaves) calls pq with PQ_NOSTAB set (ANUPQData.binary_nostab, pqrun.sh): no automorphism
-#     groups of the children (counted in nostab[k]); a step 1 with TR_OneStage(G) moreover in one stage
-#     (RankInitialSegmentSubgroups := 100; counted in onestage[k]).  The default stages compute stabilisers
+#     groups of the children (counted in nostab[k]); a step 1 of a vertex of order 512 (LOGQ = 11) with
+#     TR_OneStage(G) moreover in one stage (RankInitialSegmentSubgroups := 100; counted in onestage[k]).  The default stages compute stabilisers
 #     of the reduced p-covers, in GAP one by one when Aut(G) is insoluble: 3/4 of the time of a heavy vertex
 #     of order 512.  (Until MATH-40, 2.12.2026, only k = 9, s = 1, and only with TR_OneStage: at LOGQ = 12
 #     it never fired.)
@@ -98,7 +98,7 @@ TR_OneStage := function(G)
   return m <= 19 or (m = 20 and AutomorphismGroupPGroup(G).size <= 810000000);
 end;;
 NOSTAB := IsBound(GAPInfo.SystemEnvironment.PQ2048_NOSTAB) and GAPInfo.SystemEnvironment.PQ2048_NOSTAB = "1";;
-# NOSTAB_ONESTAGE (measurements only): "auto" (default: step 1 with TR_OneStage), "never", "always" (every step of a leaf).
+# NOSTAB_ONESTAGE (measurements only): "auto" (default: k = 9, s = 1 with TR_OneStage), "never", "always" (every leaf step).
 if not IsBound(NOSTAB_ONESTAGE) then NOSTAB_ONESTAGE := "auto"; fi;
 THMA := IsBound(GAPInfo.SystemEnvironment.PQ2048_THMA) and GAPInfo.SystemEnvironment.PQ2048_THMA = "1";;
 THMA1 := IsBound(GAPInfo.SystemEnvironment.PQ2048_THMA1) and GAPInfo.SystemEnvironment.PQ2048_THMA1 = "1";;
@@ -246,11 +246,12 @@ TR_Run := function()
       if NOSTAB and k + s = NMAX and IsBound(ANUPQData.binary_nostab) then
         # the children are leaves (order 2^NMAX, never expanded): pq need not compute their automorphism
         # groups (PQ_NOSTAB: the stabilisers of the final stage only, setup_reps.c; the descendants are the
-        # same).  Step 1 in one stage (no reduced p-covers, whose stabilisers GAP computes one by one when
-        # Aut(G) is insoluble) when TR_OneStage(G) says it is faster (README "No automorphism groups for leaves").
+        # same).  Step 1 of an order-512 vertex (LOGQ = 11) in one stage (no reduced p-covers, whose stabilisers GAP
+        # computes one by one when Aut(G) is insoluble) when TR_OneStage(G), calibrated there, says it is faster;
+        # at order 1024 it did not pay (README "No automorphism groups for leaves").
         ost := false;
         if NOSTAB_ONESTAGE = "always" then ost := true;
-        elif NOSTAB_ONESTAGE = "auto" then ost := s = 1 and TR_OneStage(G); fi;
+        elif NOSTAB_ONESTAGE = "auto" then ost := k = 9 and s = 1 and TR_OneStage(G); fi;
         pqb := ANUPQData.binary; ANUPQData.binary := ANUPQData.binary_nostab;
         if ost then PushOptions(rec(RankInitialSegmentSubgroups := 100)); fi;
         ds := CH_Desc(G, s);

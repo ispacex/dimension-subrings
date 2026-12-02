@@ -5,7 +5,7 @@
 #   nostab12_test.sh walk OUT PAR LOGQ D...      — whole walks from 2^D (NMAX = COVERMAX = LOGQ-1)
 #   nostab12_test.sh lib OUT PAR TLIM KEPT D N  — the LIBROOT step 2^D -> 512 at LOGQ = 12 of the first N ids of KEPT
 #                                                  (tahv_scan.g lines; one id per walk), each run at most TLIM s
-# Variants (VARIANTS, default "0 1"): 0 = PQ2048_NOSTAB=0 (the reference), 1 = NOSTAB=1 (one stage by TR_OneStage, step 1),
+# Variants (VARIANTS, default "0 1"): 0 = PQ2048_NOSTAB=0 (the reference), 1 = NOSTAB=1 (default: one stage only k = 9, s = 1),
 # n = NOSTAB=1 never in one stage, a = NOSTAB=1 every leaf step in one stage.  The run's flags (THMA THMA1 THMB TAH19
 # TIGHT LIBROOT STREAM STREAMFILE SIEVE TAHV, PQ2048_GZ from the environment) and PQ2048_PROFILE per walk.
 # Compared with variant 0, for every walk that finished in both: the candidate lines (without "id"), the PARFILE lines
