@@ -9,7 +9,7 @@ SC_Run := function()
   local out, i, G, inv, a, cnt, n, kept, t0, msg, msp, t, pd, p5;
   out := OutputTextFile(OUTF, false); SetPrintFormattingStatus(out, false);
   cnt := [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; n := 0; kept := 0; msg := 0; msp := 0; p5 := 0;
-  for i in [IDFROM, IDFROM + STRIDE .. IDTO] do
+  for i in [IDFROM, IDFROM + STRIDE .. IDFROM + STRIDE * QuoInt(IDTO - IDFROM, STRIDE)] do
     t0 := TS();
     G := SmallGroup(512, i);
     inv := AbelianInvariants(G);
