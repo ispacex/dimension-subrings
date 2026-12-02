@@ -48,6 +48,30 @@ one() {
 }
 export -f one
 xargs -P "$par" -L 1 bash -c 'one "$@"' _ < "$jobs"
+# Up to isomorphism (cmpcands.g: multisets of ANUPQ standard presentations, MC_IsoKey) where the exact lines differ:
+# pq's orbit representatives, hence the pc presentations, may change with the stages (one stage or not).
+srt() { sed 's/"id":[0-9]*,//' "$1" 2>/dev/null | sort; }
+iso() { # A B KEYFILE: candidate or PARFILE lines of two walks
+  sed 's/}$/,"x":0}/' "$1" > "$3.a"; sed 's/}$/,"x":0}/' "$2" > "$3.b"
+  ( cd "$here" && printf '%s\n' "FILEA:=\"$3.a\";; FILEB:=\"$3.b\";;" | cat - cmpcands.g | "$GAP" -q -b -o 6g --quitonbreak ) > "$3" 2>&1
+  rm -f "$3.a" "$3.b"; }
+export -f srt iso
+for n in $(cut -d' ' -f1 "$jobs" | sort -u); do
+  b0=$out/${n}_0; [ -s "$b0.json" ] || continue
+  for v in $VARIANTS; do
+    [ "$v" = 0 ] && continue; b=$out/${n}_$v; [ -s "$b.json" ] || continue
+    [ "${ISO:-1}" = 1 ] || continue
+    cmp -s <(srt "$b0.jsonl") <(srt "$b.jsonl") || [ -s "$b.isoc" ] || echo "$b0.jsonl $b.jsonl $b.isoc"
+    cmp -s <(sort "$b0.par" 2>/dev/null) <(sort "$b.par" 2>/dev/null) || [ -s "$b.isop" ] || echo "$b0.par $b.par $b.isop"
+  done
+done > "$out/iso.todo"
+xargs -P "$par" -L 1 bash -c 'iso "$@"' _ < "$out/iso.todo"
+# negative control of the isomorphism comparison: the first candidate file with >= 2 lines against itself with its first
+# line replaced by a copy of its second (same count, one class missing, one doubled): must be DIFFERENT
+for f in "$out"/*_0.jsonl; do
+  [ "$(wc -l < "$f")" -ge 2 ] || continue
+  { sed -n 2p "$f"; tail -n +2 "$f"; } > "$out/neg.jsonl"; iso "$f" "$out/neg.jsonl" "$out/neg.iso"; break
+done
 python3 - "$out" "$VARIANTS" <<'PY'
 import json, os, sys, re, glob, shutil
 out, variants = sys.argv[1], sys.argv[2].split()
@@ -57,11 +81,13 @@ def load(b):
     c = sorted(re.sub(r'"id":[0-9]+,', "", l) for l in open(b + ".jsonl")) if os.path.exists(b + ".jsonl") else []
     p = sorted(open(b + ".par")) if os.path.exists(b + ".par") else []
     return st, c, p
-def diff(x, y):
+def isook(f):
+    return os.path.exists(f) and " SAME" in open(f).read()
+def diff(x, y, b=None):
     (s0, c0, p0), (s1, c1, p1) = x, y
     e = []
-    if c0 != c1: e.append(f"candidates {len(c0)} vs {len(c1)}")
-    if p0 != p1: e.append(f"parents {len(p0)} vs {len(p1)}")
+    if c0 != c1 and not (b and isook(b + ".isoc")): e.append(f"candidates {len(c0)} vs {len(c1)}")
+    if p0 != p1 and not (b and isook(b + ".isop")): e.append(f"parents {len(p0)} vs {len(p1)}")
     keys = set(s0) | set(s1)
     for k in sorted(keys):
         if k.startswith("ms_") or k in SKIP: continue
@@ -82,9 +108,10 @@ for n in names:
         b = os.path.join(out, f"{n}_{v}")
         if not os.path.exists(b + ".json"):
             print(n, v, "did not finish"); continue
-        r = load(b); e = diff(r0, r)
+        r = load(b); e = diff(r0, r, b)
+        how = "exact" if (r0[1], r0[2]) == (r[1], r[2]) else "up to isomorphism"
         if e: bad += 1
-        print(n, v, "SAME" if not e else "DIFFERENT " + "; ".join(e), "| cand", len(r[1]), "par", len(r[2]),
+        print(n, v, ("SAME " + how) if not e else "DIFFERENT " + "; ".join(e), "| cand", len(r[1]), "par", len(r[2]),
               "| CPU s", round(ms(r0[0]) / 1000), "->", round(ms(r[0]) / 1000),
               "ms_desc", sum(r0[0].get("ms_desc", [])), "->", sum(r[0].get("ms_desc", [])),
               "| nostab", r[0].get("nostab"), "onestage", r[0].get("onestage"))
@@ -97,6 +124,12 @@ for v in variants:
     if rr:
         print(f"variant {v}: {sum(r['same'] for r in rr)}/{len(rr)} SAME; CPU s {sum(r['ms0'] for r in rr)/1000:.0f} -> {sum(r['ms'] for r in rr)/1000:.0f}"
               f" (x{sum(r['ms0'] for r in rr)/max(1,sum(r['ms'] for r in rr)):.2f}); ms_desc x{sum(r['desc0'] for r in rr)/max(1,sum(r['desc'] for r in rr)):.2f}")
+ni = os.path.join(out, "neg.iso")
+if os.path.exists(ni):
+    t = open(ni).read().split()
+    ok = "DIFFERENT" in t
+    print("negative control of the isomorphism comparison:", "DIFFERENT (as it must)" if ok else "NOT DIFFERENT — BLIND: " + " ".join(t[-3:]))
+    if not ok: bad += 1
 if neg is None:
     print("negative control: no walk with candidates or parents"); sys.exit(1 if bad else 0)
 n, (s, c, p) = neg
