@@ -39,6 +39,8 @@
 #     most one invariant >= 4 is dropped before (G_N) and the cover search (counted in tah19[k]): a candidate Q
 #     over it has Q_ab = H_ab (n lies in gamma_2(Q)), so D_4(Q) = gamma_4(Q) = 1 by Tahara, J. Algebra 45
 #     (1977), Corollary 19 (Passi, LNM 715, Theorem 10.1), hence D_5(Q) = 1: Q is no counterexample.
+#   TAHV (environment PQ2048_TAHV=1) — Tahara's rule on subtrees (README): a vertex of 2-class >= 2 whose
+#     abelianization has at most one invariant >= 4 is dropped with its whole subtree (tahV[k], tahV0[k]); below.
 #   TIGHT (environment PQ2048_TIGHT=1) — (G_N) of a class-2 vertex of order 2^(LOGQ-1) by PR_Tight2
 #     (prune.g, the tightness lemma) instead of PR_Data.
 #   NOSTAB (environment PQ2048_NOSTAB=1) — the step 1 of a vertex G of order 512 = 2^(NMAX-1) (the children
@@ -98,6 +100,18 @@ THMA := IsBound(GAPInfo.SystemEnvironment.PQ2048_THMA) and GAPInfo.SystemEnviron
 THMA1 := IsBound(GAPInfo.SystemEnvironment.PQ2048_THMA1) and GAPInfo.SystemEnvironment.PQ2048_THMA1 = "1";;
 TAH19 := IsBound(GAPInfo.SystemEnvironment.PQ2048_TAH19) and GAPInfo.SystemEnvironment.PQ2048_TAH19 = "1";;
 SIEVE := IsBound(GAPInfo.SystemEnvironment.PQ2048_SIEVE) and GAPInfo.SystemEnvironment.PQ2048_SIEVE = "1";;
+# TAHV (environment PQ2048_TAHV=1; MATH-40): Tahara's rule on every vertex of 2-class >= 2
+# (README "Tahara's rule on subtrees"): for H of 2-class c >= 2 and any descendant R of H, H = R/P_(c+1)(R), so
+# H_ab = R_ab/2^c R_ab and 2H_ab = 2R_ab/2^c R_ab has the rank of 2R_ab: the number of invariants >= 4 of the
+# abelianization is the same along the whole subtree under H.  A candidate Q over a parent R has Q_ab = R_ab, so
+# if H_ab has at most one invariant >= 4, D_4(Q) = gamma_4(Q) = 1 (Tahara Cor. 19) for every candidate below H:
+# H is dropped before (G_N) (counted in tahV[k]; counts as alive for the sieve).  Every immediate descendant has
+# 2-class >= 2.  TAHV also drops such a vertex read from STARTFILE before it is expanded (tahV0[k]).
+TAHV := IsBound(GAPInfo.SystemEnvironment.PQ2048_TAHV) and GAPInfo.SystemEnvironment.PQ2048_TAHV = "1";;
+# TAHVNEG (environment PQ2048_TAHVNEG=1, with TAHV): negative control of the checks only — a WRONG rule (<= 2 invariants)
+TAHVNEG := TAHV and IsBound(GAPInfo.SystemEnvironment.PQ2048_TAHVNEG) and GAPInfo.SystemEnvironment.PQ2048_TAHVNEG = "1";;
+if TAHVNEG then TR_Few4 := H -> Number(AbelianInvariants(H), x -> x >= 4) <= 2;
+else TR_Few4 := H -> Number(AbelianInvariants(H), x -> x >= 4) <= 1; fi;
 SIEVENEG := SIEVE and IsBound(GAPInfo.SystemEnvironment.PQ2048_SIEVENEG) and GAPInfo.SystemEnvironment.PQ2048_SIEVENEG = "1";;
 # TR_Consume(l): the list l of descendants walked as an iterator that unbinds each entry as it hands it
 # out, so a descendant and what the tests cache on it can be collected once it is handled, instead of
@@ -117,6 +131,7 @@ TR_Run := function()
            ms_steps := [], calls := [], skipped := [], noexp := [], thmA := [], thmA1 := [], thmB := [], onestage := [], tah19 := []);
   # sieve only with the flag, so that the stat file without it is unchanged
   if SIEVE then S.sieve := []; fi;
+  if TAHV then S.tahV := []; S.tahV0 := []; fi;
   if COVERMAX < NMAX and not (IsBound(COVERLOW) and COVERLOW = true) then
     Error("tree.g: COVERMAX = ", COVERMAX, " < NMAX = ", NMAX, ": the parents of order 2^NMAX would not be searched");
   fi;
@@ -165,6 +180,7 @@ TR_Run := function()
     PrimePGroup(G);   # stored: ANUPQ asks for the option Prime on library/code groups otherwise
     k := Log(Size(G), 2);
     if IsBound(TRACE) then Print("vertex ", Size(G), " ", CodePcGroup(G), "\n"); fi;
+    if TAHV and not IsElementaryAbelian(G) and TR_Few4(G) then TR_Add(S.tahV0, k, 1); continue; fi;
     if prof <> fail then
       FileString(prof, Concatenation("{\"start\":", String(k), ",\"code\":", String(CodePcGroup(G)), "}\n"), true);
       pv := rec(steps := 0, by_step := []);
@@ -261,6 +277,7 @@ TR_Run := function()
            and Number(AbelianInvariants(H), x -> x >= 4) <= 1 then
           TR_Add(S.tah19, k + s, 1); alive := alive + 1; continue;
         fi;
+        if TAHV and TR_Few4(H) then TR_Add(S.tahV, k + s, 1); alive := alive + 1; continue; fi;
         if TIGHT and c <= 2 and k + s = LOGQ - 1 then
           # the tightness lemma: the same answer as PR_Data(H, LOGQ).p5b, about 16 times faster
           if not PR_Tight2(H, LOGQ) then TR_Add(S.cut, k + s, 1); ncut := ncut + 1; continue; fi;
