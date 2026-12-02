@@ -33,7 +33,7 @@ if [ "${PQ2048_ANUPQLIB:-fork}" = release ]; then lroot=""; want=""
 else mkdir -p "$JOB_ROOT/gaproot/pkg"; ln -sfn "$s" "$JOB_ROOT/gaproot/pkg/anupq"; lroot="-l \"$JOB_ROOT/gaproot;\""; want="$s"; fi
 printf '#!/bin/sh\nexec "%s" %s "$@" "%s"\n' "$realgap" "$lroot" "$JOB_ROOT/pqbin.g" > "$JOB_ROOT/gap"; chmod +x "$JOB_ROOT/gap"
 # which binary and which library: stop if the fork's library was asked for and another one was loaded
-lib=$(echo 'Print("anupq ", GAPInfo.PackagesLoaded.anupq[2], " ", GAPInfo.PackagesLoaded.anupq[1], "\n", ANUPQData.binary, "\n");' \
+lib=$(echo 'SetPrintFormattingStatus("*stdout*", false);; Print("anupq ", GAPInfo.PackagesLoaded.anupq[2], " ", GAPInfo.PackagesLoaded.anupq[1], "\n", ANUPQData.binary, "\n");' \
   | "$JOB_ROOT/gap" -q -b); echo "$lib"
 if [ -n "$want" ]; then
   got=$(echo "$lib" | sed -n 's/^anupq [^ ]* //p' | sed 's:/*$::')
