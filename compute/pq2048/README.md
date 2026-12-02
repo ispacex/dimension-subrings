@@ -767,6 +767,9 @@ $\Phi(Q)$ has order 2.
 
 ## Rules of the rank-5 and rank-6 runs
 
+(For the $2^{12}$ runs of ranks 5–6, Tahara's rule on subtrees, `TAHV`, generalises Tahara's rule and Theorem A1
+below; see the section "Tahara's rule on subtrees".)
+
 The rank-5 and rank-6 runs at $2^{11}$ ([D5-3](https://math.kaiku.tech/issue/D5-3)) use, besides (Г$_N$), the flags `THMA`,
 `THMB`, `TAH19`, `TIGHT` and `NOSTAB` of `tree.g` (`LIBROOT` and `OWNCOVER` only change how
 descendants and covers are built). Here $N = 11$, $V$ is a vertex of order $2^{N-2} = 2^9$ and
@@ -863,7 +866,7 @@ $\mathrm{rk}\,2V_{ab} = \mathrm{rk}\,2R_{ab}$. The number of invariants $\ge 4$ 
 is $\mathrm{rk}\,2A$. $\square$
 
 **Theorem T.** If $V$ has 2-class $\ge 2$ and $V_{ab}$ has at most one invariant $\ge 4$, then no
-candidate $Q$ whose parent $R = Q/P_c(Q)$ lies in the subtree of $V$ (or is $V$) is a counterexample.
+candidate $Q$ whose parent $R = Q/P_{c'}(Q)$ ($c'$ the 2-class of $Q$) lies in the subtree of $V$ (or is $V$) is a counterexample.
 
 *Proof.* $Q_{ab} = R_{ab}$ ($n \in \gamma_3(Q) \le \gamma_2(Q)$), which by Lemma T has at most one
 invariant $\ge 4$; $Q$ has class 3, so $D_4(Q) = \gamma_4(Q) = 1$ by Tahara's Cor. 19 (see Tahara's rule
@@ -871,7 +874,10 @@ above) and $D_5(Q) = 1$. $\square$
 
 Every immediate descendant has 2-class $\ge 2$, so `tree.g` (`PQ2048_TAHV=1`) drops such an $H$
 before (Г$_N$), at any order (`tahV[k]`), and a vertex of a STARTFILE that is not elementary abelian
-likewise before it is expanded (`tahV0[k]`). A dropped child counts as alive for the step sieve.
+likewise before it is expanded (`tahV0[k]`; its own cover search was done by the piece that wrote it). A dropped
+child counts as alive for the step sieve, in the walk and across deferred pieces (`sieve_deferred.py` counts `tahV`).
+`PQ2048_TAHVNEG=1` (negative control of the checks only) makes the rule WRONG: it drops vertices with up to two
+invariants $\ge 4$.
 
 *How it relates to rule 1.* The condition "$\ge 2$ invariants $\ge 4$ in the abelianization" does
 not pass to arbitrary quotients, but along the tree it is *constant* from 2-class 2 on (Lemma T);
@@ -891,11 +897,20 @@ $2^9$ ranks 2–6 and $2^{10}$ ranks 2–3 — the candidates with the rule are 
 invariants $\ge 4$ (28/37, 69/113, 11/20, 0/0, 0/0; 40/52, 305/414), the order-$2^{\rm LOGQ}$ ones the same
 unfiltered (18, 63, 11; 12, 236), and the lists of lower orders differ (the rule acts). `tahv_piece_check.sh` on
 31 finished LIBROOT pieces of the rank-4 $2^{12}$ run `m40-r4-12c` (ax42): 31/31 the same, the 4096-candidates
-unchanged; 29 pieces (no kept id) take 1–3 s instead of 35–4587 s, the two with kept ids (d00020, d00028) the same
-time. LIBROOT ids kept (`tahv_scan.g`, all ids, `ax42/tm/20261202-080635-m40-libroot-tahv-scan-33d9493`):
+unchanged; 29 pieces (no kept id) take 1–3 s instead of 21–4587 s of CPU, the two with kept ids (d00020, d00028) about the same
+(+9 %, +11 % CPU). LIBROOT ids kept (`tahv_scan.g`, all ids, `ax42/tm/20261202-080635-m40-libroot-tahv-scan-33d9493`):
 rank 4: 386 of 6 709; rank 5: 681 of 5 829 109; rank 6: 26 of 2 948 829 (all at the start of the ranges;
 every kept one passes (Г$_{12}$)). Rank 7 would keep only the abelian $(\mathbb Z/4)^2 \times (\mathbb Z/2)^5$,
 rank 8 nothing.
+
+*Checks after the review (703) of #202* (`kimmy/tm/20261202-165520-m40-tahv-check2-ad1ef29`): the negative control
+`PQ2048_TAHVNEG=1` (a WRONG rule, $\le 2$ invariants $\ge 4$) compares DIFFERENT wherever the filtered list is not empty
+($2^9$ ranks 2–4: 28, 66, 11 lost; $2^{10}$ ranks 2–3: 40, 289 lost); ranks 5–6 at $2^9$ have no candidate either way,
+so there the check is vacuous. `tahv_piece_check.sh` on 15 random B pieces (12 ordinary, 3 deferred) and 15 random C pieces of
+`m40-r4-12c` (kimmy; STARTFILE vertices of order 256 and 512, so `tahV0` acts: 20 of the 30): 29 SAME, one C piece
+(2627) not finished in 1 h; piece 0020 had 37 candidates, none with $\ge 2$ invariants $\ge 4$, and has none with the rule
+(the only piece where `tahV0` met candidates; in the others it acted on pieces already empty without the rule).
+The checks reach LIBROOT only through the 31 rank-4 pieces above; the $2^9$/$2^{10}$ walks do not.
 
 ## Not proved
 
@@ -1138,7 +1153,7 @@ listed and discarded.
 **In the code** (`tree.g`, flag `SIEVE`, environment `PQ2048_SIEVE=1`, default off). Only for a vertex
 that chooses its own steps (no `"steps"` in its `STARTFILE` line, no `CH_FILERANGE`): its steps are
 taken in increasing order; a step-$t$ child counts as alive if it is kept, or dropped before
-(Г$_N$) by `THMA`, `THMA1`, `THMB` or `TAH19` (conservatively: those rules say nothing about
+(Г$_N$) by `THMA`, `THMA1`, `THMB`, `TAH19` or `TAHV` (conservatively: those rules say nothing about
 (Г$_N$)); once a step gives no alive child, the larger steps are not taken, and with `DEFERFILE`
 their deferred lines are not written. A deferred step of a vertex (a line with `"steps":[s]`) is
 taken as before. Without the flag the walk and the stat file are unchanged (the key `sieve` is
@@ -1169,8 +1184,8 @@ deliberately wrong sieve that drops every step after the first.
 
 **Across deferred pieces** (`sieve_deferred.py OUTDIR`). A deferred step is a piece of its own, so
 `tree.g` does not sieve it; but Theorem S applies all the same: if a finished piece of a vertex with
-step $t$ has no alive child (at level $k + t$ the counters `vert`, `thmA`, `thmA1`, `thmB`, `tah19`
-are 0), the pieces of the same vertex with larger steps give nothing. In the $2^{12}$ run of rank 4
+step $t$ has no alive child (at level $k + t$ the counters `vert`, `thmA`, `thmA1`, `thmB`, `tah19`,
+`tahV` are 0), the pieces of the same vertex with larger steps give nothing. In the $2^{12}$ run of rank 4
 (`$JOB_CACHE/m40-r4-12`, 29.11.2026) this closes 63 deferred pieces: 58 were done, and all 58 are
 empty, as the theorem says (no kept vertex, no candidate, empty dump: 0 violations); the other 5 are
 the 5 open step-4 pieces of order 128 (d00020, d00157, d00183 by an empty step 2; d00266, d00288 by

@@ -1,6 +1,7 @@
 #!/bin/bash
 # tahv_lib.sh KEPT D OUT PAR TLIM BATCH — the LIBROOT step 2^D -> 512 at LOGQ=12 with Tahara's rule on subtrees: only the
-# ids of KEPT (tahv_scan.g lines of rank D: the groups TAHV keeps; all others it drops at once) walked, as id-range
+# ids of KEPT (tahv_scan.g lines of rank D from a scan over the WHOLE range CH_RANGE512 of that rank: the groups TAHV keeps;
+# all others it drops at once; README: rank 5 ids 420515-421195, rank 6 ids 7532393-7532418) walked, as id-range
 # pieces {"order":2^D,"code":..,"steps":[9-D],"ids":[i,i]}, BATCH ids per tree.g process, PAR at a time, TLIM s each.
 # Flags from the environment (the run's + PQ2048_TAHV=1).  OUT/p/*.json stat files, OUT/sum.json the level sums.
 kept=$1 D=$2 out=$3 par=$4 tlim=$5 batch=$6; mkdir -p "$out/p"; here=$(cd "$(dirname "$0")" && pwd); GAP=${GAP:-gap}
