@@ -1045,8 +1045,8 @@ ROWS = [  # (status, ru, en, ref) of results.html: ref is a str or (ru, en)
     for r in BP["results"]]
 
 OPEN = [  # (id, ru, en, task): the id is the anchor on open.html; task is the D5 issue in the tracker
-    ("q-main", "Сам вопрос 20.84: $D_5(Q)=1$ для всех конечных $2$-групп ступени $3$? Контрпример обязан иметь $D_4(Q)\\ne1$ и порядок $\\ge2^{12}$; при порядке $2^{12}$ он — кандидат ранга $\\le8$. (Для одного лишь $D_4\\ne\\gamma_4$ оценка $2^{11}$; наименьший известный пример имеет порядок $2^{38}$.)",
-     "Problem 20.84 itself: is $D_5(Q)=1$ for all finite $2$-groups of class $3$? A counterexample must have $D_4(Q)\\ne1$ and order $\\ge2^{12}$; at order $2^{12}$ it is a candidate of rank $\\le8$. (For $D_4\\ne\\gamma_4$ alone the bound is $2^{11}$; the smallest known example has order $2^{38}$.)", "D5-2"),
+    ("q-main", "Сам вопрос 20.84: $D_5(Q)=1$ для всех конечных $2$-групп ступени $3$? Контрпример обязан иметь $D_4(Q)\\ne1$ и порядок $\\ge2^{12}$; при порядке $2^{12}$ он — кандидат ранга от $5$ до $8$ (предложение [[prop:4096r4|#]]). (Для одного лишь $D_4\\ne\\gamma_4$ оценка $2^{11}$; наименьший известный пример имеет порядок $2^{38}$.)",
+     "Problem 20.84 itself: is $D_5(Q)=1$ for all finite $2$-groups of class $3$? A counterexample must have $D_4(Q)\\ne1$ and order $\\ge2^{12}$; at order $2^{12}$ it is a candidate of rank $5$ to $8$ (Proposition [[prop:4096r4|#]]). (For $D_4\\ne\\gamma_4$ alone the bound is $2^{11}$; the smallest known example has order $2^{38}$.)", "D5-2"),
     ("q-tahara", "Бывает ли $3$-кручение в $D_5/\\gamma_5$ (достигается ли оценка Тахары $6$)? Минимальный пример — порядка $\\ge3^{10}$, ступени $4$, с циклическим центром, с $\\gamma_2/\\gamma_3$ экспоненты $\\ge9$ (а значит, не меньше чем двумя инвариантами $\\ge9$ у $Q/\\gamma_2$) и циклической $\\gamma_4\\le Z(Q)$. Теперь $D_5=\\gamma_5$ всякий раз, когда $\\gamma_4^3\\subseteq\\gamma_5$ (теорема [[thm:g4cube|#]]), и всегда $D_5(Q)\\subseteq\\gamma_4(Q)^3$ при ступени $\\le4$ (следствие [[cor:g4cube|#]]); поэтому у минимального примера $\\gamma_4\\cong C_{3^k}$ с $k\\ge2$ и $D_5=\\Omega_1(\\gamma_4)$, а $\\gamma_4\\cong C_9$, если второй по величине инвариант $Q/\\gamma_2$ равен $9$. Открыт случай циклической $\\gamma_4$ порядка $\\ge9$ (о $C_9$ — замечание [[rem:g4c9|#]]).",
      "Is there $3$-torsion in $D_5/\\gamma_5$, i.e. is Tahara's bound $6$ attained? A minimal example has order $\\ge3^{10}$, class $4$, cyclic centre, $\\gamma_2/\\gamma_3$ of exponent $\\ge9$ (hence at least two invariants $\\ge9$ in $Q/\\gamma_2$) and $\\gamma_4\\le Z(Q)$ cyclic. Now $D_5=\\gamma_5$ whenever $\\gamma_4^3\\subseteq\\gamma_5$ (Theorem [[thm:g4cube|#]]), and always $D_5(Q)\\subseteq\\gamma_4(Q)^3$ in class $\\le4$ (Corollary [[cor:g4cube|#]]); so a minimal example has $\\gamma_4\\cong C_{3^k}$ with $k\\ge2$ and $D_5=\\Omega_1(\\gamma_4)$, and $\\gamma_4\\cong C_9$ when the second largest invariant of $Q/\\gamma_2$ is $9$. Open is the case of $\\gamma_4$ cyclic of order $\\ge9$ (for $C_9$ see Remark [[rem:g4c9|#]]).", "D5-4"),
     ("q-c9c9", "Верно ли $D_5=\\gamma_5$ для конечных $3$-групп с $\\gamma_2/\\gamma_3$ экспоненты $\\ge9$ (для этого у $Q/\\gamma_2$ нужно не меньше двух инвариантов $\\ge9$, например $C_9\\times C_9\\times C_3$)? При экспоненте $3$ $D_5=\\gamma_5$ при любых инвариантах (теорема [[thm:exp3gen|#]]). При любой экспоненте это верно, если $\\gamma_4^3\\subseteq\\gamma_5$ (теорема [[thm:g4cube|#]]; теорема [[thm:exp3h9|#]] — её частный случай), и всегда $D_5\\subseteq\\gamma_4^3\\gamma_5$ (следствие [[cor:g4cube|#]]). Поэтому минимальный контрпример имеет ступень $4$, циклический центр и $\\gamma_4\\cong C_{3^k}$ с $k\\ge2$, $D_5=\\Omega_1(\\gamma_4)\\subseteq\\gamma_4^3$; $\\gamma_4\\cong C_9$, если второй по величине инвариант $Q/\\gamma_2$ равен $9$. Открыт случай циклической $\\gamma_4$ порядка $\\ge9$: при $\\gamma_4\\cong C_9$ доказательство теоремы [[thm:g4cube|#]] оставляет члены в $\\gamma_4^3$ (замечание [[rem:g4c9|#]]), хотя в $940$ случайных таких группах $D_5=1$ по вычислению.",
@@ -1244,6 +1244,10 @@ FUNNELS = [
         ("оставлены как родители (отсечение, теорема B, правило Тахары)", "kept as parents (pruning, Theorem B, Tahara's rule)", 206519),
         ("кандидаты порядка $2^{11}$ (после правила Тахары)", "candidates of order $2^{11}$ (after Tahara's rule)", 824),
         ("$D_5\\ne1$", "$D_5\\ne1$", 0)], ("[[sec:computations]], «Дальнейшее»", "[[sec:computations]], “Next”")),
+    ("f212r4", "Порядок $2^{12}$, ранг $4$", "Order $2^{12}$, rank $4$", [
+        ("вершины порядка $2^{11}$, ранг $4$, оставленные как родители", "vertices of order $2^{11}$, rank $4$, kept as parents", 396037),
+        ("кандидаты порядка $2^{12}$", "candidates of order $2^{12}$", 20250),
+        ("$D_5\\ne1$", "$D_5\\ne1$", 0)], "[[prop:4096r4]]"),
     ("f38", "Порядок $3^8$", "Order $3^8$", [
         ("все группы порядка $3^8$", "all groups of order $3^8$", 1396077),
         ("ранг $3$ или $4$, ступень $4$", "rank $3$ or $4$, class $4$", 62257),
@@ -1425,6 +1429,9 @@ TIMELINE = [  # (iso date, [(ru, en)])
          "The Bartholdi–Mikhailov $3$-group: $D_7(Q)=\\langle\\omega\\rangle$ for $Q=G$ ($3^{494}$) and for each of the three quotients $G/\\langle u\\rangle$ ($3^{493}$); so no subgroup $H\\le Q$ has other elements of $D_7$, and $\\omega\\in D_7$ is checked independently of BM's proof. The last layer of $\\mathbb Z[Q]/\\Delta^7$ was computed in full modulo $3^{20}$ with the precision certificate (about $232$ thousand rows by $43.3$–$43.7$ thousand columns, $17.5$–$20$ h on $4$ cores). " + gh("compute/magnus/bm494/README.md", "Code") + "."),
         ("$3$-кручение: $D_5=\\gamma_5$ всякий раз, когда $G/\\gamma_2$ — конечная $3$-группа и $\\gamma_4^3\\subseteq\\gamma_5$, без условий на экспоненты $\\gamma_2/\\gamma_3$ и $\\gamma_3/\\gamma_4$ (теорема [[thm:g4cube|#]]); теоремы [[thm:exp3gen|#]] и [[thm:exp3h9|#]] — её частные случаи. Строки условия (E) суммируются по всем $i$, и сумма членов $[R_i,Y_i]$ строк сокращается с $v$-частью по (F₂), так что условие $\\gamma_2^9\\subseteq\\gamma_4$ не нужно. Доказано на бумаге, проверено независимой рецензией и в тот же день формально проверено в Lean (" + gh("groups/GroupDimension/TaharaTheorem.lean", "TaharaTheorem.lean", "D_five_eq_gamma_five_of_g4_cube") + ", доказательство в " + gh("groups/GroupDimension/G4Cube.lean", "G4Cube.lean") + "; код Lean тоже прошёл независимую рецензию); теорема [[thm:exp3h9|#]] теперь выводится из неё. Следствие [[cor:g4cube|#]]: $D_5(Q)\\subseteq\\gamma_4(Q)^3$ для конечных $3$-групп ступени $\\le4$, поэтому у минимального контрпримера $\\gamma_4\\cong C_{3^k}$ с $k\\ge2$ и $D_5=\\Omega_1(\\gamma_4)$. Открыт случай $\\gamma_4\\cong C_9$ и выше (замечание [[rem:g4c9|#]]); там в $940$ случайных группах с $\\gamma_4\\cong C_9$ и циклическим центром $D_5=1$ по вычислению.",
          "$3$-torsion: $D_5=\\gamma_5$ whenever $G/\\gamma_2$ is a finite $3$-group and $\\gamma_4^3\\subseteq\\gamma_5$, with no condition on the exponents of $\\gamma_2/\\gamma_3$ and $\\gamma_3/\\gamma_4$ (Theorem [[thm:g4cube|#]]); Theorems [[thm:exp3gen|#]] and [[thm:exp3h9|#]] are special cases. The rows of condition (E) are summed over all $i$, and the terms $[R_i,Y_i]$ of the rows, summed, cancel against the $v$-part by (F₂), so the condition $\\gamma_2^9\\subseteq\\gamma_4$ is not needed. Proved on paper, checked by an independent review and formally verified in Lean the same day (" + gh("groups/GroupDimension/TaharaTheorem.lean", "TaharaTheorem.lean", "D_five_eq_gamma_five_of_g4_cube") + ", proof in " + gh("groups/GroupDimension/G4Cube.lean", "G4Cube.lean") + "; the Lean code was independently reviewed too); Theorem [[thm:exp3h9|#]] is now derived from it. Corollary [[cor:g4cube|#]]: $D_5(Q)\\subseteq\\gamma_4(Q)^3$ for finite $3$-groups of class $\\le4$, so a minimal counterexample has $\\gamma_4\\cong C_{3^k}$ with $k\\ge2$ and $D_5=\\Omega_1(\\gamma_4)$. Open is $\\gamma_4\\cong C_9$ and beyond (Remark [[rem:g4c9|#]]); there, in $940$ random groups with $\\gamma_4\\cong C_9$ and cyclic centre, $D_5=1$ by computation.")]),
+    ("2026-12-04", [
+        ("Порядок $2^{12}$, ранг $4$: $D_5=1$ (предложение [[prop:4096r4|#]]). Обход от $(\\mathbb Z/2)^4$ до родителей порядка $2^{11}$ с теми же правилами отсева и тремя новыми (не раскрывать вершины $2$-класса $2$ с не больше чем одним инвариантом $\\ge4$, решето по шагам, короткий тест на листьях) оставил $396\\,037$ родителей; над ними <a href=\"computations.html#f212r4\">$20\\,250$ кандидатов порядка $2^{12}$</a>, у всех $D_4=D_5=1$. Ранги $\\le3$ закрыты по Тахаре, так что контрпример порядка $2^{12}$ имеет ранг от $5$ до $8$. Около $200$ процессорных часов, $75$ из них на одну вершину порядка $2^8$. Оговорка: GAP-библиотека ANUPQ в этом переборе, как и в переборах порядка $2^{11}$, из релиза 3.3.2; выборка из $110$ кусков с исправленной библиотекой и прогон части в BOINC дали то же. Ранги $5$–$6$ считаются.",
+         "Order $2^{12}$, rank $4$: $D_5=1$ (Proposition [[prop:4096r4|#]]). The walk from $(\\mathbb Z/2)^4$ to the parents of order $2^{11}$, with the same pruning rules and three new ones (vertices of $2$-class $2$ with at most one invariant $\\ge4$ are not expanded, a sieve over the steps, a short test on leaves), kept $396\\,037$ parents; over them there are <a href=\"computations.html#f212r4\">$20\\,250$ candidates of order $2^{12}$</a>, all with $D_4=D_5=1$. Ranks $\\le3$ are settled by Tahara, so a counterexample of order $2^{12}$ has rank $5$ to $8$. About $200$ CPU-hours, $75$ of them for one vertex of order $2^8$. A caveat: ANUPQ's GAP-side library in this search, as in the searches at order $2^{11}$, is that of release 3.3.2; a sample of $110$ pieces with the fixed library and a run of a part on BOINC agree. Ranks $5$–$6$ are being computed.")]),
 ]
 
 
@@ -1438,6 +1445,8 @@ def cover2(n, d):
         return "cp", "[[prop:1024]]"
     if n == 11:
         return "cp", "[[prop:rank8]]" if d >= 8 else "[[prop:2048]]"
+    if n == 12 and (d <= 4 or d >= 9):  # ranks <= 4 by the search (<= 3 by Tahara), >= 9 as rank <= log2|Q| - 4
+        return "cp", "[[prop:4096r4]]"
     return "o", None
 
 
@@ -2196,8 +2205,8 @@ def site(lang, date, paper, pdfs, pdate):
         page(lang, fn, title, body, date, contact, side)
 
     # ---------- summary ----------
-    n2 = sum(1 for n in range(4, 12) for d in range(2, 10) if cover2(n, d) and cover2(n, d)[0] != "o")
-    o2 = sum(1 for n in range(4, 12) for d in range(2, 10) if cover2(n, d) and cover2(n, d)[0] == "o")
+    n2 = sum(1 for n in range(4, 13) for d in range(2, 11) if cover2(n, d) and cover2(n, d)[0] != "o")
+    o2 = sum(1 for n in range(4, 13) for d in range(2, 11) if cover2(n, d) and cover2(n, d)[0] == "o")
     qmark = claim_mark("q:main", t("Верно ли $D_5(G)\\subseteq\\gamma_4(G)$ для всякой группы?",
                                    "Is $D_5(G)\\subseteq\\gamma_4(G)$ for every group?"))
     P("index.html", t("Задача о $D_5$: где мы сейчас", "The $D_5$ problem: where we are"), t(f"""
@@ -2248,7 +2257,7 @@ our paper (preprint) approaches it from several sides. This site shows what is p
 <h2>Coverage map: $2$-groups of class $3$</h2>
 <p>A cell stands for all $2$-groups of class $3$ of the given order and rank; it is closed when all of them have $D_5=1$.
 {n2} cells are closed and {o2} open. More on the <a href="coverage.html">coverage map</a> page.</p>
-""") + grid(range(4, 12), range(2, 10), cover2, 2, lang, highlight=()) + legend(lang) + t("""
+""") + grid(range(4, 13), range(2, 11), cover2, 2, lang, highlight=()) + legend(lang) + t("""
 <h2>Последнее</h2>""", """
 <h2>Latest</h2>""") + "<ul>" + "".join(f"<li>{x[li]}</li>" for x in TIMELINE[-1][1]) + "</ul>" + t(f"""
 <p>Черновик статьи (от {pdate['ru']}): <a href="viewer.html">по-русски</a>, <a href="../viewer.html" hreflang="en">по-английски</a>
@@ -2263,18 +2272,19 @@ our paper (preprint) approaches it from several sides. This site shows what is p
 <h2 id="c2">$2$-группы ступени $3$: $D_5(Q)=1$?</h2>
 <p>Это и есть задача 20.84: по сведению (предложение [[prop:reduction|#]]) $D_5\\subseteq\\gamma_4$ для всех групп тогда и только тогда,
 когда $D_5(Q)=1$ для всех конечных $2$-групп ступени $3$. Ступень $3$ требует $d\\le n-2$ при порядке $2^n$.
-Открытых клеток здесь больше нет: порядок $2^{11}$ закрыт при всех рангах (предложение [[prop:2048|#]]).</p>""", """
+Порядок $2^{11}$ закрыт при всех рангах (предложение [[prop:2048|#]]); при порядке $2^{12}$ закрыты ранги $\\le4$ и $\\ge9$ (предложение [[prop:4096r4|#]]), открыты ранги $5$–$8$.</p>""", """
 <p>Each cell stands for all groups of the given order and rank (number of generators). The colour says what settles the
 question for all of them: a computation, a proof, or both. Hover over a cell for the statement of the draft it rests on; a click opens that statement.</p>
 <h2 id="c2">$2$-groups of class $3$: is $D_5(Q)=1$?</h2>
 <p>This is Problem 20.84 itself: by the reduction (Proposition [[prop:reduction|#]]), $D_5\\subseteq\\gamma_4$ for all groups if and only if
 $D_5(Q)=1$ for every finite $2$-group of class $3$. Class $3$ forces $d\\le n-2$ at order $2^n$.
-No cell is open here any more: order $2^{11}$ is settled for every rank (Proposition [[prop:2048|#]]).</p>""")
-      + grid(range(4, 12), range(2, 10), cover2, 2, lang, highlight=()) + legend(lang) + t("""
+Order $2^{11}$ is settled for every rank (Proposition [[prop:2048|#]]); at order $2^{12}$ ranks $\\le4$ and $\\ge9$ are settled (Proposition [[prop:4096r4|#]]), ranks $5$–$8$ are open.</p>""")
+      + grid(range(4, 13), range(2, 11), cover2, 2, lang, highlight=()) + legend(lang) + t("""
 <ul>
 <li>До $2^8$&nbsp;— решётка $\\Delta^n$ для всех групп; $2^9$&nbsp;— сито Дженнингса и решётка.</li>
 <li>$2^{10}$&nbsp;— лемма о минимальном контрпримере: достаточно шаг-$1$ потомков групп порядка $2^9$ (ANUPQ), $3400$ """ + term("candidate", "кандидатов") + """.</li>
 <li>$2^{11}$&nbsp;— то же с отсечением целых поддеревьев; кандидатов ранга $\\ge8$ нет: у всякого кандидата $|\\Phi(Q)|\\ge16$ (предложение [[prop:rank8|#]]).</li>
+<li>$2^{12}$&nbsp;— ранги $\\le3$ по Тахаре (замечание [[rem:rank3|#]]), ранг $4$&nbsp;— тот же перебор до родителей порядка $2^{11}$, <a href="computations.html#f212r4">$20\\,250$ кандидатов</a>; ранги $\\ge9$ исключены, так как у всякого кандидата ранг $\\le\\log_2|Q|-4$.</li>
 </ul>
 <h2 id="c3">$3$-группы: $D_5(Q)=\\gamma_5(Q)$?</h2>
 <p>Это вопрос о $3$-кручении в $D_5/\\gamma_5$ (оценка Тахары: экспонента делит $6$). Клетки «на бумаге» закрыты так:
@@ -2285,6 +2295,7 @@ $\\ge3^{d+5}$ (предложение [[prop:metab|#]]); при $d=2$ факто
 <li>Up to $2^8$: the lattice $\\Delta^n$ for all groups; $2^9$: the Jennings sieve and the lattice.</li>
 <li>$2^{10}$: the minimal-counterexample lemma reduces to step-$1$ descendants of groups of order $2^9$ (ANUPQ), $3400$ """ + term("candidate", "candidates") + """.</li>
 <li>$2^{11}$: the same, with whole subtrees cut; there are no candidates of rank $\\ge8$: every candidate has $|\\Phi(Q)|\\ge16$ (Prop. [[prop:rank8|#]]).</li>
+<li>$2^{12}$: ranks $\\le3$ by Tahara (Remark [[rem:rank3|#]]), rank $4$ by the same search up to parents of order $2^{11}$, <a href="computations.html#f212r4">$20\\,250$ candidates</a>; ranks $\\ge9$ are excluded, as every candidate has rank $\\le\\log_2|Q|-4$.</li>
 </ul>
 <h2 id="c3">$3$-groups: is $D_5(Q)=\\gamma_5(Q)$?</h2>
 <p>This is the question of $3$-torsion in $D_5/\\gamma_5$ (Tahara: the exponent divides $6$). The “paper” cells are closed thus:

@@ -143,6 +143,13 @@ proved = true
 tag = "000L"
 computer = true
 
+[nodes."prop:4096r4"]
+tag = "004H"
+computer = true
+jobs = ["kimmy/tm/20261129-215333-m40-r4-12c-8ba829c", "ax42/tm/20261129-215351-m40-r4-12c-lib-8ba829c",
+        "kimmy/tm/20261130-192034-m40-r4-12c-lib-lat-8ba829c", "ax42/tm/20261129-202555-m40-v0000_07-cov11-5f98b64",
+        "ax42/tm/20261203-204242-m40-v0000_07-lat-9fda99a"]
+
 [nodes."rem:rank3"]
 tag = "002C"
 not_formalized = true
@@ -935,10 +942,16 @@ where = '''[[thm:small]](1); [[prop:1024]]; {{lean:GroupDimension.Cert1024.D_fiv
 
 [[results]]
 status = "cp"
-ru = '''Порядок $2^{11}$, ступень $3$: $D_5=1$ при всех рангах — <a href="computations.html#f211">ранги $2$–$7$ перебором</a>, $\ge8$ без перебора (у всякого кандидата $|\Phi(Q)|\ge16$: на бумаге, а в Lean в виде «у кандидата не бывает $|P_2(Q)|\le8$»; переход к кандидатам — через предложение [[prop:1024|#]]; в предположении $D_3=\gamma_3$ и этого предложения утверждение о $D_5$ доказано и в Lean, с нужным включением из теоремы Дженнингса ($p=2$, $n=5$, ступень $\le3$)). Контрпример, если он есть, имеет порядок $\ge2^{12}$. Поиск $2^{10}$ и ранги $2$–$4$, $7$, $8$ повторены на ANUPQ с исправлениями аудита: результаты совпали полностью.'''
-en = '''Order $2^{11}$, class $3$: $D_5=1$ for every rank — <a href="computations.html#f211">ranks $2$–$7$ by search</a>, $\ge8$ without search (every candidate has $|\Phi(Q)|\ge16$ on paper, and in Lean as: no candidate has $|P_2(Q)|\le8$; the passage to candidates is via Prop. [[prop:1024|#]]; given $D_3=\gamma_3$ and that proposition, the $D_5$ statement is also proved in Lean, with the inclusion of Jennings' theorem that is needed ($p=2$, $n=5$, class $\le3$)). A counterexample, if any, has order $\ge2^{12}$. The $2^{10}$ search and ranks $2$–$4$, $7$, $8$ were repeated with ANUPQ with the audit fixes: the results agree exactly.'''
+ru = '''Порядок $2^{11}$, ступень $3$: $D_5=1$ при всех рангах — <a href="computations.html#f211">ранги $2$–$7$ перебором</a>, $\ge8$ без перебора (у всякого кандидата $|\Phi(Q)|\ge16$: на бумаге, а в Lean в виде «у кандидата не бывает $|P_2(Q)|\le8$»; переход к кандидатам — через предложение [[prop:1024|#]]; в предположении $D_3=\gamma_3$ и этого предложения утверждение о $D_5$ доказано и в Lean, с нужным включением из теоремы Дженнингса ($p=2$, $n=5$, ступень $\le3$)). Контрпример, если он есть, имеет порядок $\ge2^{12}$. Поиск $2^{10}$ и ранги $2$–$4$, $7$, $8$ повторены с исправленной программой pq из ANUPQ: результаты совпали полностью. GAP-библиотека ANUPQ в этих прогонах была из релиза 3.3.2, так что одно исправление аудита (на стороне GAP) в них не действовало; оговорка — в статье перед предложением [[prop:rank8|#]].'''
+en = '''Order $2^{11}$, class $3$: $D_5=1$ for every rank — <a href="computations.html#f211">ranks $2$–$7$ by search</a>, $\ge8$ without search (every candidate has $|\Phi(Q)|\ge16$ on paper, and in Lean as: no candidate has $|P_2(Q)|\le8$; the passage to candidates is via Prop. [[prop:1024|#]]; given $D_3=\gamma_3$ and that proposition, the $D_5$ statement is also proved in Lean, with the inclusion of Jennings' theorem that is needed ($p=2$, $n=5$, class $\le3$)). A counterexample, if any, has order $\ge2^{12}$. The $2^{10}$ search and ranks $2$–$4$, $7$, $8$ were repeated with ANUPQ's fixed pq program: the results agree exactly. ANUPQ's GAP-side library in these runs was that of release 3.3.2, so one fix of the audit (on the GAP side) did not act in them; the caveat is in the paper, before Proposition [[prop:rank8|#]].'''
 where_ru = '''[[prop:2048]], [[prop:rank8]]; {{lean:GroupDimension.false_of_card_expCentral_two_le|Lean}}; {{lean:GroupDimension.D_five_eq_bot_of_rank|Lean ($D_5$)}}'''
 where_en = '''[[prop:2048]], [[prop:rank8]]; {{lean:GroupDimension.false_of_card_expCentral_two_le|Lean}}; {{lean:GroupDimension.D_five_eq_bot_of_rank|Lean ($D_5$)}}'''
+
+[[results]]
+status = "cp"
+ru = '''Порядок $2^{12}$, ступень $3$, ранг $\le4$: $D_5=1$ — ранги $\le3$ по Тахаре (замечание [[rem:rank3|#]]), ранг $4$ <a href="computations.html#f212r4">перебором</a>: $396\,037$ родителей порядка $2^{11}$, $20\,250$ кандидатов порядка $2^{12}$, у всех $D_4=D_5=1$. Значит, контрпример порядка $2^{12}$ имеет ранг от $5$ до $8$. Оговорка: GAP-библиотека ANUPQ в этом переборе — из релиза 3.3.2 (выборка из $110$ кусков с исправленной библиотекой и прогон части в BOINC дали то же).'''
+en = '''Order $2^{12}$, class $3$, rank $\le4$: $D_5=1$ — ranks $\le3$ by Tahara (Remark [[rem:rank3|#]]), rank $4$ <a href="computations.html#f212r4">by search</a>: $396\,037$ parents of order $2^{11}$, $20\,250$ candidates of order $2^{12}$, all with $D_4=D_5=1$. So a counterexample of order $2^{12}$ has rank $5$ to $8$. A caveat: ANUPQ's GAP-side library in this search is that of release 3.3.2 (a sample of $110$ pieces with the fixed library and a run of a part on BOINC agree).'''
+where = '''[[prop:4096r4]]'''
 
 [[results]]
 status = "l"
