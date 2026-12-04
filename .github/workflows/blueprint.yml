@@ -61,7 +61,9 @@ jobs:
           set -euo pipefail
           key=kimmy/tm/20261126-000000-neg-0000000
           grep -q '^tag = "000L"$' site/blueprint.toml || { echo "::error::no node with tag 000L (prop:2048)"; exit 1; }
-          sed "s|^tag = \"000L\"\$|tag = \"000L\"\njobs = [\"$key\"]|" site/blueprint.toml > jobs.toml
+          # the jobs of the other nodes are taken out: the controls see only the made-up one
+          python3 -c 'import re,sys; sys.stdout.write(re.sub(r"(?ms)^jobs = \[.*?\]\n", "", open("site/blueprint.toml").read()))' > nojobs.toml
+          sed "s|^tag = \"000L\"\$|tag = \"000L\"\njobs = [\"$key\"]|" nojobs.toml > jobs.toml
           cmp -s site/blueprint.toml jobs.toml && { echo "::error::jobs.toml is not changed"; exit 1; }
           printf '{"jobs": [{"key": "%s", "state": "done", "repo": "dimension-subrings", "cmd": ""}]}' $key > done.json
           sed 's/"done"/"failed"/' done.json > failed.json
