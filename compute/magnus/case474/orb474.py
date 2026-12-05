@@ -81,8 +81,10 @@ def chain_table(s, t):
     if (s, t) not in _ch:
         sp = space(s); C = sp.chains(t)
         code = np.zeros(len(C), dtype=np.int64)
+        assert sp.n ** t < 2 ** 63, "chain codes overflow int64"
         for j in range(t): code = code * sp.n + C[:, j]
         order = np.argsort(code)
+        assert (np.diff(code[order]) > 0).all(), "chain codes not distinct"
         _ch[(s, t)] = (C[order], code[order])
     return _ch[(s, t)]
 
@@ -110,6 +112,7 @@ def orbits(s, t, pt, rel):
         c2 = np.zeros(len(C), dtype=np.int64)
         for j in range(t): c2 = c2 * sp.n + D[:, j]
         pos = np.searchsorted(code, c2); assert (code[pos] == c2).all()
+        assert len(np.unique(pos)) == len(C), "a move is not a permutation of the chains"
         inv = np.empty(len(C), dtype=np.int32); inv[pos] = np.arange(len(C), dtype=np.int32)
         nbs.append(pos.astype(np.int32)); nbs.append(inv)                 # a move and its inverse (both permutations)
     lab = np.arange(len(C), dtype=np.int64)
@@ -121,7 +124,7 @@ def orbits(s, t, pt, rel):
             l2 = lab[lab]
             if (l2 == lab).all(): break
             lab = l2
-        if (lab == old).all(): return lab
+        if (lab == old).all(): return lab.astype(np.int32)
 
 def sig_key(d, A, t):
     P, pt, rel = poset(d, A)
@@ -176,7 +179,10 @@ def orbits_mode(S, TS, part, nparts):
 def check_mode(S, TS, part, nparts, drop):
     from t474 import MixedModel
     from loc474 import lat
-    ninv = int(os.environ.get('NINV', 200)); rng = random.Random(part)
+    # NINV invariance checks per PAIR (spread over all pairs).  ILLEGAL=1 (negative control): the second chain is the image of the
+    # representative under a move that is NOT legal (X -> XN, N = I + E_hg with g, h unrelated); then NOT-INVARIANT must be > 0
+    # somewhere (with D2 dropped), else the invariance check could not tell legal moves from illegal ones.
+    ninv = int(os.environ.get('NINV', 20)); illegal = os.environ.get('ILLEGAL', '0') == '1'; rng = random.Random(part)
     cache = {}; models = {}; npairs = n = nfail = ninvd = nbadinv = 0; ex = []; t0 = time.time()
     full = tuple(tuple(int(a == b) for b in range(S)) for a in range(S))
     sp = space(S)
@@ -195,18 +201,30 @@ def check_mode(S, TS, part, nparts, drop):
         # members of each orbit, for the invariance control
         order = np.argsort(lab, kind='stable'); sl = lab[order]
         starts = np.searchsorted(sl, reps); ends = np.searchsorted(sl, reps, side='right')
+        if illegal:
+            _, code = chain_table(S, t)
+            bad = [(g, h) for g in range(S) for h in range(S) if g != h and pt[g] != pt[h] and (pt[g], pt[h]) not in rel]
+        pinv = 0; sample = set(rng.sample(range(len(reps)), min(len(reps), 4 * ninv)))
         for j, i in enumerate(reps):
             ok = verdict(i); n += 1
             if not ok:
                 nfail += 1
                 if len(ex) < 3: ex.append((d, sorted(A), [sp.subs[x] for x in C[i]]))
-            if ninvd < ninv and ends[j] - starts[j] >= 2:
-                k = order[rng.randrange(starts[j], ends[j])]
-                if k != i:
-                    ninvd += 1
+            if pinv < ninv and j in sample:
+                k = None
+                if illegal and bad:
+                    g, h = bad[rng.randrange(len(bad))]
+                    N = np.eye(S, dtype=np.int64); N[h][g] = 1
+                    D = perm(S, N)[C[i]]; c2 = 0
+                    for x in D: c2 = c2 * sp.n + int(x)
+                    k = int(np.searchsorted(code, c2)); assert code[k] == c2
+                elif not illegal and ends[j] - starts[j] >= 2:
+                    k = int(order[rng.randrange(starts[j], ends[j])])
+                if k is not None and k != i:
+                    ninvd += 1; pinv += 1
                     if verdict(k) != ok: nbadinv += 1
         print("  pair", d, sorted(A), "t", t, "orbits", len(reps), "failing so far", nfail, "sec", round(time.time() - t0), flush=True)
-    print("ORBCHECK S", S, "t in", sorted(TS), "part", part, "of", nparts, "drop", sorted(drop), "infinite (d,A)", npairs,
+    print("ORBCHECK S", S, "t in", sorted(TS), "part", part, "of", nparts, "drop", sorted(drop), "illegal", int(illegal), "infinite (d,A)", npairs,
           "orbit representatives", n, "FAILING", nfail, "invariance checked", ninvd, "NOT-INVARIANT", nbadinv, ex, flush=True)
     return nfail + nbadinv
 
