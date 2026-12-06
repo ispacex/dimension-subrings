@@ -30,7 +30,8 @@ if [ "$MODE" = count ]; then
   nc=$(grep -c "^ORBCOUNT" "$OUT/count.txt"); mm=$(grep "^ORBCOUNT" "$OUT/count.txt" | awk '{s+=$NF} END{print s+0}')
   sg=$(grep "^ORBCOUNT" "$OUT/count.txt" | sed 's/.*signatures \([0-9]*\).*/\1/' | awk '{s+=$1} END{print s+0}')
   no=$(grep "^ORBCOUNT" "$OUT/count.txt" | sed 's/.* orbits \([0-9]*\).*/\1/' | awk '{s+=$1} END{print s+0}')
-  echo "count: $nc of $NP parts, finite signatures $sg, orbits $no, MISMATCH $mm"; [ "$nc" -eq "$NP" ] && [ "$mm" -eq 0 ] || st=1
+  echo "count: $nc of $NP parts, finite signatures $sg (must be 330, Sec. 23.9-23.10), orbits $no, MISMATCH $mm"
+  [ "$nc" -eq "$NP" ] && [ "$mm" -eq 0 ] && [ "$sg" -eq 330 ] || st=1
   ni=$(grep -c "^ORBITS" "$OUT/count.txt")
   ip=$(grep "^ORBITS" "$OUT/count.txt" | sed 's/.*infinite (d,A) \([0-9]*\).*/\1/' | awk '{s+=$1} END{print s+0}')
   io=$(grep "^ORBITS" "$OUT/count.txt" | sed 's/.* orbits \([0-9]*\) sec.*/\1/' | awk '{s+=$1} END{print s+0}')
@@ -49,7 +50,9 @@ elif [ "$MODE" = check ]; then
   iv=$(echo "$L" | sed 's/.*invariance checked \([0-9]*\).*/\1/' | awk '{s+=$1} END{print s+0}')
   ni=$(echo "$L" | sed 's/.*NOT-INVARIANT \([0-9]*\).*/\1/' | awk '{s+=$1} END{print s+0}')
   echo "check: $nk of $NP parts, pairs $ip (must be 528), representatives $nr, FAILING $fk, invariance checked $iv, NOT-INVARIANT $ni"
-  [ "$nk" -eq "$NP" ] && [ "$ip" -eq 528 ] && [ "$fk" -eq 0 ] || st=1
+  # every orbit has its representative: the sum must be the number of orbits of the 528 pairs (count mode, "orbits 5 3,4,5")
+  echo "representatives $nr (must be 7992920, the orbit total of the count job)"
+  [ "$nk" -eq "$NP" ] && [ "$ip" -eq 528 ] && [ "$fk" -eq 0 ] && [ "$nr" -eq 7992920 ] || st=1
   f() { grep "^ORBCHECK.*'$1'\] illegal $2 " "$OUT/check.txt" | sed "s/.*$3 \([0-9]*\).*/\1/"; }
   for D in D2 Kt; do
     x=$(f $D 0 FAILING); x=${x:-0}
