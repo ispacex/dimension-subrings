@@ -247,6 +247,58 @@ tag = "000Q"
 [nodes."rem:g4c9"]
 tag = "002M"
 
+[nodes."prop:remainder"]
+tag = "004J"
+uses = ["ext:tahara61"]
+
+[nodes."thm:g4mu"]
+tag = "004K"
+uses = ["prop:remainder", "thm:g4cube", "ext:tahara61"]
+note = "Proof on paper, in Appendix [[app:g4cyc|#]] (MATH-474); the statement is not in Lean. Its exponent bound (z^{3^{μ-1}} = 1 for z ∈ D_5(Q)) and the special case of at most two invariants of Q_ab larger than 3 are proved in Lean as node own:thm126 (MATH-468), which with Corollary [[cor:g4cube|#]] gives D_5(Q) ⊆ Ω_{μ-1}(γ_4(Q)); that combination is not stated in Lean. Contains Theorem [[thm:exp3plus|#]] and the type [3,9,9] of node own:ab399."
+note_ru = "Доказательство на бумаге, в приложении [[app:g4cyc|#]] (MATH-474); утверждение не в Lean. Его оценка экспоненты (z^{3^{μ-1}} = 1 для z ∈ D_5(Q)) и частный случай, когда у Q_ab не больше двух инвариантов больше 3, доказаны в Lean как узел own:thm126 (MATH-468); вместе со следствием [[cor:g4cube|#]] это даёт D_5(Q) ⊆ Ω_{μ-1}(γ_4(Q)), но такое объединение в Lean не сформулировано. Содержит теорему [[thm:exp3plus|#]] и тип [3,9,9] узла own:ab399."
+
+[nodes."thm:g4nine"]
+tag = "004L"
+computer = true
+uses = ["thm:g4cube", "prop:remainder", "lem:sigma", "lem:annih", "lem:block", "prop:blocks"]
+note = "Computer-assisted, not in Lean (MATH-474). By Lemma [[lem:block|#]] and Proposition [[prop:blocks|#]] the check reduces to the models modulo 9 of the truncated types of length ≤ 6 with at most three blocks (6 + 18 + 54 + 162 + 486 types, 40 404 block configurations), no failures; negative controls without (D₂) and without (Kt) find failures. Code: compute/magnus/case467."
+note_ru = "С помощью компьютера, не в Lean (MATH-474). По лемме [[lem:block|#]] и предложению [[prop:blocks|#]] проверка сводится к моделям по модулю 9 для усечённых типов длины ≤ 6 с не более чем тремя блоками (6 + 18 + 54 + 162 + 486 типов, 40 404 конфигурации блоков), отказов нет; контрольные прогоны без (D₂) и без (Kt) находят отказы. Код: compute/magnus/case467."
+
+[nodes."cor:g4nine"]
+tag = "004M"
+computer = true
+uses = ["cor:g4cube", "thm:g4nine", "thm:g4mu"]
+
+[nodes."thm:g4small"]
+tag = "004N"
+computer = true
+uses = ["thm:g4mu", "thm:g4nine", "prop:remainder", "lem:sigma", "lem:annih", "lem:block", "prop:blocks", "prop:mixed", "lem:basechange"]
+note = "Computer-assisted, not in Lean (MATH-474). Code: (1) compute/magnus/case469 (the models modulo 27 for s ≤ 4), (2) case474 (modulo 81, s ≤ 3), (3) case474/deep474.py (the mixed model of depth 2), (4) case480 (diagonal lattices)."
+note_ru = "С помощью компьютера, не в Lean (MATH-474). Код: (1) compute/magnus/case469 (модели по модулю 27 при s ≤ 4), (2) case474 (по модулю 81, s ≤ 3), (3) case474/deep474.py (смешанная модель глубины 2), (4) case480 (диагональные решётки)."
+
+[nodes."thm:g4t0"]
+tag = "004P"
+uses = ["prop:diag", "prop:remainder", "lem:basechange"]
+
+[nodes."thm:g4elem"]
+tag = "004Q"
+computer = true
+uses = ["thm:g4t0", "lem:uvflag", "prop:mixed", "lem:sigmadiv", "prop:diag", "lem:block", "prop:blocks", "thm:g4nine",
+        "prop:g4poset", "lem:orbits", "prop:remainder"]
+note = "Computer-assisted, not in Lean (MATH-474). Code: (1) compute/magnus/case474/t474.py, (2) case470, (3) case474: s ≤ 4 by enumeration of the mixed model; s = 5 outside (T1): the 1 324 pairs (d, A) of finite type by a catalogue of 10 794 indecomposables and 387 870 direct sums (fin474.py), the 528 of infinite type by 7 992 920 orbit representatives (orb474.py, Lemma [[lem:orbits|#]])."
+note_ru = "С помощью компьютера, не в Lean (MATH-474). Код: (1) compute/magnus/case474/t474.py, (2) case470, (3) case474: s ≤ 4 перебором смешанной модели; s = 5 вне (T1): 1 324 пары (d, A) конечного типа — каталогом из 10 794 неразложимых и 387 870 прямыми суммами (fin474.py), 528 бесконечного типа — по 7 992 920 представителям орбит (orb474.py, лемма [[lem:orbits|#]])."
+
+[nodes."rem:g4k3"]
+tag = "004R"
+computer = true
+uses = ["prop:g4poset", "thm:g4t0", "prop:blocks"]
+note = "Computer-assisted (the paper's conventions), not in Lean: 64 014 + 64 014 + 740 643 block configurations, no failures. Code: compute/magnus/case475."
+note_ru = "С помощью компьютера (по соглашениям статьи), не в Lean: 64 014 + 64 014 + 740 643 конфигурации блоков, отказов нет. Код: compute/magnus/case475."
+
+[nodes."rem:g4wild"]
+tag = "004S"
+uses = ["rem:g4nobound", "thm:g4wild"]
+
 [nodes."thm:gt3"]
 tag = "002V"
 lean = ["GroupDimension.GuptaTahara.D_five_eq_gamma_five_of_metabelian", "GroupDimension.guptaTaharaMetabelian_three"]
@@ -304,6 +356,54 @@ tag = "000T"
 
 [nodes."lem:ntQ"]
 tag = "002U"
+
+# Appendix E: Groups with gamma_4 cyclic, proofs (MATH-474); on paper, none in Lean.
+
+[nodes."lem:sigma"]
+tag = "004T"
+
+[nodes."lem:annih"]
+tag = "004U"
+
+[nodes."lem:basechange"]
+tag = "004V"
+
+[nodes."lem:block"]
+tag = "004W"
+
+[nodes."prop:blocks"]
+tag = "004X"
+uses = ["lem:block"]
+
+[nodes."lem:sigmadiv"]
+tag = "004Y"
+uses = ["lem:sigma", "lem:annih"]
+
+[nodes."prop:mixed"]
+tag = "004Z"
+
+[nodes."prop:diag"]
+tag = "0050"
+
+[nodes."lem:uvflag"]
+tag = "0051"
+
+[nodes."prop:g4poset"]
+tag = "0052"
+
+[nodes."lem:orbits"]
+tag = "0053"
+
+[nodes."rem:g4nobound"]
+tag = "0054"
+uses = ["prop:g4poset"]
+note = "A sketch on paper, about the model, not about groups; part (a) is also checked by computer on examples (compute/magnus/case469), part (b) for m ≤ 4 (case472)."
+note_ru = "Набросок на бумаге, о модели, а не о группах; часть (a) проверена также вычислением на примерах (compute/magnus/case469), часть (b) — при m ≤ 4 (case472)."
+
+[nodes."thm:g4wild"]
+tag = "0055"
+note = "The proof in the paper is a sketch; a statement about the model, not about groups (whether every configuration is realised by a group of class 4 is not known, Remark [[rem:g4wild|#]])."
+note_ru = "Доказательство в статье — набросок; утверждение о модели, а не о группах (реализуется ли каждая конфигурация группой ступени 4, неизвестно, замечание [[rem:g4wild|#]])."
 
 # Results of the literature that the formalization proves too.
 
@@ -373,8 +473,8 @@ lean = ["GroupDimension.D_five_eq_bot_of_class_four_ab399", "GroupDimension.Ab39
         "GroupDimension.Star.two_smul_gen_eq"]
 proved = true
 uses = ["ext:tahara61"]
-note = "Not in the paper (the authors' decision): the proof on paper is MATH-446 (wiki 891 §10, one review per 703), the Lean proof group-dimension#48 (MATH-448). It covers γ_4 of exponent 9 (e.g. γ_4 ≅ C_9), the case that Remark [[rem:g4c9|#]] leaves open, for this type of Q_ab; for γ_4^3 = 1 it is a case of Theorem [[thm:g4cube|#]]. Star.two_smul_gen_eq is the exact identity (⋆) of the proof of Theorem [[thm:g4cube|#]], for Tahara's data and any admissible τ in a group of class ≤ 4, with no condition on γ_4; the Lean proof of Theorem [[thm:g4cube|#]] does not use it. GroupDimension.Ab399.D_five_eq_bot_of_class_four_ab399 takes Tahara's inclusion as a hypothesis, the unprefixed one discharges it. Only the finite form of class ≤ 4 is in Lean; the general form D_5(G) = γ_5(G) for G_ab ≅ C_3 × C_9 × C_9 is not formalized. Types with at most two invariants ≥ 9 are covered by own:thm126 (MATH-468); types with three invariants ≥ 9 are open (MATH-450)."
-note_ru = "Не в статье (решение авторов): доказательство на бумаге — MATH-446 (вики 891 §10, одна рецензия по 703), в Lean — group-dimension#48 (MATH-448). Покрывает γ_4 экспоненты 9 (например, γ_4 ≅ C_9) — случай, который замечание [[rem:g4c9|#]] оставляет открытым, — для этого типа Q_ab; при γ_4^3 = 1 это частный случай теоремы [[thm:g4cube|#]]. Star.two_smul_gen_eq — точное тождество (⋆) из доказательства теоремы [[thm:g4cube|#]] для данных Тахары и любого допустимого τ в группе ступени ≤ 4, без условий на γ_4; Lean-доказательство теоремы [[thm:g4cube|#]] его не использует. GroupDimension.Ab399.D_five_eq_bot_of_class_four_ab399 берёт включение Тахары гипотезой, версия без префикса её снимает. В Lean только конечная форма для ступени ≤ 4; общая форма D_5(G) = γ_5(G) при G_ab ≅ C_3 × C_9 × C_9 не формализована. Типы с не более чем двумя инвариантами ≥ 9 покрывает own:thm126 (MATH-468); типы с тремя инвариантами ≥ 9 открыты (MATH-450)."
+note = "Not in the paper (the authors' decision): the proof on paper is MATH-446 (wiki 891 §10, one review per 703), the Lean proof group-dimension#48 (MATH-448). It covers γ_4 of exponent 9 (e.g. γ_4 ≅ C_9), the case that Remark [[rem:g4c9|#]] left open, for this type of Q_ab (now also a special case of Theorem [[thm:g4mu|#]], on paper, and, for γ_4^9 = 1, of Theorem [[thm:g4nine|#]], computer-assisted); for γ_4^3 = 1 it is a case of Theorem [[thm:g4cube|#]]. Star.two_smul_gen_eq is the exact identity (⋆) of the proof of Theorem [[thm:g4cube|#]], for Tahara's data and any admissible τ in a group of class ≤ 4, with no condition on γ_4; the Lean proof of Theorem [[thm:g4cube|#]] does not use it. GroupDimension.Ab399.D_five_eq_bot_of_class_four_ab399 takes Tahara's inclusion as a hypothesis, the unprefixed one discharges it. Only the finite form of class ≤ 4 is in Lean; the general form D_5(G) = γ_5(G) for G_ab ≅ C_3 × C_9 × C_9 is not formalized. Types with at most two invariants ≥ 9 are covered by own:thm126 (MATH-468); types with three invariants ≥ 9 are open in general (partial results: Theorems [[thm:g4nine|#]]–[[thm:g4elem|#]], MATH-474)."
+note_ru = "Не в статье (решение авторов): доказательство на бумаге — MATH-446 (вики 891 §10, одна рецензия по 703), в Lean — group-dimension#48 (MATH-448). Покрывает γ_4 экспоненты 9 (например, γ_4 ≅ C_9) — случай, который замечание [[rem:g4c9|#]] оставляло открытым, — для этого типа Q_ab (теперь это и частный случай теоремы [[thm:g4mu|#]], на бумаге, а при γ_4^9 = 1 — теоремы [[thm:g4nine|#]], с помощью компьютера); при γ_4^3 = 1 это частный случай теоремы [[thm:g4cube|#]]. Star.two_smul_gen_eq — точное тождество (⋆) из доказательства теоремы [[thm:g4cube|#]] для данных Тахары и любого допустимого τ в группе ступени ≤ 4, без условий на γ_4; Lean-доказательство теоремы [[thm:g4cube|#]] его не использует. GroupDimension.Ab399.D_five_eq_bot_of_class_four_ab399 берёт включение Тахары гипотезой, версия без префикса её снимает. В Lean только конечная форма для ступени ≤ 4; общая форма D_5(G) = γ_5(G) при G_ab ≅ C_3 × C_9 × C_9 не формализована. Типы с не более чем двумя инвариантами ≥ 9 покрывает own:thm126 (MATH-468); типы с тремя инвариантами ≥ 9 в общем случае открыты (частичные результаты — теоремы [[thm:g4nine|#]]–[[thm:g4elem|#]], MATH-474)."
 
 [nodes."own:thm126"]
 tag = "0033"
@@ -384,8 +484,8 @@ statement = '''Let $Q$ be a finite $3$-group of class $\le4$ and $\mu\ge0$ such 
 lean = ["GroupDimension.D_five_pow_eq_one_of_third_invariant", "GroupDimension.D_five_eq_bot_of_two_large_invariants"]
 proved = true
 uses = ["ext:tahara61", "own:ab399"]
-note = "Not in the paper: the proof on paper is Theorem 12.6 of wiki 891 §12.3 (MATH-451, reviewed per 703) with its case μ ≤ 1, Theorem 11.2 (§11.2, MATH-450); the Lean proof is group-dimension#54 (MATH-468). It evaluates the exact identity (⋆) (Star.two_smul_gen_eq, node own:ab399) term by term after multiplying by 3^{μ-1}. In Lean the hypothesis is stated intrinsically: the 3^μ-th powers of Q_ab contain at most 9 elements of order dividing 3. The conclusion is the exponent bound on D_5(Q); together with D_5(Q) ⊆ γ_4(Q)^3 (Corollary [[cor:g4cube|#]]) it gives D_5(Q) ⊆ Ω_{μ-1}(γ_4(Q)), but that combination is not stated in Lean. The case μ = 1 contains the type [3,9,9] of own:ab399. Only the finite form of class ≤ 4 is in Lean; the general form D_5(G) = γ_5(G) is not formalized. Types with three invariants ≥ 9 (μ ≥ 2) are open."
-note_ru = "Не в статье: доказательство на бумаге — теорема 12.6 вики 891 §12.3 (MATH-451, рецензия по 703) и её случай μ ≤ 1, теорема 11.2 (§11.2, MATH-450); в Lean — group-dimension#54 (MATH-468). Доказательство раскладывает точное тождество (⋆) (Star.two_smul_gen_eq, узел own:ab399) по членам после умножения на 3^{μ-1}. В Lean условие записано внутренне: среди 3^μ-х степеней Q_ab не больше 9 элементов порядка, делящего 3. Вывод — оценка экспоненты D_5(Q); вместе с D_5(Q) ⊆ γ_4(Q)^3 (следствие [[cor:g4cube|#]]) это даёт D_5(Q) ⊆ Ω_{μ-1}(γ_4(Q)), но такое объединение в Lean не сформулировано. Случай μ = 1 содержит тип [3,9,9] из own:ab399. В Lean только конечная форма для ступени ≤ 4; общая форма D_5(G) = γ_5(G) не формализована. Типы с тремя инвариантами ≥ 9 (μ ≥ 2) открыты."
+note = "Not in the paper: the proof on paper is Theorem 12.6 of wiki 891 §12.3 (MATH-451, reviewed per 703) with its case μ ≤ 1, Theorem 11.2 (§11.2, MATH-450); the Lean proof is group-dimension#54 (MATH-468). It evaluates the exact identity (⋆) (Star.two_smul_gen_eq, node own:ab399) term by term after multiplying by 3^{μ-1}. In Lean the hypothesis is stated intrinsically: the 3^μ-th powers of Q_ab contain at most 9 elements of order dividing 3. The conclusion is the exponent bound on D_5(Q); together with D_5(Q) ⊆ γ_4(Q)^3 (Corollary [[cor:g4cube|#]]) it gives D_5(Q) ⊆ Ω_{μ-1}(γ_4(Q)), but that combination is not stated in Lean; it is Theorem [[thm:g4mu|#]] of the paper (proof on paper, MATH-474). The case μ = 1 contains the type [3,9,9] of own:ab399. Only the finite form of class ≤ 4 is in Lean; the general form D_5(G) = γ_5(G) is not formalized. Types with three invariants ≥ 9 (μ ≥ 2) are open in general (partial results: Theorems [[thm:g4nine|#]]–[[thm:g4elem|#]])."
+note_ru = "Не в статье: доказательство на бумаге — теорема 12.6 вики 891 §12.3 (MATH-451, рецензия по 703) и её случай μ ≤ 1, теорема 11.2 (§11.2, MATH-450); в Lean — group-dimension#54 (MATH-468). Доказательство раскладывает точное тождество (⋆) (Star.two_smul_gen_eq, узел own:ab399) по членам после умножения на 3^{μ-1}. В Lean условие записано внутренне: среди 3^μ-х степеней Q_ab не больше 9 элементов порядка, делящего 3. Вывод — оценка экспоненты D_5(Q); вместе с D_5(Q) ⊆ γ_4(Q)^3 (следствие [[cor:g4cube|#]]) это даёт D_5(Q) ⊆ Ω_{μ-1}(γ_4(Q)), но такое объединение в Lean не сформулировано; это теорема [[thm:g4mu|#]] статьи (доказательство на бумаге, MATH-474). Случай μ = 1 содержит тип [3,9,9] из own:ab399. В Lean только конечная форма для ступени ≤ 4; общая форма D_5(G) = γ_5(G) не формализована. Типы с тремя инвариантами ≥ 9 (μ ≥ 2) в общем случае открыты (частичные результаты — теоремы [[thm:g4nine|#]]–[[thm:g4elem|#]])."
 
 # ---------------------------------------------------------------------------------------------
 # The definitions: the terms of the project D5 of the tracker (math.kaiku.tech), by tag (wiki 912, §4.1).
@@ -1007,24 +1107,54 @@ where_en = '''[[thm:exp3h9]]; {{lean:GroupDimension.D_five_eq_gamma_five_of_g4_c
 
 [[results]]
 status = "l"
-ru = '''Самое общее на сегодня: $D_5(G)=\gamma_5(G)$, если $G/\gamma_2(G)$ — конечная $3$-группа и $\gamma_4(G)^3\subseteq\gamma_5(G)$, без условий на экспоненты $\gamma_2/\gamma_3$ и $\gamma_3/\gamma_4$; теоремы [[thm:exp3gen|#]] и [[thm:exp3h9|#]] — частные случаи. Доказательство и код Lean проверены независимыми рецензиями; доказано в Lean вместе с теоремой 6.1 Тахары. Отсюда $D_5(Q)\subseteq\gamma_4(Q)^3$ для всякой конечной $3$-группы ступени $\le4$ (следствие [[cor:g4cube|#]]), а у минимального контрпримера $\gamma_4\cong C_{3^k}$ с $k\ge2$ и $D_5=\Omega_1(\gamma_4)$.'''
-en = '''Most general so far: $D_5(G)=\gamma_5(G)$ whenever $G/\gamma_2(G)$ is a finite $3$-group and $\gamma_4(G)^3\subseteq\gamma_5(G)$, with no condition on the exponents of $\gamma_2/\gamma_3$ and $\gamma_3/\gamma_4$; Theorems [[thm:exp3gen|#]] and [[thm:exp3h9|#]] are special cases. The proof and the Lean code were checked by independent reviews; proved in Lean, together with Tahara's Theorem 6.1. Hence $D_5(Q)\subseteq\gamma_4(Q)^3$ for every finite $3$-group of class $\le4$ (Corollary [[cor:g4cube|#]]), and a minimal counterexample has $\gamma_4\cong C_{3^k}$ with $k\ge2$ and $D_5=\Omega_1(\gamma_4)$.'''
+ru = '''Самое общее условие на $\gamma_4$, доказанное в Lean: $D_5(G)=\gamma_5(G)$, если $G/\gamma_2(G)$ — конечная $3$-группа и $\gamma_4(G)^3\subseteq\gamma_5(G)$, без условий на экспоненты $\gamma_2/\gamma_3$ и $\gamma_3/\gamma_4$; теоремы [[thm:exp3gen|#]] и [[thm:exp3h9|#]] — частные случаи. Доказательство и код Lean проверены независимыми рецензиями; доказано в Lean вместе с теоремой 6.1 Тахары. Отсюда $D_5(Q)\subseteq\gamma_4(Q)^3$ для всякой конечной $3$-группы ступени $\le4$ (следствие [[cor:g4cube|#]]), а у минимального контрпримера $\gamma_4\cong C_{3^k}$ с $k\ge2$ и $D_5=\Omega_1(\gamma_4)$.'''
+en = '''The most general condition on $\gamma_4$ proved in Lean: $D_5(G)=\gamma_5(G)$ whenever $G/\gamma_2(G)$ is a finite $3$-group and $\gamma_4(G)^3\subseteq\gamma_5(G)$, with no condition on the exponents of $\gamma_2/\gamma_3$ and $\gamma_3/\gamma_4$; Theorems [[thm:exp3gen|#]] and [[thm:exp3h9|#]] are special cases. The proof and the Lean code were checked by independent reviews; proved in Lean, together with Tahara's Theorem 6.1. Hence $D_5(Q)\subseteq\gamma_4(Q)^3$ for every finite $3$-group of class $\le4$ (Corollary [[cor:g4cube|#]]), and a minimal counterexample has $\gamma_4\cong C_{3^k}$ with $k\ge2$ and $D_5=\Omega_1(\gamma_4)$.'''
 where_ru = '''[[thm:g4cube]]; {{lean:GroupDimension.D_five_eq_gamma_five_of_g4_cube|Lean}}'''
 where_en = '''[[thm:g4cube]]; {{lean:GroupDimension.D_five_eq_gamma_five_of_g4_cube|Lean}}'''
 
 [[results]]
 status = "l"
-ru = '''Вне статьи: $D_5(Q)=1$ для всякой конечной группы $Q$ ступени $\le4$ с $Q/\gamma_2(Q)\cong C_3\times C_9\times C_9$, без условий на $\gamma_4$; в частности при $\gamma_4\cong C_9$, где теорема [[thm:g4cube|#]] неприменима (замечание [[rem:g4c9|#]]). Доказательство через точное тождество $(\star)$ и теорему 6.1 Тахары; проверено рецензией и доказано в Lean. Обобщено на все типы, где не больше двух инвариантов $\ge9$ (следующая строка).'''
-en = '''Beyond the paper: $D_5(Q)=1$ for every finite group $Q$ of class $\le4$ with $Q/\gamma_2(Q)\cong C_3\times C_9\times C_9$, with no condition on $\gamma_4$; in particular for $\gamma_4\cong C_9$, where Theorem [[thm:g4cube|#]] does not apply (Remark [[rem:g4c9|#]]). Proved through the exact identity $(\star)$ and Tahara's Theorem 6.1; checked by a review and proved in Lean. Extended to all types with at most two invariants $\ge9$ (next row).'''
+ru = '''Вне статьи: $D_5(Q)=1$ для всякой конечной группы $Q$ ступени $\le4$ с $Q/\gamma_2(Q)\cong C_3\times C_9\times C_9$, без условий на $\gamma_4$; в частности при $\gamma_4\cong C_9$, где теорема [[thm:g4cube|#]] неприменима (замечание [[rem:g4c9|#]]). Доказательство через точное тождество $(\star)$ и теорему 6.1 Тахары; проверено рецензией и доказано в Lean. Обобщено на все типы, где не больше двух инвариантов $\ge9$ (следующая строка); теперь это и частный случай теорем [[thm:g4mu|#]] (на бумаге) и [[thm:g4nine|#]] (при $\gamma_4^9=1$, с помощью компьютера).'''
+en = '''Beyond the paper: $D_5(Q)=1$ for every finite group $Q$ of class $\le4$ with $Q/\gamma_2(Q)\cong C_3\times C_9\times C_9$, with no condition on $\gamma_4$; in particular for $\gamma_4\cong C_9$, where Theorem [[thm:g4cube|#]] does not apply (Remark [[rem:g4c9|#]]). Proved through the exact identity $(\star)$ and Tahara's Theorem 6.1; checked by a review and proved in Lean. Extended to all types with at most two invariants $\ge9$ (next row); now also a special case of Theorems [[thm:g4mu|#]] (on paper) and [[thm:g4nine|#]] (for $\gamma_4^9=1$, computer-assisted).'''
 where_ru = '''<a href="blueprint.html#b-own-ab399">Blueprint</a>; {{lean:GroupDimension.D_five_eq_bot_of_class_four_ab399|Lean}}'''
 where_en = '''<a href="blueprint.html#b-own-ab399">Blueprint</a>; {{lean:GroupDimension.D_five_eq_bot_of_class_four_ab399|Lean}}'''
 
 [[results]]
 status = "l"
-ru = '''Вне статьи: если не больше двух инвариантов $Q/\gamma_2(Q)$ не меньше $9$, то $D_5(Q)=1$ для всякой конечной $3$-группы $Q$ ступени $\le4$, без условий на $\gamma_4$; более общо, $z^{3^{\mu-1}}=1$ для всех $z\in D_5(Q)$, где $3^\mu$ — третий по величине инвариант $Q/\gamma_2(Q)$ (если инвариантов меньше трёх, то $3^\mu=1$ и $D_5(Q)=1$). Доказательство через точное тождество $(\star)$ и теорему 6.1 Тахары; проверено рецензией и доказано в Lean. Для типов с тремя инвариантами $\ge9$ вопрос открыт.'''
-en = '''Beyond the paper: if at most two invariants of $Q/\gamma_2(Q)$ are $\ge9$, then $D_5(Q)=1$ for every finite $3$-group $Q$ of class $\le4$, with no condition on $\gamma_4$; more generally $z^{3^{\mu-1}}=1$ for all $z\in D_5(Q)$, where $3^\mu$ is the third largest invariant of $Q/\gamma_2(Q)$ (if there are fewer than three, $3^\mu=1$ and $D_5(Q)=1$). Proved through the exact identity $(\star)$ and Tahara's Theorem 6.1; checked by a review and proved in Lean. For types with three invariants $\ge9$ the question is open.'''
+ru = '''Вне статьи: если не больше двух инвариантов $Q/\gamma_2(Q)$ не меньше $9$, то $D_5(Q)=1$ для всякой конечной $3$-группы $Q$ ступени $\le4$, без условий на $\gamma_4$; более общо, $z^{3^{\mu-1}}=1$ для всех $z\in D_5(Q)$, где $3^\mu$ — третий по величине инвариант $Q/\gamma_2(Q)$ (если инвариантов меньше трёх, то $3^\mu=1$ и $D_5(Q)=1$). Доказательство через точное тождество $(\star)$ и теорему 6.1 Тахары; проверено рецензией и доказано в Lean. Теперь это есть и в статье: теорема [[thm:g4mu|#]] (на бумаге, в виде $D_5(Q)\subseteq\Omega_{\mu-1}(\gamma_4(Q))$, следующая строка). Для типов с тремя инвариантами $\ge9$ вопрос в общем случае открыт; частичные ответы — в строках ниже.'''
+en = '''Beyond the paper: if at most two invariants of $Q/\gamma_2(Q)$ are $\ge9$, then $D_5(Q)=1$ for every finite $3$-group $Q$ of class $\le4$, with no condition on $\gamma_4$; more generally $z^{3^{\mu-1}}=1$ for all $z\in D_5(Q)$, where $3^\mu$ is the third largest invariant of $Q/\gamma_2(Q)$ (if there are fewer than three, $3^\mu=1$ and $D_5(Q)=1$). Proved through the exact identity $(\star)$ and Tahara's Theorem 6.1; checked by a review and proved in Lean. The paper now contains it as Theorem [[thm:g4mu|#]] (on paper, in the form $D_5(Q)\subseteq\Omega_{\mu-1}(\gamma_4(Q))$, next row). For types with three invariants $\ge9$ the question is open in general; partial answers are in the rows below.'''
 where_ru = '''<a href="blueprint.html#b-own-thm126">Blueprint</a>; {{lean:GroupDimension.D_five_eq_bot_of_two_large_invariants|Lean}}'''
 where_en = '''<a href="blueprint.html#b-own-thm126">Blueprint</a>; {{lean:GroupDimension.D_five_eq_bot_of_two_large_invariants|Lean}}'''
+
+[[results]]
+status = "p"
+ru = '''Третий инвариант: $D_5(Q)\subseteq\Omega_{\mu-1}(\gamma_4(Q))$ для всякой конечной $3$-группы $Q$ ступени $\le4$, где $3^\mu$ — третий по величине инвариант $Q_{ab}$ ($\mu=0$ при $s\le2$, $\Omega_{-1}=1$), без условий на $\gamma_4$. В частности, $D_5(G)=\gamma_5(G)$, если $G/\gamma_2(G)$ — конечная $3$-группа, у которой не больше двух инвариантов больше $3$; теорема [[thm:exp3plus|#]] — частный случай. Доказано на бумаге: в адаптированном базисе каждый член остатка $\mathcal R$ (предложение [[prop:remainder|#]]) лежит в $3\,\Omega_\mu(\gamma_4)$. Оценка экспоненты $D_5$ и случай двух инвариантов доказаны и в Lean (предыдущая строка).'''
+en = '''The third invariant: $D_5(Q)\subseteq\Omega_{\mu-1}(\gamma_4(Q))$ for every finite $3$-group $Q$ of class $\le4$, where $3^\mu$ is the third largest invariant of $Q_{ab}$ ($\mu=0$ if $s\le2$, $\Omega_{-1}=1$), with no condition on $\gamma_4$. In particular $D_5(G)=\gamma_5(G)$ whenever $G/\gamma_2(G)$ is a finite $3$-group with at most two invariants larger than $3$; Theorem [[thm:exp3plus|#]] is a special case. Proved on paper: in an adapted basis every term of the remainder $\mathcal R$ (Proposition [[prop:remainder|#]]) lies in $3\,\Omega_\mu(\gamma_4)$. The exponent bound on $D_5$ and the case of two invariants are also proved in Lean (previous row).'''
+where = '''[[thm:g4mu]], [[prop:remainder]]'''
+
+[[results]]
+status = "cp"
+ru = '''$\gamma_4$ экспоненты $9$: $D_5(G)=\gamma_5(G)$, если $G/\gamma_2(G)$ — конечная $3$-группа и $\gamma_4(G)^9\subseteq\gamma_5(G)$, при любом числе порождающих; в частности, при $\gamma_4\cong C_9$ (замечание [[rem:g4c9|#]]). Следствие [[cor:g4nine|#]]: $D_5(Q)\subseteq\gamma_4(Q)^9$ для всякой конечной $3$-группы $Q$ ступени $\le4$, а при $\gamma_4(Q)\cong C_{27}$ группа $D_5(Q)$ равна $1$ или $\Omega_1(\gamma_4(Q))$. Поэтому у минимального контрпримера $\gamma_4\cong C_{3^k}$ с $k\ge3$, у $Q_{ab}$ не меньше трёх инвариантов $\ge9$, а второй по величине не меньше $27$. Доказательство записывает $\mathcal R$ как билинейную форму на модели, приводит $K_9$ к блокам не больше чем из двух индексов и сводит вопрос к конфигурациям не больше чем из трёх блоков; их точный перебор ($40\,404$ конфигурации, {{gh:compute/magnus/case467|код}}) отказов не дал.'''
+en = '''$\gamma_4$ of exponent $9$: $D_5(G)=\gamma_5(G)$ whenever $G/\gamma_2(G)$ is a finite $3$-group and $\gamma_4(G)^9\subseteq\gamma_5(G)$, for any number of generators; in particular for $\gamma_4\cong C_9$ (Remark [[rem:g4c9|#]]). Corollary [[cor:g4nine|#]]: $D_5(Q)\subseteq\gamma_4(Q)^9$ for every finite $3$-group $Q$ of class $\le4$, and if $\gamma_4(Q)\cong C_{27}$, then $D_5(Q)$ is $1$ or $\Omega_1(\gamma_4(Q))$. So a minimal counterexample has $\gamma_4\cong C_{3^k}$ with $k\ge3$, at least three invariants $\ge9$ in $Q_{ab}$, and the second largest at least $27$. The proof writes $\mathcal R$ as a bilinear form on a model, brings $K_9$ to blocks of at most two indices and reduces the question to configurations of at most three blocks; their exact enumeration ($40\,404$ configurations, {{gh:compute/magnus/case467|code}}) found no failures.'''
+where = '''[[thm:g4nine]], [[cor:g4nine]]'''
+
+[[results]]
+status = "cp"
+ru = '''Циклическая $\gamma_4$ большей экспоненты, мало порождающих: $D_5(Q)=1$ для конечной $3$-группы $Q$ ступени $\le4$ с $s$ порождающими, если (1) $\gamma_4^{27}=1$ и $s\le4$; (2) $\gamma_4^{81}=1$ и $s\le3$; (3) $\gamma_4\cong C_{3^k}$ с $k\ge3$, $s\le3$ и у $Q$ есть цепочка глубины $\le2$; (4) $\gamma_4^{27}=1$, $Q_{ab}\cong(\mathbb Z/d)^s$ с $27\mid d$ и в некотором базисе единственности все $\bar Y_h$ лежат в $3L_2$ или линейно независимы по модулю $3L_2$ (любое $s$). Точный перебор моделей по модулю $27$ и $81$ и смешанной модели глубины $2$, отказов нет (код: {{gh:compute/magnus/case469|case469}}, {{gh:compute/magnus/case474|case474}}, {{gh:compute/magnus/case480|case480}}).'''
+en = '''Cyclic $\gamma_4$ of larger exponent, few generators: $D_5(Q)=1$ for a finite $3$-group $Q$ of class $\le4$ with $s$ generators if (1) $\gamma_4^{27}=1$ and $s\le4$; (2) $\gamma_4^{81}=1$ and $s\le3$; (3) $\gamma_4\cong C_{3^k}$ with $k\ge3$, $s\le3$, and $Q$ has a chain of depth $\le2$; (4) $\gamma_4^{27}=1$, $Q_{ab}\cong(\mathbb Z/d)^s$ with $27\mid d$, and in some basis of uniqueness all $\bar Y_h$ lie in $3L_2$ or are linearly independent modulo $3L_2$ (any $s$). Exact enumeration of the models modulo $27$ and $81$ and of the mixed model of depth $2$, no failures (code: {{gh:compute/magnus/case469|case469}}, {{gh:compute/magnus/case474|case474}}, {{gh:compute/magnus/case480|case480}}).'''
+where = '''[[thm:g4small]]'''
+
+[[results]]
+status = "cp"
+ru = '''Элементарные цепочки: если $\gamma_4(Q)\cong C_{3^k}$ с $k\ge3$ и у $Q$ элементарная цепочка, то $D_5(Q)=1$ при любом $k$, если выполнено (T0) (на бумаге, теорема [[thm:g4t0|#]], любое $s$ и любой тип $Q_{ab}$), а также — с помощью компьютера — если выполнено (T1) (любое $s$), если каждый инвариант $Q_{ab}$ равен $3$ или делится на $3^k$ (любое $s$), и при $s\le5$. Случай $s=5$ — самое долгое вычисление: из $1\,852$ пар $(d,A)$, нарушающих (T1), $1\,324$ конечного типа закрыты каталогом из $10\,794$ неразложимых и перебором $387\,870$ прямых сумм, остальные $528$ — перебором $7\,992\,920$ представителей орбит ({{gh:compute/magnus/case474|код}}). Так что для элементарных цепочек первый открытый случай — $s=6$ вне (T1); при $k=3$ ещё четыре формы несравнимых пар закрыты при любом $s$ (замечание [[rem:g4k3|#]], с помощью компьютера).'''
+en = '''Elementary chains: if $\gamma_4(Q)\cong C_{3^k}$ with $k\ge3$ and $Q$ has an elementary chain, then $D_5(Q)=1$ for every $k$ under (T0) (on paper, Theorem [[thm:g4t0|#]], any $s$ and any type of $Q_{ab}$), and, computer-assisted, under (T1) (any $s$), when every invariant of $Q_{ab}$ equals $3$ or is divisible by $3^k$ (any $s$), and for $s\le5$. The case $s=5$ is the longest computation: of the $1\,852$ pairs $(d,A)$ violating (T1), the $1\,324$ of finite type are settled by a catalogue of $10\,794$ indecomposables and an enumeration of $387\,870$ direct sums, the other $528$ by an enumeration over $7\,992\,920$ orbit representatives ({{gh:compute/magnus/case474|code}}). So for elementary chains the first open case is $s=6$ outside (T1); for $k=3$ four more shapes of incomparable pairs are settled for every $s$ (Remark [[rem:g4k3|#]], computer-assisted).'''
+where = '''[[thm:g4elem]], [[thm:g4t0]], [[rem:g4k3]]'''
+
+[[results]]
+status = "p"
+ru = '''Почему нет общей редукции: уже при $k=3$ у элементарных цепочек нет нормальной формы с блоками ограниченного размера, а для неэлементарных цепочек (на типах без инварианта $9$) конфигурации содержат, с точностью до нильпотентного идеала, представления дикого частично упорядоченного множества $(1,1,1,2)$ Назаровой, так что их классификация содержит классификацию пар матриц над $\mathbb F_3$. Это утверждения о модели, а не о группах: реализуется ли каждая конфигурация группой ступени $4$, неизвестно. Доказательство — набросок на бумаге; часть (a) замечания [[rem:g4nobound|#]] проверена вычислением на примерах, часть (b) — при $m\le4$.'''
+en = '''Why there is no uniform reduction: already for $k=3$, elementary chains have no normal form with blocks of bounded size, and for non-elementary chains (on types without the invariant $9$) the configurations contain, up to a nilpotent ideal, the representations of Nazarova's wild poset $(1,1,1,2)$, so their classification contains that of pairs of matrices over $\mathbb F_3$. These are statements about the model, not about groups: whether every configuration is realised by a group of class $4$ is not known. The proof is a sketch on paper; part (a) of Remark [[rem:g4nobound|#]] is checked by computation on examples, part (b) for $m\le4$.'''
+where = '''[[thm:g4wild]], [[rem:g4nobound]], [[rem:g4wild]]'''
 
 [[results]]
 status = "l"
