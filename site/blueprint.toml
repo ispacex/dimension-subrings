@@ -289,7 +289,8 @@ tag = "004Q"
 computer = true
 # (1) and s <= 3 of (3) (run_case474b.sh) ran in kimmy/tm/20261127-084205-case474bc-30c51fd, which tm no longer lists;
 # the s = 5 orbit check kimmy/tm/20261205-162450-case474o-check-d794285 (FAILING 0) is "failed" in tm (exit 1 on an
-# acceptance criterion dropped after the 703 review, MATH-474), so it is not named here
+# acceptance criterion dropped after the 703 review, MATH-474), so it is not named here: (3) at s = 5, infinite type, has
+# no tm basis for now (case474o-count only counts the orbits; case474o-invar checks the orbit reduction, not R = 0)
 jobs = ["kimmy/tm/20261114-064909-case470-elem-1303b44", "kimmy/tm/20261127-125847-case474-melem4-bd6210f",
         "kimmy/tm/20261127-150329-case474-melem4-controls-bd6210f", "kimmy/tm/20261127-190150-case474f-full-79b5bf4",
         "kimmy/tm/20261204-232622-case474o-count-f9220ef", "kimmy/tm/20261206-110500-case474o-invar-f5dc4c9"]
