@@ -16,10 +16,16 @@ Modes (one summary line each):
   orbits S TS PART NPARTS     information: for every INFINITE-type open (d, A) with t in TS: number of chains and orbits
                               (cost of an orbit-reduced check).
   check S TS PART NPARTS [DROP]   for every INFINITE-type open (d, A) with t in TS: R = 0 in the mixed model mod 9
-                              (t474.MixedModel, as fin474.check_mode) on one chain of every orbit, plus INVARIANCE
-                              (control of the orbit reduction): on the first NINV (env, default 200) orbits with >= 2
-                              chains, the verdict on a second random chain of the orbit must be the same.  Exit 1 on a
-                              failure or a non-invariant verdict.  With DROP the line is a control (exit 0).
+                              (t474.MixedModel, as fin474.check_mode) on one chain of every orbit (Lemma 23.5).  Exit 1 on a
+                              failure.  Also, information only: the verdict on a second chain of NINV (env, default 20)
+                              orbits per pair (ILLEGAL=1: its image under an illegal move).  On the full model it is vacuous
+                              (FAILING 0), and a model with DROP is not a model of a group, so it need not be invariant
+                              (Sec. 23.10, review 06.12.2026); the real control is the invar mode.  With DROP the line is a
+                              control (exit 0).
+  invar S TS PART NPARTS      control of the orbit reduction (Lemma 23.5) that can fail: model_invariants (|Lambda'|,
+                              |Sigma'|, R != 0) of the full model at NCH random chains and at their images under every
+                              legal move: CHANGED-LEGAL must be 0; under the reversed moves they must change somewhere.
+  tdist S                     open pairs by t and type (no infinite-type pair outside TS).
   selftest                    count_mode of fin474 and this module agree on s = 3 (all t) and s = 4, t <= 3.
 """
 import itertools, os, random, sys, time
@@ -228,6 +234,101 @@ def check_mode(S, TS, part, nparts, drop):
           "orbit representatives", n, "FAILING", nfail, "invariance checked", ninvd, "NOT-INVARIANT", nbadinv, ex, flush=True)
     return nfail + nbadinv
 
+def model_invariants(MM, K):
+    """(log3 |Lambda'|, log3 |Sigma'|, [R != 0 somewhere]) of the full mixed model mod 9 (t474.MixedModel) at the lattices K:
+    the sizes of the solution groups of the lambda- and sigma-conditions and whether R vanishes on them.  By Lemma 23.5
+    these are invariants of the group, hence constant on orbits of the legal moves -- and, unlike the verdict (always
+    R = 0 on the 528 pairs), they vary, so the test below is not vacuous (review 06.12.2026)."""
+    from diag467 import kernel, hnf_key
+    mod, s = MM.mod, MM.s
+    def size(G, n):
+        if not G: return 0
+        H = hnf_key(G, n, 9); return sum(int(round(np.log(9 / H[c][c]) / np.log(3))) for c in range(n))
+    lconds = []; Kp = {e: MM.perp(K[e]) for e in K}
+    for vec, e in MM.V:
+        for phi in Kp[e]:
+            r = {}
+            for h in range(s):
+                if phi[h] % mod:
+                    for k, c in vec[h].items(): r[k] = r.get(k, 0) + int(phi[h]) * c
+            if r: lconds.append((r, mod))
+    Lg = kernel(lconds, MM.NP, mod); sconds = list(MM.J)
+    for fv, eF, kind in MM.F:
+        for v in K[eF]:
+            r = {}
+            for h in range(s):
+                if v[h] % mod:
+                    for k, c in fv[h].items(): r[k] = r.get(k, 0) + int(v[h]) * c
+            if r: sconds.append((r, mod))
+    Sg = kernel(sconds, MM.NS, mod)
+    rk = 0
+    if Lg and Sg:
+        val = (np.array(Lg) % 9 @ MM.RB % 9) @ (np.array(Sg) % 9).T % 9
+        rk = int((val % 9).any())
+    return (size(Lg, MM.NP), size(Sg, MM.NS), rk)
+
+def invar_mode(S, TS, part, nparts):
+    """For every INFINITE-type open (d, A) with t in TS: NCH (env, default 20) random chains X; model_invariants at X and at
+    X N for EVERY legal move N (transvections I + E_hg with (g, h) legal, scalings diag(.., 2, ..)): must be equal (claim
+    CHANGED-LEGAL 0); and at X N for every REVERSED move (pt[h] -> pt[g] in the order but not pt[g] -> pt[h]): the control,
+    changed somewhere (> 0 summed over the parts, checked by run_case474o.sh) -- the test sees the direction of the order,
+    which the orbit count does not (Sec. 23.10)."""
+    from t474 import MixedModel
+    from loc474 import lat
+    nch = int(os.environ.get('NCH', 20)); rng = random.Random(1000 + part)
+    full = tuple(tuple(int(a == b) for b in range(S)) for a in range(S)); sp = space(S)
+    models = {}; npairs = nchains = nleg = cleg = nrev = crev = 0; ex = []; t0 = time.time()
+    for d, A, t, key, pt, rel in infinite_pairs(S, TS, part, nparts):
+        npairs += 1; C, _ = chain_table(S, t); _, lev = levels(d)
+        if tuple(d) not in models: models[tuple(d)] = MixedModel(d, ())
+        MM = models[tuple(d)]
+        def f(ch):
+            X = [sp.subs[x] for x in ch]
+            return model_invariants(MM, {('L', h): lat(full if lev[h] == 0 else X[lev[h] - 1], A, S) for h in range(S)})
+        legal = [(g, h) for g in range(S) for h in range(S) if g != h and (pt[g] == pt[h] or (pt[g], pt[h]) in rel)]
+        rev = [(g, h) for g in range(S) for h in range(S)
+               if g != h and pt[g] != pt[h] and (pt[g], pt[h]) not in rel and (pt[h], pt[g]) in rel]
+        Ns = []
+        for g, h in legal:
+            N = np.eye(S, dtype=np.int64); N[h][g] = 1; Ns.append(('L', N))
+        for g in range(S):
+            N = np.eye(S, dtype=np.int64); N[g][g] = 2; Ns.append(('L', N))
+        for g, h in rev:
+            N = np.eye(S, dtype=np.int64); N[h][g] = 1; Ns.append(('R', N))
+        P = [(kind, perm(S, N)) for kind, N in Ns]
+        for i in rng.sample(range(len(C)), min(len(C), nch)):
+            nchains += 1; a = f(C[i])
+            for kind, pm in P:
+                ch2 = pm[C[i]]
+                if (ch2 == C[i]).all(): continue
+                b = f(ch2)
+                if kind == 'L':
+                    nleg += 1
+                    if a != b:
+                        cleg += 1
+                        if len(ex) < 3: ex.append((d, sorted(A), [sp.subs[x] for x in C[i]], a, b))
+                else:
+                    nrev += 1; crev += a != b
+        print("  pair", d, sorted(A), "t", t, "legal", nleg, "changed", cleg, "reversed", nrev, "changed", crev,
+              "sec", round(time.time() - t0), flush=True)
+    print("ORBINVAR S", S, "t in", sorted(TS), "part", part, "of", nparts, "infinite (d,A)", npairs, "chains", nchains,
+          "legal images", nleg, "CHANGED-LEGAL", cleg, "reversed images", nrev, "changed-reversed", crev, ex, flush=True)
+    return cleg
+
+def tdist_mode(S):
+    """Number of open (d, A) of length S by t, finite and infinite type: the check covers t in TS; this shows no
+    infinite-type pair has t outside it."""
+    cnt = {}
+    for d, A, t in open_pairs(S):
+        key, P, pt, rel = sig_key(d, A, t)
+        k = 'finite' if finite_type(P, rel, t - 1) else 'infinite'
+        cnt[(t, k)] = cnt.get((t, k), 0) + 1
+    ts = sorted({t for t, _ in cnt})
+    print("TDIST S", S, " ".join(f"t={t}: finite {cnt.get((t,'finite'),0)} infinite {cnt.get((t,'infinite'),0)};" for t in ts),
+          "total finite", sum(v for (t, k), v in cnt.items() if k == 'finite'),
+          "infinite", sum(v for (t, k), v in cnt.items() if k == 'infinite'), flush=True)
+    return 0
+
 def selftest():
     import fin474, io, contextlib
     st = 0
@@ -249,10 +350,12 @@ def selftest():
 if __name__ == '__main__':
     m = sys.argv[1]
     if m == 'selftest': sys.exit(selftest())
+    if m == 'tdist': sys.exit(tdist_mode(int(sys.argv[2])))
     S = int(sys.argv[2]); TS = {int(x) for x in sys.argv[3].split(',')}
     part, nparts = int(sys.argv[4]), int(sys.argv[5])
     if m == 'count': sys.exit(1 if count_mode(S, TS, part, nparts) else 0)
     if m == 'orbits': sys.exit(orbits_mode(S, TS, part, nparts))
+    if m == 'invar': sys.exit(1 if invar_mode(S, TS, part, nparts) else 0)
     if m == 'check':
         drop = tuple(sys.argv[6].split(',')) if len(sys.argv) > 6 and sys.argv[6] else ()
         r = check_mode(S, TS, part, nparts, drop)
