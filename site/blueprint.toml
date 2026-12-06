@@ -260,6 +260,7 @@ note_ru = "Доказательство на бумаге, в приложени
 [nodes."thm:g4nine"]
 tag = "004L"
 computer = true
+jobs = ["ax42/tm/20261113-193953-case467-blocks-44233c7", "kimmy/tm/20261113-182814-case467-s5-00f4e69"]
 uses = ["thm:g4cube", "prop:remainder", "lem:sigma", "lem:annih", "lem:block", "prop:blocks"]
 note = "Computer-assisted, not in Lean (MATH-474). By Lemma [[lem:block|#]] and Proposition [[prop:blocks|#]] the check reduces to the models modulo 9 of the truncated types of length ≤ 6 with at most three blocks (6 + 18 + 54 + 162 + 486 types, 40 404 block configurations), no failures; negative controls without (D₂) and without (Kt) find failures. Code: compute/magnus/case467."
 note_ru = "С помощью компьютера, не в Lean (MATH-474). По лемме [[lem:block|#]] и предложению [[prop:blocks|#]] проверка сводится к моделям по модулю 9 для типов длины ≤ 6, срезанных по 9, с не более чем тремя блоками (6 + 18 + 54 + 162 + 486 типов, 40 404 конфигурации блоков), провалов нет; контрольные прогоны без (D₂) и без (Kt) находят провалы. Код: compute/magnus/case467."
@@ -272,6 +273,9 @@ uses = ["cor:g4cube", "thm:g4nine", "thm:g4mu"]
 [nodes."thm:g4small"]
 tag = "004N"
 computer = true
+# (2), modulo 81 (run_case474c.sh), ran in kimmy/tm/20261127-084205-case474bc-30c51fd, which tm no longer lists
+jobs = ["ax42/tm/20261113-201800-case469-main-c5e64a8", "kimmy/tm/20261127-163454-case474n-1244001",
+        "ax42/tm/20261115-124949-case480-diag-45c46fe"]
 uses = ["thm:g4mu", "thm:g4nine", "prop:remainder", "lem:sigma", "lem:annih", "lem:block", "prop:blocks", "prop:mixed", "lem:basechange"]
 note = "Computer-assisted, not in Lean (MATH-474). Code: (1) compute/magnus/case469 (the models modulo 27 for s ≤ 4), (2) case474 (modulo 81, s ≤ 3), (3) case474/deep474.py (the mixed model of depth 2), (4) case480 (diagonal lattices)."
 note_ru = "С помощью компьютера, не в Lean (MATH-474). Код: (1) compute/magnus/case469 (модели по модулю 27 при s ≤ 4), (2) case474 (по модулю 81, s ≤ 3), (3) case474/deep474.py (смешанная модель глубины 2), (4) case480 (диагональные решётки)."
@@ -283,6 +287,13 @@ uses = ["prop:diag", "prop:remainder", "lem:basechange"]
 [nodes."thm:g4elem"]
 tag = "004Q"
 computer = true
+# (1) and s <= 3 of (3) (run_case474b.sh) ran in kimmy/tm/20261127-084205-case474bc-30c51fd, which tm no longer lists;
+# the s = 5 orbit check kimmy/tm/20261205-162450-case474o-check-d794285 (FAILING 0) is "failed" in tm (exit 1 on an
+# acceptance criterion dropped after the 703 review, MATH-474), so it is not named here: (3) at s = 5, infinite type, has
+# no tm basis for now (case474o-count only counts the orbits; case474o-invar checks the orbit reduction, not R = 0)
+jobs = ["kimmy/tm/20261114-064909-case470-elem-1303b44", "kimmy/tm/20261127-125847-case474-melem4-bd6210f",
+        "kimmy/tm/20261127-150329-case474-melem4-controls-bd6210f", "kimmy/tm/20261127-190150-case474f-full-79b5bf4",
+        "kimmy/tm/20261204-232622-case474o-count-f9220ef", "kimmy/tm/20261206-110500-case474o-invar-f5dc4c9"]
 uses = ["thm:g4t0", "lem:uvflag", "prop:mixed", "lem:sigmadiv", "prop:diag", "lem:block", "prop:blocks", "thm:g4nine",
         "prop:g4poset", "lem:orbits", "prop:remainder"]
 note = "Computer-assisted, not in Lean (MATH-474). Code: (1) compute/magnus/case474/t474.py, (2) case470, (3) case474: s ≤ 4 by enumeration of the mixed model; s = 5 outside (T1): the 1 324 pairs (d, A) of finite type by a catalogue of 10 794 indecomposables and 387 870 direct sums (fin474.py), the 528 of infinite type by 7 992 920 orbit representatives (orb474.py, Lemma [[lem:orbits|#]])."
@@ -291,6 +302,7 @@ note_ru = "С помощью компьютера, не в Lean (MATH-474). Ко
 [nodes."rem:g4k3"]
 tag = "004R"
 computer = true
+jobs = ["ax42/tm/20261127-125926-case475-full-2A1N-1A2N-d706f46", "ax42/tm/20261127-125932-case475-fullpts-2A2N-d706f46"]
 uses = ["prop:g4poset", "thm:g4t0", "prop:blocks"]
 note = "Computer-assisted (the paper's conventions), not in Lean: 64 014 + 64 014 + 740 643 block configurations, no failures. Code: compute/magnus/case475."
 note_ru = "С помощью компьютера (по соглашениям статьи), не в Lean: 64 014 + 64 014 + 740 643 конфигурации блоков, провалов нет. Код: compute/magnus/case475."
