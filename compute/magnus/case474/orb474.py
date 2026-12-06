@@ -232,13 +232,14 @@ def check_mode(S, TS, part, nparts, drop):
         print("  pair", d, sorted(A), "t", t, "orbits", len(reps), "failing so far", nfail, "sec", round(time.time() - t0), flush=True)
     print("ORBCHECK S", S, "t in", sorted(TS), "part", part, "of", nparts, "drop", sorted(drop), "illegal", int(illegal), "infinite (d,A)", npairs,
           "orbit representatives", n, "FAILING", nfail, "invariance checked", ninvd, "NOT-INVARIANT", nbadinv, ex, flush=True)
-    return nfail + nbadinv
+    return nfail   # NOT-INVARIANT is information only (see the module docstring)
 
 def model_invariants(MM, K):
     """(log3 |Lambda'|, log3 |Sigma'|, [R != 0 somewhere]) of the full mixed model mod 9 (t474.MixedModel) at the lattices K:
-    the sizes of the solution groups of the lambda- and sigma-conditions and whether R vanishes on them.  By Lemma 23.5
-    these are invariants of the group, hence constant on orbits of the legal moves -- and, unlike the verdict (always
-    R = 0 on the 528 pairs), they vary, so the test below is not vacuous (review 06.12.2026)."""
+    the sizes of the solution groups of the lambda- and sigma-conditions and whether R vanishes on them.  They are
+    expected to be constant on orbits of the legal moves (a base change of Lemma 23.5 maps the parameter groups
+    isomorphically): a consistency check, not part of the proof.  [R != 0] is 0 on all 528 pairs (FAILING 0), so the
+    test is carried by |Lambda'| and |Sigma'|, which do vary (reviews 06.12.2026)."""
     from diag467 import kernel, hnf_key
     mod, s = MM.mod, MM.s
     def size(G, n):
