@@ -274,7 +274,9 @@ uses = ["cor:g4cube", "thm:g4nine", "thm:g4mu"]
 tag = "004N"
 computer = true
 # (2), modulo 81 (run_case474c.sh): first run kimmy/tm/20261127-084205-case474bc-30c51fd (no longer listed by tm), rerun on main
-# in kimmy/tm/20261206-165858-case474bc-main-7406a90 (17 561 600 chains, FAILING 0, controls fail)
+# in kimmy/tm/20261206-165858-case474bc-main-7406a90 (17 561 600 chains, FAILING 0, controls fail).
+# NOT a tm basis yet: (3) rests on kimmy/tm/20261127-163454-case474n-1244001, which tm no longer lists (old job dirs purged);
+# rerun of run_case474n.sh on main pending (MATH-474)
 jobs = ["ax42/tm/20261113-201800-case469-main-c5e64a8", "kimmy/tm/20261127-163454-case474n-1244001",
         "ax42/tm/20261115-124949-case480-diag-45c46fe", "kimmy/tm/20261206-165858-case474bc-main-7406a90"]
 uses = ["thm:g4mu", "thm:g4nine", "prop:remainder", "lem:sigma", "lem:annih", "lem:block", "prop:blocks", "prop:mixed", "lem:basechange"]
@@ -293,6 +295,8 @@ computer = true
 # 21 612, FAILING 0, controls fail). (3) at s = 5, infinite type: the first check kimmy/tm/20261205-162450-case474o-check-d794285
 # (FAILING 0) is "failed" in tm (exit 1 on a criterion dropped after the 703 review); rerun on main in
 # kimmy/tm/20261206-165853-case474o-check-main-7406a90: 7 992 920 orbit representatives, FAILING 0, controls fail, ok=1
+# NOT a tm basis yet: case470-elem-1303b44 ((2)), case474-melem4-bd6210f and -controls ((3) at s = 4) and
+# case474f-full-79b5bf4 ((3) at s = 5, finite type) are no longer listed by tm (old job dirs purged); reruns on main pending
 jobs = ["kimmy/tm/20261114-064909-case470-elem-1303b44", "kimmy/tm/20261127-125847-case474-melem4-bd6210f",
         "kimmy/tm/20261127-150329-case474-melem4-controls-bd6210f", "kimmy/tm/20261127-190150-case474f-full-79b5bf4",
         "kimmy/tm/20261204-232622-case474o-count-f9220ef", "kimmy/tm/20261206-110500-case474o-invar-f5dc4c9",
