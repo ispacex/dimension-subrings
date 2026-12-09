@@ -260,6 +260,8 @@ note_ru = "Доказательство на бумаге, в приложени
 [nodes."thm:g4nine"]
 tag = "004L"
 computer = true
+# s = 5: first run kimmy/tm/20261113-182814-case467-s5-00f4e69 (no longer listed by tm), rerun on main in
+# kimmy/tm/20261207-145556-case467-s5-main-3e7766b (s = 4: 54 types, s = 5: 162 types, 186 248 orbits, FAILING 0, controls fail).
 jobs = ["ax42/tm/20261113-193953-case467-blocks-44233c7", "kimmy/tm/20261207-145556-case467-s5-main-3e7766b"]
 uses = ["thm:g4cube", "prop:remainder", "lem:sigma", "lem:annih", "lem:block", "prop:blocks"]
 note = "Computer-assisted, not in Lean (MATH-474). By Lemma [[lem:block|#]] and Proposition [[prop:blocks|#]] the check reduces to the models modulo 9 of the truncated types of length ≤ 6 with at most three blocks (6 + 18 + 54 + 162 + 486 types, 40 404 block configurations), no failures; negative controls without (D₂) and without (Kt) find failures. Code: compute/magnus/case467."
