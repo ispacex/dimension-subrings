@@ -144,10 +144,12 @@ tag = "000L"
 computer = true
 
 [nodes."prop:4096r4"]
+# MATH-40: the rank-4 main run and its lattice step are reruns at the same commit 8ba829c of the purged
+# kimmy/tm/20261129-215333-m40-r4-12c-8ba829c and kimmy/tm/20261130-192034-m40-r4-12c-lib-lat-8ba829c.
 tag = "004H"
 computer = true
-jobs = ["kimmy/tm/20261129-215333-m40-r4-12c-8ba829c", "ax42/tm/20261129-215351-m40-r4-12c-lib-8ba829c",
-        "kimmy/tm/20261130-192034-m40-r4-12c-lib-lat-8ba829c", "ax42/tm/20261129-202555-m40-v0000_07-cov11-5f98b64",
+jobs = ["kimmy/tm/20261207-145626-m40-r4-12c-rerun-8ba829c", "ax42/tm/20261129-215351-m40-r4-12c-lib-8ba829c",
+        "kimmy/tm/20261207-145614-m40-r4-12c-lib-lat-rerun-8ba829c", "ax42/tm/20261129-202555-m40-v0000_07-cov11-5f98b64",
         "ax42/tm/20261203-204242-m40-v0000_07-lat-9fda99a"]
 
 [nodes."rem:rank3"]
