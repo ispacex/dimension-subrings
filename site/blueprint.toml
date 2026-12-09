@@ -260,7 +260,9 @@ note_ru = "Доказательство на бумаге, в приложени
 [nodes."thm:g4nine"]
 tag = "004L"
 computer = true
-jobs = ["ax42/tm/20261113-193953-case467-blocks-44233c7", "kimmy/tm/20261113-182814-case467-s5-00f4e69"]
+# s = 5: first run kimmy/tm/20261113-182814-case467-s5-00f4e69 (no longer listed by tm), rerun on main in
+# kimmy/tm/20261207-145556-case467-s5-main-3e7766b (s = 4: 54 types, s = 5: 162 types, 186 248 orbits, FAILING 0, controls fail).
+jobs = ["ax42/tm/20261113-193953-case467-blocks-44233c7", "kimmy/tm/20261207-145556-case467-s5-main-3e7766b"]
 uses = ["thm:g4cube", "prop:remainder", "lem:sigma", "lem:annih", "lem:block", "prop:blocks"]
 note = "Computer-assisted, not in Lean (MATH-474). By Lemma [[lem:block|#]] and Proposition [[prop:blocks|#]] the check reduces to the models modulo 9 of the truncated types of length ≤ 6 with at most three blocks (6 + 18 + 54 + 162 + 486 types, 40 404 block configurations), no failures; negative controls without (D₂) and without (Kt) find failures. Code: compute/magnus/case467."
 note_ru = "С помощью компьютера, не в Lean (MATH-474). По лемме [[lem:block|#]] и предложению [[prop:blocks|#]] проверка сводится к моделям по модулю 9 для типов длины ≤ 6, срезанных по 9, с не более чем тремя блоками (6 + 18 + 54 + 162 + 486 типов, 40 404 конфигурации блоков), провалов нет; контрольные прогоны без (D₂) и без (Kt) находят провалы. Код: compute/magnus/case467."
@@ -275,9 +277,9 @@ tag = "004N"
 computer = true
 # (2), modulo 81 (run_case474c.sh): first run kimmy/tm/20261127-084205-case474bc-30c51fd (no longer listed by tm), rerun on main
 # in kimmy/tm/20261206-165858-case474bc-main-7406a90 (17 561 600 chains, FAILING 0, controls fail).
-# NOT a tm basis yet: (3) rests on kimmy/tm/20261127-163454-case474n-1244001, which tm no longer lists (old job dirs purged);
-# rerun of run_case474n.sh on main pending (MATH-474)
-jobs = ["ax42/tm/20261113-201800-case469-main-c5e64a8", "kimmy/tm/20261127-163454-case474n-1244001",
+# (3): first run kimmy/tm/20261127-163454-case474n-1244001 (no longer listed by tm), rerun on main in
+# kimmy/tm/20261207-145529-case474n-main-3e7766b (6 403 680 profiles, FAILING 0, controls fail).
+jobs = ["ax42/tm/20261113-201800-case469-main-c5e64a8", "kimmy/tm/20261207-145529-case474n-main-3e7766b",
         "ax42/tm/20261115-124949-case480-diag-45c46fe", "kimmy/tm/20261206-165858-case474bc-main-7406a90"]
 uses = ["thm:g4mu", "thm:g4nine", "prop:remainder", "lem:sigma", "lem:annih", "lem:block", "prop:blocks", "prop:mixed", "lem:basechange"]
 note = "Computer-assisted, not in Lean (MATH-474). Code: (1) compute/magnus/case469 (the models modulo 27 for s ≤ 4), (2) case474 (modulo 81, s ≤ 3), (3) case474/deep474.py (the mixed model of depth 2), (4) case480 (diagonal lattices)."
@@ -295,10 +297,12 @@ computer = true
 # 21 612, FAILING 0, controls fail). (3) at s = 5, infinite type: the first check kimmy/tm/20261205-162450-case474o-check-d794285
 # (FAILING 0) is "failed" in tm (exit 1 on a criterion dropped after the 703 review); rerun on main in
 # kimmy/tm/20261206-165853-case474o-check-main-7406a90: 7 992 920 orbit representatives, FAILING 0, controls fail, ok=1
-# NOT a tm basis yet: case470-elem-1303b44 ((2)), case474-melem4-bd6210f and -controls ((3) at s = 4) and
-# case474f-full-79b5bf4 ((3) at s = 5, finite type) are no longer listed by tm (old job dirs purged); reruns on main pending
-jobs = ["kimmy/tm/20261114-064909-case470-elem-1303b44", "kimmy/tm/20261127-125847-case474-melem4-bd6210f",
-        "kimmy/tm/20261127-150329-case474-melem4-controls-bd6210f", "kimmy/tm/20261127-190150-case474f-full-79b5bf4",
+# (2) case470-elem-1303b44, (3) at s = 4 case474-melem4-bd6210f with its -controls, and (3) at s = 5 finite type
+# case474f-full-79b5bf4 are no longer listed by tm; reruns on main: case470-elem-main (766 528 chains, FAILING 0, control fails),
+# case474-melem4-main (7 319 664 chains, FAILING 0, controls in the same job fail), case474f-full-main (1 324 finite pairs,
+# 387 870 configurations, FAILING 0, controls fail), all ok=1
+jobs = ["kimmy/tm/20261207-145550-case470-elem-main-3e7766b", "kimmy/tm/20261207-145537-case474-melem4-main-3e7766b",
+        "kimmy/tm/20261207-145544-case474f-full-main-3e7766b",
         "kimmy/tm/20261204-232622-case474o-count-f9220ef", "kimmy/tm/20261206-110500-case474o-invar-f5dc4c9",
         "kimmy/tm/20261206-165858-case474bc-main-7406a90", "kimmy/tm/20261206-165853-case474o-check-main-7406a90"]
 uses = ["thm:g4t0", "lem:uvflag", "prop:mixed", "lem:sigmadiv", "prop:diag", "lem:block", "prop:blocks", "thm:g4nine",
