@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-02",
+  "checked": "2026-12-09",
   "notes": [
     {
       "problem": "20.84",
@@ -944,6 +944,1097 @@
           "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000085&version=1"
         }
       ]
+    },
+    {
+      "problem": "12.13",
+      "kind": "recent",
+      "date": "2026-12-08",
+      "text": {
+        "ru": "Г. Сюэ, Ц. Ян: ответ «да», $H=G$; доказательство опирается на теорему о малом индексе из препринта М. Лупини (Zenodo, ноябрь 2026). У Сюэ и Яна ChatGPT (Codex) проверял часть рассуждений, искал литературу и правил текст; у Лупини ChatGPT, OpenAI Codex и Claude использованы в том числе для поиска и разработки доказательств. Нами не проверено; в тетради нет.",
+        "en": "G. Xue, J. Yang: the answer is yes, $H=G$; the proof rests on the small index theorem of a preprint by M. Lupini (Zenodo, November 2026). Xue and Yang used ChatGPT (Codex) to check parts of the arguments, find references and revise the text; Lupini used ChatGPT, OpenAI Codex and Claude, among other things for mathematical exploration and proof development. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "arXiv:2612.13409",
+          "url": "https://arxiv.org/abs/2612.13409"
+        },
+        {
+          "text": "doi:10.5281/zenodo.23916046",
+          "url": "https://doi.org/10.5281/zenodo.23916046"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "18.46",
+      "kind": "recent",
+      "date": "2026-12-08",
+      "text": {
+        "ru": "А. Галт: оценка $2|G|^2$ точна: она достигается для всех знакопеременных групп $A_n$, $n\\ge 251$, причём уже для квадратного корня из одного элемента. Заявления об использовании ИИ в статье нет. Нами не проверено; в тетради нет.",
+        "en": "A. Galt: the bound $2|G|^2$ is sharp: it is attained for every alternating group $A_n$, $n\\ge 251$, already for a square root of a single element. The paper has no statement of AI use. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "arXiv:2612.12724",
+          "url": "https://arxiv.org/abs/2612.12724"
+        }
+      ]
+    },
+    {
+      "problem": "21.59",
+      "kind": "recent",
+      "date": "2026-12-03",
+      "text": {
+        "ru": "Ф. Бянь, Ю. Ян: ответ на пункт a) — нет: для любого $N$ есть $N$ попарно неизоморфных почти простых групп с общим цоколем и одинаковыми мультимножествами степеней характеров (например, с цоколем $\\mathrm{PSL}_\\ell(p^\\ell)$). ChatGPT использован «для математического поиска и редактуры». Нами не проверено; в тетради нет.",
+        "en": "F. Bian, Y. Yang: the answer to part a) is no: for every $N$ there are $N$ pairwise nonisomorphic almost simple groups with a common socle and the same character degree multisets (e.g. with socle $\\mathrm{PSL}_\\ell(p^\\ell)$). ChatGPT was used “for mathematical exploration and editorial assistance”. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "arXiv:2612.04755",
+          "url": "https://arxiv.org/abs/2612.04755"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "21.102",
+      "kind": "recent",
+      "date": "2026-12-08",
+      "text": {
+        "ru": "Г. Сюэ, Ц. Ян, Ж. Яо: ответ «да»: $\\sqrt[n]{\\log f(n)}$ сходится к целому числу. ChatGPT (GPT-6) помогал проверять и уточнять доказательства, сверять ссылки и писать текст. Нами не проверено; в тетради нет.",
+        "en": "G. Xue, J. Yang, R. Yao: the answer is yes: $\\sqrt[n]{\\log f(n)}$ converges to an integer. ChatGPT (GPT-6) helped to check and refine the arguments, compare references and draft the text. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "arXiv:2612.13383",
+          "url": "https://arxiv.org/abs/2612.13383"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "18.19",
+      "kind": "recent",
+      "date": "2026-12-08",
+      "text": {
+        "ru": "А. Хенрикссон: положительный ответ: всякая относительно свободная группа бесконечного ранга в многообразии, содержащем $\\mathbb Z$, не $\\aleph_1$-однородна, без условия финитной аппроксимируемости. По словам автора — черновик v1, сгенерированный ИИ; основной вклад ИИ в доказательство — GPT-6.2 Astra. Нами не проверено; в тетради нет.",
+        "en": "A. Henriksson: affirmative answer: every relatively free group of infinite rank in a variety containing $\\mathbb Z$ is not $\\aleph_1$-homogeneous, with no residual finiteness assumption. Per the author, a v1 AI-generated draft; the main AI contributions to the proof came from GPT-6.2 Astra. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24958323",
+          "url": "https://doi.org/10.5281/zenodo.24958323"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "18.100",
+      "kind": "recent",
+      "date": "2026-12-08",
+      "text": {
+        "ru": "А. Хенрикссон: отрицательный ответ на все три пункта: 4-порождённая разрешимая группа ступени $\\le 3$; пункт b) опровергнут для чётных $m$. По словам автора — черновик v1, сгенерированный ИИ; основной вклад ИИ в доказательство — GPT-6.2 Astra. Нами не проверено; в тетради нет.",
+        "en": "A. Henriksson: negative answer to all three parts: a 4-generator soluble group of derived length $\\le 3$; part b) is refuted for even $m$. Per the author, a v1 AI-generated draft; the main AI contributions to the proof came from GPT-6.2 Astra. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24958317",
+          "url": "https://doi.org/10.5281/zenodo.24958317"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "18.8",
+      "kind": "recent",
+      "date": "2026-12-08",
+      "text": {
+        "ru": "А. Хенрикссон: положительный ответ: всякая $\\mathcal X$-насыщенная формация $\\mathcal X$-локальна в смысле Фёрстера. По словам автора — черновик v1, сгенерированный ИИ; основной вклад ИИ в доказательство — GPT-6.2 Astra. Нами не проверено; в тетради нет.",
+        "en": "A. Henriksson: affirmative answer: every $\\mathcal X$-saturated formation is $\\mathcal X$-local in the sense of Förster. Per the author, a v1 AI-generated draft; the main AI contributions to the proof came from GPT-6.2 Astra. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24958311",
+          "url": "https://doi.org/10.5281/zenodo.24958311"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "21.54",
+      "kind": "recent",
+      "date": "2026-12-08",
+      "text": {
+        "ru": "А. Хенрикссон: положительный ответ в сильной форме: высота Фиттинга не больше $4\\Omega(\\mathrm{lcm}(n,3))+21$, т.е. ограничена через одно $n$, без $d$. По словам автора — черновик v1, сгенерированный ИИ; основной вклад ИИ в доказательство — GPT-6.2 Astra. Нами не проверено; в тетради нет.",
+        "en": "A. Henriksson: affirmative answer in a strong form: the Fitting height is at most $4\\Omega(\\mathrm{lcm}(n,3))+21$, i.e. bounded in terms of $n$ alone, without $d$. Per the author, a v1 AI-generated draft; the main AI contributions to the proof came from GPT-6.2 Astra. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24958301",
+          "url": "https://doi.org/10.5281/zenodo.24958301"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "21.111",
+      "kind": "recent",
+      "date": "2026-12-08",
+      "text": {
+        "ru": "А. Хенрикссон: ответ на оба пункта (с CFSG): $\\tau$-группы — это ровно $PSL_2(3^f)$, $f\\ge2$; $Sp_4(2^f)$, $f\\ge3$ нечётно; ${}^2F_4(2^f)'$, $f$ нечётно; все $\\tau$-автоморфизмы чётного порядка, так что в b) ответ «нет». По словам автора — черновик v1, сгенерированный ИИ; основной вклад ИИ в доказательство — GPT-6.2 Astra. Нами не проверено; в тетради нет.",
+        "en": "A. Henriksson: answers both parts (using CFSG): the $\\tau$-groups are exactly $PSL_2(3^f)$, $f\\ge2$; $Sp_4(2^f)$, $f\\ge3$ odd; ${}^2F_4(2^f)'$, $f$ odd; every $\\tau$-automorphism has even order, so the answer to b) is no. Per the author, a v1 AI-generated draft; the main AI contributions to the proof came from GPT-6.2 Astra. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24958291",
+          "url": "https://doi.org/10.5281/zenodo.24958291"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "19.44",
+      "kind": "recent",
+      "date": "2026-12-08",
+      "text": {
+        "ru": "А. Хенрикссон: положительный ответ: у такой проконечной группы есть замкнутая нормальная подгруппа $N$ конечного ранга с локально нильпотентной $G/N$. По словам автора — черновик v1, сгенерированный ИИ; основной вклад ИИ в доказательство — GPT-6.2 Astra. Нами не проверено; в тетради нет.",
+        "en": "A. Henriksson: affirmative answer: such a profinite group has a closed normal subgroup $N$ of finite rank with $G/N$ locally nilpotent. Per the author, a v1 AI-generated draft; the main AI contributions to the proof came from GPT-6.2 Astra. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24958286",
+          "url": "https://doi.org/10.5281/zenodo.24958286"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "20.28",
+      "kind": "recent",
+      "date": "2026-12-07",
+      "text": {
+        "ru": "А. Хенрикссон: отрицательный ответ при нетривиальном мультипликаторе Шура: центральное произведение $H(L)$ с циклической группой (для $Alt_5$ — $SL_2(5)\\circ C_4$ порядка $240$) имеет те же размеры классов, но не $H(L)\\times A$; автор отмечает, что это противоречит опубликованному результату для $Alt_5$ в его формулировке, а вопрос с центральным произведением вместо прямого остаётся открытым. По словам автора — черновик v1, сгенерированный ИИ; основной вклад ИИ в доказательство — GPT-6.2 Astra. Нами не проверено; в тетради нет.",
+        "en": "A. Henriksson: negative answer whenever the Schur multiplier is nontrivial: a central product of $H(L)$ with a cyclic group (for $Alt_5$, $SL_2(5)\\circ C_4$ of order $240$) has the same class sizes but is not $H(L)\\times A$; the author notes this contradicts the published $Alt_5$ result as worded, and that the question with a central instead of direct product remains open. Per the author, a v1 AI-generated draft; the main AI contributions to the proof came from GPT-6.2 Astra. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24913822",
+          "url": "https://doi.org/10.5281/zenodo.24913822"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "18.34",
+      "kind": "recent",
+      "date": "2026-12-07",
+      "text": {
+        "ru": "А. Хенрикссон: отрицательный ответ для про-$p$-групп: замыкание конечно порождённой периодической ветвящейся группы (например, первой группы Григорчука при $p=2$) — все замкнутые субнормальные подгруппы конечно порождены, но виртуальная длина бесконечна. По словам автора — черновик v1, сгенерированный ИИ; основной вклад ИИ в доказательство — GPT-6.2 Astra. Нами не проверено; в тетради нет.",
+        "en": "A. Henriksson: negative answer for pro-$p$ groups: the closure of a finitely generated torsion branch group (e.g. the first Grigorchuk group for $p=2$) has all closed subnormal subgroups finitely generated but infinite virtual length. Per the author, a v1 AI-generated draft; the main AI contributions to the proof came from GPT-6.2 Astra. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24913816",
+          "url": "https://doi.org/10.5281/zenodo.24913816"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "18.96",
+      "kind": "recent",
+      "date": "2026-12-07",
+      "text": {
+        "ru": "А. Хенрикссон: отрицательный ответ: счётная (не конечно порождённая) периодическая группа с локально конечными централизаторами инволюций и тривиальным локально конечным радикалом. По словам автора — черновик v1, сгенерированный ИИ; основной вклад ИИ в доказательство — GPT-6.2 Astra. Нами не проверено; в тетради нет.",
+        "en": "A. Henriksson: negative answer: a countable (not finitely generated) periodic group with locally finite involution centralizers and trivial locally finite radical. Per the author, a v1 AI-generated draft; the main AI contributions to the proof came from GPT-6.2 Astra. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24913807",
+          "url": "https://doi.org/10.5281/zenodo.24913807"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "19.28",
+      "kind": "recent",
+      "date": "2026-12-07",
+      "text": {
+        "ru": "А. Хенрикссон: контрпример к гипотезе: 5-порождённая финитно аппроксимируемая группа без разрешимой подгруппы конечного индекса с автоморфизмом $\\alpha$, $R(\\alpha)=2$ (та же работа опровергает 19.29; на Zenodo запись ошибочно озаглавлена как работа о 21.104). По словам автора — черновик v1, сгенерированный ИИ; основной вклад ИИ в доказательство — GPT-6.2 Astra. Нами не проверено; в тетради нет.",
+        "en": "A. Henriksson: counterexample to the conjecture: a 5-generator residually finite group with no soluble subgroup of finite index and an automorphism $\\alpha$ with $R(\\alpha)=2$ (the same paper refutes 19.29; the Zenodo record is mistitled as the 21.104 paper). Per the author, a v1 AI-generated draft; the main AI contributions to the proof came from GPT-6.2 Astra. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24913792",
+          "url": "https://doi.org/10.5281/zenodo.24913792"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "19.29",
+      "kind": "recent",
+      "date": "2026-12-07",
+      "text": {
+        "ru": "А. Хенрикссон: контрпример к гипотезе: 5-порождённая финитно аппроксимируемая группа без разрешимой подгруппы конечного индекса с внешним автоморфизмом $\\Phi$, $S(\\Phi)=2$ (та же работа опровергает 19.28; на Zenodo запись ошибочно озаглавлена как работа о 21.104). По словам автора — черновик v1, сгенерированный ИИ; основной вклад ИИ в доказательство — GPT-6.2 Astra. Нами не проверено; в тетради нет.",
+        "en": "A. Henriksson: counterexample to the conjecture: a 5-generator residually finite group with no soluble subgroup of finite index and an outer automorphism $\\Phi$ with $S(\\Phi)=2$ (the same paper refutes 19.28; the Zenodo record is mistitled as the 21.104 paper). Per the author, a v1 AI-generated draft; the main AI contributions to the proof came from GPT-6.2 Astra. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24913792",
+          "url": "https://doi.org/10.5281/zenodo.24913792"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "21.104",
+      "kind": "recent",
+      "date": "2026-12-07",
+      "text": {
+        "ru": "А. Хенрикссон: контрпример к гипотезе для слова $w=[x,y^{-1}xy]$: конечно порождённая ветвящаяся группа (дерево с неограниченным ветвлением) с элементом бесконечного порядка, удовлетворяющая итерированному тождеству $w$. По словам автора — черновик v1, сгенерированный ИИ; основной вклад ИИ в доказательство — GPT-6.2 Astra. Нами не проверено; в тетради нет.",
+        "en": "A. Henriksson: counterexample to the conjecture for the word $w=[x,y^{-1}xy]$: a finitely generated branch group (on a tree with unbounded branching) with an element of infinite order satisfying the iterated identity $w$. Per the author, a v1 AI-generated draft; the main AI contributions to the proof came from GPT-6.2 Astra. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24913769",
+          "url": "https://doi.org/10.5281/zenodo.24913769"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "15.44",
+      "kind": "recent",
+      "date": "2026-12-07",
+      "text": {
+        "ru": "А. Хенрикссон: отрицательный ответ на пункт a): тор $\\mathbb G_m$ на $K[x,y,z]/(f)\\otimes K[u,v]$ ($f$ — неприводимая плоская кубика), кольцо инвариантов не Коэна–Маколея. По словам автора — черновик v1, сгенерированный ИИ; основной вклад ИИ в доказательство — GPT-6.2 Astra. Нами не проверено; в тетради нет.",
+        "en": "A. Henriksson: negative answer to part a): the torus $\\mathbb G_m$ acting on $K[x,y,z]/(f)\\otimes K[u,v]$ ($f$ an irreducible plane cubic), whose invariant ring is not Cohen–Macaulay. Per the author, a v1 AI-generated draft; the main AI contributions to the proof came from GPT-6.2 Astra. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24911254",
+          "url": "https://doi.org/10.5281/zenodo.24911254"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "17.103",
+      "kind": "recent",
+      "date": "2026-12-07",
+      "text": {
+        "ru": "А. Хенрикссон: положительный ответ: $E_\\pi=D_\\pi$ для всякого $\\pi$ между $\\{\\ell\\equiv1 \\pmod{16}\\}$ и $\\{\\ell\\ge17\\}$, таких множеств континуум (с опорой на CFSG и результаты Гросса и Ревина). По словам автора — черновик v1, сгенерированный ИИ; основной вклад ИИ в доказательство — GPT-6.2 Astra. Нами не проверено; в тетради нет.",
+        "en": "A. Henriksson: affirmative answer: $E_\\pi=D_\\pi$ for every $\\pi$ between $\\{\\ell\\equiv1 \\pmod{16}\\}$ and $\\{\\ell\\ge17\\}$, a continuum of sets (relying on CFSG and results of Gross and Revin). Per the author, a v1 AI-generated draft; the main AI contributions to the proof came from GPT-6.2 Astra. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24911246",
+          "url": "https://doi.org/10.5281/zenodo.24911246"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "17.61",
+      "kind": "recent",
+      "date": "2026-12-07",
+      "text": {
+        "ru": "А. Хенрикссон: положительный ответ: $\\mathrm{CT}_{\\mathcal P}(\\mathbb Z)$ при конечном $\\mathcal P$ имеет тип $F_\\infty$, в частности конечно определена (через теорему Синь Ли о топологических полных группах). По словам автора — черновик v1, сгенерированный ИИ; основной вклад ИИ в доказательство — GPT-6.2 Astra. Нами не проверено; в тетради нет.",
+        "en": "A. Henriksson: affirmative answer: $\\mathrm{CT}_{\\mathcal P}(\\mathbb Z)$ for finite $\\mathcal P$ is of type $F_\\infty$, in particular finitely presented (via Xin Li's theorem on topological full groups). Per the author, a v1 AI-generated draft; the main AI contributions to the proof came from GPT-6.2 Astra. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24911235",
+          "url": "https://doi.org/10.5281/zenodo.24911235"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "17.119",
+      "kind": "recent",
+      "date": "2026-12-07",
+      "text": {
+        "ru": "А. Хенрикссон: положительный ответ: даже индекс $|G:F_{4l+3}(G)|$ ограничен через $|A|$ и $r$, так что подходит $f(l)=4l+3$. По словам автора — черновик v1, сгенерированный ИИ; основной вклад ИИ в доказательство — GPT-6.2 Astra. Нами не проверено; в тетради нет.",
+        "en": "A. Henriksson: affirmative answer: even the index $|G:F_{4l+3}(G)|$ is bounded in terms of $|A|$ and $r$, so $f(l)=4l+3$ works. Per the author, a v1 AI-generated draft; the main AI contributions to the proof came from GPT-6.2 Astra. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24911222",
+          "url": "https://doi.org/10.5281/zenodo.24911222"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "17.57",
+      "kind": "recent",
+      "date": "2026-12-07",
+      "text": {
+        "ru": "А. Хенрикссон: положительный ответ: $\\mathrm{Out}(\\mathrm{CT}(\\mathbb Z))\\cong C_2$, порождена сопряжением отражением $n\\mapsto -n-1$. По словам автора — черновик v1, сгенерированный ИИ; основной вклад ИИ в доказательство — GPT-6.2 Astra. Нами не проверено; в тетради нет.",
+        "en": "A. Henriksson: affirmative answer: $\\mathrm{Out}(\\mathrm{CT}(\\mathbb Z))\\cong C_2$, generated by conjugation with the reflection $n\\mapsto -n-1$. Per the author, a v1 AI-generated draft; the main AI contributions to the proof came from GPT-6.2 Astra. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24911186",
+          "url": "https://doi.org/10.5281/zenodo.24911186"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "15.64",
+      "kind": "recent",
+      "date": "2026-12-07",
+      "text": {
+        "ru": "А. Хенрикссон: положительный ответ при фиксированной $G$: $r(G;X)\\le f(|G|,\\lambda(|X|))$; оценка, не зависящая от $G$, невозможна. По словам автора — черновик v1, сгенерированный ИИ; основной вклад ИИ в доказательство — GPT-6.2 Astra. Нами не проверено; в тетради нет.",
+        "en": "A. Henriksson: affirmative answer for fixed $G$: $r(G;X)\\le f(|G|,\\lambda(|X|))$; a bound independent of $G$ is impossible. Per the author, a v1 AI-generated draft; the main AI contributions to the proof came from GPT-6.2 Astra. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24911176",
+          "url": "https://doi.org/10.5281/zenodo.24911176"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "12.62",
+      "kind": "recent",
+      "date": "2026-12-07",
+      "text": {
+        "ru": "А. Хенрикссон: подтверждение гипотезы (ответ «нет»), даже без примитивности: в бесконечной группе Фробениуса с циклическим стабилизатором точки у стабилизатора бесконечно много орбит. По словам автора — черновик v1, сгенерированный ИИ; основной вклад ИИ в доказательство — GPT-6.2 Astra. Нами не проверено; в тетради нет.",
+        "en": "A. Henriksson: proves the conjecture (answer no), even without primitivity: in an infinite Frobenius group with cyclic point stabilizer the stabilizer has infinitely many orbits. Per the author, a v1 AI-generated draft; the main AI contributions to the proof came from GPT-6.2 Astra. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24910056",
+          "url": "https://doi.org/10.5281/zenodo.24910056"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "20.66",
+      "kind": "ai",
+      "date": "2026-12-02",
+      "text": {
+        "ru": "А. Хенрикссон: отрицательный ответ: в $AGL(3,2)$ (порядок $1344$) трансляции $A$, $B=GL(3,2)$ и транзитивное дополнение $C$ дают $G=AB=AC=BC$, у $G$ есть шмидтова $(2,7)$-подгруппа порядка $56$, а у $A,B,C$ — нет. По словам автора — черновик v1, сгенерированный ИИ; основной вклад ИИ в доказательство — Claude Fable 5.2; пример проверен тремя независимыми программами. Нами не проверено. В тетради уже стоит ♯ — непроверенное решение ИИ Б. Дж. Ди Сиены с тем же ответом «нет»; эта работа там не цитируется.",
+        "en": "A. Henriksson: a negative answer: in $AGL(3,2)$ (order $1344$) the translations $A$, $B=GL(3,2)$ and a transitive complement $C$ give $G=AB=AC=BC$; $G$ has a Schmidt $(2,7)$-subgroup of order $56$, while $A,B,C$ have none. Per the author, a v1 AI-generated draft; the main AI contributions to the proof came from Claude Fable 5.2; the example was checked by three independent programs. Not checked by us. The Notebook already has a ♯ — B. G. Di Siena's unverified AI solution with the same answer “no”; this preprint is not cited there."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24757629",
+          "url": "https://doi.org/10.5281/zenodo.24757629"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "18.46",
+      "kind": "recent",
+      "date": "2026-12-02",
+      "text": {
+        "ru": "А. Хенрикссон: оценка $|H|\\le 2|G|^2$ точна — $s(D_8)=128=2\\cdot 8^2$, а также $s(D_{16})=s(SD_{16})=512$; нижние оценки — полный перебор по библиотеке малых групп в GAP. По словам автора — черновик v1, сгенерированный ИИ; основной вклад ИИ в доказательство — Claude Fable 5.2. Нами не проверено; в тетради нет.",
+        "en": "A. Henriksson: the bound $|H|\\le 2|G|^2$ is sharp — $s(D_8)=128=2\\cdot 8^2$, and also $s(D_{16})=s(SD_{16})=512$; the lower bounds come from exhaustive searches of the small groups library in GAP. Per the author, a v1 AI-generated draft; the main AI contributions to the proof came from Claude Fable 5.2. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24759520",
+          "url": "https://doi.org/10.5281/zenodo.24759520"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "17.38",
+      "kind": "recent",
+      "date": "2026-12-02",
+      "text": {
+        "ru": "А. Хенрикссон: положительный ответ: наибольший элемент существует — локальная формация $\\mathfrak H^*$ с экраном $p\\mapsto\\mathfrak S(p)$, где $\\mathfrak S(p)$ — группы с абелевыми силовскими $r$-подгруппами для всех простых $r\\mid p-1$. По словам автора — черновик v1, сгенерированный ИИ; основной вклад ИИ в доказательство — Claude Fable 5.2. Нами не проверено; в тетради нет.",
+        "en": "A. Henriksson: a positive answer: the largest element exists — the local formation $\\mathfrak H^*$ defined by $p\\mapsto\\mathfrak S(p)$, the class of groups whose Sylow $r$-subgroups are abelian for all primes $r\\mid p-1$. Per the author, a v1 AI-generated draft; the main AI contributions to the proof came from Claude Fable 5.2. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24761959",
+          "url": "https://doi.org/10.5281/zenodo.24761959"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "19.5",
+      "kind": "recent",
+      "date": "2026-12-02",
+      "text": {
+        "ru": "А. Хенрикссон: отрицательный ответ: для $G=\\langle v_2,v_3,\\dots\\mid v_i^{i!}=v_j^{j!}\\rangle$ (бесконечное амальгамированное произведение бесконечных циклических групп) $\\psi(G)=H$, а не периодическая часть $H$; в общем случае $\\psi(G)$ — элементы $H$, лежащие в ядре всех гомоморфизмов $G\\to\\mathbb Z$. По словам автора — черновик v1, сгенерированный ИИ; основной вклад ИИ в доказательство — Claude Fable 5.2. Нами не проверено; в тетради нет.",
+        "en": "A. Henriksson: a negative answer: for $G=\\langle v_2,v_3,\\dots\\mid v_i^{i!}=v_j^{j!}\\rangle$ (an infinite amalgamated product of infinite cyclic groups) $\\psi(G)=H$ rather than the torsion subgroup of $H$; in general $\\psi(G)$ is the set of elements of $H$ killed by every homomorphism $G\\to\\mathbb Z$. Per the author, a v1 AI-generated draft; the main AI contributions to the proof came from Claude Fable 5.2. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24761975",
+          "url": "https://doi.org/10.5281/zenodo.24761975"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "12.3",
+      "kind": "partial",
+      "date": "2026-12-04",
+      "text": {
+        "ru": "А. Хенрикссон: для каждого нечётного $p$ бесконечно много попарно неизоморфных бесконечных неабелевых наследственно бесконечных тонких про-$p$-групп — силовские про-$p$-подгруппы $SL_2(\\mathbb Z_p[p^{1/e}])$, $e\\ge1$; случай $p=2$ не рассмотрен (буквально вопрос, по замечанию автора, тривиален из-за конечных циклических $p$-групп). По словам автора — черновик v1, сгенерированный ИИ; основной вклад ИИ в доказательство — GPT-6.2 Astra. Нами не проверено; в тетради нет.",
+        "en": "A. Henriksson: for every odd $p$ there are infinitely many pairwise non-isomorphic infinite nonabelian just-infinite thin pro-$p$ groups — the Sylow pro-$p$ subgroups of $SL_2(\\mathbb Z_p[p^{1/e}])$, $e\\ge1$; $p=2$ is not treated (read literally, the author notes, the question is trivial because of finite cyclic $p$-groups). Per the author, a v1 AI-generated draft; the main AI contributions to the proof came from GPT-6.2 Astra. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24846759",
+          "url": "https://doi.org/10.5281/zenodo.24846759"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "16.21",
+      "kind": "recent",
+      "date": "2026-12-04",
+      "text": {
+        "ru": "А. Хенрикссон: случай $SL_4(\\mathbb F_3)$: для каждого из $41$ нескалярного класса подобия $C$ множество $C^4$ содержит все нескалярные матрицы (сертификат из $1681$ разложения, две независимые программы); вместе с теоремой Лева ($|F|\\ge4$) и ещё не рецензированным препринтом Кука (поля $\\mathbb F_2$, $\\mathbb F_3$) это даёт положительный ответ над любым полем. По словам автора — черновик v1, сгенерированный ИИ; основной вклад ИИ в доказательство — GPT-6.2 Astra. Нами не проверено; в тетради нет.",
+        "en": "A. Henriksson: the case $SL_4(\\mathbb F_3)$: for each of the $41$ nonscalar similarity classes $C$, the set $C^4$ contains every nonscalar matrix (a certificate of $1681$ factorisations, checked by two independent programs); together with Lev's theorem ($|F|\\ge4$) and Cooke's not yet refereed preprint ($\\mathbb F_2$, $\\mathbb F_3$) this gives a positive answer over every field. Per the author, a v1 AI-generated draft; the main AI contributions to the proof came from GPT-6.2 Astra. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24847589",
+          "url": "https://doi.org/10.5281/zenodo.24847589"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "13.32",
+      "kind": "recent",
+      "date": "2026-12-05",
+      "text": {
+        "ru": "А. Хенрикссон: отрицательный ответ: на сплетении $K\\wr\\mathbb Z$ группы бутылки Клейна $K$ (сама группа правоупорядочиваема) построен полулинейный порядок, не продолжаемый до правого порядка. По словам автора — черновик v1, сгенерированный ИИ; основной вклад ИИ в доказательство — GPT-6.2 Astra. Нами не проверено; в тетради нет.",
+        "en": "A. Henriksson: a negative answer: on the wreath product $K\\wr\\mathbb Z$ of the Klein bottle group $K$ (itself right-orderable) a semilinear order is built that does not extend to a right order. Per the author, a v1 AI-generated draft; the main AI contributions to the proof came from GPT-6.2 Astra. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24875120",
+          "url": "https://doi.org/10.5281/zenodo.24875120"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "20.11",
+      "kind": "recent",
+      "date": "2026-12-05",
+      "text": {
+        "ru": "А. Хенрикссон: все четыре утверждения (i), (i$'$), (ii), (ii$'$) верны; для конечно порождённой $F$ утверждения (i$'$) и (ii$'$) — это следствие 1.5 Хайкина-Сапирайна (arXiv:2403.09515), новое — переход к произвольным $F$, $H$ и доказательство (ii). По словам автора — черновик v1, сгенерированный ИИ; основной вклад ИИ в доказательство — GPT-6.2 Astra. Нами не проверено; в тетради нет.",
+        "en": "A. Henriksson: all four statements (i), (i$'$), (ii), (ii$'$) hold; for finitely generated $F$, (i$'$) and (ii$'$) are Jaikin-Zapirain's Corollary 1.5 (arXiv:2403.09515), and the new part is the extension to arbitrary $F$, $H$ and the proof of (ii). Per the author, a v1 AI-generated draft; the main AI contributions to the proof came from GPT-6.2 Astra. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24876673",
+          "url": "https://doi.org/10.5281/zenodo.24876673"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "19.95",
+      "kind": "recent",
+      "date": "2026-12-05",
+      "text": {
+        "ru": "А. Хенрикссон: отрицательный ответ уже при $n=3$: для графа на вершинах $x,y,z,w$ с рёбрами $\\{x,y\\},\\{x,z\\}$ явный элемент второго коммутанта коммутирует с $x$, но не лежит в $\\langle x,y,z\\rangle$ (опровергнуты оба прочтения — с самой вершиной и без неё). По словам автора — черновик v1, сгенерированный ИИ; основной вклад ИИ в доказательство — GPT-6.2 Astra. Нами не проверено; в тетради нет.",
+        "en": "A. Henriksson: a negative answer already for $n=3$: for the graph on $x,y,z,w$ with edges $\\{x,y\\},\\{x,z\\}$, an explicit element of the second derived subgroup commutes with $x$ but is not in $\\langle x,y,z\\rangle$ (both readings — with and without the vertex itself — are refuted). Per the author, a v1 AI-generated draft; the main AI contributions to the proof came from GPT-6.2 Astra. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24876687",
+          "url": "https://doi.org/10.5281/zenodo.24876687"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "3.38",
+      "kind": "recent",
+      "date": "2026-12-06",
+      "text": {
+        "ru": "А. Хенрикссон: буквально такие группы — антидискретные; описаны группы, единственные замкнутые подгруппы которых — $1$ и вся группа: кроме антидискретных и дискретных порядка $1$ или простого, это бесконечные хаусдорфовы группы, в которых плотна каждая нетривиальная циклическая подгруппа (все они абелевы, без кручения, мощности не больше континуума). По словам автора — черновик v1, сгенерированный ИИ; основной вклад ИИ в доказательство — GPT-6.2 Astra. Нами не проверено; в тетради нет.",
+        "en": "A. Henriksson: read literally these are the indiscrete groups; the paper describes the groups whose only closed subgroups are $1$ and the whole group: besides the indiscrete groups and the discrete groups of order $1$ or a prime, they are the infinite Hausdorff groups in which every nontrivial cyclic subgroup is dense (all abelian, torsion-free, of cardinality at most the continuum). Per the author, a v1 AI-generated draft; the main AI contributions to the proof came from GPT-6.2 Astra. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24878111",
+          "url": "https://doi.org/10.5281/zenodo.24878111"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "8.58",
+      "kind": "recent",
+      "date": "2026-12-06",
+      "text": {
+        "ru": "А. Хенрикссон: положительный ответ в нетривиальном прочтении (тривиальная подгруппа замкнута, нормальна и изолирована, поэтому требуется $1<N<G$): такая подгруппа $N$ всегда есть; во вполне несвязном случае используется теорема Зельманова. По словам автора — черновик v1, сгенерированный ИИ; основной вклад ИИ в доказательство — GPT-6.2 Astra. Нами не проверено; в тетради нет.",
+        "en": "A. Henriksson: a positive answer in the nontrivial reading (the trivial subgroup is closed, normal and isolated, so $1<N<G$ is required): such an $N$ always exists; the totally disconnected case uses Zelmanov's theorem. Per the author, a v1 AI-generated draft; the main AI contributions to the proof came from GPT-6.2 Astra. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24878879",
+          "url": "https://doi.org/10.5281/zenodo.24878879"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "18.74",
+      "kind": "recent",
+      "date": "2026-12-06",
+      "text": {
+        "ru": "А. Хенрикссон: отрицательный ответ: двупорождённая группа $G=N\\rtimes\\mathbb Z$, $N$ локально конечна экспоненты, делящей $30$, — элементарно аменабельна, не почти нильпотентна, а все её конечно порождённые разрешимые секции конечны или циклические (предел подгрупп $A_5\\wr\\mathbb Z$). По словам автора — черновик v1, сгенерированный ИИ; основной вклад ИИ в доказательство — GPT-6.2 Astra. Нами не проверено; в тетради нет.",
+        "en": "A. Henriksson: a negative answer: a two-generated $G=N\\rtimes\\mathbb Z$ with $N$ locally finite of exponent dividing $30$ — elementary amenable, not virtually nilpotent, with every finitely generated soluble section finite or cyclic (a limit of subgroups of $A_5\\wr\\mathbb Z$). Per the author, a v1 AI-generated draft; the main AI contributions to the proof came from GPT-6.2 Astra. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24879683",
+          "url": "https://doi.org/10.5281/zenodo.24879683"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "12.16",
+      "kind": "recent",
+      "date": "2026-12-06",
+      "text": {
+        "ru": "А. Хенрикссон: отрицательный ответ при уточнённом прочтении: $\\mathrm{Sym}_r(\\omega)*C_2$ не изоморфна группе рекурсивных автоморфизмов никакой модели с универсумом $\\omega$ (и никакой нумерованной модели с в.п. отношением нумерационной эквивалентности); при произвольных нумерациях, по замечанию автора, реализуется любая счётная группа. По словам автора — черновик v1, сгенерированный ИИ; основной вклад ИИ в доказательство — GPT-6.2 Astra. Нами не проверено; в тетради нет.",
+        "en": "A. Henriksson: a negative answer under a stated reading: $\\mathrm{Sym}_r(\\omega)*C_2$ is not the group of recursive automorphisms of any model with universe $\\omega$ (nor of any numbered model with c.e. numbering equivalence); with arbitrary numberings, the author notes, every countable group occurs. Per the author, a v1 AI-generated draft; the main AI contributions to the proof came from GPT-6.2 Astra. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24880541",
+          "url": "https://doi.org/10.5281/zenodo.24880541"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "20.15",
+      "kind": "recent",
+      "date": "2026-12-06",
+      "text": {
+        "ru": "А. Хенрикссон: отрицательный ответ для каждого бесконечного $\\kappa$: метабелева локально конечная группа экспоненты $6$ действует точно на множестве мощности $\\kappa$, но любое её вложение в прямое произведение конечных групп требует $2^\\kappa$ сомножителей. По словам автора — черновик v1, сгенерированный ИИ; основной вклад ИИ в доказательство — GPT-6.2 Astra. Нами не проверено; в тетради нет.",
+        "en": "A. Henriksson: a negative answer for every infinite $\\kappa$: a metabelian locally finite group of exponent $6$ acts faithfully on a set of cardinality $\\kappa$, but every embedding of it in a direct product of finite groups needs $2^\\kappa$ factors. Per the author, a v1 AI-generated draft; the main AI contributions to the proof came from GPT-6.2 Astra. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24882313",
+          "url": "https://doi.org/10.5281/zenodo.24882313"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "20.95",
+      "kind": "recent",
+      "date": "2026-12-06",
+      "text": {
+        "ru": "А. Хенрикссон: отрицательный ответ: счётная периодическая группа, насыщенная конечными группами Фробениуса, с инволюцией и вовсе без подгрупп порядка $4$, но не группа Фробениуса; вывод условен — опирается на препринт М. Амелио (arXiv:2509.11958) о частичных периодических факторах. По словам автора — черновик v1, сгенерированный ИИ; основной вклад ИИ в доказательство — GPT-6.2 Astra. Нами не проверено; в тетради нет.",
+        "en": "A. Henriksson: a negative answer: a countable periodic group saturated with finite Frobenius groups, with an involution and no subgroups of order $4$ at all, that is not a Frobenius group; the conclusion is conditional on M. Amelio's preprint (arXiv:2509.11958) on partial periodic quotients. Per the author, a v1 AI-generated draft; the main AI contributions to the proof came from GPT-6.2 Astra. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24906923",
+          "url": "https://doi.org/10.5281/zenodo.24906923"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "20.83",
+      "kind": "recent",
+      "date": "2026-12-06",
+      "text": {
+        "ru": "А. Хенрикссон: отрицательный ответ для $\\mathfrak X$ — класса $\\{2,3\\}$-групп: группа порядка $2^3\\cdot3\\cdot5\\cdot7\\cdot11^6$ с характеристической элементарной абелевой $N$ порядка $11^3$ и $\\{2,3\\}$-субмаксимальной $H$ порядка $8$, для которой $HN/N$ не субмаксимальна в $G/N$ (модификация примера Ревина и Заварницина). По словам автора — черновик v1, сгенерированный ИИ; основной вклад ИИ в доказательство — GPT-6.2 Astra. Нами не проверено; в тетради нет.",
+        "en": "A. Henriksson: a negative answer for $\\mathfrak X$ the class of $\\{2,3\\}$-groups: a group of order $2^3\\cdot3\\cdot5\\cdot7\\cdot11^6$ with a characteristic elementary abelian $N$ of order $11^3$ and a $\\{2,3\\}$-submaximal $H$ of order $8$ such that $HN/N$ is not submaximal in $G/N$ (a modification of an example of Revin and Zavarnitsine). Per the author, a v1 AI-generated draft; the main AI contributions to the proof came from GPT-6.2 Astra. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24906927",
+          "url": "https://doi.org/10.5281/zenodo.24906927"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "13.15",
+      "kind": "recent",
+      "date": "2026-12-07",
+      "text": {
+        "ru": "А. Хенрикссон: отрицательный ответ: свободная нильпотентная группа ступени $3$ любого ранга $\\ge2$ не имеет независимого базиса квазитождеств в классе групп без кручения. По словам автора — черновик v1, сгенерированный ИИ; основной вклад ИИ в доказательство — GPT-6.2 Astra. Нами не проверено; в тетради нет.",
+        "en": "A. Henriksson: a negative answer: the free nilpotent group of class $3$ of any rank $\\ge2$ has no independent basis of quasi-identities in the class of torsion-free groups. Per the author, a v1 AI-generated draft; the main AI contributions to the proof came from GPT-6.2 Astra. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24910008",
+          "url": "https://doi.org/10.5281/zenodo.24910008"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "14.29",
+      "kind": "recent",
+      "date": "2026-12-07",
+      "text": {
+        "ru": "А. Хенрикссон: отрицательный ответ (такого класса нет): разрешимый класс Фиттинга с этим свойством пересечений — класс $\\pi$-групп, являющихся прямыми произведениями своих холловых $\\sigma_i$-подгрупп, и потому формация. По словам автора — черновик v1, сгенерированный ИИ; основной вклад ИИ в доказательство — GPT-6.2 Astra. Нами не проверено; в тетради нет.",
+        "en": "A. Henriksson: a negative answer (no such class): a soluble Fitting class with this intersection property is the class of $\\pi$-groups that are direct products of their Hall $\\sigma_i$-subgroups, hence a formation. Per the author, a v1 AI-generated draft; the main AI contributions to the proof came from GPT-6.2 Astra. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24910026",
+          "url": "https://doi.org/10.5281/zenodo.24910026"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "14.78",
+      "kind": "recent",
+      "date": "2026-12-07",
+      "text": {
+        "ru": "А. Хенрикссон: положительный ответ для всех конечных групп: $\\mathfrak F_1$ и $\\mathfrak F_2$ локальны; более общо, если пересечение и объединение двух формаций насыщены, то насыщены и обе формации. По словам автора — черновик v1, сгенерированный ИИ; основной вклад ИИ в доказательство — GPT-6.2 Astra. Нами не проверено; в тетради нет.",
+        "en": "A. Henriksson: a positive answer for all finite groups: $\\mathfrak F_1$ and $\\mathfrak F_2$ are local; more generally, if the intersection and the join of two formations are saturated, so are both formations. Per the author, a v1 AI-generated draft; the main AI contributions to the proof came from GPT-6.2 Astra. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24910034",
+          "url": "https://doi.org/10.5281/zenodo.24910034"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "15.95",
+      "kind": "partial",
+      "date": "2026-12-09",
+      "text": {
+        "ru": "Т. Коррея: случай $p=5$ — нетривиальная транзитивная $5$-группа ступени нильпотентности не выше $9$, все элементы которой без неподвижных точек имеют порядок $5$, имеет экспоненту $5$ (ступень $\\le 8$, по словам автора, следует уже из теоремы Хухро); большие ступени и $p>5$ открыты. Доказательство найдено и написано OpenAI Codex (GPT-6), проверено отдельными сессиями Codex; проверки человеком и в Lean не было. Нами не проверено; в тетради нет.",
+        "en": "T. Correia: the case $p=5$ — a nontrivial transitive $5$-group of nilpotency class at most $9$ whose derangements all have order $5$ has exponent $5$ (class $\\le 8$ already follows, per the author, from Khukhro's theorem); higher classes and $p>5$ remain open. The proof was developed and drafted by OpenAI Codex (GPT-6) and reviewed by separate Codex sessions; no human or Lean verification yet. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24992140",
+          "url": "https://doi.org/10.5281/zenodo.24992140"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "18.119",
+      "kind": "partial",
+      "date": "2026-12-08",
+      "text": {
+        "ru": "Т. Коррея: вопрос сводится к совершенным группам; ответ «да» для любого полилинейного коммутатора $w$ и любого простого, если разрешимый корадикал $G/N$ — прямое произведение групп $PSL_2(2^f)$, $f\\ge2$, а $N$ абелева или нильпотентна нечётного порядка; при $N$ нечётного порядка — для силовских $2$-подгрупп. Доказательство, программы и рецензия — OpenAI Codex (семейство GPT-6) в отдельных сессиях; проверки человеком и в Lean не было. Нами не проверено; в тетради нет.",
+        "en": "T. Correia: the question reduces to perfect groups; the answer is yes for every multilinear commutator $w$ and every prime when the soluble residual of $G/N$ is a direct product of groups $PSL_2(2^f)$, $f\\ge2$, and $N$ is abelian or nilpotent of odd order; for Sylow $2$-subgroups when $N$ has odd order. Proof, code and review by OpenAI Codex (GPT-6 family) in separate sessions; no human or Lean verification yet. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24985425",
+          "url": "https://doi.org/10.5281/zenodo.24985425"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "20.48",
+      "kind": "partial",
+      "date": "2026-12-08",
+      "text": {
+        "ru": "Т. Коррея: только для алгебровых групп $1+A$ ($A$ — нильпотентная $\\mathbb F_p$-алгебра): при собственной подгруппе Хьюза и автоморфизме простого порядка $q$ без нетривиальных неподвижных точек экспонента равна $p$, если $q\\nmid p-1$ или автоморфизм индуцирован автоморфизмом алгебры; для произвольных $p$-групп вопрос открыт. Доказательства, поиск литературы и проверки — OpenAI Codex (GPT-6), рецензия — в новой сессии Codex; проверки человеком и в Lean не было. Нами не проверено; в тетради нет.",
+        "en": "T. Correia: only for algebra groups $1+A$ ($A$ a nilpotent $\\mathbb F_p$-algebra): with a proper Hughes subgroup and a fixed-point-free automorphism of prime order $q$, the exponent is $p$ if $q\\nmid p-1$ or the automorphism is induced by an algebra automorphism; general $p$-groups remain open. Proofs, literature search and checks by OpenAI Codex (GPT-6), reviewed in a fresh Codex session; no human or Lean verification yet. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24980617",
+          "url": "https://doi.org/10.5281/zenodo.24980617"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "21.1",
+      "kind": "partial",
+      "date": "2026-12-08",
+      "text": {
+        "ru": "Пункт (a). Т. Коррея: оценки для частных классов групп — доля решений $xx^\\varphi\\cdots x^{\\varphi^{n-1}}=1$ не больше $1-2^{-n}$ для метабелевых групп и не больше $7/8$ для нильпотентных при $n=6$, плюс несколько случаев $n=6$ с нормальной силовской подгруппой; $c_6<1$ для всех конечных групп не доказано. Доказательства — OpenAI Codex (GPT-6); Google Gemini их проверил и предложил один пример; проверки человеком и в Lean не было. Нами не проверено; в тетради нет.",
+        "en": "Part (a). T. Correia: bounds for restricted classes — the proportion of solutions of $xx^\\varphi\\cdots x^{\\varphi^{n-1}}=1$ is at most $1-2^{-n}$ for metabelian groups and at most $7/8$ for nilpotent groups at $n=6$, plus several cases at $n=6$ with a normal Sylow subgroup; $c_6<1$ for all finite groups is not proved. Proofs by OpenAI Codex (GPT-6); Google Gemini reviewed them and supplied one example; no human or Lean verification yet. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24958752",
+          "url": "https://doi.org/10.5281/zenodo.24958752"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "20.51",
+      "kind": "partial",
+      "date": "2026-12-08",
+      "text": {
+        "ru": "Т. Коррея: каждое нечётное $t$ от $5$ до $100\\,000\\,001$ — число классов $k(G)$ неабелевой группы нечётного порядка (точный перебор); то же для множества нечётных $t$ плотности $1$ и для положительной доли простых $t$ (группы порядка $<81t$, не фробениусовы); есть также нижние оценки порядка фробениусовых групп с абелевым ядром. Рассуждения, вычисления и текст — OpenAI Codex (семейство GPT-6), рецензия — другими ИИ; проверено только машинами. Нами не проверено; в тетради нет.",
+        "en": "T. Correia: every odd $t$ from $5$ to $100\\,000\\,001$ is $k(G)$ for a nonabelian group $G$ of odd order (exact computation); so is a set of odd $t$ of density one and a positive proportion of primes $t$ (non-Frobenius groups of order $<81t$); also lower bounds on the order of Frobenius witnesses with abelian kernel. Arguments, computations and text by OpenAI Codex (GPT-6 family), reviewed by other AI sessions; machine-reviewed only. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24958659",
+          "url": "https://doi.org/10.5281/zenodo.24958659"
+        },
+        {
+          "text": "doi:10.5281/zenodo.24877853",
+          "url": "https://doi.org/10.5281/zenodo.24877853"
+        },
+        {
+          "text": "doi:10.5281/zenodo.24876959",
+          "url": "https://doi.org/10.5281/zenodo.24876959"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "20.52",
+      "kind": "partial",
+      "date": "2026-12-07",
+      "text": {
+        "ru": "И Юй: $G(m)$ существует, если $v_2(m)$ нечётно или не больше $13$, а также при $m=2^{14}u$ с нечётным $u$, кратным $3$ или $5$; дан точный критерий для групп с абелевой подгруппой простого индекса — при $m=2^{14}$ таких групп нет, и этот случай открыт. Результаты и доказательства получены моделями Claude Opus 5.5, gpt-6.2-sol и gpt-6.2-astra в автоматическом конвейере и проверены Claude Sonnet, gpt-6.2-sol и Claude Opus; рецензии человека и Lean нет. Нами не проверено; в тетради — лишь частичный результат Мартина Сальвадора (нечётные $m$ и нечётная $v_2(m)$), на который эти заметки не ссылаются.",
+        "en": "Y. Yu: $G(m)$ exists whenever $v_2(m)$ is odd or at most $13$, and for $m=2^{14}u$ with odd $u$ divisible by $3$ or $5$; an exact criterion is given for witnesses with an abelian subgroup of prime index — there are none for $m=2^{14}$, which stays open. The results and proofs were produced by Claude Opus 5.5, gpt-6.2-sol and gpt-6.2-astra in an automated pipeline and checked by Claude Sonnet, gpt-6.2-sol and Claude Opus; no human review, no Lean. Not checked by us; the Notebook has only Martín Salvador's partial result (odd $m$ and odd $v_2(m)$), which these notes do not cite."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24953437",
+          "url": "https://doi.org/10.5281/zenodo.24953437"
+        },
+        {
+          "text": "doi:10.5281/zenodo.24954229",
+          "url": "https://doi.org/10.5281/zenodo.24954229"
+        },
+        {
+          "text": "doi:10.5281/zenodo.24955039",
+          "url": "https://doi.org/10.5281/zenodo.24955039"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "20.55",
+      "kind": "partial",
+      "date": "2026-12-05",
+      "text": {
+        "ru": "Т. Коррея: если такие группы существуют, их порядок не меньше $32\\,768=2^{15}$, а для $p$-групп — не меньше $p^{15}$; существование открыто. GPT-6.2 Sol (OpenAI Responses API) помогал с доказательством, проверкой источников, контрольными вычислениями в GAP и текстом; рецензия — отдельные сессии OpenAI Codex (GPT-6); проверено только машинами. Нами не проверено; в тетради нет.",
+        "en": "T. Correia: such groups, if they exist, have order at least $32\\,768=2^{15}$, and $p$-groups order at least $p^{15}$; existence remains open. GPT-6.2 Sol (OpenAI Responses API) assisted with the proof, source checks, GAP controls and text; separate OpenAI Codex (GPT-6) sessions reviewed it; machine-reviewed only. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24877472",
+          "url": "https://doi.org/10.5281/zenodo.24877472"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "21.42",
+      "kind": "literature",
+      "date": "2026-12-05",
+      "text": {
+        "ru": "Т. Коррея: отрицательный ответ (всякая $T_{3,3}$-группа автомодельна, даже с действием, транзитивным на первом уровне) следует из теоремы о положительных градуировках Декимпе, Игодта и Пузеле (2003) и критерия Матьё (2021); в заметке — явная проверка с компьютерной проверкой градуировок. Доказательство и проверки — GPT-6.2 Sol (OpenAI) с независимым ИИ-аудитом; OpenAI Codex готовил текст и указал на пропущенные в версии 1 предшествующие результаты. Нами не проверено; в тетради нет.",
+        "en": "T. Correia: the negative answer (every $T_{3,3}$-group is self-similar, even with an action transitive on the first level) follows from the positive-grading theorem of Dekimpe, Igodt and Pouseele (2003) and Mathieu's criterion (2021); the note gives an explicit verification with computer checks of the gradings. Proof and checks by GPT-6.2 Sol (OpenAI) with an independent AI audit; OpenAI Codex prepared the text and pointed out the prior results omitted in version 1. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24870672",
+          "url": "https://doi.org/10.5281/zenodo.24870672"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "8.44",
+      "kind": "literature",
+      "date": "2026-12-04",
+      "text": {
+        "ru": "Т. Коррея: по опубликованным работам (Грюневальд–Хеллинг–Менникке 1978, Гёрнер 2015, Бейкер–Гёрнер–Рид 2019) среди допустимых простых $G_p$ конечна ровно при $p=2,5,13,17$, так что ответ «да»; заметка связывает эти результаты и заново проверяет на компьютере бесконечность $G_{29}$. OpenAI Codex (семейство GPT-6) проверял ссылки, запускал сертификат и написал текст; исследованием руководил Claude. Нами не проверено; в тетради нет.",
+        "en": "T. Correia: by published work (Grunewald–Helling–Mennicke 1978, Görner 2015, Baker–Goerner–Reid 2019), among the admissible primes $G_p$ is finite exactly for $p=2,5,13,17$, so the answer is yes; the note links these results and re-checks by computer that $G_{29}$ is infinite. OpenAI Codex (GPT-6 family) checked the references, ran the certificate and drafted the text; Claude directed the research. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24848658",
+          "url": "https://doi.org/10.5281/zenodo.24848658"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "21.41",
+      "kind": "recent",
+      "date": "2026-12-06",
+      "text": {
+        "ru": "Ч. Лу, К. Вейё: отрицательный ответ — никакая конечно определённая автомодельная метабелева группа (с кручением или без) не содержит $\\mathbb Z\\wr\\mathbb Z$; более того, точного автомодельного действия нет, если $\\operatorname{Krull\\,dim}(A/T)\\ge2$ для $A=G'$, что, по словам авторов, доказывает гипотезу Кохлуковой–де Соузы Луиза. Основные шаги проверены в библиотеке Lean 4 без Mathlib (989 строк). В статье и в записи Zenodo нет заявления об использовании ИИ. Нами не проверено; в тетради нет.",
+        "en": "Z. Lu, C. Veilleux: negative answer — no finitely presented self-similar metabelian group (torsion-free or not) contains $\\mathbb Z\\wr\\mathbb Z$; more generally, there is no faithful self-similar action when $\\operatorname{Krull\\,dim}(A/T)\\ge2$ for $A=G'$, which the authors say proves the Kochloukova–de Sousa Luiz conjecture. Key steps are checked in a Lean 4 library without Mathlib (989 lines). Neither the paper nor the Zenodo record has a statement on AI use. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24894811",
+          "url": "https://doi.org/10.5281/zenodo.24894811"
+        }
+      ]
+    },
+    {
+      "problem": "21.42",
+      "kind": "recent",
+      "date": "2026-12-06",
+      "text": {
+        "ru": "Ч. Лу, К. Вейё: отрицательный ответ — всякая группа из $T_{3,3}\\cup T_{2,4}$ автомодельна (сильно рекуррентно и свободно плотно); явные положительные градуировки над любым полем (в характеристике $0$ они, как отмечают авторы, были у Декимпе–Игодта–Пузеле); часть рассуждений проверена в библиотеке Lean 4 без Mathlib. В статье и в записи Zenodo нет заявления об использовании ИИ. По заметке Т. Корреи, ответ для $T_{3,3}$ уже следует из опубликованных результатов. Нами не проверено; в тетради нет.",
+        "en": "Z. Lu, C. Veilleux: negative answer — every group in $T_{3,3}\\cup T_{2,4}$ is self-similar (strongly recurrent and freely densely); explicit positive gradings over any field (in characteristic $0$ they were known from Dekimpe–Igodt–Pouseele, as the authors note); parts of the argument are checked in a Lean 4 library without Mathlib. Neither the paper nor the Zenodo record has a statement on AI use. Per T. Correia's note, the answer for $T_{3,3}$ already follows from published results. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24893478",
+          "url": "https://doi.org/10.5281/zenodo.24893478"
+        }
+      ]
+    },
+    {
+      "problem": "21.90",
+      "kind": "partial",
+      "date": "2026-12-06",
+      "text": {
+        "ru": "Ч. Лу, К. Вейё: полного ответа нет; такие графы (кроме вырожденного импримитивного семейства) лежат в двухпараметрическом семействе, из которого исключены несколько бесконечных подсемейств, в том числе вся кривая $b=t^2/2$; из $485$ внутренних наборов параметров с $t\\le64$ исключены $402$. Основные шаги проверены в библиотеке Lean 4 без Mathlib. В статье и в записи Zenodo нет заявления об использовании ИИ. Нами не проверено; в тетради нет.",
+        "en": "Z. Lu, C. Veilleux: no complete answer; such graphs (apart from a degenerate imprimitive family) lie in a two-parameter family, from which several infinite subfamilies are excluded, including the whole curve $b=t^2/2$; $402$ of the $485$ interior parameter sets with $t\\le64$ are eliminated. Key steps are checked in a Lean 4 library without Mathlib. Neither the paper nor the Zenodo record has a statement on AI use. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24894394",
+          "url": "https://doi.org/10.5281/zenodo.24894394"
+        }
+      ]
+    },
+    {
+      "problem": "20.99",
+      "kind": "partial",
+      "date": "2026-12-06",
+      "text": {
+        "ru": "Ч. Лу, К. Вейё: гипотеза доказана для $k=5$ и $k=6$ в произвольных группах (в тетради отмечено $k\\le4$); по словам авторов, все теоремы, включая оба доказательства целиком, проверены в библиотеке Lean 4 без Mathlib (9559 строк, без sorry). В статье и в записи Zenodo нет заявления об использовании ИИ. Нами не проверено; в тетради нет.",
+        "en": "Z. Lu, C. Veilleux: the conjecture for $k=5$ and $k=6$ in arbitrary groups (the Notebook notes $k\\le4$); per the authors, every theorem, including both end-to-end proofs, is checked in a Lean 4 library without Mathlib (9,559 lines, no sorry). Neither the paper nor the Zenodo record has a statement on AI use. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24892556",
+          "url": "https://doi.org/10.5281/zenodo.24892556"
+        }
+      ]
+    },
+    {
+      "problem": "16.95",
+      "kind": "partial",
+      "date": "2026-12-07",
+      "text": {
+        "ru": "К. Соланки: полный компьютерный перебор (SageMath и C) групп $GL(4,2)$, $GL(4,3)$ и $GL(5,2)$ — у каждой матрицы не меньше $(n-1)!$ циклических перестановок столбцов, так что гипотеза в этих группах верна (к случаю $GL(4,2)$ Б. У. Джоны добавляются $GL(4,3)$ и $GL(5,2)$; без Lean); основная тема работы — родственный подсчёт циклических $A$ с $Au=v$. Языковые модели (не названы) помогали отлаживать код, верстать и писать черновик текста. Нами не проверено; в тетради нет.",
+        "en": "C. Solanki: an exhaustive computer enumeration (SageMath and C) of $GL(4,2)$, $GL(4,3)$ and $GL(5,2)$ — every matrix has at least $(n-1)!$ cyclic column permutations, so the conjecture holds in these groups (adding $GL(4,3)$ and $GL(5,2)$ to B. W. Jonah's $GL(4,2)$; no Lean); the paper's main subject is the related count of cyclic $A$ with $Au=v$. LLMs (not named) helped debug the code, typeset and draft the text. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24964114",
+          "url": "https://doi.org/10.5281/zenodo.24964114"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "21.51",
+      "kind": "partial",
+      "date": "2026-12-07",
+      "text": {
+        "ru": "М. Кёглер, А. Шарма, Т. Мэддокс: ответ «да» при $p=7$, $n=6,7$ в обоих пунктах; вместе с результатами Конвиссера–Джоны и Глаубермана случай $p=7$ закрыт полностью (авторы замечают, что $n=5$, указанное в тетради как открытое при $p=7$, уже покрыто Конвиссером–Джоной); схема — Гун–Чэнь–Ли для $p=5$. Claude (Anthropic) использовался при поиске и проверке доказательства; основная теорема проверена в Lean 4 / Mathlib (с шестью вычислениями через native_decide); независимый эксперт статью ещё не читал. Нами не проверено; в тетради нет (там только $p=5$).",
+        "en": "M. Koegler, A. Sharma, T. Maddox: “yes” for $p=7$, $n=6,7$ in both parts; with Konvisser–Jonah and Glauberman this settles $p=7$ completely (they note that $n=5$, listed as open for $p=7$, is already covered by Konvisser–Jonah); the method follows Gong–Chen–Li for $p=5$. Claude (Anthropic) was used in developing and checking the proof; the main theorem is verified in Lean 4 / Mathlib (with six native_decide computations); not yet read by an independent expert. Not checked by us; not in the Notebook (it has only $p=5$)."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24963858",
+          "url": "https://doi.org/10.5281/zenodo.24963858"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "14.95",
+      "kind": "recent",
+      "date": "2026-12-07",
+      "text": {
+        "ru": "М. Лю: отрицательный ответ — для каждого нечётного простого $p$ построены двупорождённые $p$-группы ступени разрешимости $3$, у которых $c-b$ сколь угодно велико. GPT 6.2 Astra помогал с конструкцией и изложением, Claude Fable 5.2 и Gemini 4 Neon — с математической проверкой. Нами не проверено; в тетради нет.",
+        "en": "M. Liu: a negative answer — for every odd prime $p$, two-generator $p$-groups of derived length $3$ with $c-b$ arbitrarily large. GPT 6.2 Astra assisted with the construction and exposition, Claude Fable 5.2 and Gemini 4 Neon with mathematical review. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24960693",
+          "url": "https://doi.org/10.5281/zenodo.24960693"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "10.50",
+      "kind": "recent",
+      "date": "2026-12-07",
+      "text": {
+        "ru": "Д. Гоэл: заявлено полное описание — $p$-локальный критерий, классификация разрешимых групп и (через КПГ и теорему Ашбахера о тонких группах) неразрешимых. По словам автора, работа сделана «в подавляющей части» ИИ-моделями (Claude, ChatGPT, Gemini) под его руководством; в Lean 4 теоремы 1.1–1.2 проверены от стандартных аксиом, а неразрешимый случай (теорема 1.3) — с шестью теоретико-групповыми фактами, принятыми как аксиомы. Расширенная версия добавляет независимое доказательство ключевого предложения по Холлу–Хигману и разобранные конструкции. Нами не проверено; в тетради нет.",
+        "en": "D. Goel: a complete description is claimed — a $p$-local criterion, a classification of the solvable groups and (via CFSG and Aschbacher's thin groups) of the nonsolvable ones. Per the author, the work was done “overwhelmingly by AI models” (Claude, ChatGPT, Gemini) steered by him; Lean 4 checks Theorems 1.1–1.2 from the standard axioms and the nonsolvable case (Theorem 1.3) with six group-theoretic inputs taken as axioms. An expanded version adds an independent Hall–Higman proof of a key proposition and worked constructions. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24957417",
+          "url": "https://doi.org/10.5281/zenodo.24957417"
+        },
+        {
+          "text": "doi:10.5281/zenodo.24957416",
+          "url": "https://doi.org/10.5281/zenodo.24957416"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "20.51",
+      "kind": "partial",
+      "date": "2026-12-06",
+      "text": {
+        "ru": "Б. Джейн: вычисление — каждое нечётное $t$, $3<t\\le 3{,}2\\cdot10^{11}$, равно $k(G)$ для $G=(C_p\\rtimes C_n)\\times$(абелева); бесконечно много простых $t$ достигается (через теорему Иванеца), нижняя плотность $\\ge 0{,}943$; сведение к простым $t$ и условная теорема — в Lean 4; сведение и семейство Фробениуса известны ранее (Бакли–Макхейл, 2013). Сделано при существенной помощи Claude (Anthropic) под руководством автора. Нами не проверено; в тетради нет.",
+        "en": "B. Jain: computation — every odd $t$ with $3<t\\le 3.2\\cdot10^{11}$ is $k(G)$ for $G=(C_p\\rtimes C_n)\\times$(abelian); infinitely many prime $t$ are attained (via Iwaniec), lower density $\\ge 0.943$; the reduction to prime $t$ and a conditional theorem are in Lean 4; the reduction and the Frobenius family are prior work (Buckley–MacHale, 2013). Done with substantial assistance from Anthropic Claude under the author's direction. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24897573",
+          "url": "https://doi.org/10.5281/zenodo.24897573"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "20.52",
+      "kind": "partial",
+      "date": "2026-12-05",
+      "text": {
+        "ru": "М. Мартин Сальвадор: архив на Zenodo (снимок его репозитория с доказательством в Lean) того же результата — нечётные $m$ и $m$ с нечётной степенью двойки. На странице результата добавлены ссылки на более раннюю работу А. Ферудуна (Zenodo, октябрь 2026; большинство случаев $m=2^j$ до $j=120$ — все, кроме $j=14,34,64$) и на непроверенное публичное заявление об отрицательном ответе ($16\\cdot2^{14}$ не достигается). Доказательство найдено и написано Claude Fable 5.2. Нами не проверено; тетрадь (v51) этот результат цитирует.",
+        "en": "M. Martín Salvador: a Zenodo archive (snapshot of his repository, with the Lean proof) of the same result — odd $m$ and $m$ with an odd power of $2$. Its page adds pointers to earlier work of A. Ferudun (Zenodo, October 2026; most cases $m=2^j$ up to $j=120$ — all except $j=14,34,64$) and to an unrefereed public claim of a negative answer ($16\\cdot2^{14}$ is not attained). The proof was found and written by Claude Fable 5.2. Not checked by us; the Notebook (v51) cites this result."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24858378",
+          "url": "https://doi.org/10.5281/zenodo.24858378"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "11.63",
+      "kind": "recent",
+      "date": "2026-12-05",
+      "text": {
+        "ru": "Ш. Чжан: положительный ответ — всякая подгруппа $H$ с $H\\cap N=1$ свободна (через $\\mathrm{cd}_{\\mathbb F_p}H\\le 1$ и теорему Столлингса–Суона). Claude Fable 5.2 нашёл доказательство и формализацию, Codex независимо проверил рассуждение и подготовил текст; в Lean опубликованные входные теоремы (о кручении, тождество Линдона, Столлингс–Суон, Курош и др.) приняты как гипотезы. Нами не проверено; в тетради нет.",
+        "en": "S. Zhang: a positive answer — every subgroup $H$ with $H\\cap N=1$ is free (via $\\mathrm{cd}_{\\mathbb F_p}H\\le 1$ and Stallings–Swan). Claude Fable 5.2 developed the proof and the formalization, Codex independently checked the argument and prepared the text; the Lean proof takes the published input theorems (torsion theorem, Lyndon's identity theorem, Stallings–Swan, Kurosh, etc.) as hypotheses. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24855517",
+          "url": "https://doi.org/10.5281/zenodo.24855517"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "9.71",
+      "kind": "recent",
+      "date": "2026-12-04",
+      "text": {
+        "ru": "Ш. Чжан: отрицательный ответ — счётная дважды транзитивная группа с совершенными локально разрешимыми стабилизаторами точек, у которой все конечномерные представления над любым полем тривиальны; проверено в Lean 4. Claude Fable 5.2 предложил конструкцию и написал доказательство и формализацию, отдельные сессии Claude и GPT его проверяли, Codex подготовил текст. Нами не проверено; в тетради нет.",
+        "en": "S. Zhang: a negative answer — a countable doubly transitive group with perfect locally soluble point stabilizers all of whose finite-dimensional representations over every field are trivial; checked in Lean 4. Claude Fable 5.2 proposed the construction and wrote the proof and formalization, separate Claude and GPT sessions reviewed it, Codex prepared the text. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24836661",
+          "url": "https://doi.org/10.5281/zenodo.24836661"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "18.105",
+      "kind": "recent",
+      "date": "2026-12-04",
+      "text": {
+        "ru": "Ш. Чжан: положительный ответ — идеал $U\\subsetneq I$ с $U+J=I$ (более того, по модулю $U$ каждый элемент $I$ есть $p$-я степень линейной формы); первое доказательство проверено в Lean 4 только со стандартными аксиомами. Доказательства и формализацию нашли агенты OpenAI Codex, Claude Code их проверял и выписал следствие для 18.104, Gemini выступал рецензентом. Нами не проверено; в тетради нет.",
+        "en": "S. Zhang: a positive answer — an ideal $U\\subsetneq I$ with $U+J=I$ (indeed every element of $I$ is a $p$th power of a linear form modulo $U$); the first proof is checked in Lean 4 with the standard axioms only. OpenAI Codex agents found the proofs and the formalization, Claude Code reviewed them and wrote out the corollary for 18.104, Gemini acted as referee. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24828360",
+          "url": "https://doi.org/10.5281/zenodo.24828360"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "18.104",
+      "kind": "recent",
+      "date": "2026-12-04",
+      "text": {
+        "ru": "Ш. Чжан: пример по замечанию Уилсона из 18.105 — конгруэнц-подгруппа $G=\\ker(SL_3(R)\\to SL_3(\\mathbb F_p))$ является про-$p$-группой с собственной абстрактной нормальной подгруппой $K$ и совершенной $G/K$ ($K$ строится трансфинитным выбором; это следствие в Lean не формализовано). ИИ — как в 18.105 (Codex; следствие выписал Claude Code, Gemini вывел его независимо). Нами не проверено; в тетради нет.",
+        "en": "S. Zhang: an example via Wilson's remark in 18.105 — the congruence subgroup $G=\\ker(SL_3(R)\\to SL_3(\\mathbb F_p))$ is a pro-$p$ group with a proper abstract normal subgroup $K$ and $G/K$ perfect ($K$ is obtained by transfinite choice; this corollary is not formalized in Lean). AI as for 18.105 (Codex; Claude Code wrote out the corollary, Gemini derived it independently). Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24828360",
+          "url": "https://doi.org/10.5281/zenodo.24828360"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "8.23",
+      "kind": "recent",
+      "date": "2026-12-04",
+      "text": {
+        "ru": "Ш. Чжан: отрицательный ответ — двупорождённые разрешимые (не локально конечные) группы $A$, $B$, у которых диэдральная группа порядка 18 — секция $A\\times B$, но не $A$ и не $B$ (для локально конечных $A$, $B$ ответ «да» у Васильева–Скресанова); проверено в Lean 4. Конструкцию, доказательство и формализацию нашли агенты OpenAI Codex, Claude Code проверял и дорабатывал текст, Gemini выступал рецензентом. Нами не проверено; в тетради нет.",
+        "en": "S. Zhang: a negative answer — two-generated solvable (not locally finite) groups $A$, $B$ such that the dihedral group of order 18 is a section of $A\\times B$ but of neither $A$ nor $B$ (for locally finite $A$, $B$ the answer is “yes” by Vasil'ev–Skresanov); checked in Lean 4. OpenAI Codex agents found the construction, proof and formalization, Claude Code reviewed and revised, Gemini acted as referee. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24828141",
+          "url": "https://doi.org/10.5281/zenodo.24828141"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "21.2",
+      "kind": "partial",
+      "date": "2026-12-04",
+      "text": {
+        "ru": "С. Ивама (передал записку Gemini Neon и Claude Opus 5.5): $G\\cong S$ для всех $A_n$, $n\\ge5$, всех простых групп лиева типа характеристики $2$ и группы Титса, а также для $PSL(2,q)$, ${}^2G_2(3^{2m+1})$ и простых групп порядка не больше $1\\,980\\,000$ (с опорой на КПГ). Записку написали две ИИ-системы; С. Ивама лишь пересылал сообщения и математику не проверял, человек её не читал. Нами не проверено; в тетради нет.",
+        "en": "S. Iwama (relaying a note by Gemini Neon and Claude Opus 5.5): $G\\cong S$ for all $A_n$, $n\\ge5$, all simple groups of Lie type in characteristic $2$ and the Tits group, and also for $PSL(2,q)$, ${}^2G_2(3^{2m+1})$ and simple groups of order at most $1\\,980\\,000$ (using CFSG). The note was written by the two AI systems; S. Iwama only relayed messages and did not check the mathematics; no human has reviewed it. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.24815280",
+          "url": "https://doi.org/10.5281/zenodo.24815280"
+        }
+      ],
+      "ai": true
     }
   ],
   "ai_groups": [
@@ -1096,6 +2187,32 @@
           "url": "https://arxiv.org/abs/2609.17027"
         }
       ]
+    },
+    {
+      "name": "A. Henriksson",
+      "system": {
+        "ru": "37 записей на Zenodo за 2–8 декабря 2026 о 38 задачах (одна запись — о 19.28 и 19.29); каждая помечена автором как «черновик v1, сгенерированный ИИ», требующий проверки. Основной вклад ИИ в доказательства — GPT-6.2 Astra (OpenAI), в четырёх работах — Claude Fable 5.2 (Anthropic); на компьютере проверены лишь конечные случаи или примеры, формальной проверки нет.",
+        "en": "37 Zenodo records on 2–8 December 2026 on 38 problems (one record covers 19.28 and 19.29); the author marks each as a “v1 AI-generated draft” that requires verification. The main AI contributions to the proofs came from GPT-6.2 Astra (OpenAI), in four papers from Claude Fable 5.2 (Anthropic); only finite cases or instances are checked by computer, with no formal verification."
+      },
+      "sources": [
+        {
+          "text": "zenodo.org: Henriksson, Kourovka",
+          "url": "https://zenodo.org/search?q=creators.person_or_org.name%3AHenriksson%20AND%20Kourovka&sort=newest"
+        }
+      ]
+    },
+    {
+      "name": "T. Correia",
+      "system": {
+        "ru": "Частичные результаты и обзоры литературы на Zenodo (декабрь 2026): доказательства и проверки делают OpenAI Codex (семейство GPT-6) и GPT-6.2 Sol, рецензируют отдельные сессии ИИ (в одной работе — Google Gemini; в заметке о 8.44 «исследованием руководил Claude»); рецензии человека и проверки в Lean нет.",
+        "en": "Partial results and literature notes on Zenodo (December 2026): proofs and checks by OpenAI Codex (GPT-6 family) and GPT-6.2 Sol, reviewed by separate AI sessions (in one paper Google Gemini; in the 8.44 note “Claude directed the research”); no human review and no Lean check."
+      },
+      "sources": [
+        {
+          "text": "zenodo.org: Correia, Kourovka",
+          "url": "https://zenodo.org/search?q=creators.person_or_org.name%3ACorreia%20AND%20Kourovka&sort=newest"
+        }
+      ]
     }
   ],
   "queries": [
@@ -1134,6 +2251,11 @@
       "date": "2026-12-02",
       "ru": "У решённых задач показано, когда они решены: по первой ссылке с датой в ответе тетради (дата письма или препринта, номер arXiv, месяц выкладки файла на сайте тетради, дата записи Zenodo или год публикации); источник даты хранится в kourovka-problems.json.",
       "en": "Solved problems now show when they were solved: from the first dated reference in the Notebook's answer (the date of a letter or preprint, the arXiv id, the month a file was uploaded to the Notebook's site, the date of a Zenodo record, or the year of publication); the source of each date is kept in kourovka-problems.json."
+    },
+    {
+      "date": "2026-12-09",
+      "ru": "Тетрадь: arXiv:1401.0300v51 без изменений. Новые заметки по работам 2–9 декабря (каждая — после чтения первоисточника, решения нами не проверены): arXiv — 12.13 (Сюэ, Ян), 18.46 (Галт), 21.59 a) (Бянь, Ян), 21.102 (Сюэ, Ян, Яо); Zenodo — 37 черновиков А. Хенрикссона, по его словам сгенерированных ИИ, и работы Т. Корреи, И Юя, Ч. Лу и К. Вейё, Ш. Чжана, Д. Гоэла, М. Лю, С. Ивамы, Б. Джейна, К. Соланки, М. Кёглера, А. Шармы и Т. Мэддокса, а также М. Мартина Сальвадора. Всего 67 заметок по 63 задачам: 3.38, 8.23, 8.44, 8.58, 9.71, 10.50, 11.63, 12.3, 12.13, 12.16, 12.62, 13.15, 13.32, 14.29, 14.78, 14.95, 15.44, 15.64, 15.95, 16.21, 16.95, 17.38, 17.57, 17.61, 17.103, 17.119, 18.8, 18.19, 18.34, 18.46, 18.74, 18.96, 18.100, 18.104, 18.105, 18.119, 19.5, 19.28, 19.29, 19.44, 19.95, 20.11, 20.15, 20.28, 20.48, 20.51, 20.52, 20.55, 20.66, 20.83, 20.95, 20.99, 21.1, 21.2, 21.41, 21.42, 21.51, 21.54, 21.59, 21.90, 21.102, 21.104, 21.111. В «Кто стоит за решениями ИИ» добавлены А. Хенрикссон и Т. Коррея.",
+      "en": "Notebook: arXiv:1401.0300v51, unchanged. New notes on work of 2–9 December (each written after reading the primary source; the solutions are not checked by us): arXiv — 12.13 (Xue, Yang), 18.46 (Galt), 21.59 a) (Bian, Yang), 21.102 (Xue, Yang, Yao); Zenodo — 37 drafts by A. Henriksson, AI-generated by his own account, and work by T. Correia, Y. Yu, Z. Lu and C. Veilleux, S. Zhang, D. Goel, M. Liu, S. Iwama, B. Jain, C. Solanki, M. Koegler, A. Sharma and T. Maddox, and M. Martín Salvador. In all 67 notes on 63 problems: 3.38, 8.23, 8.44, 8.58, 9.71, 10.50, 11.63, 12.3, 12.13, 12.16, 12.62, 13.15, 13.32, 14.29, 14.78, 14.95, 15.44, 15.64, 15.95, 16.21, 16.95, 17.38, 17.57, 17.61, 17.103, 17.119, 18.8, 18.19, 18.34, 18.46, 18.74, 18.96, 18.100, 18.104, 18.105, 18.119, 19.5, 19.28, 19.29, 19.44, 19.95, 20.11, 20.15, 20.28, 20.48, 20.51, 20.52, 20.55, 20.66, 20.83, 20.95, 20.99, 21.1, 21.2, 21.41, 21.42, 21.51, 21.54, 21.59, 21.90, 21.102, 21.104, 21.111. A. Henriksson and T. Correia added to “Who is behind the AI solutions”."
     }
   ],
   "zenodo_dates": {
