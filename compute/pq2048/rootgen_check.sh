@@ -9,7 +9,7 @@
 #   neg   negative controls: NEGCTL=A and NEGCTL=U (one A rep / one U orbit left out) must make the sums fail;
 #   walk  the walk from the classes equals the walk through the library: at LOGQ=10, ranks 4 and 5, the dump of rootgen.g
 #         (order 256, KEEP=tahv, (Г_10)) walked by tree.g as a STARTFILE, against tree.g on the deferred root step
-#         {"order":2^D,"code":0,"steps":[8-D]} (CH_LibRoot from SmallGroups(256)); the run's flags from the environment,
+#         {"order":2^D,"code":0,"steps":[8-D]} (with PQ2048_LIBROOT=1 CH_LibRoot from SmallGroups(256), otherwise PqDescendants); the run's flags from the environment,
 #         TAHV set here; compared: vert[2^8] with the number kept, and the counters vert, par, cand, cut, fallback,
 #         tah19, tahV, noexp, skipped at orders 2^9, 2^10.
 # Run under pqrun.sh (GAP = $GAP).

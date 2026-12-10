@@ -1045,8 +1045,11 @@ its own `Cin` pieces; `rootgen.g`'s stat file is not a `tree.g` one, so the root
 beside `summary.json`, not in it.
 
 The sum over $U$ equals the sum over $A$ times $|Y_A|$, so it checks stage 1 and that $Y_A$ is listed whole;
-that each class has one representative rests on the orbits of $H_A$ (exact, by permutations on the sorted
-$Y_A$), and on the `IdGroup` checks below.
+that each class has one representative holds because $\psi$ is an isomorphism of the lifted group onto $P$
+($|P| = |GL(d,2)|$ is checked), so the preimages of the generators of $\mathrm{Stab}_P(Z)$ generate exactly $H_A$,
+whose orbits on $Y_A$ are the classes; the `IdGroup` checks below test it. Not checked: negative controls for the
+filter (t8) and walk comparisons; that the `PART` pieces together build every class; `rootgen_check.sh` reuses
+`.done` files of an earlier run in the same `OUT`.
 
 **Validation** (`rootgen_check.sh OUT [PAR]`, each check a separate GAP; verdict in `OUT/check.json`;
 `m40-rootgen-check-0f94f43`, ok):
