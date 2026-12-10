@@ -51,6 +51,7 @@ RG_GB := function(n, k)   # Gaussian binomial [n over k]_2
   for j in [0 .. k - 1] do r := r * (2 ^ (n - j) - 1) / (2 ^ (j + 1) - 1); od;
   return r;
 end;;
+RG_Log := function(what, t0, l) Print("# ", what, " ", RG_Rt() - t0, " ms ", l, "\n"); end;;
 RG_J := l -> Concatenation("[", JoinStringsWithSeparator(List(l, String), ","), "]");;
 
 # the points of span(rows) \ 0 among the sorted list pts of all nonzero vectors
@@ -110,6 +111,7 @@ RG_Run := function()
     if Permutation(TransposedMat(Inverse(gW(x))), ptsW, OnRight) <> ImagesRepresentative(psi, x) then Error("rootgen: psi"); fi;
   od;
   ms.setup := RG_Rt() - t0;
+  RG_Log("setup", t0, ["|P|", Size(P), "m", m, "w", w, "u", u, "imin", imin]);
   # stage 1: the ladder of orbit reps of c-dimensional Z <= W*, c = 0 .. w - (imin or 0)
   ilist := [Maximum(0, imin) .. Minimum(w, u)];
   if KEEP = "tahv" then ilist := Filtered(ilist, i -> i >= imin + 2); fi;
@@ -135,6 +137,7 @@ RG_Run := function()
       if not found then Add(dist, rec(Z := ZZ, inv := inv(ZZ))); fi;
     od;
     Add(ladder, List(dist, d -> rec(Z := d.Z, S := Stabilizer(P, d.Z, OnSets))));
+    RG_Log("ladder", t0, ["dim", j, "candidates", Length(cand), "reps", Length(dist)]);
   od;
   ms.stage1 := RG_Rt() - t0 - ms.setup;
   # a complement Cb of W in M (D rows) and, per A, a complement Kb of A in W
@@ -181,10 +184,12 @@ RG_Run := function()
         od;
       od;
       Ys := Set(Ys);
+      RG_Log("Y_A", t0, ["i", i, "A", nA + 1, "|Y_A|", Length(Ys), "|H|", sizeH]);
       if Length(Ys) <> RG_GB(D, t) * 2 ^ (t * c) then Error("rootgen: |Y_A| ", Length(Ys)); fi;
       Uorbs := OrbitsDomain(H, Ys, OnSubspacesByCanonicalBasis);
       if NEGCTL = "U" and not dropU and Length(Uorbs) > 1 then Uorbs := Uorbs{[2 .. Length(Uorbs)]}; dropU := true; fi;
       Usum := Usum + Sum(Uorbs, o -> sizeG / sizeH * Length(o));
+      RG_Log("orbits", t0, ["i", i, "A", nA + 1, "U orbits", Length(Uorbs)]);
       for o in Uorbs do
         classes := classes + 1;
         if (out <> fail or idf <> fail) and classes mod NPARTS = PART mod NPARTS then
