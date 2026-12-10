@@ -68,7 +68,7 @@ end;;
 
 RG_Run := function()
   local t0, E, R, pcs, n, m, vec, Wb, w, s, u, imin, gl, ilist, GLg, liftmat, MMs, GM, sizeG, gW, WsMats,
-        ptsW, P, psi, ladder, Zs, j, cand, S, orbs, o, v, Z, inv, dist, rep, found, zl, A, Arows, ann, Cb, Kb,
+        ptsW, P, psi, ladder, j, cand, orbs, o, ZZ, inv, dist, rep, found, zl, A, Arows, ann, Cb, Kb,
         byi, i, c, Ys, t, Bsub, B, phi, U, Ured, H, sizeH, Uorbs, Asum, Usum, Aexact, Uexact, oki, allok,
         classes, built, kept, out, idf, k, V, gens, hom, keepV, stat, ms, Arep, dropA, dropU, nA, x, a, orbsP;
   t0 := RG_Rt(); ms := rec();
@@ -120,19 +120,19 @@ RG_Run := function()
     for zl in ladder[j] do
       orbs := Orbits(zl.S, Difference([1 .. Length(ptsW)], zl.Z));
       for o in orbs do
-        Z := RG_SpanPts(Concatenation(ptsW{zl.Z}, [ptsW[o[1]]]), ptsW);
-        Add(cand, Z);
+        ZZ := RG_SpanPts(Concatenation(ptsW{zl.Z}, [ptsW[o[1]]]), ptsW);
+        Add(cand, ZZ);
       od;
     od;
     # duplicates: an invariant (how many points of each P-orbit Z holds), then RepresentativeAction
-    inv := Z -> List(orbsP, o -> Number(Z, x -> x in o));
+    inv := zs -> List(orbsP, o -> Number(zs, x -> x in o));
     dist := [];
-    for Z in cand do
+    for ZZ in cand do
       found := false;
       for rep in dist do
-        if rep.inv = inv(Z) and RepresentativeAction(P, Z, rep.Z, OnSets) <> fail then found := true; break; fi;
+        if rep.inv = inv(ZZ) and RepresentativeAction(P, ZZ, rep.Z, OnSets) <> fail then found := true; break; fi;
       od;
-      if not found then Add(dist, rec(Z := Z, inv := inv(Z))); fi;
+      if not found then Add(dist, rec(Z := ZZ, inv := inv(ZZ))); fi;
     od;
     Add(ladder, List(dist, d -> rec(Z := d.Z, S := Stabilizer(P, d.Z, OnSets))));
   od;
