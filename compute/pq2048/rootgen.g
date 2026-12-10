@@ -70,8 +70,8 @@ end;;
 RG_Run := function()
   local t0, E, R, pcs, n, m, vec, Wb, w, s, u, imin, gl, ilist, GLg, liftmat, MMs, GM, sizeG, gW, WsMats,
         ptsW, P, psi, ladder, j, cand, orbs, o, ZZ, inv, dist, rep, found, zl, A, Arows, ann, Cb, Kb,
-        byi, i, c, Ys, t, Bsub, B, phi, U, Ured, H, sizeH, Uorbs, Asum, Usum, Aexact, Uexact, oki, allok,
-        classes, built, kept, out, idf, k, V, gens, hom, keepV, stat, ms, Arep, dropA, dropU, nA, x, a, orbsP;
+        byi, i, c, Ys, t, Bsub, B, phi, U, Ured, sizeH, Uorbs, Asum, Usum, Aexact, Uexact, oki, allok,
+        classes, built, kept, out, idf, k, V, gens, hom, keepV, stat, ms, Arep, dropA, dropU, nA, x, a, orbsP, Hg, Hp, h, pl;
   t0 := RG_Rt(); ms := rec();
   s := LOGV - D;
   E := ElementaryAbelianGroup(2 ^ D);
@@ -169,7 +169,7 @@ RG_Run := function()
       for x in Wb do
         if RankMat(Concatenation(Arows, Kb, [x])) > i + Length(Kb) then Add(Kb, x); fi;
       od;
-      H := Group(List(GeneratorsOfGroup(a.S), g -> PreImagesRepresentative(psi, g)), One(MMs[1])); sizeH := Size(a.S);
+      Hg := List(SmallGeneratingSet(a.S), g -> PreImagesRepresentative(psi, g)); sizeH := Size(a.S);
       # Y_A: B over the t-dim subspaces of GF(2)^D (rows in Cb coordinates), phi over t x c matrices
       Ys := [];
       for Bsub in Subspaces(GF(2) ^ D, t) do
@@ -186,7 +186,19 @@ RG_Run := function()
       Ys := Set(Ys);
       RG_Log("Y_A", t0, ["i", i, "A", nA + 1, "|Y_A|", Length(Ys), "|H|", sizeH]);
       if Length(Ys) <> RG_GB(D, t) * 2 ^ (t * c) then Error("rootgen: |Y_A| ", Length(Ys)); fi;
-      Uorbs := OrbitsDomain(H, Ys, OnSubspacesByCanonicalBasis);
+      # H_A on Y_A as permutations of the positions in the sorted list Ys (OrbitsDomain on the matrices was ~100x slower)
+      Hp := [];
+      for h in Hg do
+        x := List(Ys, y -> OnSubspacesByCanonicalBasis(y, h));
+        pl := List(x, y -> PositionSorted(Ys, y));
+        if ForAny([1 .. Length(Ys)], k -> pl[k] > Length(Ys) or Ys[pl[k]] <> x[k]) then
+          Error("rootgen: Y_A is not closed under H_A");
+        fi;
+        Add(Hp, PermList(pl));
+      od;
+      if Hp = [] then Uorbs := List([1 .. Length(Ys)], k -> [k]);
+      else Uorbs := Orbits(Group(Hp), [1 .. Length(Ys)]); fi;
+      Uorbs := List(Uorbs, o -> List(o, k -> Ys[k]));
       if NEGCTL = "U" and not dropU and Length(Uorbs) > 1 then Uorbs := Uorbs{[2 .. Length(Uorbs)]}; dropU := true; fi;
       Usum := Usum + Sum(Uorbs, o -> sizeG / sizeH * Length(o));
       RG_Log("orbits", t0, ["i", i, "A", nA + 1, "U orbits", Length(Uorbs)]);
