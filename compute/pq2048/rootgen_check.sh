@@ -33,7 +33,7 @@ export -f g
   for d in 4 5 6; do echo "g t9_$d 'D:=$d;; LOGQ:=11;; GAMMA:=false;; STATFILE:=\"$out/t9_$d.json\";;' rootgen.g"; done
   for n in A U; do echo "g n_$n 'D:=4;; LOGQ:=10;; KEEP:=\"all\";; NEGCTL:=\"$n\";; STATFILE:=\"$out/n_$n.json\";;' rootgen.g"; done
 } > "$out/jobs.txt"
-xargs -P "$par" -I{} bash -c '{}' < "$out/jobs.txt"
+xargs -d '\n' -P "$par" -I{} bash -c '{}' < "$out/jobs.txt"
 # the walks (after t8_*: their dumps)
 w() { # NAME D START
   [ -s "$out/$1.json" ] && return 0
@@ -46,7 +46,7 @@ export -f w
 for d in 4 5; do
   echo "{\"order\":$((1 << d)),\"code\":0,\"steps\":[$((8 - d))]}" > "$out/root8_$d.jsonl"
   printf 'w wlib_%s %s %s\nw wgen_%s %s %s\n' "$d" "$d" "$out/root8_$d.jsonl" "$d" "$d" "$out/t8_$d.dump"
-done | xargs -P "$par" -I{} bash -c '{}'
+done | xargs -d '\n' -P "$par" -I{} bash -c '{}'
 python3 - "$out" <<'PY'
 import json, os, sys, collections
 out = sys.argv[1]; res = {}; bad = []
