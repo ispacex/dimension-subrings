@@ -39,6 +39,7 @@ Read("../pq1024/cover.g");
 Read("prune.g");
 if not IsBound(LOGV) then LOGV := LOGQ - 2; fi;
 if not IsBound(KEEP) then KEEP := "tahv"; fi;
+if not KEEP in ["tahv", "all"] then Error("rootgen.g: KEEP must be \"tahv\" or \"all\""); fi;
 if not IsBound(GAMMA) then GAMMA := true; fi;
 if not IsBound(PART) then PART := 0; fi;
 if not IsBound(NPARTS) then NPARTS := 1; fi;
@@ -115,6 +116,7 @@ RG_Run := function()
   # stage 1: the ladder of orbit reps of c-dimensional Z <= W*, c = 0 .. w - (imin or 0)
   ilist := [Maximum(0, imin) .. Minimum(w, u)];
   if KEEP = "tahv" then ilist := Filtered(ilist, i -> i >= imin + 2); fi;
+  if ilist = [] then Error("rootgen.g: no i to keep (D, LOGV)"); fi;
   ladder := [[rec(Z := [], S := P)]];   # ladder[j+1]: the reps of dimension j with their stabilisers
   orbsP := List(Orbits(P, [1 .. Length(ptsW)]), Set);
   for j in [1 .. w - Minimum(ilist)] do
@@ -170,6 +172,8 @@ RG_Run := function()
         if RankMat(Concatenation(Arows, Kb, [x])) > i + Length(Kb) then Add(Kb, x); fi;
       od;
       Hg := List(SmallGeneratingSet(a.S), g -> PreImagesRepresentative(psi, g)); sizeH := Size(a.S);
+      # the lifts act on M as the stabiliser itself (psi is faithful): a check of the lift, cheap
+      if Size(Group(Hg)) <> sizeH then Error("rootgen.g: |<lifts of H_A>| <> |H_A|"); fi;
       # Y_A: B over the t-dim subspaces of GF(2)^D (rows in Cb coordinates), phi over t x c matrices
       Ys := [];
       for Bsub in Subspaces(GF(2) ^ D, t) do

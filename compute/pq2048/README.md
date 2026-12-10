@@ -1024,8 +1024,8 @@ $5.0\cdot10^4$, $1.5\cdot10^3$ classes ($d = 4, 5, 6$; $d \ge 7$: none).
 ## The root step to $2^{LOGQ-2}$ (`rootgen.g`, MATH-40)
 
 At $2^{12}$ the root step of a rank-$d$ walk (the elementary abelian $2^d$, step $10-d$, children of order
-$2^{10}$) is neither in SmallGroups nor within reach of `PqDescendants`; `run_rank.sh` leaves it out of B
-(`B/root_*.removed`). `rootgen.g` generates these children directly, one per isomorphism class, as $V = R/U$
+$2^{10}$) is neither in SmallGroups nor within reach of `PqDescendants`; its line is taken out of B by hand
+(`B/root_*.removed`, which `run_rank.sh` accepts). `rootgen.g` generates these children directly, one per isomorphism class, as $V = R/U$
 ($R$ the $p$-cover of $2^d$, $U \le M$ of codimension $s$; notation of the previous section). Two $U$ give
 isomorphic $V$ iff they are in one orbit of $GL(d,2)$ acting on $M$ by lifts of automorphisms. The orbits are
 taken in two stages, for each $i = \dim(U \cap W) \ge i_{\min} + 2$ (Theorems A, A1 and `TAHV` drop the rest):
@@ -1040,7 +1040,13 @@ $\sum_U |GL|/|H_A|\cdot|U^{H_A}| = 2^{(w-i)(u-i)}[w,i]_2[m-w,u-i]_2$, the exact 
 checked (order, rank, 2-class 2, the number of invariants $\ge 4$ equals $i - i_{\min}$) and filtered as
 `tree.g` filters a child of that order: by $i$, then (Г$_{LOGQ}$) (`PR_Data(V, LOGQ).p5b`). A kept $V$ gets a
 dump line `{"order":2^LOGV,"code":..}`, the `STARTFILE` of a stage-C piece. `PART`/`NPARTS` build only the
-classes with number $\equiv$ `PART` mod `NPARTS` (the sums are always whole).
+classes with number $\equiv$ `PART` mod `NPARTS` (the sums are always whole). The dump goes into stage C as
+its own `Cin` pieces; `rootgen.g`'s stat file is not a `tree.g` one, so the root step's counts are reported
+beside `summary.json`, not in it.
+
+The sum over $U$ equals the sum over $A$ times $|Y_A|$, so it checks stage 1 and that $Y_A$ is listed whole;
+that each class has one representative rests on the orbits of $H_A$ (exact, by permutations on the sorted
+$Y_A$), on the check $|\langle\text{lifts of } H_A\rangle| = |H_A|$ in every run, and on the `IdGroup` checks below.
 
 **Validation** (`rootgen_check.sh OUT [PAR]`, each check a separate GAP; verdict in `OUT/check.json`;
 `m40-rootgen-check-0f94f43`, ok):
@@ -1052,7 +1058,7 @@ classes with number $\equiv$ `PART` mod `NPARTS` (the sums are always whole).
 | filtered (`TAHV` + (Г$_{10}$)) at 256, $d = 3..6$ | (id, kept) = the library's (≥ 2 invariants ≥ 4, `p5b`): 4, 91, 18, 1; dump lines = kept |
 | counts at 512 ($d=4$ all; $d = 4,5,6$ by $i$, no (Г)) | 6709; 386, 681, 26 (as `tahv_lib.sh`) |
 | negative controls `NEGCTL:="A"`, `"U"` (one orbit dropped) | the sums fail (at $i = 2$) |
-| walk of `tree.g` at `LOGQ=10` from the generated dump vs from the library ($d = 4, 5$) | every counter at $2^8, 2^9$ equal; candidates 277, 12 |
+| walk of `tree.g` at `LOGQ=10` from the generated dump vs from the library ($d = 4, 5$) | vertices at $2^8$ = kept; `vert, par, cand, cut, fallback, tah19, tahV, noexp, skipped` at $2^9, 2^{10}$ equal; candidates 277, 12 |
 
 **At $2^{12}$** (`m40-rootgen-prof2-337c3c3`): rank 5 — 62 503 classes with $i \ge i_{\min}+2$
 ($i = 7..10$: 22, 6, 2, 1 orbits of $A$), sums exact, 31 min of one core without building $V$; rank 6 — about
