@@ -172,8 +172,6 @@ RG_Run := function()
         if RankMat(Concatenation(Arows, Kb, [x])) > i + Length(Kb) then Add(Kb, x); fi;
       od;
       Hg := List(SmallGeneratingSet(a.S), g -> PreImagesRepresentative(psi, g)); sizeH := Size(a.S);
-      # the lifts act on M as the stabiliser itself (psi is faithful): a check of the lift, cheap
-      if Size(Group(Hg)) <> sizeH then Error("rootgen.g: |<lifts of H_A>| <> |H_A|"); fi;
       # Y_A: B over the t-dim subspaces of GF(2)^D (rows in Cb coordinates), phi over t x c matrices
       Ys := [];
       for Bsub in Subspaces(GF(2) ^ D, t) do

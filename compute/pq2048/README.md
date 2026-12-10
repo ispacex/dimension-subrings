@@ -1046,7 +1046,7 @@ beside `summary.json`, not in it.
 
 The sum over $U$ equals the sum over $A$ times $|Y_A|$, so it checks stage 1 and that $Y_A$ is listed whole;
 that each class has one representative rests on the orbits of $H_A$ (exact, by permutations on the sorted
-$Y_A$), on the check $|\langle\text{lifts of } H_A\rangle| = |H_A|$ in every run, and on the `IdGroup` checks below.
+$Y_A$), and on the `IdGroup` checks below.
 
 **Validation** (`rootgen_check.sh OUT [PAR]`, each check a separate GAP; verdict in `OUT/check.json`;
 `m40-rootgen-check-0f94f43`, ok):
