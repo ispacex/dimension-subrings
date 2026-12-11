@@ -23,7 +23,7 @@ xargs -P "$PAR" -L 1 python3 orbp474.py < "$OUT/ocmp.args" > "$OUT/ocmp.txt" 2>&
 { for p in $(seq 0 11); do echo "morb 3 $p 12"; done; echo "morb 3 0 12 D2"; echo "morb 3 0 12 Kt"
   echo "morb 4 0 $NP D2"; echo "morb 4 0 $NP Kt"; for p in $(seq 0 $((NP - 1))); do echo "morb 4 $p $NP"; done; } > "$OUT/morb.args"
 total=$(wc -l < "$OUT/morb.args"); : > "$OUT/morb.txt"; echo "0/$total" > "${JOB_ROOT:-$OUT}/progress"
-xargs -P "$PAR" -L 1 sh -c 'python3 orbp474.py "$@"; echo "$(grep -c "^MORB" '"$OUT"'/morb.txt)/'"$total"'" > '"${JOB_ROOT:-$OUT}"'/progress' _ \
+xargs -P "$PAR" -L 1 sh -c 'python3 orbp474.py "$@"; r=$?; echo "$(grep -c "^MORB" '"$OUT"'/morb.txt)/'"$total"'" > '"${JOB_ROOT:-$OUT}"'/progress; exit $r' _ \
    < "$OUT/morb.args" >> "$OUT/morb.txt" 2>&1; rc1=$?
 cat "$OUT/morb.txt"
 no=$(grep -c "^OCMP" "$OUT/ocmp.txt"); mo=$(grep "^OCMP" "$OUT/ocmp.txt" | awk '{s+=$NF} END{print s+0}')
