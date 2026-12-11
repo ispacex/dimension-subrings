@@ -12,7 +12,8 @@ search at $2^{12}$ (MATH-40) go the same way from `boinc-v6` on: section "$2^{12
 | `Dockerfile` | the image: GAP 4.15.1 and ANUPQ from our fork (correctness fixes + PQ_NOSTAB, pinned commit), the search code copied in at build time |
 | `run_piece.sh` | the entry point inside the image: a piece file → a result file |
 | `buda/Dockerfile.intel`, `buda/Dockerfile.arm`, `buda/main.sh` | the BUDA variants `intel_cpu` and `arm_cpu`: their Dockerfiles (the published image by digest) and the main program BUDA runs |
-| `buda/ds12/` | the same for app `ds12`, the search at $2^{12}$ (image `boinc-v6`; `desc.json`, `Dockerfile.intel`, `Dockerfile.arm`, `main_ds12.sh`) |
+| `buda/ds12/` | the same for app `ds12`, the search at $2^{12}$ (image `boinc-v7` since 11.12.2026, before it `boinc-v6`; `desc.json`, `Dockerfile.intel`, `Dockerfile.arm`, `main_ds12.sh`) |
+| `pilotroot/` | six root-step pieces at $2^{12}$ with the native pilots' results, for checking an image (`.github/workflows/boinc-root-check.yml`) |
 | `buda/desc.json` | the BUDA science app as the "Add science app" form records it |
 | `make_batch.sh` | split files of `run_rank.sh` → a BUDA batch directory (one job per piece and replica) and its manifest |
 | `collect.sh` | the batch's output files → compared replicas, checked against the manifest → the layout of a `run_rank.sh` run |
@@ -156,11 +157,12 @@ result.txt`.
    | `boinc-v3` | `20247a3` | `sha256:49b169a9a396087ac3542506d80bfce2ecb1d57fffa093e0624b7594fe8ef5dc` | `sha256:34568d602464776e6f35004b7f6603e51050f5f7bc3721df058dcfc8ffea299b` |
    | `boinc-v5` | `bab60fa` | `sha256:e5d4d2b91115b7546fb257ccd4b58c065c9cf095c7f9130599663bf111a64110` | `sha256:4109cd6b5928b3850de13c520aae96dc7eec06406fef045a724e3eea3bfe9070` |
    | `boinc-v6` | `512050c` | `sha256:d897923d3555fd037ad9a566558177df6dbfcfd4151003725960e826113daadf` | `sha256:0a2b93b75c4ffc3de3ed63b1bb185e458427e9c0ec806db8060dde7f460b79d2` |
+   | `boinc-v7` | `fda974d` | `sha256:e7735f2e091d64b923566789445c16e164ed0dec9728b73edc03d065bd9710d5` | `sha256:6de74ea2a15b8c0517d7b6f7025d10fb1ba5b39be863c87f517201f9069eab56` |
 
    `boinc-v1` does not read deferred-step lines and ignores `compact=true` (it writes the full
    lines); `boinc-v2` adds deferred steps and compact candidates; `boinc-v3` (ANUPQ with our
    correctness fixes and union-find, ispacex/anupq `uf-nostab`; the `flags=` header field;
-   `children.g`); `boinc-v5` (ANUPQ = `correctness` b7deefa + PQ_NOSTAB, GAP workspace 16g; boinc-v4 was skipped: its image still set GAPMEM=4g) is the one the variants of app `dsubrings` ($2^{11}$) use; `boinc-v6` (section "$2^{12}$") the variants of app `ds12`.
+   `children.g`); `boinc-v5` (ANUPQ = `correctness` b7deefa + PQ_NOSTAB, GAP workspace 16g; boinc-v4 was skipped: its image still set GAPMEM=4g) is the one the variants of app `dsubrings` ($2^{11}$) use; `boinc-v6` (section "$2^{12}$") the variants of app `ds12` until 11.12.2026; `boinc-v7` (section "The root step to $2^{10}$") the variants of `ds12` since.
 2. **Science app** ("Manage BUDA apps" → "Add science app"), the fields of `buda/desc.json`:
    input file names `piece.txt`, output file names `result.txt`, max output size 64 MB, gzip
    output on, max delay 7 days.
@@ -368,6 +370,50 @@ parts. Before `boinc-merge.sh`, put the 671 `in_dL####` files into the run's `B/
 run's own LIBROOT pieces (and any of their `b_*` results) out of `B/` (to `held/`): otherwise
 `run_rank.sh` walks those ids again and `rank_sum.py` (`B/b_*.json`) counts them twice. These
 pieces have no dump: `make_batch.sh` is called without `-d`.
+
+## $2^{12}$: the root step to $2^{10}$ of ranks 5 and 6 (MATH-40, `boinc-v7`)
+
+At $2^{12}$ the step of the elementary abelian root $2^d$ ($d = 5, 6$) straight to order $2^{10}$ is neither a pq call
+(it does not finish) nor the SmallGroups library (1024 is outside it): `compute/pq2048/rootgen.g` lists its classes as
+orbits of $GL(d,2)$ and filters them as `tree.g` would (TAHV, $(\Gamma_{12})$). Every kept vertex
+`{"order":1024,"code":…}` is the start of one walk to the candidates of order $2^{12}$, like a piece of stage C.
+The rest of ranks 5 and 6 at $2^{12}$ (stages A–C, LIBROOT ranges) was done on our machines.
+
+* **Image `boinc-v7`** = code `fda974d` (branch `math40-est12`): `tree.g` with TAHV, SIEVE and NOSTAB for leaves;
+  `run_piece.sh` takes the flags `TAHV`, `SIEVE`. The workflow's pilot (LIBROOT ids 60904–60913) agrees with the
+  reference on both architectures. `pilotroot/` holds six root-step vertices (four of rank 5, two of rank 6; four with
+  candidates) with the native pilots' stat and candidate sha256 (`kimmy/tm/20261210-133808-m40-rootpilot-r5-74c0e54`,
+  `kimmy/tm/20261210-160106-m40-rootpilot-r6-fda974d`): in `boinc-v7` all six agree on amd64 and arm64 (workflow
+  `boinc-root-check`, branch `boinc-check/v7`, run 48802996525: 6 of 6 on each architecture, and both negative controls — a wrong sha256, a changed stat counter — refused).
+* **The vertices**: `ax42/tm/20261211-124857-m40-roots12-gen-fda974d` (all classes built, `NPARTS=1`): rank 5 —
+  62 503 classes, all kept, `dump.jsonl` sha256 `a97e0497…`; the pilot's sample (classes ≡ 37 mod 200) sits at
+  those lines. Durable copy: `$JOB_CACHE/m40-roots-r{5,6}/` on ax42.
+* **The batch** (rank 5): 100 consecutive dump lines per piece (626 pieces, `c_r5_0000` … `c_r5_0625`), two replicas,
+  flags of the run:
+
+  ```bash
+  split -l 100 -a 4 -d dump.jsonl in5/c_r5_
+  boinc/make_batch.sh -q 12 -F THMA,THMA1,THMB,TAH19,TIGHT,LIBROOT,NOSTAB,STREAM,STREAMFILE,TAHV,SIEVE 5 ds12-root-r5-v1 in5/c_r5_*
+  ```
+
+  `c_r5_0000` run in `boinc-v7` under docker on kimmy as BUDA runs it (`kimmy/tm/20261211-135555-m40-root-boinc-piece-test-nogit`,
+  one CPU): input sha256 = the manifest's, wall 1 406 s, peak memory 233 MB, 326 candidates. This piece is light (59
+  parents of order $2^{11}$ per vertex against 322 on average in the pilot, 14 s per vertex against 33.7 s), so the
+  estimate comes from the pilot: ≈ 0.04 days per piece on average, ≈ 580 CPU-hours per replica. Submit bounds:
+  expected 0.05 days, maximum 0.5 days.
+* **Rank 6**: 4 998 classes, all kept, `dump.jsonl` sha256 `6e1088c2…` (pilot sample at lines ≡ 37 mod 100); 10 vertices
+  per piece (500 pieces `c_r6_0000` … `c_r6_0499`; by the pilot ≈ 1.1 CPU-hours per piece on average (median ≈ 0.6),
+  the heaviest vertex 1 567 s, ≈ 560 CPU-hours per replica; no full rank-6 piece was timed in the image):
+
+  ```bash
+  split -l 10 -a 4 -d dump.jsonl in6/c_r6_
+  boinc/make_batch.sh -q 12 -F THMA,THMA1,THMB,TAH19,TIGHT,LIBROOT,NOSTAB,STREAM,STREAMFILE,TAHV,SIEVE 6 ds12-root-r6-v1 in6/c_r6_*
+  ```
+
+* Zips and manifests: kimmy `/srv/boinc-inputs/ds12-root-r{5,6}-v1/` (zip sha256 `44c3df9b…` and `0aa66023…`).
+* **Back into the run.** These pieces have no dump; their stat files and candidates are those of stage C for the
+  removed root step (`B/root_*.removed` of `$JOB_CACHE/m40-r{5,6}-12t` on ax42, where `m40-r56-12t-prod` ran). The candidates go through the lattice (variant B)
+  as in stage L of `run_rank.sh`.
 
 ## Limits
 
