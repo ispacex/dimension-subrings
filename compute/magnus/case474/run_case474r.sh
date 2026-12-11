@@ -5,7 +5,8 @@
 # Usage: run_case474r.sh [PAR] [NP]
 #  1. count 4, 5 (information).
 #  2. selftest: vectorized HNF and move permutations vs diag467.hnf_key.
-#  3. ocmp 4: full union-find over all pairs vs morb representatives on 4 (type, A) at j0 = 2, 3 -- MISSED 0.
+#  3. ocmp 3, 4: full connected components over all pairs vs morb representatives on 4 (type, A) at
+#     j0 = C (C = 3), j0 = 2 (C = 3) and j0 = 3 (C = 4, 4 530 816 pairs each) -- MISSED 0.
 #  4. morb 4 part 0 of 36: regression against case474q (40 029 checks, FAILING 0).
 #  5. morb 5: all 175 admissible cut types (mod 3^6), all A, exact depth 5: FAILING 0.  Controls without (D2), (Kt)
 #             on part 0 of NP must fail.
@@ -19,10 +20,10 @@ D=${JOB_CACHE:+$JOB_CACHE/m474r/$(date +%Y%m%d-%H%M%S)}; [ -n "$D" ] && mkdir -p
 save() { [ -n "$D" ] && cp "$OUT"/*.txt "$OUT"/*.args "$D"/ 2>/dev/null; true; }
 { python3 orbp474.py count 4; python3 orbp474.py count 5; } > "$OUT/count.txt" 2>&1; cat "$OUT/count.txt"
 python3 orbp474.py selftest > "$OUT/selftest.txt" 2>&1; rc_s=$?; cat "$OUT/selftest.txt"
-{ echo "ocmp 4 81,243,243 0"
-  echo "ocmp 4 81,6561,6561 1,2"
-  echo "ocmp 4 243,729,729 0,1,2"
-  echo "ocmp 4 243,243,243 ''"; } > "$OUT/ocmp.args"
+{ echo "ocmp 3 81,81,81 0,1,2"
+  echo "ocmp 3 27,81,243 2"
+  echo "ocmp 4 81,243,243 0"
+  echo "ocmp 4 81,6561,6561 1,2"; } > "$OUT/ocmp.args"
 xargs -P "$PAR" -L 1 python3 orbp474.py < "$OUT/ocmp.args" > "$OUT/ocmp.txt" 2>&1; rc0=$?; cat "$OUT/ocmp.txt"; save
 { echo "morb 4 0 36"; echo "morb 5 0 $NP D2"; echo "morb 5 0 $NP Kt"
   for p in $(seq 0 $((NP - 1))); do echo "morb 5 $p $NP"; done; } > "$OUT/morb.args"
