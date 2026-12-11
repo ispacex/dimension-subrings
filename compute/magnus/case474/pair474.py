@@ -11,12 +11,14 @@ Modes (one summary line each; exit 1 iff a claim fails; with DROP the line is a 
   count C                       numbers of lattices, pairs and configurations (types x A x pairs)
   mpair C PART NPARTS [DROP]    all admissible cut types (index = PART mod NPARTS), all A, all pairs (Ltop of depth
                                 <= C): R = 0 in the depth-C mixed model.  Covers every chain of depth <= C, every k.
-  cross K C N SEED [DROP]       N random chains mod 3^K on random admissible REAL types [3^mu, d1, d2] (mu >= 2,
-                                d1, d2 >= 3^K, capped at 3^K); for those of depth <= C: (i) the profile is a pair of
+  cross K C N SEED [DROP]       N random chains mod 3^K on random admissible REAL (uncut) types [3^mu, d1, d2]
+                                (2 <= mu <= K, d1 in 3^K * {1,3,9}, d2 in d1 * {1,3,9}; d(0) > 3^K is not sampled: there
+                                L0 = Ltop as for d(0) = 3^K); for those of depth <= C: (i) the profile is a pair of
                                 the enumerated family (constraints above, after the cut); (ii) the verdict of the full
                                 model mod 3^K equals the verdict of the depth-C mixed model on (L0, Ltop, Ltop);
-                                (iii) every generator of Sigma is divisible by 3^(K-C-1).  Control (information, must be
-                                > 0): chains of depth > C whose pair is outside the family.
+                                (iii) every generator of Sigma is divisible by 3^(K-C-1).  Control (weak; it only tests
+                                Ltop >= 3^C K_3 after reduction mod 3^(C+1); must be > 0): chains of depth > C whose
+                                pair is outside the family.
 """
 import itertools, os, random, sys, time
 from math import gcd
