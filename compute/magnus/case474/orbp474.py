@@ -13,11 +13,13 @@ subgroup only gives more representatives).  Every pair (L0, Ltop) is g^-1 (g L0,
 the H_T-orbit of a checked representative.
 
 Lattices are in the basis of K_3 (coordinates mod 3^C) as in pair474/deep474; moves act in Z^3 coordinates mod
-3^(C+1) on to_gens(...), and orbits are read off through hnf_key.
+3^(C+1) on to_gens(...), and orbits are read off through the canonical HNF mod 3^(C+1) (howell3, vectorized over all
+lattices; selftest checks exact agreement with diag467.hnf_key).
 
 Modes:
   count C                      lattices (generated directly from Hermite forms; checked against the subgroup count
                                for C <= 3), admissible types, move classes
+  selftest                     vectorized HNF and move permutations vs hnf_key for C = 2, 3, all A
   morb C PART NPARTS [DROP]    all admissible cut types (index = PART mod NPARTS), all A: Ltop of EXACT depth C up
                                to the moves, L0 up to H_T; R = 0 in the depth-C mixed model.  Exit 1 on a failure.
   mmono C PART NPARTS          information (conjecture M' of Kimi / GLM, wiki 891 Sec. 24): on the same representatives,
@@ -97,20 +99,122 @@ def move_class(d, A, mod):
     G = gen_mats(d, A, mod)
     return tuple(tuple(int(x) % mod for x in g.ravel()) for g in G)
 
+def inv_table(C):
+    m = 3 ** (C + 1); T = np.zeros(m, dtype=np.int64)
+    for u in range(m):
+        if u % 3: T[u] = pow(u, -1, m)
+    return T
+
+def v3_table(C):
+    m = 3 ** (C + 1); T = np.zeros(m, dtype=np.int64)
+    for x in range(m):
+        if x == 0:
+            T[x] = C + 1
+        else:
+            v = 0; y = x
+            while y % 3 == 0: y //= 3; v += 1
+            T[x] = v
+    return T
+
+def howell3(V, C, INV, VT):
+    """V: (N, 6, 3) int64. Canonical HNF mod m = 3^(C+1) of rowspan(V) + m Z^3, matching diag467.hnf_key
+    (Howell elimination with saturation rows 3^(k-v) prow, then reduction above the pivots)."""
+    m = 3 ** (C + 1); BIG = C + 1
+    pw = np.array([3 ** j for j in range(BIG + 1)], dtype=np.int64)
+    N = V.shape[0]; idx = np.arange(N); r_idx = np.arange(8)[None, :]
+    H = np.zeros((N, 8, 3), dtype=np.int64); H[:, :6, :] = np.asarray(V, dtype=np.int64) % m
+    used = np.zeros((N, 8), dtype=bool); pivs = np.zeros((N, 3), dtype=np.int64); has_piv = np.zeros((N, 3), dtype=bool)
+    for c in range(3):
+        val = VT[H[:, :, c]]; val[used] = BIG
+        p = np.argmin(val, axis=1); vp = val[idx, p]; nzp = vp < BIG
+        unit = (H[idx, p, c] // pw[vp]) % m
+        f = np.where(nzp, INV[unit], 1)
+        prow = (H[idx, p, :] * f[:, None]) % m
+        H[idx, p, :] = prow; pivs[:, c] = p; has_piv[:, c] = nzp; used[idx, p] |= nzp
+        qr = np.where(nzp[:, None] & (p[:, None] == r_idx), 0, H[:, :, c] // pw[vp][:, None])
+        H = (H - qr[:, :, None] * prow[:, None, :]) % m
+        if c < 2:
+            sat = (prow * pw[BIG - vp][:, None]) % m; sat[~nzp] = 0; H[:, 6 + c, :] = sat
+    OUT = np.where(has_piv[:, :, None], H[idx[:, None], pivs], 0)
+    for r in range(3): OUT[:, r, r] = np.where(OUT[:, r, r] == 0, m, OUT[:, r, r])
+    return OUT
+
+def hnf3_mod(B, C, INV, VT):
+    N = B.shape[0]; V = np.zeros((N, 6, 3), dtype=np.int64); V[:, :3, :] = B
+    return howell3(V, C, INV, VT)
+
+def gens_to_hnf(H3, A, C, INV, VT):
+    """canonical HNF mod 3^(C+1) of to_gens(L, A, 3, C, 3^(C+1)) for all upper triangular H3 (N, 3, 3)"""
+    N = H3.shape[0]; b = np.array([3 if h in A else 1 for h in range(S)], dtype=np.int64)
+    V = np.zeros((N, 6, 3), dtype=np.int64)
+    for h in range(S): V[:, h, h] = (3 ** C) * b[h]
+    V[:, 3:, :] = H3 * b[None, None, :]
+    return howell3(V, C, INV, VT)
+
+def pack_hnf(H, C):
+    """pack canonical HNF mod 3^(C+1) (C <= 6) into int64: diagonal valuations (3 bits each) + h01, h02, h12 (12 bits each)"""
+    assert C <= 6
+    pw = [3 ** j for j in range(C + 2)]; v = np.zeros((H.shape[0], S), dtype=np.int64)
+    for r in range(S):
+        x = H[:, r, r]
+        for j in range(C + 2): v[:, r] = np.where(x == pw[j], j, v[:, r])
+    return (((v[:, 0] * 8 + v[:, 1]) * 8 + v[:, 2]) << 36) | (H[:, 0, 1] << 24) | (H[:, 0, 2] << 12) | H[:, 1, 2]
+
+class Tables:
+    """per-Lat caches: Z^3-coordinate HNF mod 3^(C+1) for each of the 8 sets A, and masks L >= 3^j0 Z^3"""
+    def __init__(self, lat, C):
+        self.lat = lat; self.C = C; self.m = 3 ** (C + 1)
+        self.INV = inv_table(C); self.VT = v3_table(C); self.exact = lat.depth_exact()
+        self._z = {}; self._j = {}
+
+    def zarr(self, A):
+        key = tuple(sorted(A))
+        if key not in self._z:
+            Zh = gens_to_hnf(self.lat.H, A, self.C, self.INV, self.VT)
+            zp = pack_hnf(Zh, self.C); order = np.argsort(zp)
+            self._z[key] = (Zh, zp[order], order)
+        return self._z[key]
+
+    def lookup(self, A, Zh_new):
+        _, zs, order = self.zarr(A); p = pack_hnf(Zh_new, self.C)
+        k = np.searchsorted(zs, p)
+        assert (k < len(zs)).all() and (zs[np.minimum(k, len(zs) - 1)] == p).all()
+        return order[k]
+
+    def supers(self, i, j0):
+        if j0 not in self._j:
+            cand = np.arange(self.lat.n)
+            for r in range(S): cand = cand[self.lat.contains_vec(3 ** j0 * np.eye(S, dtype=np.int64)[r])[cand]]
+            self._j[j0] = cand
+        cand = self._j[j0]; Hc = self.lat.H[cand]; m = self.m
+        ok = np.ones(len(cand), dtype=bool)
+        for r in range(S):
+            w = np.broadcast_to(self.lat.H[i, r], (len(cand), S)).copy()
+            for rr in range(S):
+                piv = Hc[:, rr, rr]; ok &= (w[:, rr] % piv) == 0
+                a = w[:, rr] // piv; w = (w - a[:, None] * Hc[:, rr, :]) % m
+        return cand[ok]
+
 class Orbits:
     """Ltop orbits (exact) and random Schreier generators of stabilisers, for one (move class, A)"""
-    def __init__(self, lat, A, C, G, rng):
-        self.mod = mod = 3 ** (C + 1); self.lat = lat
-        self.Z = zkeys(lat, A, C); pos = {k: i for i, k in enumerate(self.Z)}
+    def __init__(self, lat, A, C, G, rng, tables=None):
+        self.mod = mod = 3 ** (C + 1); self.lat = lat; self.A = set(A); self.C = C
+        self.tables = tables or Tables(lat, C)
+        self.Zh, _, _ = self.tables.zarr(A)
         self.G = [np.array(g, dtype=np.int64).reshape(S, S) for g in G]
-        self.perm = [np.array([pos[act(g, self.Z[i], mod)] for i in range(lat.n)]) for g in self.G]
+        self.perm = [self.act_batch(g, np.arange(lat.n)) for g in self.G]
         self.Ginv = [inv_mod(g, mod) for g in self.G]
-        self.pos = pos; self.rng = rng
+        self.rng = rng
+
+    def act_batch(self, M, idx):
+        B = (self.Zh[idx] @ M.T) % self.mod
+        return self.tables.lookup(self.A, hnf3_mod(B, self.C, self.tables.INV, self.tables.VT))
 
     def orbit_reps(self, among):
         """BFS orbits of the indices in 'among' (a set closed under the moves); transversal matrices"""
-        n = self.lat.n; seen = {}; reps = []
+        seen = {}; reps = []
         for s0 in among:
+            s0 = int(s0)
             if s0 in seen: continue
             reps.append(s0); I = np.eye(S, dtype=np.int64)
             seen[s0] = (s0, I, I); queue = [s0]; orbit = [s0]
@@ -124,13 +228,17 @@ class Orbits:
             yield s0, orbit, seen
 
     def stab_gens(self, s0, orbit, seen):
-        """random Schreier generators t_y^-1 g t_x of Stab(s0)"""
+        """random Schreier generators t_y^-1 g t_x of Stab(s0); same RNG order as the scalar version"""
+        pairs = [(orbit[self.rng.randrange(len(orbit))], self.rng.randrange(len(self.G))) for _ in range(NSCH)]
+        ys = [0] * NSCH
+        for t in {t for _, t in pairs}:
+            ks = [k for k, (_, tk) in enumerate(pairs) if tk == t]
+            res = self.act_batch(self.G[t], np.array([pairs[k][0] for k in ks]))
+            for k, y in zip(ks, res.tolist()): ys[k] = y
         out = []
-        for _ in range(NSCH):
-            x = orbit[self.rng.randrange(len(orbit))]; t = self.rng.randrange(len(self.G))
-            g = self.G[t]; y = int(self.perm[t][x])
+        for (x, t), y in zip(pairs, ys):
             _, tx, _ = seen[x]; _, _, tyi = seen[y]
-            out.append((tyi @ g @ tx) % self.mod)
+            out.append((tyi @ self.G[t] @ tx) % self.mod)
         return out
 
 def inv_mod(M, mod):
@@ -150,24 +258,44 @@ def inv_mod(M, mod):
 
 def pair_reps(O, j0, exact, cache):
     """list of (i0, itop) representatives"""
-    lat = O.lat; mod = O.mod; out = []
-    among = [i for i in range(lat.n) if exact[i]]
+    out = []
+    among = np.nonzero(exact)[0]
     for s0, orbit, seen in O.orbit_reps(among):
-        sup = lat.supers(s0, j0)
+        sup = O.tables.supers(s0, j0)
         H = O.stab_gens(s0, orbit, seen)
-        for M in H:
-            assert act(M, O.Z[s0], mod) == O.Z[s0]
+        Hs = np.array(H, dtype=np.int64)
+        Bh = (O.Zh[s0] @ Hs.transpose(0, 2, 1)) % O.mod
+        assert (O.tables.lookup(O.A, hnf3_mod(Bh, O.C, O.tables.INV, O.tables.VT)) == s0).all()
         par = {int(i): int(i) for i in sup}
         def f(x):
             while par[x] != x: par[x] = par[par[x]]; x = par[x]
             return x
         for M in H:
-            for i in sup:
-                j = O.pos[act(M, O.Z[int(i)], mod)]
-                a, b = f(int(i)), f(j)            # j is a superlattice of s0 in the family (M fixes s0 and K_3)
+            js = O.act_batch(M, sup)
+            for i, j in zip(sup.tolist(), js.tolist()):
+                a, b = f(i), f(j)                 # j is a superlattice of s0 in the family (M fixes s0 and K_3)
                 if a != b: par[a] = b
         out += [(r, s0) for r in sorted({f(int(i)) for i in sup})]
     return out
+
+def selftest_mode():
+    """exact agreement of the vectorized HNF and move permutations with diag467.hnf_key (C = 2, 3, all A)"""
+    t0 = time.time(); nchk = 0
+    for C in (2, 3):
+        lat = Lat(C); mod = 3 ** (C + 1); tb = Tables(lat, C)
+        for A in admissible_A():
+            Zh, _, _ = tb.zarr(A)
+            ref = zkeys(lat, A, C)
+            got = [tuple(map(tuple, r)) for r in Zh.tolist()]
+            assert got == ref, ("gens_to_hnf mismatch", C, sorted(A))
+            nchk += lat.n
+            for d in admissible_types(C)[:6]:
+                O = Orbits(lat, A, C, move_class(d, A, mod), random.Random(1), tb)
+                for g, p in zip(O.G, O.perm):
+                    pref = [ref.index(act(g, z, mod)) for z in ref[:40]]
+                    assert p[:40].tolist() == pref, ("act_batch mismatch", C, sorted(A))
+    print("SELFTEST ok: HNF and move permutations agree with hnf_key on", nchk, "lattices, sec", round(time.time() - t0, 1), flush=True)
+    return 0
 
 def admissible_A():
     return [set(A) for r in range(S + 1) for A in itertools.combinations(range(S), r)]
@@ -185,7 +313,7 @@ def count_mode(C):
           len(admissible_types(C)), "(move class, A, j0) classes", len(cls), "sec", round(time.time() - t0, 1), flush=True)
 
 def morb_mode(C, part, nparts, drop):
-    t0 = time.time(); lat = Lat(C); exact = lat.depth_exact(); mod = 3 ** (C + 1)
+    t0 = time.time(); lat = Lat(C); tb = Tables(lat, C); exact = tb.exact; mod = 3 ** (C + 1)
     rng = random.Random(1000 + part)
     groups = {}
     for t_, d in enumerate(admissible_types(C)):
@@ -195,7 +323,7 @@ def morb_mode(C, part, nparts, drop):
     n = nfail = nreps = 0; ex = []; zc = {}
     for (G, At, j0), ds in groups.items():
         A = set(At)
-        O = Orbits(lat, A, C, G, rng)
+        O = Orbits(lat, A, C, G, rng, tb)
         reps = pair_reps(O, j0, exact, None); nreps += len(reps)
         gens = {}
         for d in ds:
@@ -248,7 +376,7 @@ def lam_sig(MM, K):
     return Lg, kernel(sconds, MM.NS, mod)
 
 def mmono_mode(C, part, nparts, drop=()):
-    t0 = time.time(); lat = Lat(C); exact = lat.depth_exact(); mod = 3 ** (C + 1)
+    t0 = time.time(); lat = Lat(C); tb = Tables(lat, C); exact = tb.exact; mod = 3 ** (C + 1)
     rng = random.Random(1000 + part); groups = {}
     for t_, d in enumerate(admissible_types(C)):
         if t_ % nparts != part: continue
@@ -256,7 +384,7 @@ def mmono_mode(C, part, nparts, drop=()):
             groups.setdefault((move_class(d, A, mod), tuple(sorted(A)), j0_of(d[0], C)), []).append(d)
     n = nfail = nweak = 0; ex = []
     for (G, At, j0), ds in groups.items():
-        A = set(At); O = Orbits(lat, A, C, G, rng); reps = pair_reps(O, j0, exact, None); gens = {}
+        A = set(At); O = Orbits(lat, A, C, G, rng, tb); reps = pair_reps(O, j0, exact, None); gens = {}
         for d in ds:
             MM = MixedC(d, mod, drop)
             vR = [[v3i(int(x)) if int(x) % mod else 99 for x in row] for row in MM.RB]
@@ -279,10 +407,10 @@ def mmono_mode(C, part, nparts, drop=()):
 
 def ocmp_mode(C, d, A):
     """validation on one (type, A): full union-find over all pairs with exact-depth Ltop vs morb representatives"""
-    lat = Lat(C); exact = lat.depth_exact(); mod = 3 ** (C + 1); j0 = j0_of(d[0], C)
-    O = Orbits(lat, A, C, move_class(d, A, mod), random.Random(5))
+    lat = Lat(C); tb = Tables(lat, C); exact = tb.exact; mod = 3 ** (C + 1); j0 = j0_of(d[0], C)
+    O = Orbits(lat, A, C, move_class(d, A, mod), random.Random(5), tb)
     reps = pair_reps(O, j0, exact, None)
-    P = [(int(i0), it) for it in range(lat.n) if exact[it] for i0 in lat.supers(it, j0)]
+    P = [(int(i0), int(it)) for it in np.nonzero(exact)[0] for i0 in tb.supers(int(it), j0)]
     code = {p: t for t, p in enumerate(P)}; par = list(range(len(P)))
     def f(x):
         while par[x] != x: par[x] = par[par[x]]; x = par[x]
@@ -301,6 +429,8 @@ if __name__ == '__main__':
     md = sys.argv[1]
     if md == 'count':
         count_mode(int(sys.argv[2])); sys.exit(0)
+    if md == 'selftest':
+        sys.exit(selftest_mode())
     if md == 'morb':
         C, part, nparts = map(int, sys.argv[2:5])
         drop = sys.argv[5].split(',') if len(sys.argv) > 5 and sys.argv[5] else ()
