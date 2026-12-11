@@ -1,0 +1,45 @@
+# Runs the root-step pieces of the 2^12 search (MATH-40: start vertices of order 2^10 from rootgen.g) in a published
+# volunteer-computing image, as BUDA runs it, and compares each result with the native pilot on kimmy
+# (boinc/pilotroot/: the stat counters without ms_* and the sha256 of the candidate lines; boinc/README.md,
+# "The root step to 2^10").  Push a branch boinc-check/<anything> or start it by hand with the image tag.
+name: boinc root-step check
+on:
+  workflow_dispatch:
+    inputs:
+      tag: { description: 'image tag, e.g. boinc-v7', required: true, default: 'boinc-v7' }
+  push:
+    branches: ['boinc-check/**']
+permissions:
+  contents: read
+  packages: read
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: amd64, runner: ubuntu-24.04 }
+          - { arch: arm64, runner: ubuntu-24.04-arm }
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: pieces
+        run: |
+          tag="ghcr.io/${GITHUB_REPOSITORY,,}-boinc:${{ inputs.tag || 'boinc-v7' }}-${{ matrix.arch }}"
+          docker pull "$tag"
+          echo "image $(docker inspect --format '{{index .RepoDigests 0}}' "$tag")" | tee -a "$GITHUB_STEP_SUMMARY"
+          rc=0
+          while IFS="$(printf '\t')" read -r name sha; do
+            d=run/$name; mkdir -p "$d"; cp "boinc/pilotroot/$name.piece.txt" "$d/piece.txt"
+            s=$(date +%s)
+            docker run --rm --cpus 1 -v "$PWD/$d:/app" "$tag" piece.txt result.txt 2> "$d/stderr.txt" || { cat "$d/stderr.txt"; rc=1; continue; }
+            r=0; python3 boinc/pilot12/check.py "$d/result.txt" "boinc/pilotroot/$name.stat.json" "$sha" > "$d/check.txt" 2>&1 || r=$?
+            echo "$name ${{ matrix.arch }}: $(head -1 "$d/check.txt") ($(( $(date +%s) - s )) s, check exit $r)" | tee -a "$GITHUB_STEP_SUMMARY"
+            [ $r -eq 0 ] || { cat "$d/check.txt"; rc=1; }
+          done < boinc/pilotroot/refs.tsv
+          exit $rc
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: root-check-${{ matrix.arch }}
+          path: run/
