@@ -384,7 +384,7 @@ The rest of ranks 5 and 6 at $2^{12}$ (stages A–C, LIBROOT ranges) was done on
   reference on both architectures. `pilotroot/` holds six root-step vertices (four of rank 5, two of rank 6; four with
   candidates) with the native pilots' stat and candidate sha256 (`kimmy/tm/20261210-133808-m40-rootpilot-r5-74c0e54`,
   `kimmy/tm/20261210-160106-m40-rootpilot-r6-fda974d`): in `boinc-v7` all six agree on amd64 and arm64 (workflow
-  `boinc-root-check`, branch `boinc-check/v7`).
+  `boinc-root-check`, branch `boinc-check/v7`, run 48802996525: 6 of 6 on each architecture, and both negative controls — a wrong sha256, a changed stat counter — refused).
 * **The vertices**: `ax42/tm/20261211-124857-m40-roots12-gen-fda974d` (all classes built, `NPARTS=1`): rank 5 —
   62 503 classes, all kept, `dump.jsonl` sha256 `a97e0497…`; the pilot's sample (classes ≡ 37 mod 200) sits at
   those lines. Durable copy: `$JOB_CACHE/m40-roots-r{5,6}/` on ax42.
