@@ -25,7 +25,7 @@ cat "$OUT/cross.txt"; save
 { echo "mpair 3 0 $NP D2"; echo "mpair 3 0 $NP Kt"; for p in $(seq 0 $((NP - 1))); do echo "mpair 3 $p $NP"; done
   for p in 0 1 2 3; do echo "mpair 2 $p 4"; done; } > "$OUT/mpair.args"
 total=$(wc -l < "$OUT/mpair.args"); : > "$OUT/mpair.txt"; echo "0/$total" > "${JOB_ROOT:-$OUT}/progress"
-xargs -P "$PAR" -L 1 sh -c 'python3 pair474.py "$@"; echo "$(grep -c "^MPAIR" '"$OUT"'/mpair.txt)/'"$total"'" > '"${JOB_ROOT:-$OUT}"'/progress' _ \
+xargs -P "$PAR" -L 1 sh -c 'python3 pair474.py "$@"; r=$?; echo "$(grep -c "^MPAIR" '"$OUT"'/mpair.txt)/'"$total"'" > '"${JOB_ROOT:-$OUT}"'/progress; exit $r' _ \
    < "$OUT/mpair.args" >> "$OUT/mpair.txt" 2>&1; rc2=$?
 cat "$OUT/mpair.txt"
 # claims
