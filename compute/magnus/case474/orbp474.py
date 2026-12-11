@@ -418,13 +418,14 @@ def ocmp_mode(C, d, A):
     def code_of(x): return order[np.searchsorted(spc, x)]
     edges = [code_of(p[a] * n + p[b]) for p in O.perm]
     par = np.arange(M, dtype=np.int64)
-    while True:
+    for _ in range(64):
         prev = par
         for u in edges:
             par = np.minimum(par, par[u])
-            np.minimum.at(par, u, par)
         par = par[par]
         if np.array_equal(par, prev): break
+    else:
+        raise RuntimeError("ocmp connected components did not converge")
     roots = par[par]
     full = len(np.unique(roots))
     r_idx = code_of(np.array([r[0] * n + r[1] for r in reps], dtype=np.int64))
