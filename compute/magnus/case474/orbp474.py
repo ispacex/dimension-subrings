@@ -154,6 +154,7 @@ def gens_to_hnf(H3, A, C, INV, VT):
 def pack_hnf(H, C):
     """pack canonical HNF mod 3^(C+1) (C <= 6) into int64: diagonal valuations (3 bits each) + h01, h02, h12 (12 bits each)"""
     assert C <= 6
+    H = np.asarray(H, dtype=np.int64)
     pw = [3 ** j for j in range(C + 2)]; v = np.zeros((H.shape[0], S), dtype=np.int64)
     for r in range(S):
         x = H[:, r, r]
@@ -170,7 +171,8 @@ class Tables:
     def zarr(self, A):
         key = tuple(sorted(A))
         if key not in self._z:
-            Zh = gens_to_hnf(self.lat.H, A, self.C, self.INV, self.VT)
+            assert self.m <= 32767
+            Zh = gens_to_hnf(self.lat.H, A, self.C, self.INV, self.VT).astype(np.int16)
             zp = pack_hnf(Zh, self.C); order = np.argsort(zp)
             self._z[key] = (Zh, zp[order], order)
         return self._z[key]
