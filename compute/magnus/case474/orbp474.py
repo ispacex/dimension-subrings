@@ -406,23 +406,31 @@ def mmono_mode(C, part, nparts, drop=()):
     return nfail
 
 def ocmp_mode(C, d, A):
-    """validation on one (type, A): full union-find over all pairs with exact-depth Ltop vs morb representatives"""
-    lat = Lat(C); tb = Tables(lat, C); exact = tb.exact; mod = 3 ** (C + 1); j0 = j0_of(d[0], C)
+    """validation on one (type, A): full connected components over all pairs with exact-depth Ltop vs morb representatives"""
+    t0 = time.time(); lat = Lat(C); tb = Tables(lat, C); exact = tb.exact; mod = 3 ** (C + 1); j0 = j0_of(d[0], C); n = lat.n
     O = Orbits(lat, A, C, move_class(d, A, mod), random.Random(5), tb)
     reps = pair_reps(O, j0, exact, None)
-    P = [(int(i0), int(it)) for it in np.nonzero(exact)[0] for i0 in tb.supers(int(it), j0)]
-    code = {p: t for t, p in enumerate(P)}; par = list(range(len(P)))
-    def f(x):
-        while par[x] != x: par[x] = par[par[x]]; x = par[x]
-        return x
-    for t, (a, b) in enumerate(P):
-        for p in O.perm:
-            u = code[(int(p[a]), int(p[b]))]; x, y = f(t), f(u)
-            if x != y: par[x] = y
-    full = len({f(x) for x in range(len(P))})
-    hit = len({f(code[r]) for r in reps})
-    print("OCMP C", C, "type", d, "A", sorted(A), "pairs", len(P), "orbits", full, "reps", len(reps),
-          "orbits hit by reps", hit, "MISSED", full - hit, flush=True)
+    aa = []; bb = []
+    for it in np.nonzero(exact)[0]:
+        sup = tb.supers(int(it), j0); aa.append(sup); bb.append(np.full(len(sup), it, dtype=np.int64))
+    a = np.concatenate(aa); b = np.concatenate(bb); M = len(a)
+    pc = a * n + b; order = np.argsort(pc); spc = pc[order]
+    def code_of(x): return order[np.searchsorted(spc, x)]
+    edges = [code_of(p[a] * n + p[b]) for p in O.perm]
+    par = np.arange(M, dtype=np.int64)
+    while True:
+        prev = par
+        for u in edges:
+            par = np.minimum(par, par[u])
+            np.minimum.at(par, u, par)
+        par = par[par]
+        if np.array_equal(par, prev): break
+    roots = par[par]
+    full = len(np.unique(roots))
+    r_idx = code_of(np.array([r[0] * n + r[1] for r in reps], dtype=np.int64))
+    hit = len(np.unique(roots[r_idx]))
+    print("OCMP C", C, "type", d, "A", sorted(A), "pairs", M, "orbits", full, "reps", len(reps),
+          "orbits hit by reps", hit, "MISSED", full - hit, "sec", round(time.time() - t0, 1), flush=True)
     return full - hit
 
 if __name__ == '__main__':
