@@ -37,6 +37,16 @@ jobs:
             echo "$name ${{ matrix.arch }}: $(head -1 "$d/check.txt") ($(( $(date +%s) - s )) s, check exit $r)" | tee -a "$GITHUB_STEP_SUMMARY"
             [ $r -eq 0 ] || { cat "$d/check.txt"; rc=1; }
           done < boinc/pilotroot/refs.tsv
+          # every piece ran, and the check can fail: a wrong candidate sha256 and a changed stat counter must both be refused
+          n=$(ls run/*/check.txt 2>/dev/null | wc -l); want=$(grep -c . boinc/pilotroot/refs.tsv)
+          echo "pieces checked $n of $want" | tee -a "$GITHUB_STEP_SUMMARY"; [ "$n" -eq "$want" ] || rc=1
+          first=$(head -1 boinc/pilotroot/refs.tsv | cut -f1)
+          python3 boinc/pilot12/check.py "run/$first/result.txt" "boinc/pilotroot/$first.stat.json" 0000000000000000000000000000000000000000000000000000000000000000 > /dev/null \
+            && { echo "negative control (sha256) NOT refused"; rc=1; } || echo "negative control (sha256): refused" | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 -c "import json,sys; d=json.load(open(sys.argv[1])); d['par'][-1]+=1; json.dump(d,open(sys.argv[2],'w'))" "boinc/pilotroot/$first.stat.json" bad.stat.json
+          sha=$(head -1 boinc/pilotroot/refs.tsv | cut -f2)
+          python3 boinc/pilot12/check.py "run/$first/result.txt" bad.stat.json "$sha" > /dev/null \
+            && { echo "negative control (stat) NOT refused"; rc=1; } || echo "negative control (stat): refused" | tee -a "$GITHUB_STEP_SUMMARY"
           exit $rc
       - uses: actions/upload-artifact@v4
         if: always()

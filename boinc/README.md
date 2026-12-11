@@ -381,7 +381,7 @@ The rest of ranks 5 and 6 at $2^{12}$ (stages A–C, LIBROOT ranges) was done on
 
 * **Image `boinc-v7`** = code `fda974d` (branch `math40-est12`): `tree.g` with TAHV, SIEVE and NOSTAB for leaves;
   `run_piece.sh` takes the flags `TAHV`, `SIEVE`. The workflow's pilot (LIBROOT ids 60904–60913) agrees with the
-  reference on both architectures. `pilotroot/` holds six root-step vertices (four of rank 5, two of rank 6; three with
+  reference on both architectures. `pilotroot/` holds six root-step vertices (four of rank 5, two of rank 6; four with
   candidates) with the native pilots' stat and candidate sha256 (`kimmy/tm/20261210-133808-m40-rootpilot-r5-74c0e54`,
   `kimmy/tm/20261210-160106-m40-rootpilot-r6-fda974d`): in `boinc-v7` all six agree on amd64 and arm64 (workflow
   `boinc-root-check`, branch `boinc-check/v7`).
@@ -397,10 +397,13 @@ The rest of ranks 5 and 6 at $2^{12}$ (stages A–C, LIBROOT ranges) was done on
   ```
 
   `c_r5_0000` run in `boinc-v7` under docker on kimmy as BUDA runs it (`kimmy/tm/20261211-135555-m40-root-boinc-piece-test-nogit`,
-  one CPU): input sha256 = the manifest's, wall 1 406 s, peak memory 233 MB, 326 candidates — the bounds of batch 195
-  (expected 0.03 days, maximum 0.5 days) fit. Whole batch ≈ 245 CPU-hours per replica at that rate.
+  one CPU): input sha256 = the manifest's, wall 1 406 s, peak memory 233 MB, 326 candidates. This piece is light (59
+  parents of order $2^{11}$ per vertex against 322 on average in the pilot, 14 s per vertex against 33.7 s), so the
+  estimate comes from the pilot: ≈ 0.04 days per piece on average, ≈ 580 CPU-hours per replica. Submit bounds:
+  expected 0.05 days, maximum 0.5 days.
 * **Rank 6**: 4 998 classes, all kept, `dump.jsonl` sha256 `6e1088c2…` (pilot sample at lines ≡ 37 mod 100); 10 vertices
-  per piece (500 pieces `c_r6_0000` … `c_r6_0499`, by the pilot ≈ 0.5–1 CPU-hour each, the heaviest vertex 1 567 s):
+  per piece (500 pieces `c_r6_0000` … `c_r6_0499`; by the pilot ≈ 1.1 CPU-hours per piece on average (median ≈ 0.6),
+  the heaviest vertex 1 567 s, ≈ 560 CPU-hours per replica; no full rank-6 piece was timed in the image):
 
   ```bash
   split -l 10 -a 4 -d dump.jsonl in6/c_r6_
@@ -409,7 +412,7 @@ The rest of ranks 5 and 6 at $2^{12}$ (stages A–C, LIBROOT ranges) was done on
 
 * Zips and manifests: kimmy `/srv/boinc-inputs/ds12-root-r{5,6}-v1/` (zip sha256 `44c3df9b…` and `0aa66023…`).
 * **Back into the run.** These pieces have no dump; their stat files and candidates are those of stage C for the
-  removed root step (`B/root_*.removed` of `m40-r{5,6}-12t`). The candidates go through the lattice (variant B)
+  removed root step (`B/root_*.removed` of `$JOB_CACHE/m40-r{5,6}-12t` on ax42, where `m40-r56-12t-prod` ran). The candidates go through the lattice (variant B)
   as in stage L of `run_rank.sh`.
 
 ## Limits
