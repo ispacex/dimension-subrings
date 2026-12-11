@@ -20,6 +20,9 @@ Modes:
                                for C <= 3), admissible types, move classes
   morb C PART NPARTS [DROP]    all admissible cut types (index = PART mod NPARTS), all A: Ltop of EXACT depth C up
                                to the moves, L0 up to H_T; R = 0 in the depth-C mixed model.  Exit 1 on a failure.
+  mmono C PART NPARTS          information (conjecture M' of Kimi / GLM, wiki 891 Sec. 24): on the same representatives,
+                               the number of configurations with a single monomial lambda_p R_pt sigma_t != 0, i.e.
+                               min v3(Lambda_p) + v3(R_pt) + min v3(Sigma_t) < C+1 (R = 0 is checked as in morb).
   ocmp C TYPE A                information/validation: number of pair orbits by full union-find over all pairs vs the
                                number of representatives produced by morb (must be >= ; equal when H_T = Stab(T)).
 """
@@ -208,6 +211,72 @@ def morb_mode(C, part, nparts, drop):
           "checks", n, "FAILING", nfail, ex, "sec", round(time.time() - t0, 1), flush=True)
     return nfail
 
+def v3col(M, mod):
+    """minimal 3-adic valuation of each column over the rows (mod 'mod'; 99 for a zero column)"""
+    out = []
+    for col in np.asarray(M, dtype=np.int64).T % mod:
+        nz = [int(x) for x in col if x % mod]
+        out.append(min(v3i(x) for x in nz) if nz else 99)
+    return out
+
+def v3i(x):
+    v = 0
+    while x % 3 == 0: x //= 3; v += 1
+    return v
+
+def lam_sig(MM, K):
+    """generators of Lambda' and Sigma' as in Model.check"""
+    from diag467 import kernel
+    mod = MM.mod; s = MM.s; lconds = []
+    Kp = {e: MM.perp(K[e]) for e in K}
+    for vec, e in MM.V:
+        for phi in Kp[e]:
+            r = {}
+            for h in range(s):
+                if phi[h] % mod:
+                    for kk, c in vec[h].items(): r[kk] = r.get(kk, 0) + int(phi[h]) * c
+            if r: lconds.append((r, mod))
+    Lg = kernel(lconds, MM.NP, mod)
+    sconds = list(MM.J)
+    for fv, eF, kind in MM.F:
+        for v in K[eF]:
+            r = {}
+            for h in range(s):
+                if v[h] % mod:
+                    for kk, c in fv[h].items(): r[kk] = r.get(kk, 0) + int(v[h]) * c
+            if r: sconds.append((r, mod))
+    return Lg, kernel(sconds, MM.NS, mod)
+
+def mmono_mode(C, part, nparts, drop=()):
+    t0 = time.time(); lat = Lat(C); exact = lat.depth_exact(); mod = 3 ** (C + 1)
+    rng = random.Random(1000 + part); groups = {}
+    for t_, d in enumerate(admissible_types(C)):
+        if t_ % nparts != part: continue
+        for A in admissible_A():
+            groups.setdefault((move_class(d, A, mod), tuple(sorted(A)), j0_of(d[0], C)), []).append(d)
+    n = nfail = nweak = 0; ex = []
+    for (G, At, j0), ds in groups.items():
+        A = set(At); O = Orbits(lat, A, C, G, rng); reps = pair_reps(O, j0, exact, None); gens = {}
+        for d in ds:
+            MM = MixedC(d, mod, drop)
+            vR = [[v3i(int(x)) if int(x) % mod else 99 for x in row] for row in MM.RB]
+            for i0, it in reps:
+                for i in (i0, it):
+                    if i not in gens: gens[i] = to_gens(lat.L[i], A, S, C, mod)
+                K = {('L', 0): gens[i0], ('L', 1): gens[it], ('L', 2): gens[it]}
+                ok, _ = MM.check(K); n += 1; nfail += (not ok)
+                Lg, Sg = lam_sig(MM, K)
+                if not Lg or not Sg: continue
+                a = v3col(Lg, mod); b = v3col(Sg, mod)
+                weak = any(a[p] + vR[p][t] + b[t] < C + 1 for p in range(MM.NP) for t in range(MM.NS)
+                           if vR[p][t] < 99 and a[p] < 99 and b[t] < 99)
+                if weak:
+                    nweak += 1
+                    if len(ex) < 3: ex.append((d, At, lat.L[i0], lat.L[it]))
+    print("MMONO C", C, "part", part, "of", nparts, "drop", sorted(drop), "checks", n, "FAILING", nfail, "WEAK-MONOMIAL", nweak, ex,
+          "sec", round(time.time() - t0, 1), flush=True)
+    return nfail
+
 def ocmp_mode(C, d, A):
     """validation on one (type, A): full union-find over all pairs with exact-depth Ltop vs morb representatives"""
     lat = Lat(C); exact = lat.depth_exact(); mod = 3 ** (C + 1); j0 = j0_of(d[0], C)
@@ -236,6 +305,10 @@ if __name__ == '__main__':
         C, part, nparts = map(int, sys.argv[2:5])
         drop = sys.argv[5].split(',') if len(sys.argv) > 5 and sys.argv[5] else ()
         f = morb_mode(C, part, nparts, drop); sys.exit(0 if drop else (1 if f else 0))
+    if md == 'mmono':
+        C, part, nparts = map(int, sys.argv[2:5])
+        drop = sys.argv[5].split(',') if len(sys.argv) > 5 and sys.argv[5] else ()
+        f = mmono_mode(C, part, nparts, drop); sys.exit(0 if drop else (1 if f else 0))
     if md == 'ocmp':
         C = int(sys.argv[2]); d = [int(x) for x in sys.argv[3].split(',')]
         A = {int(x) for x in sys.argv[4].split(',') if x != ''} if len(sys.argv) > 4 else set()
