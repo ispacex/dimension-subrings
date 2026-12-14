@@ -54,11 +54,12 @@ case $compact in true|false) ;; *) fail 2 "compact must be true or false" ;; esa
 # only these.  NOSTAB uses pq with PQ_NOSTAB set (ANUPQData.binary_nostab, as remote pqrun.sh does).
 # STREAM, STREAMFILE (children.g): pq's descendants read from its file one group at a time (the 2^12
 # pieces; same walk, a fraction of the memory).
+# AUTK: Aut(G) by autpgrp's "Char" start with two more characteristic subgroups (tree.g; the same groups, less memory).
 flags=$(field flags)
 pre=""
 for f in $(printf '%s\n' "$flags" | tr ',' ' '); do
   case $f in
-    TAH19|TAHV|NOSTAB|TIGHT|THMA|THMA1|THMB|LIBROOT|OWNCOVER|OWNDESC|STREAM|STREAMFILE|SIEVE) export "PQ2048_$f=1" ;;
+    TAH19|TAHV|NOSTAB|TIGHT|THMA|THMA1|THMB|LIBROOT|OWNCOVER|OWNDESC|STREAM|STREAMFILE|SIEVE|AUTK) export "PQ2048_$f=1" ;;
     *) fail 2 "unknown flag '$f'" ;;
   esac
 done
