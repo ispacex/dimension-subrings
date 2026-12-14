@@ -415,6 +415,24 @@ The rest of ranks 5 and 6 at $2^{12}$ (stages A–C, LIBROOT ranges) was done on
   removed root step (`B/root_*.removed` of `$JOB_CACHE/m40-r{5,6}-12t` on ax42, where `m40-r56-12t-prod` ran). The candidates go through the lattice (variant B)
   as in stage L of `run_rank.sh`.
 
+* **Five vertices that no memory was enough for (`AUTK`).** Batches 244/245 (BOINC, 2026-12-11): 626 + 500 pieces; after a
+  rerun on kimmy (`kimmy/tm/20261213-080140-m40-root12-rerun-f24baf1`) every piece but `c_r6_0483`, `0484`, `0490`, `0492`
+  agreed in two replicas or has one (`c_r6_0355`). Those four ran out of 17 GB whole. Split into one-vertex pieces
+  (`kimmy/tm/20261213-200936-m40-root12-vsplit-f24baf1`), 35 of the 40 vertices took 1–15 min and < 200 MB, and five
+  (dump lines 4836, 4839, 4843, 4909, 4924) ran out of 3.5 and 17 GB with pq idle: the memory goes to autpgrp's
+  `AutomorphismGroupPGroup` (called by ANUPQ's `PQ_AUT_GROUP`), whose "Over" start (the stabiliser of a partition of
+  $G/\Phi(G)$) is all of GL(6,2) there (2.0e10), so it lists the orbit of the multiplicator's subspace $U$ in a hash table
+  (`ax42/tm/20261214-005646-m40-heavyvert-diag`, `…-020516-m40-heavyvert-aut`); the "Char" start does no better
+  (`…-022305-m40-heavyvert-autchar`). These vertices have $G_{ab} = 2^4 \times 4^2$: $K = \langle x : x^2 \in G' \rangle \Phi(G)$
+  is characteristic with $K/\Phi$ of dimension 4. The flag `AUTK` of `tree.g` adds $K$ and $C_G(K)\Phi(G)$ to autpgrp's
+  characteristic subgroups and uses its "Char" start: the start group is a parabolic subgroup (3.1e7) and Aut(G) takes
+  0.2–25 s (`…-024826-m40-heavyvert-autk`; on two light vertices the order of Aut(G) equals "Over"'s). Checks
+  (`ax42/tm/20261214-025206-m40-autk-check-42f5e07`, the image with this `tree.g` and `run_piece.sh` mounted): the six
+  `pilotroot/` pieces with `AUTK` = their references (stat and candidate sha256, four with 1–3 candidates); four light
+  vertices with and without `AUTK` byte for byte the same; the five heavy vertices 3.5–12 min, < 160 MB, no candidates.
+  The next image (`boinc-v8`) carries `AUTK` in its `tree.g`; `boinc-v7` pieces stay as they are (`AUTK` changes how
+  Aut(G) is found, not the walk).
+
 ## Limits
 
 * The variants name the image by digest, and the package has to be public for volunteers' hosts
