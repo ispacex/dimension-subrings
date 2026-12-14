@@ -298,10 +298,11 @@ computer = true
 # (3): first run kimmy/tm/20261127-163454-case474n-1244001 (no longer listed by tm), rerun on main in
 # kimmy/tm/20261207-145529-case474n-main-3e7766b (6 403 680 profiles, FAILING 0, controls fail).
 jobs = ["ax42/tm/20261113-201800-case469-main-c5e64a8", "kimmy/tm/20261207-145529-case474n-main-3e7766b",
-        "ax42/tm/20261115-124949-case480-diag-45c46fe", "kimmy/tm/20261206-165858-case474bc-main-7406a90"]
-uses = ["thm:g4mu", "thm:g4nine", "prop:remainder", "lem:sigma", "lem:annih", "lem:block", "prop:blocks", "prop:mixed", "lem:basechange"]
-note = "Computer-assisted, not in Lean (MATH-474). Code: (1) compute/magnus/case469 (the models modulo 27 for s ≤ 4), (2) case474 (modulo 81, s ≤ 3), (3) case474/deep474.py (the mixed model of depth 2), (4) case480 (diagonal lattices)."
-note_ru = "С помощью компьютера, не в Lean (MATH-474). Код: (1) compute/magnus/case469 (модели по модулю 27 при s ≤ 4), (2) case474 (по модулю 81, s ≤ 3), (3) case474/deep474.py (смешанная модель глубины 2), (4) case480 (диагональные решётки)."
+        "ax42/tm/20261115-124949-case480-diag-45c46fe", "kimmy/tm/20261206-165858-case474bc-main-7406a90",
+        "ax42/tm/20261211-131727-case474q-53b7096", "kimmy/tm/20261211-214713-case474r-9d3009f"]
+uses = ["thm:g4mu", "thm:g4nine", "prop:remainder", "lem:sigma", "lem:annih", "lem:block", "prop:blocks", "prop:mixed", "lem:basechange", "prop:g4pairs", "lem:g4pairorbits"]
+note = "Computer-assisted, not in Lean (MATH-474). Code: (1) compute/magnus/case469 (the models modulo 27 for s ≤ 4), (2) case474 (modulo 81, s ≤ 3), (3) case474/deep474.py (the mixed model of depth 2), (4) case480 (diagonal lattices), (5) case474/orbp474.py (pairs and their orbits, depths 3–5: run_case474q.sh, run_case474r.sh)."
+note_ru = "С помощью компьютера, не в Lean (MATH-474). Код: (1) compute/magnus/case469 (модели по модулю 27 при s ≤ 4), (2) case474 (по модулю 81, s ≤ 3), (3) case474/deep474.py (смешанная модель глубины 2), (4) case480 (диагональные решётки), (5) case474/orbp474.py (пары и их орбиты, глубины 3–5: run_case474q.sh, run_case474r.sh)."
 
 [nodes."thm:g4t0"]
 tag = "004P"
@@ -422,6 +423,12 @@ uses = ["lem:sigma", "lem:annih"]
 
 [nodes."prop:mixed"]
 tag = "004Z"
+
+[nodes."prop:g4pairs"]
+tag = "0057"
+
+[nodes."lem:g4pairorbits"]
+tag = "0058"
 
 [nodes."prop:diag"]
 tag = "0050"
