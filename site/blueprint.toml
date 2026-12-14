@@ -152,6 +152,21 @@ jobs = ["kimmy/tm/20261207-145626-m40-r4-12c-rerun-8ba829c", "ax42/tm/20261129-2
         "kimmy/tm/20261207-145614-m40-r4-12c-lib-lat-rerun-8ba829c", "ax42/tm/20261129-202555-m40-v0000_07-cov11-5f98b64",
         "ax42/tm/20261203-204242-m40-v0000_07-lat-9fda99a"]
 
+[nodes."prop:4096r56"]
+# MATH-40: ranks 5 and 6 at 2^12, parts (a) LIBROOT, (b) the root step to 2^10 (BOINC 244/245), (c) the rest. The rank-6
+# LIBROOT walks ax42/tm/20261204-230100-m40-r6-12-lib-ax42-9fda99a and kimmy/tm/20261207-123325-m40-r6-12-lib-kimmy-9fda99a were
+# cancelled by design after their ids were done (MATH-40 comment 34967); their results enter through the two sum jobs.
+tag = "0056"
+computer = true
+jobs = ["ax42/tm/20261210-083652-m40-r56-12t-prod-9fda99a",
+        "kimmy/tm/20261202-215402-m40-r5-12-lib-kimmy-69ebb36", "kimmy/tm/20261204-230808-m40-r5-12-lib-kimmy2-9fda99a",
+        "kimmy/tm/20261204-151158-m40-r5-12-lib-kimmy-lat-9fda99a", "kimmy/tm/20261207-123333-m40-r5-12-lib-kimmy2-lat-9fda99a",
+        "ax42/tm/20261208-191948-m40-r6-12-lib-ax42b-9fda99a", "ax42/tm/20261209-070606-m40-r6-sum-ax42-nogit",
+        "kimmy/tm/20261209-070611-m40-r6-sum-kimmy-nogit", "ax42/tm/20261209-070639-m40-r6-12-lib-lat-9fda99a",
+        "ax42/tm/20261211-124857-m40-roots12-gen-fda974d", "kimmy/tm/20261213-073416-m40-root12-collect-f24baf1",
+        "kimmy/tm/20261213-080140-m40-root12-rerun-f24baf1", "ax42/tm/20261214-040904-m40-root12-autk-pieces-c980b90",
+        "kimmy/tm/20261214-101608-m40-root12-lat-95953ec", "kimmy/tm/20261214-221040-m40-root12-latsum-95953ec"]
+
 [nodes."rem:rank3"]
 tag = "002C"
 not_formalized = true
@@ -1077,6 +1092,12 @@ status = "cp"
 ru = '''Порядок $2^{12}$, ступень $3$, ранг $\le4$: $D_5=1$ — ранги $\le3$ по Тахаре (замечание [[rem:rank3|#]]), ранг $4$ <a href="computations.html#f212r4">перебором</a>: $396\,037$ родителей порядка $2^{11}$, $20\,250$ кандидатов порядка $2^{12}$, у всех $D_4=D_5=1$. Значит, контрпример порядка $2^{12}$ имеет ранг от $5$ до $8$. Оговорка: GAP-библиотека ANUPQ в этом переборе — из релиза 3.3.2 (выборка из $110$ кусков с исправленной библиотекой и прогон части в BOINC дали то же).'''
 en = '''Order $2^{12}$, class $3$, rank $\le4$: $D_5=1$ — ranks $\le3$ by Tahara (Remark [[rem:rank3|#]]), rank $4$ <a href="computations.html#f212r4">by search</a>: $396\,037$ parents of order $2^{11}$, $20\,250$ candidates of order $2^{12}$, all with $D_4=D_5=1$. So a counterexample of order $2^{12}$ has rank $5$ to $8$. A caveat: ANUPQ's GAP-side library in this search is that of release 3.3.2 (a sample of $110$ pieces with the fixed library and a run of a part on BOINC agree).'''
 where = '''[[prop:4096r4]]'''
+
+[[results]]
+status = "cp"
+ru = '''Порядок $2^{12}$, ступень $3$, ранги $5$ и $6$: $D_5=1$ — <a href="computations.html#f212r56">перебором</a> с правилом Тахары на поддеревьях; корневой шаг до $2^{10}$ — через орбиты $GL(d,2)$, на BOINC в двух копиях. $75{,}9$ млн родителей порядка $2^{11}$, $142\,865$ кандидатов порядка $2^{12}$, у всех $D_4=D_5=1$. Вместе с рангом $\le4$: контрпример порядка $2^{12}$ имеет ранг $7$ или $8$. ANUPQ здесь — с исправлениями аудита и в pq, и в GAP-библиотеке.'''
+en = '''Order $2^{12}$, class $3$, ranks $5$ and $6$: $D_5=1$ — <a href="computations.html#f212r56">by search</a> with Tahara's rule on subtrees; the root step to $2^{10}$ by orbits of $GL(d,2)$, on BOINC in two replicas. $75.9$ million parents of order $2^{11}$, $142\,865$ candidates of order $2^{12}$, all with $D_4=D_5=1$. With rank $\le4$: a counterexample of order $2^{12}$ has rank $7$ or $8$. ANUPQ here has the audit fixes both in pq and in its GAP-side library.'''
+where = '''[[prop:4096r56]]'''
 
 [[results]]
 status = "l"
