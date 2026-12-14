@@ -212,9 +212,11 @@ non-trivial $\gamma_3$ at large rank (Corollary 1), and on the parent itself it 
 | `steps.g`, `verify_steps.g`, `run_verify.sh` | the step rules: which steps of a vertex can give the descendants we need, from its $p$-cover; check against full `PqDescendants` (section "Vertices without descendants") |
 | `run_check1024.sh`, `chunks1024.txt` | the check on $2^{10}$: `../pq1024/desc1c.g` with `PFILTER` = (Г$_{10}$) over the 858 chunks of the $2^{10}$ run |
 | `cmp37.sh`, `cmp37.g`, `cmp37.py` | the check on $2^{10}$: comparison with `../pq1024/results/candidates.csv` parent by parent (the same pc code, otherwise the ANUPQ standard presentation) |
-| `run_rank.sh`, `rank_sum.py` | the runs by rank: `tree.g` for one rank up to $2^{11}$ in pieces A/B/C (`DUMPLEVEL`, `STARTFILE`, `DEFERFILE`, the `steps.g` rules) and the lattice by variant B; batches, compact candidates, shuffled stage C (section "One rank in pieces"); progress in `$JOB_ROOT/progress` |
+| `run_rank.sh`, `rank_sum.py` | the runs by rank: `tree.g` for one rank up to $2^{\mathtt{LOGQ}}$ (`COVERMAX` = `LOGQ - 1`, `PARFILE`; section "$2^{12}$: the cover search on the parents of order $2^{11}$") in pieces A/B/C (`DUMPLEVEL`, `STARTFILE`, `DEFERFILE`, the `steps.g` rules) and the lattice by variant B; batches, compact candidates, shuffled stage C (section "One rank in pieces"); progress in `$JOB_ROOT/progress` |
 | `expand_compact.g`, `shuffle_split.py`, `run_r8.sh` | compact candidate lines → full ones; the seeded shuffle and split of stage C; rank 8 from the groups of order 512 |
 | `split_ids.sh`, `split_library.sh`, `run_parts.sh`, `merge_parts.py` | heavy pieces of stage B: an id-range piece cut into smaller ranges; one deferred step walked in parts from pq's file of its descendants, the parts' results joined (section "One rank in pieces") |
+| `sieve_test.sh`, `sieve_split_test.sh`, `sieve_vertex_check.sh`, `sieve_deferred.py`, `prepq_probe.g`, `prepq_alive.g`, `results/heavy256_12.txt` | the step sieve (flag `SIEVE` of `tree.g`): its checks against the walk without it, whole and split, with a deliberately wrong sieve as the negative control; invariants and alive step-1 children of the 35 heavy order-256 vertices of the $2^{12}$ walk (section "The step sieve") |
+| `cov_control.sh`, `cov_check.sh` | `COVERMAX = LOGQ - 1`: the check on $2^{10}$ against the known candidates with `COVERMAX - 1` as the negative control; pieces of the $2^{12}$ run again with `COVERMAX` 11 against the old ones (section "$2^{12}$: the cover search on the parents of order $2^{11}$") |
 | `results/` | stat files of the runs (`small/`, `s512/`, `est/`, `trees/`, `steps/`, `check1024/`) |
 
 `../pq1024/desc1c.g` has an optional parameter `PFILTER` (a function of the parent; `false` means
@@ -765,6 +767,9 @@ $\Phi(Q)$ has order 2.
 
 ## Rules of the rank-5 and rank-6 runs
 
+(For the $2^{12}$ runs of ranks 5–6, Tahara's rule on subtrees, `TAHV`, generalises Tahara's rule and Theorem A1
+below; see the section "Tahara's rule on subtrees".)
+
 The rank-5 and rank-6 runs at $2^{11}$ ([D5-3](https://math.kaiku.tech/issue/D5-3)) use, besides (Г$_N$), the flags `THMA`,
 `THMB`, `TAH19`, `TIGHT` and `NOSTAB` of `tree.g` (`LIBROOT` and `OWNCOVER` only change how
 descendants and covers are built). Here $N = 11$, $V$ is a vertex of order $2^{N-2} = 2^9$ and
@@ -786,6 +791,19 @@ $2$-class 2, $H$ a step-1 descendant of $V$ and $P_3(H) = \langle z \rangle$.
 * **Theorem B** (`THMB`): the step-1 descendants of class 3 of $V$ are dropped before (Г$_N$) when
   $V_{ab}$ has fewer than two invariants $\ge 4$. This is statement 1 of "Not proved" (the proved
   part), which does not need the condition on $V_{ab}$. Checked in the rank-5 work ([D5-3](https://math.kaiku.tech/issue/D5-3)).
+* **Theorem A1** (`THMA1`, used only with `THMB` and `TAH19`): if $V_{ab}$ has at most one
+  invariant $\ge 4$, $V$ is dropped: no step-1 descendant of $V$ survives Theorem B and Tahara's rule.
+  This extends Theorem A (zero invariants $\ge 4$), with the same step (1). *Proof.* Let $H$ be a
+  step-1 descendant, so $V = H/P_3(H)$ with $P_3(H) = [\Phi(H), H]\,\Phi(H)^2$. If $H$ has class 3,
+  Theorem B drops it (its condition on $V$ is ours). Let $H$ have class $\le 2$. Then
+  $[x^2, y] = [x, y]^2$ and $(xy)^2 = x^2y^2[y,x]$, so $[\Phi(H), H] \le \gamma_2(H)$ and
+  $\Phi(H)^2 \le H^4\gamma_2(H)$; hence $P_3(H) \le H^4\gamma_2(H)$, and the kernel $K$ of
+  $H_{ab} \to V_{ab}$ lies in $4H_{ab} = \Phi(2H_{ab})$. So $2V_{ab} = 2H_{ab}/K$ needs as many
+  generators as $2H_{ab}$. The number of invariants $\ge 4$ of a finite abelian 2-group $A$ is the
+  rank of $2A$; so $H_{ab}$ has at most one invariant $\ge 4$, and Tahara's rule drops $H$. $V$ is
+  no parent (2-class 2) and its steps $\ge 2$ go past $2^{N-1}$. $\square$
+  Seen in the samples of the $2^{12}$ estimate before the rule was written: 184 elementary-abelian
+  roots of ranks 4–6 with one invariant $\ge 4$, 0 leaves among their ≈ 380 000 step-1 children.
 * **Tahara's rule** (`TAH19`): a leaf $H$ of order $2^{N-1}$ whose $H_{ab}$ has at most one invariant
   $\ge 4$ is dropped before (Г$_N$) and the cover search. A candidate $Q$ over $H$ has
   $n \in \gamma_3(Q) \le \gamma_2(Q)$, so $Q_{ab} = H_{ab}$, and $D_4(Q) = \gamma_4(Q) = 1$ by
@@ -800,18 +818,101 @@ $2$-class 2, $H$ a step-1 descendant of $V$ and $P_3(H) = \langle z \rangle$.
 * **Tightness** (`TIGHT`): (Г$_N$) of a class-2 vertex of order $2^{N-1}$ by `PR_Tight2` (`prune.g`)
   instead of `PR_Data`; 0 differences on 5120 descendants of rank-5 vertices and on all class-2
   groups of orders 128 and 256 ([D5-3](https://math.kaiku.tech/issue/D5-3)).
-* **No automorphism groups for leaves** (`NOSTAB`): the step 1 of a vertex of order $2^{N-2}$, whose
-  children are leaves, runs pq with `PQ_NOSTAB`. Check: for the 283 groups of SmallGroups of rank
+* **No automorphism groups for leaves** (`NOSTAB`): every step into the leaves (until 2.12.2026 only the step 1
+  of a vertex of order $2^{N-2}$; see below) runs pq with `PQ_NOSTAB`. Check: for the 283 groups of SmallGroups of rank
   $\le 3$ and orders $2^2$–$2^6$, $3^2$–$3^4$, $5^2$–$5^3$, the descendants of one more class with and
   without `PQ_NOSTAB` are the same (35 213 descendants, by `CodePcGroup`), on ispacex/anupq
   `uf-nostab` ecdf1a7, the build of the rank-5 run ([D5-3](https://math.kaiku.tech/issue/D5-3)). The upstream form of
   the option is gap-packages/anupq#124 (`-l`, `LastClassAutomorphisms := false`).
+
+  *Every step into the leaves (MATH-40, 2.12.2026).* The gate was `k = 9 and s = 1`, written for $N = 11$; at
+  $2^{12}$ (leaves of order $2^{11}$) it never fired. Now every step $s$ of a vertex of order $2^k$ with
+  $k + s = N_{\max}$ runs pq with `PQ_NOSTAB` (no counter of its own, so that stat files compare with older runs); one stage (`RankInitialSegmentSubgroups := 100`)
+  stays where `TR_OneStage` was calibrated, $k = 9$, $s = 1$ (`onestage[k]`). *Why it is safe.* `PQ_NOSTAB`
+  (`setup_reps.c` of the fork) skips only the stabilisers of the final stage, i.e. the automorphism groups of the
+  descendants written out; the orbit computation that chooses them is unchanged. The leaves are never expanded
+  (`k + s < NMAX` to be pushed), nothing else reads their automorphisms or `IsCapable` (the cover search and
+  (Г$_N$) rebuild or recompute; `cover.g` takes `AutomorphismGroupPGroup` of a group rebuilt from its code).
+  *Checks* (`nostab12_test.sh`: candidates without "id", PARFILE and every counter except `ms_*` and
+  `onestage`, against `PQ2048_NOSTAB=0`, run flags + sieve + TAHV; negative controls: a mutated reference must
+  compare DIFFERENT, and the isomorphism comparison (`cmpcands.g`) on a file with one class replaced):
+  whole walks $2^{10}$ ranks 2–5 and $2^{11}$ ranks 2–3 (`kimmy/tm/20261202-165216-m40-nostab12-walk-0e53ebc`,
+  `kimmy/tm/20261202-174947-m40-nostab12-walk2-d4e324b`) — without one stage the same byte for byte (40/60, 305/1343,
+  318/3230, 12/911; 54/102, 826/5846 candidates/parents), with one stage the same up to isomorphism (one stage
+  changes pq's orbit representatives, hence the presentations); 8 TAHV-kept rank-5 LIBROOT ids at $2^{12}$
+  (`ax42/tm/20261202-165254-m40-nostab12-lib5-0e53ebc`; 420521, 420744, 420850, 420945, 421054, 421084, 421089,
+  421159): byte for byte the same (candidates 4/0/…/0, 1686–66 352 parents each). At $2^{12}$ this reaches the leaf
+  steps from $k = 9$ ($s = 2$) and $k = 10$ ($s = 1$); leaf steps from $k \le 8$ are checked only on the $2^{10}$, $2^{11}$
+  walks (the same pq path). *Gain:* small — CPU ×1.04 (`ms_desc`, pq with the descendant filters, ×1.08) on the 8 ids,
+  ×1.04/×1.07 on the walks. One stage at order 1024, step 1 (`TR_OneStage` as at 512; checked at $2^{12}$ by the
+  counters only, the lines differ in presentation), gained nothing (`ms_desc` ×1.03), so it is not used; one stage also for the step 2 of the order-512 group
+  ("always") gave `ms_desc` ×1.38 in sum but ranged from ×8 faster to ×3 slower per id, so it would need its own threshold.
 
 ANUPQ: ranks 5 and 6 ran on ispacex/anupq `correctness` (the audit fixes) with union-find and
 `PQ_NOSTAB`. Ranks 2–4 and 7, and the $2^{10}$ search in `../pq1024`, ran before those fixes;
 #96 and #99 can change descendants, so they were repeated on the same build ecdf1a7
 ([D5-3](https://math.kaiku.tech/issue/D5-3)): ranks 2–4, 7 and 8 give the same candidates, and the $2^{10}$ search the same
 858 chunk tables, 3400 candidates and lattice answers (`../pq1024/results`, up to the time columns).
+
+## Tahara's rule on subtrees (`TAHV`, MATH-40)
+
+**Lemma T.** Let $V$ be a finite 2-group of 2-class $c \ge 2$ and $R$ a finite 2-group with
+$R/P_{c+1}(R) \cong V$ (that is, $R$ is $V$ or lies in the subtree of $V$ in the generation tree). Then
+$R_{ab}$ and $V_{ab}$ have the same number of invariants $\ge 4$.
+
+*Proof.* A surjective homomorphism $\varphi$ maps $P_i$ onto $P_i$ (induction on
+$P_{i+1} = [P_i, G]P_i^2$). For an abelian 2-group $A$, $P_i(A) = 2^{i-1}A$. Applied to $R \to R_{ab}$:
+the image of $P_{c+1}(R)$ in $R_{ab}$ is $2^cR_{ab}$, so $V_{ab} = R/\gamma_2(R)P_{c+1}(R) \cong R_{ab}/2^cR_{ab}$.
+Then $2V_{ab} \cong 2R_{ab}/2^cR_{ab}$, and since $c \ge 2$, $2^cR_{ab} \le 4R_{ab} = \Phi(2R_{ab})$, so
+$\mathrm{rk}\,2V_{ab} = \mathrm{rk}\,2R_{ab}$. The number of invariants $\ge 4$ of an abelian 2-group $A$
+is $\mathrm{rk}\,2A$. $\square$
+
+**Theorem T.** If $V$ has 2-class $\ge 2$ and $V_{ab}$ has at most one invariant $\ge 4$, then no
+candidate $Q$ whose parent $R = Q/P_{c'}(Q)$ ($c'$ the 2-class of $Q$) lies in the subtree of $V$ (or is $V$) is a counterexample.
+
+*Proof.* $Q_{ab} = R_{ab}$ ($n \in \gamma_3(Q) \le \gamma_2(Q)$), which by Lemma T has at most one
+invariant $\ge 4$; $Q$ has class 3, so $D_4(Q) = \gamma_4(Q) = 1$ by Tahara's Cor. 19 (see Tahara's rule
+above) and $D_5(Q) = 1$. $\square$
+
+Every immediate descendant has 2-class $\ge 2$, so `tree.g` (`PQ2048_TAHV=1`) drops such an $H$
+before (Г$_N$), at any order (`tahV[k]`), and a vertex of a STARTFILE that is not elementary abelian
+likewise before it is expanded (`tahV0[k]`; its own cover search was done by the piece that wrote it). A dropped
+child counts as alive for the step sieve, in the walk and across deferred pieces (`sieve_deferred.py` counts `tahV`).
+`PQ2048_TAHVNEG=1` (negative control of the checks only) makes the rule WRONG: it drops vertices with up to two
+invariants $\ge 4$.
+
+*How it relates to rule 1.* The condition "$\ge 2$ invariants $\ge 4$ in the abelianization" does
+not pass to arbitrary quotients, but along the tree it is *constant* from 2-class 2 on (Lemma T);
+every parent $R$ of 2-class $\ge 3$ lies in exactly one subtree of a 2-class-2 vertex, $R/P_3(R)$.
+So the cut is lossless for counterexamples, exactly like Tahara's rule and Theorem A1, which are
+special cases of it (a leaf; a vertex of order $2^{N-2}$ and 2-class 2). Like Tahara's rule it drops
+candidates with $D_5 = 1$, of every order: the check compares the candidates with the rule against
+those without it whose $Q_{ab}$ has $\ge 2$ invariants $\ge 4$ (`tahv_test.sh`, `tahv_piece_check.sh`,
+`tahv_filter.g`).
+
+*For the LIBROOT step $2^d \to 512$* ($V$ of 2-class 2, $|\Phi(V)| = 2^{9-d}$,
+$V_{ab} \cong (\mathbb Z/4)^a \times (\mathbb Z/2)^{d-a}$, $a = 9 - d - \log_2|\gamma_2(V)|$): $V$ is kept
+only if $|\gamma_2(V)| \le 2^{7-d}$, i.e. $\le 8$, $4$, $2$ for $d = 4, 5, 6$ (`tahv_scan.g`).
+
+*Checks (MATH-40, 2.12.2026).* `tahv_test.sh` (whole walks, run flags + sieve; `ax42/tm/20261202-080707-m40-libroot-tahv-check1-33d9493`):
+$2^9$ ranks 2–6 and $2^{10}$ ranks 2–3 — the candidates with the rule are exactly those without it with $\ge 2$
+invariants $\ge 4$ (28/37, 69/113, 11/20, 0/0, 0/0; 40/52, 305/414), the order-$2^{\rm LOGQ}$ ones the same
+unfiltered (18, 63, 11; 12, 236), and the lists of lower orders differ (the rule acts). `tahv_piece_check.sh` on
+31 finished LIBROOT pieces of the rank-4 $2^{12}$ run `m40-r4-12c` (ax42): 31/31 the same, the 4096-candidates
+unchanged; 29 pieces (no kept id) take 1–3 s instead of 21–4587 s of CPU, the two with kept ids (d00020, d00028) about the same
+(+9 %, +11 % CPU). LIBROOT ids kept (`tahv_scan.g`, all ids, `ax42/tm/20261202-080635-m40-libroot-tahv-scan-33d9493`):
+rank 4: 386 of 6 709; rank 5: 681 of 5 829 109; rank 6: 26 of 2 948 829 (all at the start of the ranges;
+every kept one passes (Г$_{12}$)). Rank 7 would keep only the abelian $(\mathbb Z/4)^2 \times (\mathbb Z/2)^5$,
+rank 8 nothing.
+
+*Checks after the review (703) of #202* (`kimmy/tm/20261202-165520-m40-tahv-check2-ad1ef29`): the negative control
+`PQ2048_TAHVNEG=1` (a WRONG rule, $\le 2$ invariants $\ge 4$) compares DIFFERENT wherever the filtered list is not empty
+($2^9$ ranks 2–4: 28, 66, 11 lost; $2^{10}$ ranks 2–3: 40, 289 lost); ranks 5–6 at $2^9$ have no candidate either way,
+so there the check is vacuous. `tahv_piece_check.sh` on 15 random B pieces (12 ordinary, 3 deferred) and 15 random C pieces of
+`m40-r4-12c` (kimmy; STARTFILE vertices of order 256 and 512, so `tahV0` acts: 20 of the 30): 29 SAME, one C piece
+(2627) not finished in 1 h; piece 0020 had 37 candidates, none with $\ge 2$ invariants $\ge 4$, and has none with the rule
+(the only piece where `tahV0` met candidates; in the others it acted on pieces already empty without the rule).
+The checks reach LIBROOT only through the 31 rank-4 pieces above; the $2^9$/$2^{10}$ walks do not.
 
 ## Not proved
 
@@ -892,3 +993,381 @@ them is used for pruning beyond what is said below.
    checked on a sample.
 
 † — not checked against the source.
+
+## Estimate for $2^{12}$
+
+[MATH-40](https://math.kaiku.tech/issue/MATH-40), branch `math40-est12`. The walk of `tree.g` with
+$N_{\max} = 11$ is measured on random vertices instead of walked (`sample12.g`, `run_sample12.sh`,
+`est12.py`): every vertex of order $\le 2^{9}$ is in SmallGroups, and a vertex of level a
+($2^{10}$) or a leaf ($2^{11}$) has a unique tree parent of order $\le 2^9$ (or, for a leaf, of
+level a). Random ids of one rank and order are expanded to levels a and b with the filters of
+`tree.g`; up to `M2` of their level-a children are expanded to the leaves, and `MC_Data` is timed on up
+to `M3` parents.
+
+The level-a children of the elementary abelian roots $2^d$ have order $2^{10}$, outside the library;
+`roots12.g` draws them as quotients $R/U$ of the $p$-cover $R$ of $2^d$, with exact counts. With
+$M$ the multiplicator ($\dim m = d(d+1)/2$), $W = R'$ ($\dim w = d(d-1)/2$), $U \le M$ of
+codimension $s = 10 - d$, $u = m - s$ and $i = \dim(U \cap W)$, the number of $U$ with a given $i$ is
+$2^{(w-i)(u-i)}[w, i]_2[m-w, u-i]_2$, and $V_{ab}$ has $i - i_{\min}$ invariants $\ge 4$,
+$i_{\min} = w + u - m$ (Theorem A drops $i = i_{\min}$, Theorem A1 also $i = i_{\min}+1$). Classes are
+taken as $\#U/|GL(d,2)|$ (trivial stabilisers; a lower bound).
+
+Check of the method on $2^{11}$, rank 4, without Theorems A/B and Tahara (as MATH-71): level 9
+$2.09\cdot10^4$ (exact 21 256), leaves $5.22\cdot10^4$ (exact 52 181).
+
+Result (20.11.2026, before Theorem A1 was in the code): walk ≈ 92 CPU-days (rank 5, order 512:
+71 ± 33), $1.7\cdot10^5$ parents, cover search ≈ 35 ms each. Roots after Theorem A: $1.8\cdot10^3$,
+$1.1\cdot10^7$, $2.1\cdot10^7$, $2.3\cdot10^3$ classes for $d = 4..7$, ≈ 5 600 CPU-days, almost all
+on roots with one invariant $\ge 4$ (0 leaves), which Theorem A1 drops. Left after A1: 298,
+$5.0\cdot10^4$, $1.5\cdot10^3$ classes ($d = 4, 5, 6$; $d \ge 7$: none).
+
+## The root step to $2^{LOGQ-2}$ (`rootgen.g`, MATH-40)
+
+At $2^{12}$ the root step of a rank-$d$ walk (the elementary abelian $2^d$, step $10-d$, children of order
+$2^{10}$) is neither in SmallGroups nor within reach of `PqDescendants`; its line is taken out of B by hand
+(`B/root_*.removed`, which `run_rank.sh` accepts). `rootgen.g` generates these children directly, one per isomorphism class, as $V = R/U$
+($R$ the $p$-cover of $2^d$, $U \le M$ of codimension $s$; notation of the previous section). Two $U$ give
+isomorphic $V$ iff they are in one orbit of $GL(d,2)$ acting on $M$ by lifts of automorphisms. The orbits are
+taken in two stages, for each $i = \dim(U \cap W) \ge i_{\min} + 2$ (Theorems A, A1 and `TAHV` drop the rest):
+
+1. orbits of $GL(d,2)$ on the $i$-dimensional $A \le W$, as orbits on their annihilators $Z \le W^*$ (sets of
+   points of the permutation action on $W^* \setminus 0$), built as a ladder $Z \mapsto Z + v$ with duplicates
+   removed by `RepresentativeAction`, with stabilisers $H_A$;
+2. for each $A$, the orbits of $H_A$ on all $U$ with $U \cap W = A$ (listed: $|Y_A| = [d, u-i]_2\, 2^{(u-i)(w-i)}$).
+
+**Completeness check** (in every run, per $i$): $\sum_A |GL|/|H_A| = [w,i]_2$ and
+$\sum_U |GL|/|H_A|\cdot|U^{H_A}| = 2^{(w-i)(u-i)}[w,i]_2[m-w,u-i]_2$, the exact number of $U$. Each built $V$ is
+checked (order, rank, 2-class 2, the number of invariants $\ge 4$ equals $i - i_{\min}$) and filtered as
+`tree.g` filters a child of that order: by $i$, then (Г$_{LOGQ}$) (`PR_Data(V, LOGQ).p5b`). A kept $V$ gets a
+dump line `{"order":2^LOGV,"code":..}`, the `STARTFILE` of a stage-C piece. `PART`/`NPARTS` build only the
+classes with number $\equiv$ `PART` mod `NPARTS` (the sums are always whole). The dump goes into stage C as
+its own `Cin` pieces; `rootgen.g`'s stat file is not a `tree.g` one, so the root step's counts are reported
+beside `summary.json`, not in it.
+
+The sum over $U$ equals the sum over $A$ times $|Y_A|$, so it checks stage 1 and that $Y_A$ is listed whole;
+that each class has one representative holds because $\psi$ is an isomorphism of the lifted group onto $P$
+($|P| = |GL(d,2)|$ is checked), so the preimages of the generators of $\mathrm{Stab}_P(Z)$ generate exactly $H_A$,
+whose orbits on $Y_A$ are the classes; the `IdGroup` checks below test it. Not checked: negative controls for the
+filter (t8) and walk comparisons; that the `PART` pieces together build every class; `rootgen_check.sh` reuses
+`.done` files of an earlier run in the same `OUT`.
+
+**Validation** (`rootgen_check.sh OUT [PAR]`, each check a separate GAP; verdict in `OUT/check.json`;
+`m40-rootgen-check-0f94f43`, ok):
+
+| check | result |
+|---|---|
+| every class, no filter (`KEEP:="all"`), order 128, $d = 3,4,5$ | 15, 604, 151 classes = the library's 2-class-2 groups of that rank, same `IdGroup` set |
+| the same at 256, $d = 3..6$ | 4, 3566, 26 065, 433, same `IdGroup` set |
+| filtered (`TAHV` + (Г$_{10}$)) at 256, $d = 3..6$ | (id, kept) = the library's (≥ 2 invariants ≥ 4, `p5b`): 4, 91, 18, 1; dump lines = kept |
+| counts at 512 ($d=4$ all; $d = 4,5,6$ by $i$, no (Г)) | 6709; 386, 681, 26 (as `tahv_lib.sh`) |
+| negative controls `NEGCTL:="A"`, `"U"` (one orbit dropped) | the sums fail (at $i = 2$) |
+| walk of `tree.g` at `LOGQ=10` from the generated dump vs from the library ($d = 4, 5$) | vertices at $2^8$ = kept; `vert, par, cand, cut, fallback, tah19, tahV, noexp, skipped` at $2^9, 2^{10}$ equal; candidates 277, 12 |
+
+**At $2^{12}$** (`m40-rootgen-prof2-337c3c3`): rank 5 — 62 503 classes with $i \ge i_{\min}+2$
+($i = 7..10$: 22, 6, 2, 1 orbits of $A$), sums exact, 31 min of one core without building $V$; rank 6 — about
+10 min per $A$ at $i = 13$ ($|Y_A| = 166\,656$).
+
+## Compressed pq output
+
+[MATH-525](https://math.kaiku.tech/issue/MATH-525). The heavy order-256 vertices of the $2^{12}$ walk
+left 40+ GB of pq files each (two died with "No space left" on ax42 in
+`ax42/tm/20261123-151153-m40-heavy15-8cc20e4`). Measured on two vertices of `m40-vertices40` with the
+stock pq (ecdf1a7; sampled every 10 s; `kimmy/tm/20261123-223133-m525-measure-8cc20e4`; GB = $10^9$
+bytes): at the peak, **about 3/4 is pq's
+`<ident>_class<n>`** — the p-covering groups of the capable descendants, which pq's `iteration()` saves
+for a next class that `PqDescendants` (default `ClassBound`) never asks for — and the rest is
+`GAP_library`; pq's unlinked temporary files (`tmpfile()`, always in `/tmp` under glibc, a 9.8 GB tmpfs
+on kimmy) add ~10%.
+
+| vertex | peak | `_class` | `GAP_library` | unlinked |
+|---|---|---|---|---|
+| v0033_13 | 1.60 GB | 1.14 GB | 0.46 GB | 0.11 GB |
+| v0004_14 | 2.38 GB | 1.73 GB | 0.65 GB | 0.23 GB |
+
+`GAP_library` compresses about 30 times with `gzip -1` (461.6 → 12.4 MB, 648.5 → 22.4 MB).
+
+**The flag** `GZ` (environment `PQ2048_GZ=1`, with `PQ2048_STREAM=1 PQ2048_STREAMFILE=1`; `children.g`,
+documented in `tree.g` and `run_rank.sh`) runs the pq call of `CH_Stream` through pqrun.sh's wrappers
+`pq-gz`/`pq-nostab-gz`, i.e. the pq of ispacex/anupq `pq-gz-library` with
+
+- `PQ_GZ=1`: the descendants for GAP go through one `gzip -1 >> GAP_library.gz` pipe per construction
+  (concatenated gzip members are one gzip file, which `InputTextFile` reads); `CH_FileIterator` reads it
+  block by block as before;
+- `PQ_NOCLASSFILE=1`: `<ident>_class<n>` is written to `/dev/null`; should pq go on to a next class after
+  all, it stops with an error instead of reading an empty file.
+
+That pq's `TemporaryFile()` also honours `TMPDIR` (mkstemp + unlink), with or without the flags.
+pqrun.sh builds it (ispacex/anupq at 0690fc2) when `PQ2048_GZ=1` is in its environment and there is no
+`anupq-src/`. With GZ, `CH_FILEKEEP` keeps `.gz` files: `gzip -dc` one before `split_library.sh`.
+
+**Checks.** Per pq call (`gz_check.g`/`gz_check.sh`, `ax42/tm/20261123-224014-m525-gzcheck-cc54244`
+without and `ax42/tm/20261123-232200-m525-gzcheck-2552cdc` with `PQ_NOCLASSFILE`; 8 cases, orders
+16–256, steps 1–2, ±`PQ_NOSTAB`, of which 7 have descendants — $SmallGroup(64, 260)$ with step 2 has
+none): the descendants' codes agree in all; where plain pq repeats itself byte for byte (3 cases, one
+of them — order 256 with stabilisers — with automorphism data) the decompressed `GAP_library.gz` is
+that file byte for byte (elsewhere plain pq differs from itself: random stabiliser generators from
+GAP). Negative controls (`gz_neg.g`, run by `gz_check.sh`; `kimmy/tm/20261124-022748-m525-gzcheck-neg-787f8d6`):
+a `.gz` whose text stops inside a block, a pq without `PQ_GZ`, and `PQ_NOCLASSFILE` asked for two
+classes each end in an error; `gz_compare.sh` says DIFFERS on two different vertices. Whole vertices (`gz_vertex.sh`, `gz_compare.sh`: STATFILE counts
+without the times, sorted OUTFILE and DUMPFILE), kimmy, `kimmy/tm/20261123-232549-m525-vert5-2552cdc`:
+plain and GZ agree on all 5, and GZ agrees with the earlier plain run `m40-vertices40`. Peak of pq's
+files per vertex (TMPDIR plus the unlinked files pq holds open; MiB), wall time:
+
+| vertex | plain | GZ | ratio | wall plain / GZ |
+|---|---|---|---|---|
+| v0000_12 | 614 MiB | 110 MiB | ×5.6 | 637 / 617 s |
+| v0033_13 | 1546 MiB | 110 MiB | ×14 | 1106 / 1135 s |
+| v0004_14 | 2380 MiB | 221 MiB | ×10.8 | 1885 / 1915 s |
+| v0029_11 | 3345 MiB | 142 MiB | ×23.6 | 3057 / 3044 s |
+| v0078_11 | 3760 MiB | 436 MiB | ×8.6 | 3233 / 3266 s |
+
+With GZ almost all that is left are pq's unlinked temporary files (the files in TMPDIR peak at 4–25 MiB).
+The time is the same.
+
+## The step sieve
+
+[MATH-40](https://math.kaiku.tech/issue/MATH-40). The heavy order-256 vertices of the $2^{12}$ walk of
+rank 4 (stage B, `m40-heavygz`, 35 vertices, 1–72+ h each) spend almost all of their time in
+`PqDescendants`. All 35 have 2-class 2 and take steps 1–3 (`steps.g`: $\nu = 6$–$10$). Step 1
+alone takes 3–5 s (`kimmy/tm/20261129-135508-m40-prepq-probe-a3bd21e`, `"steps":[1]` lines); the hours go
+to steps 2 and 3. And the larger steps give nothing alive:
+
+* 20 vertices ($V_{ab} \cong (\mathbb Z/2)^4$, $\gamma_2(V) \cong (\mathbb Z/2)^4$; the 17 of kimmy and
+  v0048_11/12/14 of ax42): every step-1 child of class $\le 3$ with cyclic $\gamma_3$ fails
+  (Г$_{12}$) (`cut` at $2^9$: 38–302), and steps 2, 3 give no child that even reaches (Г$_{12}$);
+* 12 finished vertices of ax42 ($V_{ab} \cong [2,2,2,4]$, $\gamma_2(V) \cong (\mathbb Z/2)^3$): the
+  step-1 children pass (36–275 kept, 3–22 candidates of order $2^{10}$), every step-2 child of class
+  $\le 3$ with cyclic $\gamma_3$ fails (Г$_{12}$) (`cut` at $2^{10}$: 146–1808), and step 3 gives none
+  that reaches it.
+
+So the vertices were dear only because of steps that the walk could not use. The sieve below skips
+such steps, by a proof, not by the data.
+
+A 2-group $H$ is **alive** (for the target $2^N$, `LOGQ`) if it has class $\le 3$, cyclic
+$\gamma_3(H)$, and satisfies (Г$_N$) (`PR_Data(H, N).p5b`; for a class-2 leaf `PR_Tight2`, the same
+answer). Every vertex the walk keeps is alive.
+
+**Lemma D (alive passes to Frattini quotients).** If $H$ is alive and $L \trianglelefteq H$,
+$L \le \Phi(H)$, then $H/L$ is alive.
+
+*Proof.* $\gamma_i(H/L) = \gamma_i(H)L/L$, so $H/L$ has class $\le 3$ and $\gamma_3(H/L)$ is a
+quotient of the cyclic $\gamma_3(H)$. $d(H/L) = d(H) = d$ since $L \le \Phi(H)$, so $r_{\max}(d)$ is
+the same. Let $K$ be a subgroup for which (Г$_N$) holds in $H$ and $\bar K = KL/L$. Then $\bar K$ is
+cyclic and central, $\gamma_3(H/L) = \gamma_3(H)L/L \le \bar K \le \gamma_2(H)L/L = \gamma_2(H/L)$,
+and $\gamma_2(H/L)/\bar K$ is a quotient of $\gamma_2(H)/K$, so its rank is at most
+$\mathrm{rk}(\gamma_2(H)/K) \le r_{\max}(d)$: (Г) holds with $\bar K$. In the budget,
+$|\bar K| \le |K|$; $\bar A = \gamma_2(H/L)/\bar K$ is a quotient of $A = \gamma_2(H)/K$;
+$C_H(\gamma_2(H))L/L$ centralizes $\gamma_2(H/L)$, so $\bar B = (H/L)/C_{H/L}(\gamma_2(H/L))$ is a
+quotient of $B = H/C_H(\gamma_2(H))$; $(H/L)_{ab}$ is a quotient of $H_{ab}$; and
+$|\gamma_3(H/L)| \le |\gamma_3(H)|$, so $\bar E_1$, $\bar E_2$ are quotients of $E_1$, $E_2$. A quotient
+of a finite abelian 2-group has every $\lambda_j$ not larger (Lemma B with $H_1 = H_2$), so each join
+$\bar A \vee \bar B \vee \bar E_1$, $\bar A \vee (H/L)_{ab} \vee \bar E_2$ has every $\lambda_j$ not
+larger than the join for $H$, and the left-hand side of (Г$_N$) for $H/L$ is at most the one for
+$H$, which is $\le 2^N$. $\square$ (This is the paragraph "Passing to quotients" of Theorem 2 with
+every step written out.)
+
+**Statement 6 (smaller steps under larger ones).** Let $V$ have 2-class $c$, $V^*$, $M$, $N$ as in
+Statement 4 (in this section the nucleus is $N$ and the target order is $2^{N_0}$, $N_0$ = `LOGQ`, to keep them apart), and $H = V^*/U$ an immediate descendant of $V$ of step $s$. For every $U'$ with
+$U \le U' \le M$ and $|M : U'| = 2^t$, $1 \le t < s$, the group $H' = V^*/U'$ is an immediate
+descendant of $V$ of step $t$, and $H' \cong H/(U'/U)$ with $U'/U \le \Phi(H)$.
+
+*Proof.* $NU' \supseteq NU = M$. The terms of the lower exponent-2 central series go to images, so
+$P_{c+1}(V^*/U') = NU'/U' = M/U'$, of order $2^t > 1$, and $P_{c+2}(V^*/U') = P_{c+2}(V^*)U'/U' = 1$,
+since $P_{c+2}(V^*) = [N, V^*]N^2 \le [M, V^*]M^2 = 1$ ($M$ is central and elementary). So $H'$ has
+2-class $c + 1$, its last term $P_{c+1}(H') = M/U'$ has order $2^t$, and
+$H'/P_{c+1}(H') \cong V^*/M \cong V$: $H'$ is an immediate descendant of step $t$. Finally
+$U'/U \le M/U = NU/U = P_{c+1}(H) \le P_2(H) = \Phi(H)$, as $c \ge 1$. $\square$
+
+**Theorem S (the step sieve).** If no immediate descendant of $V$ of step $t$ is alive, then no
+immediate descendant of any step $s > t$ is alive, and the walk keeps nothing in the subtrees of the
+step-$s$ descendants of $V$.
+
+*Proof.* Let $H = V^*/U$ have step $s > t$ and be alive. Take any $U'$ between $U$ and $M$ with
+$|M:U'| = 2^t$ (it exists, $M/U$ being elementary of order $2^s$). By Statement 6, $H' = V^*/U'$ is
+an immediate descendant of step $t$ and a quotient of $H$ by a subgroup of $\Phi(H)$, so it is alive
+by Lemma D. `PqDescendants` (and the other sources of `CH_Desc`: the library for the elementary
+roots, `CH_Step1`, which omits only children of class $\ge 4$) lists every immediate descendant of
+step $t$ up to isomorphism, and being alive is invariant under isomorphism; so one listed step-$t$
+descendant is alive, a contradiction. The walk keeps only alive vertices, and a vertex below a
+step-$s$ descendant $H$ is reached only through $H$ being kept. $\square$
+
+The rule is needed for the parent of a minimal counterexample in the sense of the setup: it drops a
+step only when the walk without it would have discarded every descendant of that step (each one is
+not alive, and every vertex the walk keeps is alive), so the kept vertices, the parents, the cover
+search and the candidates are the same. What changes: steps not taken (counter `sieve`), and the
+counters `cut`, `thmB`, `thmA`, `thmA1`, `tah19` of descendants that the larger steps would have
+listed and discarded.
+
+**In the code** (`tree.g`, flag `SIEVE`, environment `PQ2048_SIEVE=1`, default off). Only for a vertex
+that chooses its own steps (no `"steps"` in its `STARTFILE` line, no `CH_FILERANGE`): its steps are
+taken in increasing order; a step-$t$ child counts as alive if it is kept, or dropped before
+(Г$_N$) by `THMA`, `THMA1`, `THMB`, `TAH19` or `TAHV` (conservatively: those rules say nothing about
+(Г$_N$)); once a step gives no alive child, the larger steps are not taken, and with `DEFERFILE`
+their deferred lines are not written. A deferred step of a vertex (a line with `"steps":[s]`) is
+taken as before. Without the flag the walk and the stat file are unchanged (the key `sieve` is
+written only with it). For the checks only, `PQ2048_SIEVENEG=1` (with `PQ2048_SIEVE=1`) is a
+deliberately wrong sieve that drops every step after the first.
+
+**Checks** (29.11.2026; code 650708c–0e217e4, the walk code as in 10f65a1).
+
+* *The walk with and without the sieve* (`sieve_test.sh`: `tree.g` whole from $2^d$; candidate lines compared byte
+  for byte, counters without `cut`, `calls`, `thmA`, `thmA1`, `thmB`, `tah19`, `ms_*`):
+
+  | | plain (step rules only) | with the flags of the $2^{12}$ run |
+  |---|---|---|
+  | $2^8$, ranks 2/3/4 | 19 / 50 / 9, same | 16 / 13 / 0, same |
+  | $2^9$, ranks 2–6 | 40 / 178 / 159 / 9 / 0, same | 37 / 113 / 20 / 0 / 0, same |
+  | $2^{10}$, ranks 2/3/4 | 55 / 479 / 2915, same; the sieve took away 134 steps in rank 4 | see MATH-40 |
+
+  The plain counts are those of SmallGroups and of the $2^{10}$ run (rank 4 at $2^{10}$: 9 + 150 + 2756). Jobs
+  `ax42/tm/20261129-140808-m40-sieve-ctl89-650708c`, `kimmy/tm/20261129-145430-m40-sieve-ctl10-0e217e4`.
+* *Negative controls*: `PQ2048_SIEVENEG=1` (every step after the first dropped) gives 0 candidates in every case
+  with candidates; two subtly wrong sieves (a step with $\le 2$, or $\le 5$, alive children taken as dead) are
+  reported DIFFERENT by the same comparison (2^10 rank 2: 55 → 51 candidates for $\le 2$),
+  `ax42/tm/20261129-152018-m40-sieve-mutant-0e217e4`.
+* *The heavy vertices themselves* (`sieve_vertex_check.sh` against the results without the sieve): all 17 of kimmy
+  (`kimmy/tm/20261129-141644-m40-sieve-vcheck-km-379ed72`, 10 s each instead of 1–28 h) and the 14 finished of ax42
+  (`ax42/tm/20261129-143851-m40-sieve-vcheck-ax-0e217e4`, 10–162 s instead of 1.5–43 h; 12 of them with 36–275
+  dumped vertices and 3–22 candidates) agree: the stat counts, the candidate lines and the dump lines.
+
+**Across deferred pieces** (`sieve_deferred.py OUTDIR`). A deferred step is a piece of its own, so
+`tree.g` does not sieve it; but Theorem S applies all the same: if a finished piece of a vertex with
+step $t$ has no alive child (at level $k + t$ the counters `vert`, `thmA`, `thmA1`, `thmB`, `tah19`,
+`tahV` are 0), the pieces of the same vertex with larger steps give nothing. In the $2^{12}$ run of rank 4
+(`$JOB_CACHE/m40-r4-12`, 29.11.2026) this closes 63 deferred pieces: 58 were done, and all 58 are
+empty, as the theorem says (no kept vertex, no candidate, empty dump: 0 violations); the other 5 are
+the 5 open step-4 pieces of order 128 (d00020, d00157, d00183 by an empty step 2; d00266, d00288 by
+an empty step 3).
+
+## $2^{12}$: the cover search on the parents of order $2^{11}$ (`COVERMAX`)
+
+[MATH-40](https://math.kaiku.tech/issue/MATH-40), 30.11.2026. **The $2^{12}$ runs up to here searched no
+candidate of order $2^{12}$.** `tree.g` runs the cover search only on parents of order
+$\le 2^{\mathtt{COVERMAX}}$ and gives candidates of order $2|R|$; vertices of order $2^{N_{\max}}$ are leaves.
+For the minimal counterexample $Q$ of order $2^{12}$ the parent is $R = Q/\langle n\rangle$ of order $2^{11}$,
+a leaf. `run_rank.sh` took `LOGQ` from the environment since 090494d (`NMAX = LOGQ - 1`) but kept
+`COVERMAX:=10` in its three `tree.g` calls; so did `gz_vertex.sh`, `boinc/make_batch.sh` (the header
+`covermax=10` of batch 195), `sieve_test.sh` and `thma1_test.sh`. Every candidate of the rank-4 run
+`$JOB_CACHE/m40-r4-12` (52 339, stage L of 27.11) has order $2^{11}$ — closed already (MATH-76) — and
+its parents of order $2^{11}$ (106 308 kept leaves in the LIBROOT pieces of batch 195 alone) were
+counted in `par[11]` and dropped. The intent was $2^{12}$: `steps.g` rule 3 ("a child of order
+$2^{N_{\max}}$ … only matters as a parent"), `TAH19` ("dropped before (G_N) and the cover search") and
+the $2^{12}$ estimate (cover search on the parents of order $2^{11}$) all assume it.
+
+**The fix.**
+
+* `run_rank.sh`: `COVERMAX` from the environment, default `LOGQ - 1` = `NMAX`; `gz_vertex.sh` 11;
+  `sieve_test.sh`, `thma1_test.sh` `LOGQ - 1`; `boinc/make_batch.sh` writes `covermax=LOGQ-1`
+  (`run_piece.sh` of every image already reads it from the header).
+* `tree.g` stops with an error when `COVERMAX < NMAX`, unless `COVERLOW := true` (for the negative
+  control only): the mistake cannot repeat silently.
+* `PARFILE` (`tree.g`; `run_rank.sh` writes `A/par_a.jsonl`, `B/par_ID.jsonl`, `C/par_ID.jsonl`,
+  `gz_vertex.sh` `par_NAME.jsonl`): a line `{"order","code"}` for every parent of order $2^{N_{\max}}$,
+  so that the cover search on the leaves can be redone without the walk.
+* `rank_sum.py OUTDIR LOGQ`: the candidates of order $Q = 2^{\mathtt{LOGQ}}$ into `OUTDIR/cQ.jsonl`, the
+  lattice into `bQ.jsonl` (before: order 2048 whatever `LOGQ`; `run_rank.sh` passes `LOGQ`).
+* With `PQ2048_SIEVE=1`, `run_rank.sh` takes the deferred pieces of stage B in increasing step and
+  marks a piece closed by Theorem S across pieces (`sieve_deferred.py --closed`: a finished smaller
+  step of the same vertex with no alive child) as `B/b_ID.sieved` instead of running it; at the end
+  `sieve_deferred.py` checks that every finished closed piece is empty.
+
+**The rules at `COVERMAX = NMAX = LOGQ - 1`.** Every pruning rule of the run is stated for candidates of
+order $2^{\mathtt{LOGQ}}$, i.e. for exactly this search; none relied on the leaves not being searched:
+(Г$_N$) and the sieve's "alive" with $N = $ `LOGQ`; Theorems A, A1, B at order $2^{\mathtt{LOGQ}-2}$
+(the children they drop fail (Г$_{\mathtt{LOGQ}}$) or are leaves dropped by `TAH19`); `TAH19` is a
+statement about the candidates $Q$ over a leaf ($Q_{ab} = H_{ab}$, Tahara: $D_4(Q) = \gamma_4(Q)$), so
+it is what makes dropping the leaf before its cover search sound; `TIGHT` gives the answer of
+`PR_Data(H, LOGQ)` on class-2 leaves; the step rules are for candidates of order $\le 2^{\mathtt{LOGQ}}$
+(rule 3 drops only children of 2-class 2, which are no parents). `NOSTAB`'s one-stage path is
+reached only at $k = 9$, $k + 1 = N_{\max}$, i.e. not at $2^{12}$; its plain path (every step into the leaves, since
+2.12.2026) does run there and leaves the walk the same ("No automorphism groups for leaves"). The cover search rebuilds every
+parent from its code (`PcGroupCode`, `PrimePGroup`), so nothing of pq's automorphism data is used.
+
+**Safeguards and helpers added with the fix** (review of #199):
+
+* `rank_sum.py` reads `logq` from the stat files (all must agree, and with the `LOGQ` given) and refuses a
+  stat file with `covermax < nmax` whose `par[2^nmax]` is not 0; `--check` only checks. `run_rank.sh` calls
+  it before stage B and before stage C, so an OUTDIR (or BOINC results merged into it) with pieces of the
+  old $2^{12}$ runs is not taken as done: such pieces must be removed and run again.
+* `rerun_pieces.sh`, `run_parts.sh` take `LOGQ` and `COVERMAX` from the environment as `run_rank.sh` (they
+  had `LOGQ 11` written in); `boinc/run_piece.sh` defaults `covermax` to the header's `nmax` and accepts the
+  flag `SIEVE`.
+* `.github/workflows/boinc-image.yml`: the pilot header has `covermax=11`. **Its reference
+  (`boinc/pilot12/b_dL10.stat.json` and the candidate sha256) is of `covermax=10` and must be made again
+  with `covermax=11` before the next `boinc-v*` tag**, or the pilot fails and nothing is pushed. Done: the new
+  reference is the same piece through `run_piece.sh` natively (pq 0690fc2, `kimmy/tm/20261129-210648-m40-cov-pilotref-8ba829c`,
+  5060 s): every counter of the old one unchanged, plus `cand` 312 of order $2^{12}$ and `fallback` 219 at $2^{11}$; 430 candidate
+  lines, sha256 `f01c922d…`. A BOINC
+  piece writes no `PARFILE` (the result format of `run_piece.sh` has no section for it).
+* `BIDS=skip|only` (`run_rank.sh`): the id-range (LIBROOT) pieces of stage B run apart, e.g. on another
+  machine. `skip` moves them, with whatever results they have, to `B/held_ids/`; `only` runs just them
+  (the rest to `B/held_other/`), needs `L1 < L2` (then stage C has nothing) and sums without stage A
+  (`rank_sum.py --no-a`). The two runs, each with its own (deterministic) stage A, add up to one run:
+  their summary levels add and their candidate lists join (the ids are to be renumbered). The mode is
+  kept in `B/bids`; another mode on the same OUTDIR is refused. Stage B counts as done only over the
+  pieces that have an `in_` file in `B/`.
+* `gz_compare.sh`/`sieve_vertex_check.sh` against results of `COVERMAX` 10 now report the stat as
+  different (the key `covermax`, and the new candidates of order $2^{12}$): those references are of the
+  old search.
+
+## ANUPQ's GAP library (`pqrun.sh`, `PQ2048_ANUPQLIB`)
+
+[MATH-40](https://math.kaiku.tech/issue/MATH-40), comment 32023. Up to 2.12.2026 the runs on our machines
+used the fork's pq *binary* but the *GAP library* of the anupq 3.3.2 release in `$JOB_CACHE/gap/pkg/anupq`,
+which lacks the GAP-side audit fixes (0018fb5, automorphisms handed to pq in its own pcp; 246cbf9, 3eca834,
+b030061); the BOINC image has the fork for both. Now `pqrun.sh` puts the built fork as `pkg/anupq` into a
+GAP root of its own, first in the list (`-l "root;"`). `LoadPackage("anupq")` takes it because its version
+3.3.3dev is higher (GAP ranks a "dev" version above the release; the order of the roots decides only
+between equal versions), and the wrapper stops if GAP reports another library or none.
+
+`PQ2048_ANUPQLIB` is `fork` or `release`. Default: `fork` for the GZ build (0690fc2) and for `anupq-src`,
+`release` for the plain build (`nostab` 3ea52b4, now pinned: master + `PQ_NOSTAB`, without the fixes in
+binary or library, never compared with the runs, so it stays as it was).
+
+**Check** (`lib_check.sh`: a random sample of finished pieces walked again and compared exactly — every
+counter but `ms_*`, the candidate lines, the dump, PARFILE — plus a negative control that every single
+change to a result is reported). On the $2^{12}$ rank-4 run `m40-r4-12c`, made with 3.3.2:
+
+| | pieces | identical |
+|---|---|---|
+| fork library, kimmy (`m40-anupqlib-check-0571468`) | 40 ordinary + 20 deferred of B, 40 of C | 100 |
+| release library, the same job (control) | 25 | 25 |
+| fork library, ax42, LIBROOT (`m40-anupqlib-check-lib-0571468`) | 10 | 9; d00096 over the 2 h limit, unchecked |
+
+The time of pq with the fork's library: within ±10 % on kimmy's pieces, up to +39 % on short LIBROOT pieces.
+
+## Split widths (`run_rank.sh`)
+
+`split`'s suffix width grows with the number of pieces (at least 4 digits, 5 for deferred steps, as
+`shuffle_split.py`). With the fixed `-a 4`/`-a 5`, stage A of ranks 5 and 6 at $2^{12}$ (582 922 and
+294 884 deferred steps) ran out of suffixes at $10^5$ pieces and B was silently cut. `run_rank.sh` now
+stops on a failed split and, on every start, checks that the pieces hold `B/in.jsonl` (`Cin/all.jsonl`)
+exactly: the lines of `B/in_*`, `B/held_*/in_*` and `B/*.removed` (lines taken out of a piece by hand); an
+OUTDIR split by the old script, or split twice with two widths, is refused (remove `B/` and rerun; A is
+kept).
+
+## $2^{12}$, ranks 5 and 6: result (MATH-40, 15.12.2026)
+
+**Every candidate of order $2^{12}$ of ranks 5 and 6 has $D_4 = D_5 = 1$** (lattice, variant B; $D_n = \gamma_n$ at
+every level). With rank 4 (`prop:4096r4`) and Tahara's rank $\le 3$, a 2-group of order $2^{12}$ and class 3 with
+$D_5 \ne 1$ has rank 7 or 8 (ranks $\ge 9$: every candidate has rank $\le \log_2|Q| - 4$, `prop:rank8`; paper `prop:4096r56`,
+[ispacex/mikh#113](https://github.com/ispacex/mikh/pull/113)). Flags common to every part: `THMA,THMA1,THMB,TAH19,TIGHT,
+LIBROOT,NOSTAB,STREAM,STREAMFILE,TAHV,SIEVE`, `LOGQ=12`, `COVERMAX=11`, ANUPQ fork (binary and GAP library); parts (a) and (c)
+also `PQ2048_GZ=1`; the four `AUTK` pieces and the ax42 replica of `c_r6_0355` ran with `tree.g`/`run_piece.sh` of c980b90
+mounted over the `boinc-v7` image (hence the different `# code` line of that replica), the four pieces with `AUTK`.
+
+| part | rank 5: parents $2^{11}$ / cand. $2^{12}$ | rank 6 | jobs |
+|---|---|---|---|
+| (a) LIBROOT ids kept by `TAHV` (`tahv_lib.sh`) | 12 114 621 / 1 661 (+792 of $2^{11}$) | 4 977 182 / 29 (+13 of $2^{11}$) | r5 `kimmy/tm/20261202-215402-m40-r5-12-lib-kimmy-69ebb36`, `kimmy/tm/20261204-230808-m40-r5-12-lib-kimmy2-9fda99a`; r6 `ax42/tm/20261204-230100-m40-r6-12-lib-ax42-9fda99a`, `kimmy/tm/20261207-123325-m40-r6-12-lib-kimmy-9fda99a`, `ax42/tm/20261208-191948-m40-r6-12-lib-ax42b-9fda99a`; lattice `kimmy/tm/20261204-151158-m40-r5-12-lib-kimmy-lat-9fda99a`, `kimmy/tm/20261207-123333-m40-r5-12-lib-kimmy2-lat-9fda99a`, `ax42/tm/20261209-070639-m40-r6-12-lib-lat-9fda99a` |
+| (b) root step to $2^{10}$ (`rootgen.g`, BOINC 244/245) | 19 987 888 / 138 701 | 38 507 912 / 1 326 | vertices `ax42/tm/20261211-124857-m40-roots12-gen-fda974d`; `kimmy/tm/20261213-073416-m40-root12-collect-f24baf1`, `kimmy/tm/20261213-080140-m40-root12-rerun-f24baf1`, `ax42/tm/20261214-040904-m40-root12-autk-pieces-c980b90`; lattice `kimmy/tm/20261214-101608-m40-root12-lat-95953ec` (`root12_lat.sh`), summary `kimmy/tm/20261214-221040-m40-root12-latsum-95953ec` (`root12_latsum.py`) |
+| (c) ordinary (`run_rank.sh`, `BIDS=skip`, root step removed) | 328 759 / 1 145 (+32 of $2^{11}$) | 933 / 3 | `ax42/tm/20261210-083652-m40-r56-12t-prod-9fda99a` |
+| **total** | **32 431 268 / 141 507** | **43 486 027 / 1 358** | sums of (a) rank 5 and (b): `kimmy/tm/20261214-221942-m40-r56-numbers-95953ec`; (a) rank 6: `ax42/tm/20261209-070606-m40-r6-sum-ax42-nogit` + `kimmy/tm/20261209-070611-m40-r6-sum-kimmy-nogit` (id 7532413, run on both, counted once) |
+
+Checks: completeness of every part (pieces = inputs, id ranges tile `CH_RANGE512`, `calls[2^10]` = dump lines,
+candidate lines = stat counts, PARFILE = `par[2^11]`); BOINC pieces in two replicas byte for byte — 1122 of 1126,
+`c_r6_0355` by kimmy + ax42 (equal but for `# code`), the four `AUTK` pieces once (0 candidates; `AUTK` in
+`../../boinc/README.md`); the candidates of order $2^{11}$ met on the way, 32 + 792 = 824 (rank 5) and 13 (rank 6),
+equal in number to the counts of the $2^{11}$ runs (counts compared, not the lines); every candidate of the root pilots
+is found in the BOINC run, and its lattice answer is reproduced, 647/647 and 17/17 (only `id` and the timings in `stats`
+differ; same code, so this shows reproducibility, not an independent check), with negative controls of the comparison and
+of the summary. CPU: (a) ≈ 470 h, (c) ≈ 21 h, (b) ≈ 1 200 h per replica on BOINC (pilot estimate), lattice of (b) ≈ 60 h. Open at $2^{12}$: ranks 7 and 8.

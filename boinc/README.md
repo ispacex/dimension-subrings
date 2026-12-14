@@ -1,16 +1,19 @@
-# boinc — the $2^{11}$ search as volunteer-computing jobs
+# boinc — the $2^{11}$ and $2^{12}$ searches as volunteer-computing jobs
 
 The search for candidates of order $2^{11}$ ([`../compute/pq2048/`](../compute/pq2048/README.md),
 section "Search by one rank") is already split into independent pieces by `run_rank.sh`. This
 directory packs one piece into one job for [BOINC](https://boinc.berkeley.edu/) through
 [BUDA](https://github.com/BOINC/boinc/wiki/BUDA-overview), the BOINC framework for Docker apps:
-one input file in, one output file out, the same bytes on every host.
+one input file in, one output file out, the same bytes on every host. The same pieces of the
+search at $2^{12}$ (MATH-40) go the same way from `boinc-v6` on: section "$2^{12}$" below.
 
 | File | What it is |
 |---|---|
 | `Dockerfile` | the image: GAP 4.15.1 and ANUPQ from our fork (correctness fixes + PQ_NOSTAB, pinned commit), the search code copied in at build time |
 | `run_piece.sh` | the entry point inside the image: a piece file → a result file |
 | `buda/Dockerfile.intel`, `buda/Dockerfile.arm`, `buda/main.sh` | the BUDA variants `intel_cpu` and `arm_cpu`: their Dockerfiles (the published image by digest) and the main program BUDA runs |
+| `buda/ds12/` | the same for app `ds12`, the search at $2^{12}$ (image `boinc-v7` since 11.12.2026, before it `boinc-v6`; `desc.json`, `Dockerfile.intel`, `Dockerfile.arm`, `main_ds12.sh`) |
+| `pilotroot/` | six root-step pieces at $2^{12}$ with the native pilots' results, for checking an image (`.github/workflows/boinc-root-check.yml`) |
 | `buda/desc.json` | the BUDA science app as the "Add science app" form records it |
 | `make_batch.sh` | split files of `run_rank.sh` → a BUDA batch directory (one job per piece and replica) and its manifest |
 | `collect.sh` | the batch's output files → compared replicas, checked against the manifest → the layout of a `run_rank.sh` run |
@@ -111,7 +114,7 @@ docker build -f boinc/Dockerfile --build-arg CODE_COMMIT=$(git rev-parse HEAD) -
 ```
 
 * Debian 12 (pinned by digest), GAP 4.15.1 from the release tarball (pinned by SHA-256), built
-  with the system GMP; IO compiled from the same tarball; **ANUPQ** from our fork ispacex/anupq at a pinned commit (branch `uf-nostab-v4`: `correctness` b7deefa — the correctness fixes proposed upstream, gap-packages/anupq #96–#121, and the union-find orbits of insoluble automorphism groups, [D5-30](https://math.kaiku.tech/issue/D5-30), less memory — with the `PQ_NOSTAB` switch on top), replacing the release's 3.3.2 — the fixes change `PqDescendants` output for input groups not in pq's own pcp and for 127 or more automorphisms (#96, #99).
+  with the system GMP; IO compiled from the same tarball; **ANUPQ** from our fork ispacex/anupq at a pinned commit (up to `boinc-v5`; for `boinc-v6` see "$2^{12}$" below: branch `uf-nostab-v4`: `correctness` b7deefa — the correctness fixes proposed upstream, gap-packages/anupq #96–#121, and the union-find orbits of insoluble automorphism groups, [D5-30](https://math.kaiku.tech/issue/D5-30), less memory — with the `PQ_NOSTAB` switch on top), replacing the release's 3.3.2 — the fixes change `PqDescendants` output for input groups not in pq's own pcp and for 127 or more automorphisms (#96, #99).
 * Of the 160-odd packages in the tarball only those GAP loads are kept: its start-up set plus
   `LoadPackage("anupq")` (29 packages, listed in `/opt/gap/loaded-packages.txt`). The set of
   loaded packages is what can change method selection and so the bytes of a result; it is the set
@@ -144,7 +147,7 @@ result.txt`.
 
 1. **Publish the image.** Push a tag `boinc-vN`: the workflow `.github/workflows/boinc-image.yml`
    builds `ghcr.io/ispacex/dimension-subrings-boinc:boinc-vN-amd64` and `-arm64` and writes their
-   digests into the job summary. Put them into `buda/Dockerfile.intel` and `buda/Dockerfile.arm`.
+   digests into the job summary. Put them into `buda/Dockerfile.intel` and `buda/Dockerfile.arm` (for $2^{12}$: `buda/ds12/`).
    The package must be public in the registry's settings.
 
    | tag | code | amd64 (`intel_cpu`) | arm64 (`arm_cpu`) |
@@ -153,11 +156,13 @@ result.txt`.
    | `boinc-v2` | `97cb2ec` | `sha256:a4e169d844d19a5a971d44737dbcc2ba630fe473be7781ef2bc8819c81628e1c` | `sha256:7ccf9780f0f4e6cb5c41e21fc658097e26a777bfbb53f0c8a4620ff76dd9d9f8` |
    | `boinc-v3` | `20247a3` | `sha256:49b169a9a396087ac3542506d80bfce2ecb1d57fffa093e0624b7594fe8ef5dc` | `sha256:34568d602464776e6f35004b7f6603e51050f5f7bc3721df058dcfc8ffea299b` |
    | `boinc-v5` | `bab60fa` | `sha256:e5d4d2b91115b7546fb257ccd4b58c065c9cf095c7f9130599663bf111a64110` | `sha256:4109cd6b5928b3850de13c520aae96dc7eec06406fef045a724e3eea3bfe9070` |
+   | `boinc-v6` | `512050c` | `sha256:d897923d3555fd037ad9a566558177df6dbfcfd4151003725960e826113daadf` | `sha256:0a2b93b75c4ffc3de3ed63b1bb185e458427e9c0ec806db8060dde7f460b79d2` |
+   | `boinc-v7` | `fda974d` | `sha256:e7735f2e091d64b923566789445c16e164ed0dec9728b73edc03d065bd9710d5` | `sha256:6de74ea2a15b8c0517d7b6f7025d10fb1ba5b39be863c87f517201f9069eab56` |
 
    `boinc-v1` does not read deferred-step lines and ignores `compact=true` (it writes the full
    lines); `boinc-v2` adds deferred steps and compact candidates; `boinc-v3` (ANUPQ with our
    correctness fixes and union-find, ispacex/anupq `uf-nostab`; the `flags=` header field;
-   `children.g`); `boinc-v5` (ANUPQ = `correctness` b7deefa + PQ_NOSTAB, GAP workspace 16g; boinc-v4 was skipped: its image still set GAPMEM=4g) is the one the variants use.
+   `children.g`); `boinc-v5` (ANUPQ = `correctness` b7deefa + PQ_NOSTAB, GAP workspace 16g; boinc-v4 was skipped: its image still set GAPMEM=4g) is the one the variants of app `dsubrings` ($2^{11}$) use; `boinc-v6` (section "$2^{12}$") the variants of app `ds12` until 11.12.2026; `boinc-v7` (section "The root step to $2^{10}$") the variants of `ds12` since.
 2. **Science app** ("Manage BUDA apps" → "Add science app"), the fields of `buda/desc.json`:
    input file names `piece.txt`, output file names `result.txt`, max output size 64 MB, gzip
    output on, max delay 7 days.
@@ -291,6 +296,152 @@ The levels above 512 (≈ 26 thousand vertices of rank 5 of orders 64–256) are
   local work (`expand_compact.g`, part of stage L).
 * **Stages A and B** stay local: A is one process, and B for rank 5 is hours of CPU plus about a
   day to generate the 5.87 million vertices of order 512, with up to a few GB per process.
+
+## $2^{12}$: the library step of rank 4 (MATH-40, `boinc-v6`)
+
+The search at $2^{12}$ (`run_rank.sh` of branch `math40-est12` with `NMAX = 11`, `LOGQ = 12`) runs
+with `LIBROOT`: the step of the root $2^4$ (elementary abelian, rank 4) to order 512 is not a pq
+call but the SmallGroups library, ids **60904–67612** of order 512 (rank 4, 2-class 2,
+`CH_RANGE512` of `children.g`; 6709 groups). Stage A writes it as lines
+`{"order":16,"code":0,"steps":[5],"ids":[a,b]}`; such a piece walks the subtree of each of its
+groups down to the candidates of order $2^{12}$ itself (no dump, no stage C). These pieces are the
+part of rank 4 that suits volunteer hosts: on the pilot (kimmy, `m40-heavy-test`) ids
+60904–60913 took 27 minutes of one core, 0.35 GB of GAP and 0.8 GB of pq's temporary files, with
+`STREAM` and `STREAMFILE` (descendants read from pq's file one at a time). The other pieces of rank
+4 at $2^{12}$ (vertices of order 256 whose pq step writes tens of GB) stay on our machines.
+
+`boinc-v6` differs from `boinc-v5` in:
+
+* **ANUPQ** `0690fc2` of `pq-gz-library`: the audit fixes, union-find and PQ_NOSTAB (`ecdf1a7`)
+  plus PQ_GZ and PQ_NOCLASSFILE, which are unused here. Its pq *binary* is the one of the $2^{12}$
+  runs on our machines (`pqrun.sh` with `anupq-src` = `ecdf1a7`; the GZ code is off without the
+  environment switches). Its *GAP library* is not: those runs keep the library of the anupq 3.3.2
+  release, the image has the fork's (3.3.3dev, with e.g. 0018fb5, automorphisms sent in pq's own
+  pcp). The groups handed to pq here are SmallGroups and pq's own output, already in pq's pcp, so
+  the results are expected to agree; the pilot piece checks it rather than assume it.
+  (`boinc-v5` has the `correctness` line, `c05b729`, used for $2^{11}$.)
+* **`run_piece.sh`** accepts the `"ids":[a,b]` field after `"steps"`, and the flags `THMA1`,
+  `STREAM`, `STREAMFILE`; `PQ_BINARY` names the pq behind `binary_nostab` for a run outside the
+  image (at $2^{12}$ the one-stage NOSTAB path is not reached: `onestage` stays empty; since MATH-40, 2.12.2026, every step
+  into the leaves runs with PQ_NOSTAB, which leaves the pieces byte for byte the same and adds no stat key).
+* **`make_batch.sh -q 12`** writes `nmax=11 logq=12` into the header (the default stays 11).
+* **The workflow** builds the image, runs the pilot piece (ids 60904–60913) in it on both
+  architectures and pushes only if `pilot12/check.py` finds the stat counters (without `ms_*`) and
+  the sha256 of the candidate lines equal to the reference run on kimmy
+  (`kimmy/tm/20261122-193259-m40-heavy-test-8cc20e4`: 118 candidates, `00af71cd…`, the counters in
+  `pilot12/b_dL10.stat.json`; since MATH-40 of 30.11.2026 the header has `covermax=11` and the reference is
+  `kimmy/tm/20261129-210648-m40-cov-pilotref-8ba829c`: the same counters plus 312 candidates of order $2^{12}$, 430 lines,
+  `f01c922d…`; `boinc-v6` itself was built against the old one). A failed pilot publishes no image of that architecture (the other
+one may already be pushed: then redo the tag; BUDA needs both digests). Every later tag runs the same
+  check: a code change that alters this piece needs a new reference.
+
+The batch: one piece per 10 ids (671 pieces, the last one 9 ids), two replicas, flags
+`THMA,THMA1,THMB,TAH19,TIGHT,LIBROOT,NOSTAB,STREAM,STREAMFILE` (those of the pilot):
+
+```bash
+i=60904; k=0
+while [ $i -le 67612 ]; do j=$((i + 9)); [ $j -le 67612 ] || j=67612
+  printf '{"order":16,"code":0,"steps":[5],"ids":[%d,%d]}\n' $i $j > in/in_dL$(printf %04d $k)
+  i=$((j + 1)); k=$((k + 1)); done
+boinc/make_batch.sh -q 12 -F THMA,THMA1,THMB,TAH19,TIGHT,LIBROOT,NOSTAB,STREAM,STREAMFILE 4 batch_dL in/in_dL*
+```
+
+≈ 300 CPU-hours for one replica (the pilot's rate; the ids are not uniform), ≈ 600 with both.
+
+**On BOINC Central** (26.11.2026): BUDA app `ds12` ("Dimension subgroups: the 2-group search of
+order 2^12"; input `piece.txt`, output `result.txt`, 64 MB, gzip, 7 days), variants `intel_cpu`
+and `arm_cpu` from `buda/ds12/` (sandbox names `Dockerfile_ds12_{intel,arm}_v6`, `main_ds12.sh`:
+not `main.sh`, which the other apps' variants use), image `boinc-v6` (code `512050c`; amd64
+`sha256:d897923d…`, arm64 `sha256:0a2b93b7…`, both pilots equal to the reference). **Batch 195**
+(`buda_38542_1795678473`): `ds12-dL-v1.zip`, 1342 jobs, expected 0.03 days, maximum 0.5 days
+(on BOINC's 4.3 GFLOPS reference host); manifest and zip on kimmy in `/srv/boinc-inputs/ds12-dL-v1/`,
+results collected by boinc-fetcher into `/srv/boinc-results/195/`.
+
+Disk and time per piece are known only for the pilot (0.8 GB of pq's files in the container's
+`/tmp`, 27 minutes); a piece that fails or is cut off on volunteer hosts is resubmitted, or run
+on our machines in the image itself (the same digest, under docker, podman or apptainer), which
+gives a replica `collect.sh` accepts. A native run (`run_piece.sh` under `pqrun.sh`, `GAP` = its
+wrapper) is not such a replica: it writes `# code unknown` unless `COMMIT` is written beside the
+code, and it uses the 3.3.2 GAP library of ANUPQ, so agreement there is expected, not guaranteed.
+
+**Back into the run.** The run's own LIBROOT piece is the one line of stage A
+(`B/in_dNNNNN`, one line for all 6709 ids at the default `CH_DEFERCHUNK`) or its hand-cut
+parts. Before `boinc-merge.sh`, put the 671 `in_dL####` files into the run's `B/` and move the
+run's own LIBROOT pieces (and any of their `b_*` results) out of `B/` (to `held/`): otherwise
+`run_rank.sh` walks those ids again and `rank_sum.py` (`B/b_*.json`) counts them twice. These
+pieces have no dump: `make_batch.sh` is called without `-d`.
+
+## $2^{12}$: the root step to $2^{10}$ of ranks 5 and 6 (MATH-40, `boinc-v7`)
+
+At $2^{12}$ the step of the elementary abelian root $2^d$ ($d = 5, 6$) straight to order $2^{10}$ is neither a pq call
+(it does not finish) nor the SmallGroups library (1024 is outside it): `compute/pq2048/rootgen.g` lists its classes as
+orbits of $GL(d,2)$ and filters them as `tree.g` would (TAHV, $(\Gamma_{12})$). Every kept vertex
+`{"order":1024,"code":…}` is the start of one walk to the candidates of order $2^{12}$, like a piece of stage C.
+The rest of ranks 5 and 6 at $2^{12}$ (stages A–C, LIBROOT ranges) was done on our machines.
+
+* **Image `boinc-v7`** = code `fda974d` (branch `math40-est12`): `tree.g` with TAHV, SIEVE and NOSTAB for leaves;
+  `run_piece.sh` takes the flags `TAHV`, `SIEVE`. The workflow's pilot (LIBROOT ids 60904–60913) agrees with the
+  reference on both architectures. `pilotroot/` holds six root-step vertices (four of rank 5, two of rank 6; four with
+  candidates) with the native pilots' stat and candidate sha256 (`kimmy/tm/20261210-133808-m40-rootpilot-r5-74c0e54`,
+  `kimmy/tm/20261210-160106-m40-rootpilot-r6-fda974d`): in `boinc-v7` all six agree on amd64 and arm64 (workflow
+  `boinc-root-check`, branch `boinc-check/v7`, run 48802996525: 6 of 6 on each architecture, and both negative controls — a wrong sha256, a changed stat counter — refused).
+* **The vertices**: `ax42/tm/20261211-124857-m40-roots12-gen-fda974d` (all classes built, `NPARTS=1`): rank 5 —
+  62 503 classes, all kept, `dump.jsonl` sha256 `a97e0497…`; the pilot's sample (classes ≡ 37 mod 200) sits at
+  those lines. Durable copy: `$JOB_CACHE/m40-roots-r{5,6}/` on ax42.
+* **The batch** (rank 5): 100 consecutive dump lines per piece (626 pieces, `c_r5_0000` … `c_r5_0625`), two replicas,
+  flags of the run:
+
+  ```bash
+  split -l 100 -a 4 -d dump.jsonl in5/c_r5_
+  boinc/make_batch.sh -q 12 -F THMA,THMA1,THMB,TAH19,TIGHT,LIBROOT,NOSTAB,STREAM,STREAMFILE,TAHV,SIEVE 5 ds12-root-r5-v1 in5/c_r5_*
+  ```
+
+  `c_r5_0000` run in `boinc-v7` under docker on kimmy as BUDA runs it (`kimmy/tm/20261211-135555-m40-root-boinc-piece-test-nogit`,
+  one CPU): input sha256 = the manifest's, wall 1 406 s, peak memory 233 MB, 326 candidates. This piece is light (59
+  parents of order $2^{11}$ per vertex against 322 on average in the pilot, 14 s per vertex against 33.7 s), so the
+  estimate comes from the pilot: ≈ 0.04 days per piece on average, ≈ 580 CPU-hours per replica. Submit bounds:
+  expected 0.05 days, maximum 0.5 days.
+* **Rank 6**: 4 998 classes, all kept, `dump.jsonl` sha256 `6e1088c2…` (pilot sample at lines ≡ 37 mod 100); 10 vertices
+  per piece (500 pieces `c_r6_0000` … `c_r6_0499`; by the pilot ≈ 1.1 CPU-hours per piece on average (median ≈ 0.6),
+  the heaviest vertex 1 567 s, ≈ 560 CPU-hours per replica; no full rank-6 piece was timed in the image):
+
+  ```bash
+  split -l 10 -a 4 -d dump.jsonl in6/c_r6_
+  boinc/make_batch.sh -q 12 -F THMA,THMA1,THMB,TAH19,TIGHT,LIBROOT,NOSTAB,STREAM,STREAMFILE,TAHV,SIEVE 6 ds12-root-r6-v1 in6/c_r6_*
+  ```
+
+* Zips and manifests: kimmy `/srv/boinc-inputs/ds12-root-r{5,6}-v1/` (zip sha256 `44c3df9b…` and `0aa66023…`).
+* **Back into the run.** These pieces have no dump; their stat files and candidates are those of stage C for the
+  removed root step (`B/root_*.removed` of `$JOB_CACHE/m40-r{5,6}-12t` on ax42, where `m40-r56-12t-prod` ran). The candidates go through the lattice (variant B)
+  as in stage L of `run_rank.sh`.
+
+* **Five vertices that no memory was enough for (`AUTK`).** Batches 244/245 (BOINC, 2026-12-11): 626 + 500 pieces; after a
+  rerun on kimmy (`kimmy/tm/20261213-080140-m40-root12-rerun-f24baf1`) every piece but `c_r6_0483`, `0484`, `0490`, `0492`
+  agreed in two replicas or has one (`c_r6_0355`). Those four ran out of 17 GB whole. Split into one-vertex pieces
+  (`kimmy/tm/20261213-200936-m40-root12-vsplit-f24baf1`), 35 of the 40 vertices took 1–15 min and < 200 MB, and five
+  (dump lines 4836, 4839, 4843, 4909, 4924) ran out of 3.5 and 17 GB with pq idle: the memory goes to autpgrp's
+  `AutomorphismGroupPGroup` (called by ANUPQ's `PQ_AUT_GROUP`), whose "Over" start (the stabiliser of a partition of
+  $G/\Phi(G)$) is all of GL(6,2) there (2.0e10), so it lists the orbit of the multiplicator's subspace $U$ in a hash table
+  (`ax42/tm/20261214-005646-m40-heavyvert-diag`, `…-020516-m40-heavyvert-aut`); the "Char" start does no better
+  (`…-022305-m40-heavyvert-autchar`). These vertices have $G_{ab} = 2^4 \times 4^2$: $K = \langle x : x^2 \in G' \rangle \Phi(G)$
+  is characteristic with $K/\Phi$ of dimension 4 (computed as $h^{-1}(\Omega_1(G/G'))\,\Phi(G)$, $h: G \to G/G'$). The flag `AUTK` of `tree.g` adds $K$ and $C_G(K)\Phi(G)$ to autpgrp's
+  characteristic subgroups and uses its "Char" start: the start group is a parabolic subgroup (3.1e7) and Aut(G) takes
+  0.2–25 s (`…-024826-m40-heavyvert-autk`; on two light vertices the order of Aut(G) equals "Over"'s). Checks
+  of this `tree.g` (c980b90): the order of Aut(G) with `AUTK` equals "Over"'s on all SmallGroups of order 64, 128, 243,
+  625, those of order 256 with number $\equiv 1 \pmod{41}$ and four more (4050 groups listed, homocyclic ones skipped;
+  0 differences), while a non-characteristic maximal subgroup in place of $K$ gives 318 differences
+  (`ax42/tm/20261214-064846-m40-autk-cmp4-c980b90`; for the nine dump vertices only the order with `AUTK` is printed:
+  "Over" does not finish on the heavy ones);
+  with the image and this `tree.g` and `run_piece.sh` mounted (`ax42/tm/20261214-040844-m40-autk-check2-c980b90`), the six
+  `pilotroot/` pieces with `AUTK` = their references (stat and candidate sha256, four with 1–3 candidates), four light
+  vertices with and without `AUTK` byte for byte the same, the five heavy vertices 5–11 min, < 160 MB, no candidates.
+  The four pieces whole with `AUTK` (`ax42/tm/20261214-040904-m40-root12-autk-pieces-c980b90`): 1.6–2.6 h, < 0.8 GB,
+  no candidates; there too `c_r6_0355` got its second replica (no `AUTK`), equal to kimmy's but for the `# code` line.
+  Equality with and without `AUTK` would hold as well if the flag were silently not installed; that it was is shown by the
+  heavy vertices, which finish only with it.
+  The next image (`boinc-v8`) carries `AUTK` in its `tree.g`; `boinc-v7` pieces stay as they are (`AUTK` changes how
+  Aut(G) is found, not Aut(G); its generators differ, so orbit representatives, i.e. the codes of children and candidates,
+  may differ in principle — the same classes and stat counters; on the checks above the results were byte for byte equal).
 
 ## Limits
 

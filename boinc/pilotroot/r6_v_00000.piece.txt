@@ -1,0 +1,2 @@
+# piece v1 name=r6_v_00000 rank=6 nmax=11 logq=12 covermax=11 steprules=true compact=true flags=THMA,THMA1,THMB,TAH19,TIGHT,LIBROOT,NOSTAB,STREAM,STREAMFILE,TAHV,SIEVE
+{"order":1024,"code":62327864557766801403565963609112635}
