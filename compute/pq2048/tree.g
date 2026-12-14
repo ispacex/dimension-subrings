@@ -62,6 +62,8 @@
 #     are not written: an immediate descendant of step s > t has an immediate descendant of step t of the
 #     same vertex as a quotient by a subgroup of its Frattini subgroup, and being alive passes to such
 #     quotients.  Counted in sieve[k], k = log2 of the vertex's order, one per step not taken.
+#   AUTK (environment PQ2048_AUTK=1) — Aut(G) by autpgrp's "Char" start with two more characteristic subgroups (below):
+#     the same automorphism groups, found without listing orbits under all of GL(d,2); no counter of its own.
 #   PARFILE — every parent of order 2^NMAX (a leaf: stored nowhere else) also gets a line {"order":..,"code":..}
 #     there, whether or not COVERMAX reaches it, so that its cover search can be redone without the walk.
 #   COVERMAX < NMAX is an error unless COVERLOW := true (a negative control only): the parents of order
@@ -118,6 +120,48 @@ TAHVNEG := TAHV and IsBound(GAPInfo.SystemEnvironment.PQ2048_TAHVNEG) and GAPInf
 if TAHVNEG then TR_Few4 := H -> Number(AbelianInvariants(H), x -> x >= 4) <= 2;
 else TR_Few4 := H -> Number(AbelianInvariants(H), x -> x >= 4) <= 1; fi;
 SIEVENEG := SIEVE and IsBound(GAPInfo.SystemEnvironment.PQ2048_SIEVENEG) and GAPInfo.SystemEnvironment.PQ2048_SIEVENEG = "1";;
+# AUTK (environment PQ2048_AUTK=1; MATH-40): how Aut(G) is computed, not what it is.  ANUPQ asks autpgrp's
+# AutomorphismGroupPGroup(G) for every vertex it expands (PQ_AUT_GROUP), and so does the cover search (MC_AutMats).  For rank
+# <= 14 autpgrp starts from the stabiliser in GL(d,2) of a partition of G/Phi(G) ("Over"); on 5 of the 4998 rank-6 vertices of
+# order 2^10 of the root step at 2^12 that partition is trivial, so it starts from all of GL(6,2) (2.0e10) and runs out of
+# memory (17 GB) listing the orbit of the multiplicator's subspace U.  Those vertices have G_ab = 2^4 x 4^2: the subgroup
+# K = <x : x^2 in G'> Phi(G) is characteristic and K/Phi has dimension 4, which autpgrp does not see.  With AUTK,
+# AutomorphismGroupPGroup(G) uses autpgrp's "Char" start, the stabiliser in GL(G/Phi) of a flag built from the images of its
+# characteristic subgroups (StabilizingMatrixGroup), with K and C_G(K) Phi(G) added to autpgrp's own list (PGCharSubgroups):
+# the start group is then a parabolic subgroup (3.1e7 there) and Aut(G) takes seconds.  Any start group containing the image
+# of Aut(G) gives the same Aut(G), and a flag built from characteristic subgroups is fixed by every automorphism.  K is computed
+# as defined, from G/G': K = h^-1(Omega_1(G/G')) Phi(G) with h : G -> G/G' (whether x^p lies in G' depends on x, not only on its
+# coset mod Phi: (x f)^p = x^p f^p mod G', and f^p for f in Phi need not lie in G' when exp(G_ab) >= p^3; review of #216).
+# Both added subgroups are characteristic in every finite p-group.  Homocyclic G keep autpgrp's "Full" start, and a call with
+# an explicit second argument is passed on unchanged.  The flag changes the generators of Aut(G) autpgrp returns, so pq's and
+# MC_OrbitReps's orbit representatives may in principle differ (other codes, the same classes); on the checks they did not.
+TR_AutKChars := function(G)
+  local p, F, h, Q, K;
+  p := PrimePGroup(G);
+  F := FrattiniSubgroup(G);
+  h := NaturalHomomorphismByNormalSubgroupNC(G, DerivedSubgroup(G));
+  Q := Image(h);
+  K := ClosureGroup(F, PreImage(h, Omega(Q, p, 1)));   # Q abelian: Omega_1(Q) = {y : y^p = 1}
+  return [K, ClosureGroup(F, Centralizer(G, K))];
+end;;
+AUTK := IsBound(GAPInfo.SystemEnvironment.PQ2048_AUTK) and GAPInfo.SystemEnvironment.PQ2048_AUTK = "1";;
+# installed once per GAP session: a second Read of tree.g must not wrap the wrappers
+if AUTK and not IsBound(TR_PGCharSubgroups) then
+  LoadPackage("autpgrp");
+  TR_PGCharSubgroups := PGCharSubgroups;
+  MakeReadWriteGlobal("PGCharSubgroups");
+  PGCharSubgroups := G -> Union(TR_PGCharSubgroups(G), TR_AutKChars(G));
+  MakeReadOnlyGlobal("PGCharSubgroups");
+  TR_AutomorphismGroupPGroup := AutomorphismGroupPGroup;
+  MakeReadWriteGlobal("AutomorphismGroupPGroup");
+  AutomorphismGroupPGroup := function(arg)
+    if Length(arg) = 1 and Size(arg[1]) > 1 and not IsHomoCyclic(arg[1]) then
+      return TR_AutomorphismGroupPGroup(arg[1], "Char");
+    fi;
+    return CallFuncList(TR_AutomorphismGroupPGroup, arg);
+  end;
+  MakeReadOnlyGlobal("AutomorphismGroupPGroup");
+fi;
 # TR_Consume(l): the list l of descendants walked as an iterator that unbinds each entry as it hands it
 # out, so a descendant and what the tests cache on it can be collected once it is handled, instead of
 # all of a vertex's descendants staying until its step is done.
