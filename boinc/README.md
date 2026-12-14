@@ -428,13 +428,17 @@ The rest of ranks 5 and 6 at $2^{12}$ (stages A–C, LIBROOT ranges) was done on
   characteristic subgroups and uses its "Char" start: the start group is a parabolic subgroup (3.1e7) and Aut(G) takes
   0.2–25 s (`…-024826-m40-heavyvert-autk`; on two light vertices the order of Aut(G) equals "Over"'s). Checks
   of this `tree.g` (c980b90): the order of Aut(G) with `AUTK` equals "Over"'s on all SmallGroups of order 64, 128, 243,
-  625, those of order 256 with number $\equiv 1 \pmod{41}$ and four more (4059 groups, 0 differences), while a
-  non-characteristic maximal subgroup in place of $K$ gives 318 differences (`ax42/tm/20261214-064846-m40-autk-cmp4-c980b90`);
+  625, those of order 256 with number $\equiv 1 \pmod{41}$ and four more (4050 groups listed, homocyclic ones skipped;
+  0 differences), while a non-characteristic maximal subgroup in place of $K$ gives 318 differences
+  (`ax42/tm/20261214-064846-m40-autk-cmp4-c980b90`; for the nine dump vertices only the order with `AUTK` is printed:
+  "Over" does not finish on the heavy ones);
   with the image and this `tree.g` and `run_piece.sh` mounted (`ax42/tm/20261214-040844-m40-autk-check2-c980b90`), the six
   `pilotroot/` pieces with `AUTK` = their references (stat and candidate sha256, four with 1–3 candidates), four light
   vertices with and without `AUTK` byte for byte the same, the five heavy vertices 5–11 min, < 160 MB, no candidates.
   The four pieces whole with `AUTK` (`ax42/tm/20261214-040904-m40-root12-autk-pieces-c980b90`): 1.6–2.6 h, < 0.8 GB,
   no candidates; there too `c_r6_0355` got its second replica (no `AUTK`), equal to kimmy's but for the `# code` line.
+  Equality with and without `AUTK` would hold as well if the flag were silently not installed; that it was is shown by the
+  heavy vertices, which finish only with it.
   The next image (`boinc-v8`) carries `AUTK` in its `tree.g`; `boinc-v7` pieces stay as they are (`AUTK` changes how
   Aut(G) is found, not Aut(G); its generators differ, so orbit representatives, i.e. the codes of children and candidates,
   may differ in principle — the same classes and stat counters; on the checks above the results were byte for byte equal).
