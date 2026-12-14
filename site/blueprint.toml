@@ -165,7 +165,8 @@ jobs = ["ax42/tm/20261210-083652-m40-r56-12t-prod-9fda99a",
         "kimmy/tm/20261209-070611-m40-r6-sum-kimmy-nogit", "ax42/tm/20261209-070639-m40-r6-12-lib-lat-9fda99a",
         "ax42/tm/20261211-124857-m40-roots12-gen-fda974d", "kimmy/tm/20261213-073416-m40-root12-collect-f24baf1",
         "kimmy/tm/20261213-080140-m40-root12-rerun-f24baf1", "ax42/tm/20261214-040904-m40-root12-autk-pieces-c980b90",
-        "kimmy/tm/20261214-101608-m40-root12-lat-95953ec", "kimmy/tm/20261214-221040-m40-root12-latsum-95953ec"]
+        "kimmy/tm/20261214-101608-m40-root12-lat-95953ec", "kimmy/tm/20261214-221040-m40-root12-latsum-95953ec",
+        "kimmy/tm/20261214-221942-m40-r56-numbers-95953ec"]
 
 [nodes."rem:rank3"]
 tag = "002C"
@@ -1095,8 +1096,8 @@ where = '''[[prop:4096r4]]'''
 
 [[results]]
 status = "cp"
-ru = '''Порядок $2^{12}$, ступень $3$, ранги $5$ и $6$: $D_5=1$ — <a href="computations.html#f212r56">перебором</a> с правилом Тахары на поддеревьях; корневой шаг до $2^{10}$ — через орбиты $GL(d,2)$, на BOINC в двух копиях. $75{,}9$ млн родителей порядка $2^{11}$, $142\,865$ кандидатов порядка $2^{12}$, у всех $D_4=D_5=1$. Вместе с рангом $\le4$: контрпример порядка $2^{12}$ имеет ранг $7$ или $8$. ANUPQ здесь — с исправлениями аудита и в pq, и в GAP-библиотеке.'''
-en = '''Order $2^{12}$, class $3$, ranks $5$ and $6$: $D_5=1$ — <a href="computations.html#f212r56">by search</a> with Tahara's rule on subtrees; the root step to $2^{10}$ by orbits of $GL(d,2)$, on BOINC in two replicas. $75.9$ million parents of order $2^{11}$, $142\,865$ candidates of order $2^{12}$, all with $D_4=D_5=1$. With rank $\le4$: a counterexample of order $2^{12}$ has rank $7$ or $8$. ANUPQ here has the audit fixes both in pq and in its GAP-side library.'''
+ru = '''Порядок $2^{12}$, ступень $3$, ранги $5$ и $6$: $D_5=1$ — <a href="computations.html#f212r56">перебором</a> с правилом Тахары на поддеревьях; корневой шаг до $2^{10}$ — через орбиты $GL(d,2)$ на наших машинах, обход над ним — на BOINC в двух копиях. $75{,}9$ млн родителей порядка $2^{11}$, $142\,865$ кандидатов порядка $2^{12}$, у всех $D_4=D_5=1$. Вместе с рангом $\le4$: контрпример порядка $2^{12}$ имеет ранг $7$ или $8$. ANUPQ здесь — с исправлениями аудита и в pq, и в GAP-библиотеке.'''
+en = '''Order $2^{12}$, class $3$, ranks $5$ and $6$: $D_5=1$ — <a href="computations.html#f212r56">by search</a> with Tahara's rule on subtrees; the root step to $2^{10}$ by orbits of $GL(d,2)$ on our machines, the walk above it on BOINC in two replicas. $75.9$ million parents of order $2^{11}$, $142\,865$ candidates of order $2^{12}$, all with $D_4=D_5=1$. With rank $\le4$: a counterexample of order $2^{12}$ has rank $7$ or $8$. ANUPQ here has the audit fixes both in pq and in its GAP-side library.'''
 where = '''[[prop:4096r56]]'''
 
 [[results]]
