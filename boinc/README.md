@@ -424,14 +424,15 @@ The rest of ranks 5 and 6 at $2^{12}$ (stages A–C, LIBROOT ranges) was done on
   $G/\Phi(G)$) is all of GL(6,2) there (2.0e10), so it lists the orbit of the multiplicator's subspace $U$ in a hash table
   (`ax42/tm/20261214-005646-m40-heavyvert-diag`, `…-020516-m40-heavyvert-aut`); the "Char" start does no better
   (`…-022305-m40-heavyvert-autchar`). These vertices have $G_{ab} = 2^4 \times 4^2$: $K = \langle x : x^2 \in G' \rangle \Phi(G)$
-  is characteristic with $K/\Phi$ of dimension 4. The flag `AUTK` of `tree.g` adds $K$ and $C_G(K)\Phi(G)$ to autpgrp's
+  is characteristic with $K/\Phi$ of dimension 4 (computed as $h^{-1}(\Omega_1(G/G'))\,\Phi(G)$, $h: G \to G/G'$). The flag `AUTK` of `tree.g` adds $K$ and $C_G(K)\Phi(G)$ to autpgrp's
   characteristic subgroups and uses its "Char" start: the start group is a parabolic subgroup (3.1e7) and Aut(G) takes
   0.2–25 s (`…-024826-m40-heavyvert-autk`; on two light vertices the order of Aut(G) equals "Over"'s). Checks
   (`ax42/tm/20261214-025206-m40-autk-check-42f5e07`, the image with this `tree.g` and `run_piece.sh` mounted): the six
   `pilotroot/` pieces with `AUTK` = their references (stat and candidate sha256, four with 1–3 candidates); four light
   vertices with and without `AUTK` byte for byte the same; the five heavy vertices 3.5–12 min, < 160 MB, no candidates.
   The next image (`boinc-v8`) carries `AUTK` in its `tree.g`; `boinc-v7` pieces stay as they are (`AUTK` changes how
-  Aut(G) is found, not the walk).
+  Aut(G) is found, not Aut(G); its generators differ, so orbit representatives, i.e. the codes of children and candidates,
+  may differ in principle — the same classes and stat counters; on the checks above the results were byte for byte equal).
 
 ## Limits
 
