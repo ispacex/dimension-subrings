@@ -1350,20 +1350,24 @@ kept).
 
 **Every candidate of order $2^{12}$ of ranks 5 and 6 has $D_4 = D_5 = 1$** (lattice, variant B; $D_n = \gamma_n$ at
 every level). With rank 4 (`prop:4096r4`) and Tahara's rank $\le 3$, a 2-group of order $2^{12}$ and class 3 with
-$D_5 \ne 1$ has rank 7 or 8 (paper, `prop:4096r56`). Flags of every part: `THMA,THMA1,THMB,TAH19,TIGHT,LIBROOT,
-NOSTAB,STREAM,STREAMFILE,TAHV,SIEVE`, `LOGQ=12`, `COVERMAX=11`, ANUPQ fork (binary and GAP library).
+$D_5 \ne 1$ has rank 7 or 8 (ranks $\ge 9$: every candidate has rank $\le \log_2|Q| - 4$, `prop:rank8`; paper `prop:4096r56`,
+[ispacex/mikh#113](https://github.com/ispacex/mikh/pull/113)). Flags common to every part: `THMA,THMA1,THMB,TAH19,TIGHT,
+LIBROOT,NOSTAB,STREAM,STREAMFILE,TAHV,SIEVE`, `LOGQ=12`, `COVERMAX=11`, ANUPQ fork (binary and GAP library); parts (a) and (c)
+also `PQ2048_GZ=1`; the four `AUTK` pieces and the ax42 replica of `c_r6_0355` ran with `tree.g`/`run_piece.sh` of c980b90
+mounted over the `boinc-v7` image (hence the different `# code` line of that replica), the four pieces with `AUTK`.
 
 | part | rank 5: parents $2^{11}$ / cand. $2^{12}$ | rank 6 | jobs |
 |---|---|---|---|
 | (a) LIBROOT ids kept by `TAHV` (`tahv_lib.sh`) | 12 114 621 / 1 661 (+792 of $2^{11}$) | 4 977 182 / 29 (+13 of $2^{11}$) | r5 `kimmy/tm/20261202-215402-m40-r5-12-lib-kimmy-69ebb36`, `kimmy/tm/20261204-230808-m40-r5-12-lib-kimmy2-9fda99a`; r6 `ax42/tm/20261204-230100-m40-r6-12-lib-ax42-9fda99a`, `kimmy/tm/20261207-123325-m40-r6-12-lib-kimmy-9fda99a`, `ax42/tm/20261208-191948-m40-r6-12-lib-ax42b-9fda99a`; lattice `kimmy/tm/20261204-151158-m40-r5-12-lib-kimmy-lat-9fda99a`, `kimmy/tm/20261207-123333-m40-r5-12-lib-kimmy2-lat-9fda99a`, `ax42/tm/20261209-070639-m40-r6-12-lib-lat-9fda99a` |
 | (b) root step to $2^{10}$ (`rootgen.g`, BOINC 244/245) | 19 987 888 / 138 701 | 38 507 912 / 1 326 | vertices `ax42/tm/20261211-124857-m40-roots12-gen-fda974d`; `kimmy/tm/20261213-073416-m40-root12-collect-f24baf1`, `kimmy/tm/20261213-080140-m40-root12-rerun-f24baf1`, `ax42/tm/20261214-040904-m40-root12-autk-pieces-c980b90`; lattice `kimmy/tm/20261214-101608-m40-root12-lat-95953ec` (`root12_lat.sh`), summary `kimmy/tm/20261214-221040-m40-root12-latsum-95953ec` (`root12_latsum.py`) |
 | (c) ordinary (`run_rank.sh`, `BIDS=skip`, root step removed) | 328 759 / 1 145 (+32 of $2^{11}$) | 933 / 3 | `ax42/tm/20261210-083652-m40-r56-12t-prod-9fda99a` |
-| **total** | **32 431 268 / 141 507** | **43 486 027 / 1 358** | sums of (a), (b): `kimmy/tm/20261214-221942-m40-r56-numbers-95953ec` |
+| **total** | **32 431 268 / 141 507** | **43 486 027 / 1 358** | sums of (a) rank 5 and (b): `kimmy/tm/20261214-221942-m40-r56-numbers-95953ec`; (a) rank 6: `ax42/tm/20261209-070606-m40-r6-sum-ax42-nogit` + `kimmy/tm/20261209-070611-m40-r6-sum-kimmy-nogit` (id 7532413, run on both, counted once) |
 
 Checks: completeness of every part (pieces = inputs, id ranges tile `CH_RANGE512`, `calls[2^10]` = dump lines,
 candidate lines = stat counts, PARFILE = `par[2^11]`); BOINC pieces in two replicas byte for byte — 1122 of 1126,
 `c_r6_0355` by kimmy + ax42 (equal but for `# code`), the four `AUTK` pieces once (0 candidates; `AUTK` in
 `../../boinc/README.md`); the candidates of order $2^{11}$ met on the way, 32 + 792 = 824 (rank 5) and 13 (rank 6),
-are exactly the counts of the $2^{11}$ runs; the root pilots' lattice answers are reproduced, 647/647 and 17/17 (only
-`id` and the timings in `stats` differ), with negative controls of the comparison and of the summary. CPU: (a) ≈ 470 h,
-(c) ≈ 21 h, (b) ≈ 1 200 h per replica on BOINC (pilot estimate), lattice ≈ 60 h. Open at $2^{12}$: ranks 7 and 8.
+equal in number to the counts of the $2^{11}$ runs (counts compared, not the lines); every candidate of the root pilots
+is found in the BOINC run, and its lattice answer is reproduced, 647/647 and 17/17 (only `id` and the timings in `stats`
+differ; same code, so this shows reproducibility, not an independent check), with negative controls of the comparison and
+of the summary. CPU: (a) ≈ 470 h, (c) ≈ 21 h, (b) ≈ 1 200 h per replica on BOINC (pilot estimate), lattice of (b) ≈ 60 h. Open at $2^{12}$: ranks 7 and 8.
