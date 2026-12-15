@@ -164,6 +164,7 @@ NAV = [("index.html", "Сводка", "Summary"), ("coverage.html", "Карта 
        ("kernel.html", "Быстрое ядро", "Fast kernel"),
        ("timeline.html", "Хронология", "Timeline"), ("open.html", "Открытые вопросы", "Open questions"),
        ("kourovka.html", "Коуровская тетрадь", "Kourovka Notebook"),
+       ("ai.html", "ИИ в проекте", "AI in the project"),
        ("paper.html", "Статья", "Paper"), ("search.html", "Поиск", "Search")]
 
 # Colours: as on the metalibrary site, plus three for the status of a result: computer (--cmp),
@@ -2282,9 +2283,11 @@ our paper (preprint) approaches it from several sides. This site shows what is p
 <h2>Последнее</h2>""", """
 <h2>Latest</h2>""") + "<ul>" + "".join(f"<li>{x[li]}</li>" for x in TIMELINE[-1][1]) + "</ul>" + t(f"""
 <p>Черновик статьи (от {pdate['ru']}): <a href="viewer.html">по-русски</a>, <a href="../viewer.html" hreflang="en">по-английски</a>
-(PDF: <a href="paper/d5-ru.pdf">RU</a>, <a href="paper/d5.pdf">EN</a>); вся история&nbsp;— <a href="timeline.html">хронология</a>.</p>""", f"""
+(PDF: <a href="paper/d5-ru.pdf">RU</a>, <a href="paper/d5.pdf">EN</a>); вся история&nbsp;— <a href="timeline.html">хронология</a>.
+Как мы применяем языковые модели и что доказал Kimi K3.1 Pro — на странице <a href="ai.html">«ИИ в проекте»</a>.</p>""", f"""
 <p>The paper draft (of {pdate['en']}): <a href="viewer.html">English</a>, <a href="ru/viewer.html" hreflang="ru">Russian</a>
-(PDF: <a href="paper/d5.pdf">EN</a>, <a href="paper/d5-ru.pdf">RU</a>); the whole story is in the <a href="timeline.html">timeline</a>.</p>"""), contact=True)
+(PDF: <a href="paper/d5.pdf">EN</a>, <a href="paper/d5-ru.pdf">RU</a>); the whole story is in the <a href="timeline.html">timeline</a>.
+How we use language models and what Kimi K3.1 Pro proved is on the <a href="ai.html">AI in the project</a> page.</p>"""), contact=True)
 
     # ---------- coverage ----------
     P("coverage.html", t("Карта покрытия", "Coverage map"), t("""
@@ -2544,6 +2547,113 @@ Checks: two independent methods, PARI/GP, known values.</small></p>""")
 
     # ---------- Kourovka & AI (MATH-526) ----------
     P("kourovka.html", *kourovka_page(lang))
+
+    # ---------- AI in the project (MATH-836) ----------
+    P("ai.html", t("ИИ в проекте: как мы используем модели", "AI in the project: how we use models"), t("""
+<p>Мы применяем языковые модели (Claude, Kimi, GLM, Mistral) на трёх этапах: поиск доказательств
+и сведений, формализация в Lean&nbsp;4 и написание вычислительного кода. Ни одно утверждение не попадает
+в статью или на сайт со слов модели: каждый результат имеет явный статус (<i>на бумаге</i>,
+<i>компьютер</i>, <i>Lean</i> или <i>известно</i>, см. <a href="results.html">результаты</a>),
+проходит независимую враждебную рецензию по списку&nbsp;703 (отдельный агент без доступа к ходу
+рассуждений автора) и машинные проверки с отрицательными контролями. Ошибки моделей тоже
+записываем — они такая же часть картины, как и верные догадки.</p>
+<h2>Что доказал и формализовал Kimi K3.1 Pro</h2>
+<ul>
+<li><b>Мономная оценка M′ при трёх образующих — теорема [[thm:g4three|#]] (на бумаге, MATH-474, 15.12.2026).</b>
+Kimi K3.1 Pro (в <a href="https://os.openmathmodel.org/app/">Open Math OS</a>, effort&nbsp;max) предложил
+и доказал общий случай без разбора на подслучаи: если $\\gamma_4(Q)\\cong C_{3^k}$, $k\\ge3$, и $Q$ имеет
+не более трёх образующих, каждый моном остатка $\\mathcal R$ обращается в ноль отдельно — для всех $c$,
+$A$ и вложенных пар решёток $L_0\\supseteq L_{\\rm top}$. Идея: 88 тождеств аннулирования раскрываются в
+мономы с коэффициентами $3^{\\varepsilon}\\cdot\\text{единица}$ ($\\varepsilon\\in\\{0,\\alpha,\\beta,\\alpha+\\beta\\}$);
+в тождестве не может быть ровно одного «низкого» монома (вес $&lt;n$); замыкание даёт 37 высоких мономов
+только на условиях (B) и (D₁), а оставшиеся 5 мономов закрываются разбором случаев на 13 тождествах,
+построенных на (D₂). Доказательство проверено построчно Claude Opus&nbsp;5.5 и независимо рецензией&nbsp;703
+(агент <code>kimi-code</code>), который поймал сдвиг индексов $sc_0/rc_0$ в леммах&nbsp;4–5 черновика до
+слияния (mikh#115). Таблица векторов и форм сверена
+с <code>diag467.Model</code> на 1&nbsp;022 типах разреза, а переборы пунктов (3) и (5) теоремы
+[[thm:g4small|##]] (до $49\\,088\\,272$ проверок) остались независимыми вычислительными проверками.
+Из этой теоремы вытекает следствие [[cor:g4three|#]] (с помощью компьютера): $D_5=\\gamma_5$, если
+$G/\\gamma_2$ — конечная $3$-группа не более чем на трёх образующих.</li>
+<li><b>Следствия M′ — леммы Q и H (MATH-474).</b> Лемма Q ($q_{02}\\equiv0\\Rightarrow\\mathcal R'=0$
+по восьми тождествам) подтверждена рецензией. В лемме H (гомоциклические $Q_{ab}$, любое $s$)
+рецензия&nbsp;703 нашла пробел: шаг «ходы порождают подгруппу Ивахори» неверен при $d(0)&lt;d(1)$ и
+$0\\notin A$; для собственно гомоциклического случая $d(0)=\\dots=d(s)$ все ходы $E_{ij}(1)$ законны,
+и рассуждение верно. В статью лемма H пока не внесена.</li>
+<li><b>Формализация $D_5(Q)=1$ при $Q/\\gamma_2\\cong C_3\\times C_9\\times C_9$ в Lean&nbsp;4
+(<a href="blueprint.html#b-own-ab399">own:ab399</a>, <a href="https://github.com/ispacex/group-dimension/pull/48">group-dimension#48</a>,
+MATH-448, 12.11.2026).</b> Агент Kimi K3.1 Pro в VM Open Math OS (с <code>lean-lsp-mcp</code> и сборками
+на <code>kimmy</code>) написал <code>Star.row_exact</code> и <code>Star.two_smul_gen_eq</code> (~6 мин,
+5 сборок), <code>Ab399.lean</code> с леммой о $3$-кручении <code>omega_three</code> (~1 ч, ~40 сборок),
+конечную теорему <code>Ab399Finite.lean</code> (~25 мин, 20 сборок) и пару <code>Star.v_exact</code> +
+<code>Star.w_exact</code> (~1 ч 45 мин, 82 сборки). GLM&nbsp;5.3 за ~3 ч (48 сборок) доказала лишь
+вспомогательные леммы; Leanstral&nbsp;1.5.1 от Mistral в изолированном цикле «ответ → сборка» (до 8 попыток,
+без доступа к репозиторию — условия неравные) не решил ни одной из трёх лемм. Каждый ответ модели
+собирался на <code>kimmy</code>; аудит <code>#print axioms</code> даёт только
+<code>[propext, Classical.choice, Quot.sound]</code>; рецензия&nbsp;703 одобрила PR.</li>
+<li><b>Более ранние сведения и проверки (ноябрь 2026).</b> В MATH-475 Kimi предложил оценку числа индексов
+неразложимых блоков ($\\le3$ для $2A\\times1N$ и $1A\\times2N$) — она доказана на бумаге и подтверждена
+перебором $377/377$ орбит, хотя явный каталог Кими содержал ошибку двойственной ориентации, пойманную
+при проверке. В MATH-40 Kimi независимо доказал правило Тахары на поддеревьях (Q1–Q2) и предложил критерий
+для $V_{ab}\\cong(\\mathbb Z/2)^4$. Были и отрицательные результаты: в MATH-42/MATH-520 квадратичная и
+кубическая схемы Kimi для колец Ли вырождались уже в $L$.</li>
+</ul>
+<p>Как ИИ-агенты (в том числе Kimi Code) пишут и проверяют наш вычислительный инструментарий — на странице
+<a href="https://ispacex.github.io/math/tools/wlr/">wlr: building an open Wolfram Language kernel with AI agents and Kimi</a>.
+Сводка решений задач Коуровской тетради людьми и с ИИ — на странице
+<a href="kourovka.html">«Коуровская тетрадь»</a>.</p>
+""", """
+<p>We use language models (Claude, Kimi, GLM, Mistral) at three stages: finding proofs and reductions,
+formalizing in Lean&nbsp;4, and writing computation code. No statement enters the paper or this site on a
+model's word: every result carries an explicit status (<i>paper</i>, <i>computer</i>, <i>Lean</i>, or
+<i>known</i>; see <a href="results.html">Results</a>), passes an independent adversarial review
+(checklist&nbsp;703, run by a separate agent without access to the author's reasoning) and machine checks
+with negative controls. We record the models' mistakes too — they are as much a part of the picture as
+the successful guesses.</p>
+<h2>What Kimi K3.1 Pro proved and formalized</h2>
+<ul>
+<li><b>The monomial bound M′ for three generators — Theorem [[thm:g4three|#]] (on paper, MATH-474, 15 Dec 2026).</b>
+Kimi K3.1 Pro (in <a href="https://os.openmathmodel.org/app/">Open Math OS</a>, reasoning effort&nbsp;max)
+proposed and proved the general case without a case split: if $\\gamma_4(Q)\\cong C_{3^k}$, $k\\ge3$, and $Q$
+has at most three generators, every monomial of the remainder $\\mathcal R$ vanishes separately — for all $c$,
+$A$ and nested pairs of lattices $L_0\\supseteq L_{\\rm top}$. The idea: expand the 88 annihilation identities
+into monomials whose coefficients are $3^{\\varepsilon}\\cdot\\text{unit}$
+($\\varepsilon\\in\\{0,\\alpha,\\beta,\\alpha+\\beta\\}$); no identity can have a single “low” monomial
+(weight $&lt;n$); closure yields 37 high monomials using only (B) and (D₁), and the remaining 5 monomials
+are settled by a case analysis on 13 identities built on (D₂). The proof was checked line by line by
+Claude Opus&nbsp;5.5 and independently by review&nbsp;703 (a <code>kimi-code</code> agent), which caught a
+shift of the $sc_0/rc_0$ indices in Lemmas&nbsp;4–5 of the draft before merge
+(mikh#115). The vector/form table was checked against
+<code>diag467.Model</code> on 1,022 cut types, and the enumerations of Theorem [[thm:g4small|##]](3) and (5)
+(up to $49{,}088{,}272$ checks) remain as independent computational checks. This gives
+Corollary [[cor:g4three|#]] (computer-assisted): $D_5=\\gamma_5$ whenever $G/\\gamma_2$ is a finite $3$-group
+on at most three generators.</li>
+<li><b>Companion lemmas Q and H (MATH-474).</b> Lemma&nbsp;Q ($q_{02}\\equiv0\\Rightarrow\\mathcal R'=0$ from
+eight identities) was confirmed by review. In Lemma&nbsp;H (homocyclic $Q_{ab}$, any $s$), review&nbsp;703
+found a gap: the step “the moves generate the Iwahori subgroup” fails when $d(0)&lt;d(1)$ and $0\\notin A$;
+in the genuinely homocyclic case $d(0)=\\dots=d(s)$ all moves $E_{ij}(1)$ are legal and the argument holds.
+Lemma&nbsp;H has not been added to the paper yet.</li>
+<li><b>Lean&nbsp;4 formalization of $D_5(Q)=1$ for $Q/\\gamma_2\\cong C_3\\times C_9\\times C_9$
+(<a href="blueprint.html#b-own-ab399">own:ab399</a>, <a href="https://github.com/ispacex/group-dimension/pull/48">group-dimension#48</a>,
+MATH-448, 12 Nov 2026).</b> A Kimi K3.1 Pro agent in an Open Math OS VM (with <code>lean-lsp-mcp</code> and
+builds on <code>kimmy</code>) wrote <code>Star.row_exact</code> and <code>Star.two_smul_gen_eq</code>
+(~6 min, 5 builds), <code>Ab399.lean</code> with the $3$-torsion lemma <code>omega_three</code> (~1 h,
+~40 builds), the finite theorem <code>Ab399Finite.lean</code> (~25 min, 20 builds), and
+<code>Star.v_exact</code> + <code>Star.w_exact</code> (~1 h 45 min, 82 builds). GLM&nbsp;5.3 proved only
+auxiliary lemmas in ~3 h (48 builds); Mistral's Leanstral&nbsp;1.5.1 in an isolated answer–build loop
+(8 attempts, no repository access — unequal conditions) solved 0 of 3 lemmas. Every model answer was
+compiled on <code>kimmy</code>; the <code>#print axioms</code> audit reports only
+<code>[propext, Classical.choice, Quot.sound]</code>; review&nbsp;703 approved the PR.</li>
+<li><b>Earlier reductions and checks (November 2026).</b> In MATH-475 Kimi proposed the bound on the number
+of indices of indecomposable blocks ($\\le3$ for $2A\\times1N$ and $1A\\times2N$) — proved on paper and
+confirmed by $377/377$ orbit computations, while an explicit catalogue of Kimi's contained a dual-orientation
+error caught by our check. In MATH-40 Kimi independently proved Tahara's rule on subtrees (Q1–Q2) and
+proposed a criterion for $V_{ab}\\cong(\\mathbb Z/2)^4$. There were negative results too: in MATH-42/MATH-520
+Kimi's quadratic and cubic Lie-ring schemes degenerated already in $L$.</li>
+</ul>
+<p>How AI agents (including Kimi Code) write and verify our computational tools is described on
+<a href="https://ispacex.github.io/math/tools/wlr/">wlr: building an open Wolfram Language kernel with AI agents and Kimi</a>.
+Our tracker of Kourovka Notebook problems solved by people and with AI is on the
+<a href="kourovka.html">Kourovka Notebook</a> page.</p>"""))
 
     # ---------- paper ----------
     # The contents from the .aux of the build: every entry has an anchor here and opens the viewer at
