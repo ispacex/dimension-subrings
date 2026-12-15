@@ -2567,10 +2567,10 @@ $A$ и вложенных пар решёток $L_0\\supseteq L_{\\rm top}$. И
 только на условиях (B) и (D₁), а оставшиеся 5 мономов закрываются разбором случаев на 13 тождествах,
 построенных на (D₂). Доказательство проверено построчно Claude Opus&nbsp;5.5 и независимо рецензией&nbsp;703
 (агент <code>kimi-code</code>), который поймал сдвиг индексов $sc_0/rc_0$ в леммах&nbsp;4–5 черновика до
-слияния (<a href="https://github.com/ispacex/mikh/pull/115">mikh#115</a>). Таблица векторов и форм сверена
+слияния (mikh#115). Таблица векторов и форм сверена
 с <code>diag467.Model</code> на 1&nbsp;022 типах разреза, а переборы пунктов (3) и (5) теоремы
 [[thm:g4small|##]] (до $49\\,088\\,272$ проверок) остались независимыми вычислительными проверками.
-Из этой теоремы следует [[cor:g4three|следствие #]] (с помощью компьютера): $D_5=\\gamma_5$, если
+Из этой теоремы следует следствие [[cor:g4three|#]] (с помощью компьютера): $D_5=\\gamma_5$, если
 $G/\\gamma_2$ — конечная $3$-группа не более чем на трёх образующих.</li>
 <li><b>Следствия M′ — леммы Q и H (MATH-474).</b> Лемма Q ($q_{02}\\equiv0\\Rightarrow\\mathcal R'=0$
 по восьми тождествам) подтверждена рецензией. В лемме H (гомоциклические $Q_{ab}$, любое $s$)
@@ -2620,10 +2620,10 @@ into monomials whose coefficients are $3^{\\varepsilon}\\cdot\\text{unit}$
 are settled by a case analysis on 13 identities built on (D₂). The proof was checked line by line by
 Claude Opus&nbsp;5.5 and independently by review&nbsp;703 (a <code>kimi-code</code> agent), which caught a
 shift of the $sc_0/rc_0$ indices in Lemmas&nbsp;4–5 of the draft before merge
-(<a href="https://github.com/ispacex/mikh/pull/115">mikh#115</a>). The vector/form table was checked against
+(mikh#115). The vector/form table was checked against
 <code>diag467.Model</code> on 1,022 cut types, and the enumerations of Theorem [[thm:g4small|##]](3) and (5)
 (up to $49{,}088{,}272$ checks) remain as independent computational checks. This gives
-[[cor:g4three|Corollary #]] (computer-assisted): $D_5=\\gamma_5$ whenever $G/\\gamma_2$ is a finite $3$-group
+Corollary [[cor:g4three|#]] (computer-assisted): $D_5=\\gamma_5$ whenever $G/\\gamma_2$ is a finite $3$-group
 on at most three generators.</li>
 <li><b>Companion lemmas Q and H (MATH-474).</b> Lemma&nbsp;Q ($q_{02}\\equiv0\\Rightarrow\\mathcal R'=0$ from
 eight identities) was confirmed by review. In Lemma&nbsp;H (homocyclic $Q_{ab}$, any $s$), review&nbsp;703
