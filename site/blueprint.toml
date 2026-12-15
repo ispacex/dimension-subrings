@@ -333,11 +333,13 @@ note = "Computer-assisted, not in Lean (MATH-474). Code: (1) compute/magnus/case
 note_ru = "С помощью компьютера, не в Lean (MATH-474). Код: (1) compute/magnus/case474/t474.py, (2) case470, (3) case474: s ≤ 4 перебором смешанной модели; s = 5 вне (T1): 1 324 пары (d, A) конечного типа — каталогом из 10 794 неразложимых и 387 870 прямыми суммами (fin474.py), 528 бесконечного типа — по 7 992 920 представителям орбит (orb474.py, лемма [[lem:orbits|#]])."
 
 [nodes."thm:g4three"]
+tag = "0059"
 uses = ["thm:g4mu", "prop:mixed", "prop:g4pairs", "prop:remainder"]
 note = "On paper (MATH-474): the monomial bound (M') for s = 3 — each monomial of R vanishes separately, for every c, A and pair L_top ⊆ L_0. Proof by Kimi K3.1 Pro (Open Math OS), reviewed per 703 («верно», MATH-474 comment 36728); not in Lean. Items (3) and (5) of Theorem [[thm:g4small|#]] are superseded; their enumerations remain as independent checks. The proof uses only the embedding L_top ⊆ L_0 and the annihilation identities; 13 of its 56 identities use (D2), all in Lemmas 4–5. Wiki 891 §24.9; paper mikh#115."
 note_ru = "На бумаге (MATH-474): мономная оценка (M′) при s = 3 — каждый моном R обращается в ноль отдельно, для всех c, A и пар L_top ⊆ L_0. Доказательство Kimi K3.1 Pro (Open Math OS), рецензия по 703 — «верно» (MATH-474, комментарий 36728); в Lean нет. Пункты (3) и (5) теоремы [[thm:g4small|#]] вытеснены; их переборы остались независимыми проверками. Доказательство использует только вложение L_top ⊆ L_0 и тождества аннулирования; 13 из 56 тождеств используют (D2), все в леммах 4–5. Вики 891 §24.9; статья mikh#115."
 
 [nodes."cor:g4three"]
+tag = "005A"
 computer = true
 uses = ["thm:g4three", "cor:g4nine", "thm:g4cube"]
 note = "Computer-assisted (MATH-474): D_5(G) = γ_5(G) whenever G/γ_2(G) is a finite 3-group on at most three generators. The minimal-counterexample reduction gives γ_4 ≅ C_{3^k}, k ≥ 3 (via Corollary [[cor:g4nine|#]], computer-assisted), and then Theorem [[thm:g4three|#]] (on paper) applies; the case k = 2 is Theorem [[thm:g4nine|#]]. Not in Lean."
