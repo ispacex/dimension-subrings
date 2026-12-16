@@ -185,6 +185,17 @@ uses = ["lem:abq4"]
 jobs = ["ax42/tm/20261215-230709-m834-r7-root2-f1472d1", "ax42/tm/20261216-002604-m834-r7-rootwalk-f1472d1",
         "ax42/tm/20261216-003958-m834-r7-root-lat-f1472d1", "ax42/tm/20261216-004314-m834-r7-a1walk-6f497bb"]
 
+[nodes."prop:phi16"]
+tag = "005D"
+uses = ["lem:z4"]
+note = "On paper (MATH-840): a 2-group of class 3 with |Φ(Q)| ≤ 16 has D_5 = 1 — either Tahara's Cor. 19, or |γ_2| = 4, Q_ab of exponent 4 and M_5 = Q^8 = 1 (steps (5)–(7) of Lemma [[lem:z4|#]]). It settles ranks ≥ 8 at order 2^12. Reviewed per 703 («верно», MATH-840 comment 36787); not in Lean. Check over SmallGroups of orders 2^6–2^8: ax42/tm/20261216-082807-m840-phi16-check-nogit. Paper mikh#117."
+note_ru = "На бумаге (MATH-840): у 2-группы ступени 3 с |Φ(Q)| ≤ 16 D_5 = 1 — либо следствие 19 Тахары, либо |γ_2| = 4, абелианизация экспоненты 4 и M_5 = Q^8 = 1 (шаги (5)–(7) леммы [[lem:z4|#]]). Закрывает ранги ≥ 8 при порядке 2^12. Рецензия по 703 — «верно» (MATH-840, комментарий 36787); в Lean нет. Проверка по SmallGroups порядков 2^6–2^8: ax42/tm/20261216-082807-m840-phi16-check-nogit. Статья mikh#117."
+
+[nodes."prop:4096"]
+tag = "005E"
+computer = true
+uses = ["prop:4096r4", "prop:4096r56", "prop:4096r7", "prop:phi16", "prop:2048"]
+
 [nodes."rem:rank3"]
 tag = "002C"
 not_formalized = true
@@ -1145,6 +1156,12 @@ status = "cp"
 ru = '''Порядок $2^{12}$, ступень $3$, ранг $7$: $D_5=1$ — <a href="computations.html#f212r7">перебором</a>: корневой шаг до $2^{10}$ ($32$ группы), $16\,132$ родителя порядка $2^{11}$, $12$ кандидатов порядка $2^{12}$, у всех $D_4=D_5=1$. Потомков шага $2$ группы $(\mathbb Z/4)^2\times(\mathbb Z/2)^5$ ANUPQ не берёт; их закрывает лемма [[lem:abq4|#]] (на бумаге), а вычисление их как орбит $\mathrm{Aut}$ ({{gh:compute/pq2048/stepnuc.g|stepnuc.g}}, $896$ групп) — проверка. Значит, контрпример порядка $2^{12}$ имеет ранг $8$.'''
 en = '''Order $2^{12}$, class $3$, rank $7$: $D_5=1$ — <a href="computations.html#f212r7">by search</a>: the root step to $2^{10}$ ($32$ groups), $16\,132$ parents of order $2^{11}$, $12$ candidates of order $2^{12}$, all with $D_4=D_5=1$. ANUPQ cannot take the step-$2$ descendants of $(\mathbb Z/4)^2\times(\mathbb Z/2)^5$; Lemma [[lem:abq4|#]] (on paper) settles them, and computing them as orbits of $\mathrm{Aut}$ ({{gh:compute/pq2048/stepnuc.g|stepnuc.g}}, $896$ groups) is a check. So a counterexample of order $2^{12}$ has rank $8$.'''
 where = '''[[prop:4096r7]], [[lem:abq4]]'''
+
+[[results]]
+status = "cp"
+ru = '''Порядок $2^{12}$ закрыт: $D_5=1$ для всех $2$-групп порядка $2^{12}$ ступени $3$, так что контрпример имеет порядок не меньше $2^{13}$. Ранги $\le3$ — по Тахаре, $4$–$7$ — перебором, ранги $\ge8$ — вручную: $D_5=1$ для всякой $2$-группы ступени $3$ с $|\Phi(Q)|\le16$ (следствие 19 Тахары либо $M_5=Q^8=1$).'''
+en = '''Order $2^{12}$ settled: $D_5=1$ for all $2$-groups of order $2^{12}$ and class $3$, so a counterexample has order at least $2^{13}$. Ranks $\le3$ by Tahara, $4$–$7$ by search, ranks $\ge8$ by hand: $D_5=1$ for every $2$-group of class $3$ with $|\Phi(Q)|\le16$ (Tahara's Corollary 19, or $M_5=Q^8=1$).'''
+where = '''[[prop:4096]], [[prop:phi16]]'''
 
 [[results]]
 status = "l"
