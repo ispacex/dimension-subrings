@@ -176,12 +176,14 @@ note_ru = "На бумаге (MATH-834): если P_4(Q) = 1 и Q/P_3(Q) абе�
 [nodes."prop:4096r7"]
 # MATH-834: rank 7 at 2^12 — (b) the root step (rootgen.g, D = 7), (a) LIBROOT: only (Z/4)^2 x (Z/2)^5, its step 1 by ANUPQ,
 # its step 2 by lem:abq4 (and, as a check, stepnuc.g); (c) empty. The stage-A run ax42/tm/20261214-224334-m834-r7-12-34f8eae
-# failed in its other parts (memory, pq overflow), which the jobs below replace; it is not listed.
+# failed in its other parts (memory, pq overflow), which the jobs below replace; it is not listed. The step-2 descendants of
+# A rest on lem:abq4; their computation is only a check, not a basis: kimmy/tm/20261216-010021-m834-r7-a2gen-a74e92f (stepnuc.g),
+# kimmy/tm/20261216-010512-m834-r7-a2walk-a74e92f (walk, no candidate).
 tag = "005C"
 computer = true
+uses = ["lem:abq4"]
 jobs = ["ax42/tm/20261215-230709-m834-r7-root2-f1472d1", "ax42/tm/20261216-002604-m834-r7-rootwalk-f1472d1",
-        "ax42/tm/20261216-003958-m834-r7-root-lat-f1472d1", "ax42/tm/20261216-004314-m834-r7-a1walk-6f497bb",
-        "kimmy/tm/20261216-010021-m834-r7-a2gen-a74e92f", "kimmy/tm/20261216-010512-m834-r7-a2walk-a74e92f"]
+        "ax42/tm/20261216-003958-m834-r7-root-lat-f1472d1", "ax42/tm/20261216-004314-m834-r7-a1walk-6f497bb"]
 
 [nodes."rem:rank3"]
 tag = "002C"
@@ -1134,8 +1136,8 @@ where = '''[[prop:4096r4]]'''
 
 [[results]]
 status = "cp"
-ru = '''Порядок $2^{12}$, ступень $3$, ранги $5$ и $6$: $D_5=1$ — <a href="computations.html#f212r56">перебором</a> с правилом Тахары на поддеревьях; корневой шаг до $2^{10}$ — через орбиты $GL(d,2)$ на наших машинах, обход над ним — на BOINC в двух копиях. $75{,}9$ млн родителей порядка $2^{11}$, $142\,865$ кандидатов порядка $2^{12}$, у всех $D_4=D_5=1$. Вместе с рангом $\le4$: контрпример порядка $2^{12}$ имеет ранг $7$ или $8$. ANUPQ здесь — с исправлениями аудита и в pq, и в GAP-библиотеке.'''
-en = '''Order $2^{12}$, class $3$, ranks $5$ and $6$: $D_5=1$ — <a href="computations.html#f212r56">by search</a> with Tahara's rule on subtrees; the root step to $2^{10}$ by orbits of $GL(d,2)$ on our machines, the walk above it on BOINC in two replicas. $75.9$ million parents of order $2^{11}$, $142\,865$ candidates of order $2^{12}$, all with $D_4=D_5=1$. With rank $\le4$: a counterexample of order $2^{12}$ has rank $7$ or $8$. ANUPQ here has the audit fixes both in pq and in its GAP-side library.'''
+ru = '''Порядок $2^{12}$, ступень $3$, ранги $5$ и $6$: $D_5=1$ — <a href="computations.html#f212r56">перебором</a> с правилом Тахары на поддеревьях; корневой шаг до $2^{10}$ — через орбиты $GL(d,2)$ на наших машинах, обход над ним — на BOINC в двух копиях. $75{,}9$ млн родителей порядка $2^{11}$, $142\,865$ кандидатов порядка $2^{12}$, у всех $D_4=D_5=1$. Вместе с рангом $\le4$: контрпример порядка $2^{12}$ имеет ранг $7$ или $8$ (ранг $7$ — следующая строка). ANUPQ здесь — с исправлениями аудита и в pq, и в GAP-библиотеке.'''
+en = '''Order $2^{12}$, class $3$, ranks $5$ and $6$: $D_5=1$ — <a href="computations.html#f212r56">by search</a> with Tahara's rule on subtrees; the root step to $2^{10}$ by orbits of $GL(d,2)$ on our machines, the walk above it on BOINC in two replicas. $75.9$ million parents of order $2^{11}$, $142\,865$ candidates of order $2^{12}$, all with $D_4=D_5=1$. With rank $\le4$: a counterexample of order $2^{12}$ has rank $7$ or $8$ (rank $7$: next row). ANUPQ here has the audit fixes both in pq and in its GAP-side library.'''
 where = '''[[prop:4096r56]]'''
 
 [[results]]
