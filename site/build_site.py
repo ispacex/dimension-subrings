@@ -2748,7 +2748,17 @@ Our tracker of Kourovka Notebook problems solved by people and with AI is on the
 links to the tracker (D5-N) and how each computation was made; every link to a statement number on this site goes to the
 notebook, not to the preprint (whose numbering may differ).</small></p></div>""") + t(
             "<h2>Лабораторный журнал</h2>", "<h2>Lab notebook</h2>")
-    P("paper.html", t("Черновик статьи", "Paper draft"), versions + t(f"""
+    ARCHIVED = t("""<div class="box"><p><b>В архиве, не актуальна (16 декабря 2026 г.).</b> Задача&nbsp;20.84 решена: ответ «да».
+Решение нашёл Max Marchenko, с полной формализацией в Lean&nbsp;4 (<a href="https://github.com/madoka-wizard/fifth-dimension-subgroup">github.com/madoka-wizard/fifth-dimension-subgroup</a>);
+другое доказательство, как следствие классификации факторов размерных подгрупп,&nbsp;— A. Tursunbaev, <a href="https://arxiv.org/abs/2612.21283">arXiv:2612.21283</a>.
+Эта статья сохранена как запись наших частичных результатов, полученных до решения; она больше не обновляется, и слова о том,
+что задача открыта, устарели. Новые результаты пойдут в новую статью; что сейчас в работе&nbsp;— на странице <a href="open.html">«Открытые вопросы»</a>.</p></div>""",
+                 """<div class="box"><p><b>Archived, no longer current (16 December 2026).</b> Problem&nbsp;20.84 is solved: the answer is yes.
+The solution was found by Max Marchenko, with a full Lean&nbsp;4 formalization (<a href="https://github.com/madoka-wizard/fifth-dimension-subgroup">github.com/madoka-wizard/fifth-dimension-subgroup</a>);
+another proof, as a corollary of a classification of dimension quotients: A. Tursunbaev, <a href="https://arxiv.org/abs/2612.21283">arXiv:2612.21283</a>.
+This paper is kept as a record of our partial results obtained before the solution; it is no longer updated, and its statements
+that the problem is open are out of date. New results go into a new paper; what is in work is on the <a href="open.html">Open questions</a> page.</p></div>""")
+    P("paper.html", t("Черновик статьи (архив)", "Paper draft (archived)"), ARCHIVED + versions + t(f"""
 <p>Версия от {pdate['ru']}. Читать: <a href="viewer.html"><b>по-русски</b></a> ({pdfs.get('d5-ru')} с.),
 <a href="../viewer.html" hreflang="en"><b>по-английски</b></a> ({pdfs.get('d5')} с.); скачать PDF: <a href="paper/d5-ru.pdf">RU</a>,
 <a href="paper/d5.pdf">EN</a>. Какие результаты получены с помощью компьютера, а какие формально проверены в Lean, сказано во введении
