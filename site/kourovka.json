@@ -2,6 +2,253 @@
   "checked": "2026-12-16",
   "notes": [
     {
+      "problem": "17.90",
+      "kind": "recent",
+      "date": "2026-12-14",
+      "text": {
+        "ru": "А. Турсунбаев, Е. Игнатьев: ответ «да» — для всякой конечно порождённой парасвободной группы $G$ выполнено $H_2(G)=0$ и даже $\\mathrm{cd}_{\\mathbb Z}G\\le 2$ (сильная форма гипотезы Баумслага). По словам авторов, инструменты ИИ использовались при написании и редактировании текста. Нами не проверено; в тетради нет.",
+        "en": "A. Tursunbaev, E. Ignatev: the answer is yes — every finitely generated parafree group $G$ has $H_2(G)=0$ and even $\\mathrm{cd}_{\\mathbb Z}G\\le 2$ (the strong form of Baumslag's conjecture). Per the authors, AI tools were used in drafting and revising the manuscript. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "arXiv:2612.22867",
+          "url": "https://arxiv.org/abs/2612.22867"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "21.46",
+      "kind": "recent",
+      "date": "2026-12-14",
+      "text": {
+        "ru": "В. Цзи, Ч. Се, Ц. Ян: ответ «да» — бесконечная простая группа без кручения с конечным трёхмерным классифицирующим пространством, содержащая $\\mathbb Z^3$; она конечно определена и $\\mathrm{cd}=3$. Группа — амальгама простой решётки Раду в произведении двух деревьев и арифметической решётки в произведении трёх деревьев. ИИ (OpenAI 6.3 Astra), по словам авторов, помогал при вычитке рукописи. Нами не проверено; в тетради нет.",
+        "en": "W. Ji, Z. Xie, J. Yang: the answer is yes — a torsion-free infinite simple group with a finite three-dimensional classifying space containing $\\mathbb Z^3$; it is finitely presented with $\\mathrm{cd}=3$. The group is an amalgam of Radu's simple lattice in a product of two trees and an arithmetic lattice in a product of three trees. Per the authors, AI (OpenAI 6.3 Astra) assisted with the review of the manuscript. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "arXiv:2612.22552",
+          "url": "https://arxiv.org/abs/2612.22552"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "16.66",
+      "kind": "recent",
+      "date": "2026-12-14",
+      "text": {
+        "ru": "А. Турсунбаев: ответы на все три пункта — $f(3)=4$; $f(n)$ конечна при всех $n$ (гипотеза Плоткина); рост полиномиальный: $f(c)\\sim c^2/4$, $f(2p-1)=p^2$ для простых $p$, и $g(c)=\\lfloor (c-2)/4\\rfloor$ при $c\\ge2$. ChatGPT (GPT-6.0), по словам автора, использовался для обсуждения подходов к построению, проверки и уточнения промежуточных оценок и доказательств, а также для правки текста. Нами не проверено; в тетради нет.",
+        "en": "A. Tursunbaev: answers all three parts — $f(3)=4$; $f(n)$ is finite for all $n$ (Plotkin's conjecture); the growth is polynomial: $f(c)\\sim c^2/4$, $f(2p-1)=p^2$ for primes $p$, and $g(c)=\\lfloor (c-2)/4\\rfloor$ for $c\\ge2$. Per the author, ChatGPT (GPT-6.0) was used to discuss approaches to the construction, to check and refine intermediate estimates and proofs, and for language editing. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "arXiv:2612.21283",
+          "url": "https://arxiv.org/abs/2612.21283"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "18.53",
+      "kind": "recent",
+      "date": "2026-12-10",
+      "text": {
+        "ru": "И. С. Ннуга Монго: ответ «нет» — во всякой нелинейной простой локально конечной группе есть неединичный элемент, централизатор которого не почти разрешим. По словам автора, генеративный ИИ использовался при разработке, проверке и редактировании математических рассуждений и при подготовке рукописи. Нами не проверено; в тетради нет.",
+        "en": "I. S. Nnuga Mongo: the answer is no — every nonlinear simple locally finite group has a nonidentity element whose centralizer is not virtually soluble. Per the author, generative AI tools were used in developing, checking and editing the mathematical arguments and in preparing the manuscript. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "arXiv:2612.16894",
+          "url": "https://arxiv.org/abs/2612.16894"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "18.54",
+      "kind": "recent",
+      "date": "2026-12-10",
+      "text": {
+        "ru": "И. С. Ннуга Монго: ответ «да» — для бесконечно многих простых $q$ построена счётная простая группа, равная объединению сопряжённых собственной подгруппы, изоморфной $\\mathrm{PSL}_2(q)$ (периодические факторы HNN-расширений). По словам автора, генеративный ИИ использовался при разработке, проверке и редактировании рассуждений. Нами не проверено; в тетради нет.",
+        "en": "I. S. Nnuga Mongo: the answer is yes — for infinitely many primes $q$, a countable simple group that is the union of the conjugates of a proper subgroup isomorphic to $\\mathrm{PSL}_2(q)$ (periodic quotients of HNN extensions). Per the author, generative AI tools were used in developing, checking and editing the arguments. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "arXiv:2612.16894",
+          "url": "https://arxiv.org/abs/2612.16894"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "17.97",
+      "kind": "recent",
+      "date": "2026-12-10",
+      "text": {
+        "ru": "И. Чжоу, Ц. Гао: ответ «да» — всякое подмногообразие бернсайдова многообразия экспоненты $4$ конечно базируемо (свойство Шпехта); девять вычислительных сертификатов приложены к статье. По словам авторов, инструменты ИИ использовались для исследовательских обсуждений и правки языка. Нами не проверено; в тетради нет.",
+        "en": "Y. Zhou, Z. Gao: the answer is yes — every subvariety of the Burnside variety of exponent $4$ is finitely based (the Specht property); nine computational certificates are appended. Per the authors, AI tools were used for exploratory discussions and language refinement. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "arXiv:2612.16408",
+          "url": "https://arxiv.org/abs/2612.16408"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "9.29",
+      "kind": "recent",
+      "date": "2026-12-14",
+      "text": {
+        "ru": "Дж. П. Макманус, В. Ванков: ответ «да» — универсальная группа (в неё вкладывается всякая конечно определённая группа) с двумя образующими и двумя определяющими соотношениями; значит, её проблема равенства неразрешима. По словам авторов, конструкция найдена в долгих диалогах с большими языковыми моделями, сопровождающая формализация основной теоремы в Lean 4 сгенерирована языковой моделью (авторы сверили формулировку), текст написан авторами, а ИИ использовался для поиска и исправления ошибок. Нами не проверено; в тетради нет.",
+        "en": "J. P. MacManus, V. Vankov: the answer is yes — a universal group (every finitely presented group embeds in it) with two generators and two defining relators; hence its word problem is undecidable. Per the authors, the construction was discovered in long conversations with large language models, and the accompanying Lean 4 formalization of the main theorem was generated by an LLM (the authors checked its statement); the paper was written by hand, with AI used to check and correct mistakes. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "arXiv:2612.23192",
+          "url": "https://arxiv.org/abs/2612.23192"
+        },
+        {
+          "text": "github.com/jpmacmanus/magic-word-theorem",
+          "url": "https://github.com/jpmacmanus/magic-word-theorem"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "1.12",
+      "kind": "recent",
+      "date": "2026-12-14",
+      "text": {
+        "ru": "Дж. П. Макманус, В. Ванков: семейство Адяна–Рабина из сбалансированных копредставлений с двумя образующими и двумя соотношениями, то есть тривиальность для них алгоритмически неразрешима; по словам авторов, это решает вопрос Магнуса (теорема дана для $n=2$; добавление образующей $x$ с соотношением $x$ даёт любое $n>2$). По словам авторов, конструкция найдена в диалогах с большими языковыми моделями. Нами не проверено; в тетради нет.",
+        "en": "J. P. MacManus, V. Vankov: an Adian–Rabin family of balanced presentations with two generators and two relators, so triviality is undecidable for them; per the authors this resolves Magnus' question (the theorem is for $n=2$; adding a generator $x$ with relator $x$ gives every $n>2$). Per the authors, the construction was discovered in conversations with large language models. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "arXiv:2612.23192",
+          "url": "https://arxiv.org/abs/2612.23192"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "21.50",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "text": {
+        "ru": "Л. Гун, Ц. Чэнь, И. Цинь, Е. Сюй: ответ «да» — у всякой нетривиальной конечной $3$-группы $S$ есть нетривиальная характеристическая подгруппа, нормализатор которой контролирует трансфер во всякой конечной группе с силовской $3$-подгруппой $S$ (с использованием классификации конечных простых групп). По словам авторов, Codex (GPT-6.3) участвовал в разработке правил спуска, предложил доказательства локальной и почти простой редукций и разбор случаев, написал текст и программы проверки. Нами не проверено; в тетради нет.",
+        "en": "L. Gong, J. Chen, Y. Qin, Y. Xu: the answer is yes — every nontrivial finite $3$-group $S$ has a nontrivial characteristic subgroup whose normalizer controls transfer in every finite group with Sylow $3$-subgroup $S$ (using the classification of finite simple groups). Per the authors, Codex (GPT-6.3) contributed to the descent rules, proposed the proofs of the local and almost simple reductions and the case analyses, drafted the text and wrote the verification programs. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "arXiv:2612.20032",
+          "url": "https://arxiv.org/abs/2612.20032"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "19.60",
+      "kind": "recent",
+      "date": "2026-12-07",
+      "text": {
+        "ru": "С. Чжан, Ц. Ян: отрицательный ответ уже для $R=\\mathbb Z$ и двух матриц фиксированного размера — есть $P,Q^*\\in SL_D(\\mathbb Z)$, для которых не существует алгоритма, распознающего по сопряжённой с $Q^*$ матрице $Q$, порождает ли пара $(P,Q)$ свободно свободную группу ранга $2$. ChatGPT, по словам авторов, помогал в поиске литературы, в разработке и проверке частей доказательств и с английским текстом. Нами не проверено; в тетради нет.",
+        "en": "X. Zhang, J. Yang: a negative answer already for $R=\\mathbb Z$ and two matrices of fixed size — there are $P,Q^*\\in SL_D(\\mathbb Z)$ for which no algorithm decides, given a conjugate $Q$ of $Q^*$, whether $(P,Q)$ freely generates a free group of rank $2$. Per the authors, ChatGPT assisted with the literature search, the development and checking of parts of the proofs, and the English text. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "arXiv:2612.10525",
+          "url": "https://arxiv.org/abs/2612.10525"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "16.3",
+      "kind": "recent",
+      "date": "2026-12-03",
+      "text": {
+        "ru": "М. Дамеле: ответ «да» (гипотеза Маркеля): конечная группа, у которой различные классы сопряжённости имеют различные мощности, тривиальна или изоморфна $S_3$; конечные сравнения проверены программами на Node.js и GAP. По словам автора, исходное доказательство и первая версия программы получены ChatGPT в диалоге с автором. Нами не проверено; в тетради нет.",
+        "en": "M. Damele: the answer is yes (Markel's conjecture): a finite group whose distinct conjugacy classes have distinct sizes is trivial or isomorphic to $S_3$; the finite comparisons are checked by programs in Node.js and GAP. Per the author, the initial proof and the first version of the program were generated by ChatGPT in a dialogue with the author. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "arXiv:2612.05453",
+          "url": "https://arxiv.org/abs/2612.05453"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "20.59",
+      "kind": "recent",
+      "date": "2026-03-18",
+      "text": {
+        "ru": "А. Минасян (автор задачи): ответ «да» — всякая виртуально свободная группа обладает свойством (LR) Лонга–Рида; ключевой шаг — всякая счётная виртуально свободная группа вкладывается в дубль конечной группы. Заявления об использовании ИИ в статье нет. Нами не проверено; в тетради нет.",
+        "en": "A. Minasyan (the problem's author): the answer is yes — every virtually free group has the Long–Reid property (LR); the key step is that every countable virtually free group embeds in a double of a finite group. The paper has no statement of AI use. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "arXiv:2603.17596",
+          "url": "https://arxiv.org/abs/2603.17596"
+        }
+      ]
+    },
+    {
+      "problem": "12.52",
+      "kind": "recent",
+      "date": "2026-12-14",
+      "text": {
+        "ru": "М. Лупини: ответ «да» — свободная решёточно упорядоченная группа $F_n$ конечного ранга хопфова (вещественно-аналитическая деформация в группе сохраняющих порядок перестановок прямой). По словам автора, ChatGPT, OpenAI Codex и Claude использовались в том числе для математического поиска, разработки и проверки доказательств. Нами не проверено; в тетради нет.",
+        "en": "M. Lupini: the answer is yes — the free lattice-ordered group $F_n$ of finite rank is Hopfian (a real-analytic deformation among order-preserving permutations of the line). Per the author, ChatGPT, OpenAI Codex and Claude were used, among other things, for mathematical exploration, proof development and checking proofs. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.25212999",
+          "url": "https://doi.org/10.5281/zenodo.25212999"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "21.114",
+      "kind": "partial",
+      "date": "2026-12-14",
+      "text": {
+        "ru": "Ю. Фэн: для нечётного простого $p$ всякая слабо ab-максимальная конечная $p$-группа метабелева; по разложению Лизи–Сабатини вопрос сводится к $2$-группам, которые остаются открытыми. Доказательство формализовано в Lean 4 / Mathlib (по словам автора, только стандартные аксиомы). По словам автора (аспиранта-механика), доказательство разработал GPT, он же формализовал его в Lean и написал текст. Нами не проверено; в тетради нет.",
+        "en": "Y. Feng: for an odd prime $p$, every finite weakly ab-maximal $p$-group is metabelian; by the Lisi–Sabatini decomposition the question reduces to $2$-groups, which remain open. The proof is formalized in Lean 4 / Mathlib (per the author, only the standard axioms). Per the author (a doctoral student in engineering mechanics), GPT developed the proof, formalized it in Lean and drafted the manuscript. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.25196875",
+          "url": "https://doi.org/10.5281/zenodo.25196875"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "16.47",
+      "kind": "formal",
+      "date": "2026-12-14",
+      "text": {
+        "ru": "Я. Цзя, С. Чжан, И. Ян (♯ в тетради — препринт Я. Цзя): расширенная версия решения; наименьшая мощность контрпримера — $(2^{\\aleph_0})^+$. Главная теорема, по словам авторов, формализована в Lean 4 и прошла проверку ядром Lean и Comparator (только стандартные аксиомы). ChatGPT, по словам авторов, использовался для поиска подходов и разработки контрпримера и его доказательства. Формализацию мы не собирали.",
+        "en": "Y. Jia, X. Zhang, Y. Yang (♯ in the Notebook, citing Y. Jia's preprint): an expanded version of the solution; the least cardinality of a counterexample is $(2^{\\aleph_0})^+$. Per the authors, the main theorem is formalized in Lean 4 and passed Lean kernel and Comparator checks (only the standard axioms). Per the authors, ChatGPT was used to explore approaches and to develop the counterexample and its proof. We have not built the formalization."
+      },
+      "sources": [
+        {
+          "text": "arXiv:2612.22106",
+          "url": "https://arxiv.org/abs/2612.22106"
+        },
+        {
+          "text": "doi:10.5281/zenodo.25190428",
+          "url": "https://doi.org/10.5281/zenodo.25190428"
+        }
+      ],
+      "ai": true
+    },
+    {
       "problem": "20.84",
       "kind": "recent",
       "date": "2026-12-16",
@@ -558,74 +805,6 @@
       ]
     },
     {
-      "problem": "13.30",
-      "kind": "recent",
-      "date": "2026-10-18",
-      "text": {
-        "ru": "А. Дж. Сазерленд: локально кватернионная группа — счётная $B$-группа, что отвечает на задачу. Автор использовал ChatGPT и Claude при разработке и проверке рассуждений. Ещё не в тетради.",
-        "en": "A. J. Sutherland: the locally quaternion group is a countable $B$-group, answering the problem. The author used ChatGPT and Claude in developing and checking the arguments. Not yet in the Notebook."
-      },
-      "sources": [
-        {
-          "text": "arXiv:2610.25022",
-          "url": "https://arxiv.org/abs/2610.25022"
-        }
-      ],
-      "ai": true
-    },
-    {
-      "problem": "9.52",
-      "kind": "recent",
-      "date": "2026-10-21",
-      "text": {
-        "ru": "Бреша, Инграссо, Тромбетти; ChatGPT во вспомогательной роли. Ещё не в тетради.",
-        "en": "Brescia, Ingrosso, Trombetti; ChatGPT in a supporting role. Not yet in the Notebook."
-      },
-      "sources": [
-        {
-          "text": "arXiv:2610.29563",
-          "url": "https://arxiv.org/abs/2610.29563"
-        }
-      ],
-      "ai": true
-    },
-    {
-      "problem": "21.40",
-      "kind": "recent",
-      "date": "2026-10-16",
-      "text": {
-        "ru": "Ч. Цзян: пример 5.1 предложен Gemini 3 Pro. Ещё не в тетради.",
-        "en": "Z. Jiang: Example 5.1 was suggested by Gemini 3 Pro. Not yet in the Notebook."
-      },
-      "sources": [
-        {
-          "text": "arXiv:2610.23373",
-          "url": "https://arxiv.org/abs/2610.23373"
-        }
-      ],
-      "ai": true
-    },
-    {
-      "problem": "17.112",
-      "kind": "recent",
-      "date": "2026-10-08",
-      "text": {
-        "ru": "Ш. Чжан: часть a) — при подготовке использованы ChatGPT 6-astra и 6.1-sol; часть b) (гипотеза Гальта–Тютянова) — по словам автора, ИИ для доказательства не использовался. Ещё не в тетради.",
-        "en": "S. Zhang: part a) — ChatGPT 6-astra and 6.1-sol were used in preparing the preprint; part b) (the Galt–Tyutyanov conjecture) — per the author, no AI was used for the proof. Not yet in the Notebook."
-      },
-      "sources": [
-        {
-          "text": "arXiv:2610.12329",
-          "url": "https://arxiv.org/abs/2610.12329"
-        },
-        {
-          "text": "arXiv:2610.12295",
-          "url": "https://arxiv.org/abs/2610.12295"
-        }
-      ],
-      "ai": true
-    },
-    {
       "problem": "17.39",
       "kind": "recent",
       "date": "2026-09-19",
@@ -894,32 +1073,12 @@
       ]
     },
     {
-      "problem": "1.5",
-      "kind": "partial",
-      "date": "2026-11-26",
-      "text": {
-        "ru": "Н. Мгирби, С. Дуглас: ответ для групповых алгебр над полями положительной характеристики — для каждого простого $p$ конечно определённая гиперболическая группа без кручения, групповая алгебра которой — область над любым полем, но в характеристике $p$ не вкладывается ни в какое тело. Для целочисленных групповых колец и характеристики $0$ вопрос остаётся открытым. Невложимость проверена в Lean 4; работе помогали Claude Opus 5.5, GPT-6.1 Sol, GPT-6.2 Sol и GPT-6.2 Astra. Нами не проверено; в тетради нет.",
-        "en": "N. Mghirbi, S. Douglas: an answer for group algebras over fields of positive characteristic — for each prime $p$, a finitely presented torsion-free hyperbolic group whose group algebra is a domain over every field but embeds in no division ring in characteristic $p$. The integral and characteristic-$0$ questions remain open. The non-embedding is verified in Lean 4; Claude Opus 5.5, GPT-6.1 Sol, GPT-6.2 Sol and GPT-6.2 Astra assisted. Not checked by us; not in the Notebook."
-      },
-      "sources": [
-        {
-          "text": "arXiv:2611.36189",
-          "url": "https://arxiv.org/abs/2611.36189"
-        },
-        {
-          "text": "doi:10.5281/zenodo.24381987",
-          "url": "https://doi.org/10.5281/zenodo.24381987"
-        }
-      ],
-      "ai": true
-    },
-    {
       "problem": "20.37",
       "kind": "partial",
       "date": "2026-12-01",
       "text": {
-        "ru": "Г. Ж. Дутли: закрыт оставшийся случай $M_{12}$, $(a,b)=(270,352)$; доказано свойство для $L_2(p)$, когда $p$ и $(p+1)/2$ простые; граница порядков композиционных факторов поднята с $10\\,000$ до $58\\,800$ (факторизации приложены как сертификаты). Сделано с ИИ-системой Claude (Anthropic): агенты искали факторизации и общие рассуждения, доказательства проверяли другие агенты. Нами не проверено; в тетради нет.",
-        "en": "G. J. Dutli: the remaining case of $M_{12}$, $(a,b)=(270,352)$, is settled; the property is proved for $L_2(p)$ when $p$ and $(p+1)/2$ are prime; the bound on the composition factors is raised from $10\\,000$ to $58\\,800$ (factorizations attached as certificates). Done with an AI system, Claude (Anthropic): agents searched for factorizations and general arguments, and other agents reviewed the proofs. Not checked by us; not in the Notebook."
+        "ru": "Г. Ж. Дутли: закрыт оставшийся случай $M_{12}$, $(a,b)=(270,352)$; доказано свойство для $L_2(p)$, когда $p$ и $(p+1)/2$ простые; граница порядков композиционных факторов поднята с $10\\,000$ до $58\\,800$ (факторизации приложены как сертификаты). Сделано с ИИ-системой Claude (Anthropic): агенты искали факторизации и общие рассуждения, доказательства проверяли другие агенты. Нами не проверено; с обновления 14 декабря тетрадь упоминает эти результаты в комментарии как непроверенные результаты ИИ.",
+        "en": "G. J. Dutli: the remaining case of $M_{12}$, $(a,b)=(270,352)$, is settled; the property is proved for $L_2(p)$ when $p$ and $(p+1)/2$ are prime; the bound on the composition factors is raised from $10\\,000$ to $58\\,800$ (factorizations attached as certificates). Done with an AI system, Claude (Anthropic): agents searched for factorizations and general arguments, and other agents reviewed the proofs. Not checked by us; since the update of 14 December the Notebook mentions these results in a comment as unverified results by AI."
       },
       "sources": [
         {
@@ -986,11 +1145,11 @@
     },
     {
       "problem": "18.46",
-      "kind": "recent",
+      "kind": "literature",
       "date": "2026-12-08",
       "text": {
-        "ru": "А. Галт: оценка $2|G|^2$ точна: она достигается для всех знакопеременных групп $A_n$, $n\\ge 251$, причём уже для квадратного корня из одного элемента. Заявления об использовании ИИ в статье нет. Нами не проверено; в тетради нет.",
-        "en": "A. Galt: the bound $2|G|^2$ is sharp: it is attained for every alternating group $A_n$, $n\\ge 251$, already for a square root of a single element. The paper has no statement of AI use. Not checked by us; not in the Notebook."
+        "ru": "А. Галт: оценка $2|G|^2$ точна: она достигается для всех знакопеременных групп $A_n$, $n\\ge 251$, причём уже для квадратного корня из одного элемента. Заявления об использовании ИИ в статье нет. Нами не проверено; в тетради задача решена по работе К. Мулярчика.",
+        "en": "A. Galt: the bound $2|G|^2$ is sharp: it is attained for every alternating group $A_n$, $n\\ge 251$, already for a square root of a single element. The paper has no statement of AI use. Not checked by us; the Notebook credits the solution to K. Muliarchyk."
       },
       "sources": [
         {
@@ -1321,11 +1480,11 @@
     },
     {
       "problem": "12.62",
-      "kind": "recent",
+      "kind": "ai",
       "date": "2026-12-07",
       "text": {
-        "ru": "А. Хенрикссон: подтверждение гипотезы (ответ «нет»), даже без примитивности: в бесконечной группе Фробениуса с циклическим стабилизатором точки у стабилизатора бесконечно много орбит. По словам автора — черновик v1, сгенерированный ИИ; основной вклад ИИ в доказательство — GPT-6.2 Astra. Нами не проверено; в тетради нет.",
-        "en": "A. Henriksson: proves the conjecture (answer no), even without primitivity: in an infinite Frobenius group with cyclic point stabilizer the stabilizer has infinitely many orbits. Per the author, a v1 AI-generated draft; the main AI contributions to the proof came from GPT-6.2 Astra. Not checked by us; not in the Notebook."
+        "ru": "А. Хенрикссон: подтверждение гипотезы (ответ «нет»), даже без примитивности: в бесконечной группе Фробениуса с циклическим стабилизатором точки у стабилизатора бесконечно много орбит. По словам автора — черновик v1, сгенерированный ИИ; основной вклад ИИ в доказательство — GPT-6.2 Astra. Нами не проверено; в тетради задача решена по работе К. Мулярчика.",
+        "en": "A. Henriksson: proves the conjecture (answer no), even without primitivity: in an infinite Frobenius group with cyclic point stabilizer the stabilizer has infinitely many orbits. Per the author, a v1 AI-generated draft; the main AI contributions to the proof came from GPT-6.2 Astra. Not checked by us; the Notebook credits the solution to K. Muliarchyk."
       },
       "sources": [
         {
@@ -1353,11 +1512,11 @@
     },
     {
       "problem": "18.46",
-      "kind": "recent",
+      "kind": "ai",
       "date": "2026-12-02",
       "text": {
-        "ru": "А. Хенрикссон: оценка $|H|\\le 2|G|^2$ точна — $s(D_8)=128=2\\cdot 8^2$, а также $s(D_{16})=s(SD_{16})=512$; нижние оценки — полный перебор по библиотеке малых групп в GAP. По словам автора — черновик v1, сгенерированный ИИ; основной вклад ИИ в доказательство — Claude Fable 5.2. Нами не проверено; в тетради нет.",
-        "en": "A. Henriksson: the bound $|H|\\le 2|G|^2$ is sharp — $s(D_8)=128=2\\cdot 8^2$, and also $s(D_{16})=s(SD_{16})=512$; the lower bounds come from exhaustive searches of the small groups library in GAP. Per the author, a v1 AI-generated draft; the main AI contributions to the proof came from Claude Fable 5.2. Not checked by us; not in the Notebook."
+        "ru": "А. Хенрикссон: оценка $|H|\\le 2|G|^2$ точна — $s(D_8)=128=2\\cdot 8^2$, а также $s(D_{16})=s(SD_{16})=512$; нижние оценки — полный перебор по библиотеке малых групп в GAP. По словам автора — черновик v1, сгенерированный ИИ; основной вклад ИИ в доказательство — Claude Fable 5.2. Нами не проверено; в тетради задача решена по работе К. Мулярчика.",
+        "en": "A. Henriksson: the bound $|H|\\le 2|G|^2$ is sharp — $s(D_8)=128=2\\cdot 8^2$, and also $s(D_{16})=s(SD_{16})=512$; the lower bounds come from exhaustive searches of the small groups library in GAP. Per the author, a v1 AI-generated draft; the main AI contributions to the proof came from Claude Fable 5.2. Not checked by us; the Notebook credits the solution to K. Muliarchyk."
       },
       "sources": [
         {
@@ -1800,42 +1959,12 @@
       "ai": true
     },
     {
-      "problem": "21.41",
-      "kind": "recent",
-      "date": "2026-12-06",
-      "text": {
-        "ru": "Ч. Лу, К. Вейё: отрицательный ответ — никакая конечно определённая автомодельная метабелева группа (с кручением или без) не содержит $\\mathbb Z\\wr\\mathbb Z$; более того, точного автомодельного действия нет, если $\\operatorname{Krull\\,dim}(A/T)\\ge2$ для $A=G'$, что, по словам авторов, доказывает гипотезу Кохлуковой–де Соузы Луиза. Основные шаги проверены в библиотеке Lean 4 без Mathlib (989 строк). В статье и в записи Zenodo нет заявления об использовании ИИ. Нами не проверено; в тетради нет.",
-        "en": "Z. Lu, C. Veilleux: negative answer — no finitely presented self-similar metabelian group (torsion-free or not) contains $\\mathbb Z\\wr\\mathbb Z$; more generally, there is no faithful self-similar action when $\\operatorname{Krull\\,dim}(A/T)\\ge2$ for $A=G'$, which the authors say proves the Kochloukova–de Sousa Luiz conjecture. Key steps are checked in a Lean 4 library without Mathlib (989 lines). Neither the paper nor the Zenodo record has a statement on AI use. Not checked by us; not in the Notebook."
-      },
-      "sources": [
-        {
-          "text": "doi:10.5281/zenodo.24894811",
-          "url": "https://doi.org/10.5281/zenodo.24894811"
-        }
-      ]
-    },
-    {
-      "problem": "21.42",
-      "kind": "recent",
-      "date": "2026-12-06",
-      "text": {
-        "ru": "Ч. Лу, К. Вейё: отрицательный ответ — всякая группа из $T_{3,3}\\cup T_{2,4}$ автомодельна (сильно рекуррентно и свободно плотно); явные положительные градуировки над любым полем (в характеристике $0$ они, как отмечают авторы, были у Декимпе–Игодта–Пузеле); часть рассуждений проверена в библиотеке Lean 4 без Mathlib. В статье и в записи Zenodo нет заявления об использовании ИИ. По заметке Т. Корреи, ответ для $T_{3,3}$ уже следует из опубликованных результатов. Нами не проверено; в тетради нет.",
-        "en": "Z. Lu, C. Veilleux: negative answer — every group in $T_{3,3}\\cup T_{2,4}$ is self-similar (strongly recurrent and freely densely); explicit positive gradings over any field (in characteristic $0$ they were known from Dekimpe–Igodt–Pouseele, as the authors note); parts of the argument are checked in a Lean 4 library without Mathlib. Neither the paper nor the Zenodo record has a statement on AI use. Per T. Correia's note, the answer for $T_{3,3}$ already follows from published results. Not checked by us; not in the Notebook."
-      },
-      "sources": [
-        {
-          "text": "doi:10.5281/zenodo.24893478",
-          "url": "https://doi.org/10.5281/zenodo.24893478"
-        }
-      ]
-    },
-    {
       "problem": "21.90",
       "kind": "partial",
       "date": "2026-12-06",
       "text": {
-        "ru": "Ч. Лу, К. Вейё: полного ответа нет; такие графы (кроме вырожденного импримитивного семейства) лежат в двухпараметрическом семействе, из которого исключены несколько бесконечных подсемейств, в том числе вся кривая $b=t^2/2$; из $485$ внутренних наборов параметров с $t\\le64$ исключены $402$. Основные шаги проверены в библиотеке Lean 4 без Mathlib. В статье и в записи Zenodo нет заявления об использовании ИИ. Нами не проверено; в тетради нет.",
-        "en": "Z. Lu, C. Veilleux: no complete answer; such graphs (apart from a degenerate imprimitive family) lie in a two-parameter family, from which several infinite subfamilies are excluded, including the whole curve $b=t^2/2$; $402$ of the $485$ interior parameter sets with $t\\le64$ are eliminated. Key steps are checked in a Lean 4 library without Mathlib. Neither the paper nor the Zenodo record has a statement on AI use. Not checked by us; not in the Notebook."
+        "ru": "Ч. Лу, К. Вейё: полного ответа нет; такие графы (кроме вырожденного импримитивного семейства) лежат в двухпараметрическом семействе, из которого исключены несколько бесконечных подсемейств, в том числе вся кривая $b=t^2/2$; из $485$ внутренних наборов параметров с $t\\le64$ исключены $402$. Основные шаги проверены в библиотеке Lean 4 без Mathlib. В статье и в записи Zenodo нет заявления об использовании ИИ. Нами не проверено; с обновления 14 декабря тетрадь упоминает эту работу в комментарии как непроверенную рукопись ИИ.",
+        "en": "Z. Lu, C. Veilleux: no complete answer; such graphs (apart from a degenerate imprimitive family) lie in a two-parameter family, from which several infinite subfamilies are excluded, including the whole curve $b=t^2/2$; $402$ of the $485$ interior parameter sets with $t\\le64$ are eliminated. Key steps are checked in a Lean 4 library without Mathlib. Neither the paper nor the Zenodo record has a statement on AI use. Not checked by us; since the update of 14 December the Notebook mentions this work in a comment as an unverified AI manuscript."
       },
       "sources": [
         {
@@ -1849,8 +1978,8 @@
       "kind": "partial",
       "date": "2026-12-06",
       "text": {
-        "ru": "Ч. Лу, К. Вейё: гипотеза доказана для $k=5$ и $k=6$ в произвольных группах (в тетради отмечено $k\\le4$); по словам авторов, все теоремы, включая оба доказательства целиком, проверены в библиотеке Lean 4 без Mathlib (9559 строк, без sorry). В статье и в записи Zenodo нет заявления об использовании ИИ. Нами не проверено; в тетради нет.",
-        "en": "Z. Lu, C. Veilleux: the conjecture for $k=5$ and $k=6$ in arbitrary groups (the Notebook notes $k\\le4$); per the authors, every theorem, including both end-to-end proofs, is checked in a Lean 4 library without Mathlib (9,559 lines, no sorry). Neither the paper nor the Zenodo record has a statement on AI use. Not checked by us; not in the Notebook."
+        "ru": "Ч. Лу, К. Вейё: гипотеза доказана для $k=5$ и $k=6$ в произвольных группах (в тетради отмечено $k\\le4$); по словам авторов, все теоремы, включая оба доказательства целиком, проверены в библиотеке Lean 4 без Mathlib (9559 строк, без sorry). В статье и в записи Zenodo нет заявления об использовании ИИ. Нами не проверено; с обновления 14 декабря тетрадь упоминает эту работу в комментарии как непроверенную рукопись ИИ.",
+        "en": "Z. Lu, C. Veilleux: the conjecture for $k=5$ and $k=6$ in arbitrary groups (the Notebook notes $k\\le4$); per the authors, every theorem, including both end-to-end proofs, is checked in a Lean 4 library without Mathlib (9,559 lines, no sorry). Neither the paper nor the Zenodo record has a statement on AI use. Not checked by us; since the update of 14 December the Notebook mentions this work in a comment as an unverified AI manuscript."
       },
       "sources": [
         {
@@ -1880,8 +2009,8 @@
       "kind": "partial",
       "date": "2026-12-07",
       "text": {
-        "ru": "М. Кёглер, А. Шарма, Т. Мэддокс: ответ «да» при $p=7$, $n=6,7$ в обоих пунктах; вместе с результатами Конвиссера–Джоны и Глаубермана случай $p=7$ закрыт полностью (авторы замечают, что $n=5$, указанное в тетради как открытое при $p=7$, уже покрыто Конвиссером–Джоной); схема — Гун–Чэнь–Ли для $p=5$. Claude (Anthropic) использовался при поиске и проверке доказательства; основная теорема проверена в Lean 4 / Mathlib (с шестью вычислениями через native_decide); независимый эксперт статью ещё не читал. Нами не проверено; в тетради нет (там только $p=5$).",
-        "en": "M. Koegler, A. Sharma, T. Maddox: “yes” for $p=7$, $n=6,7$ in both parts; with Konvisser–Jonah and Glauberman this settles $p=7$ completely (they note that $n=5$, listed as open for $p=7$, is already covered by Konvisser–Jonah); the method follows Gong–Chen–Li for $p=5$. Claude (Anthropic) was used in developing and checking the proof; the main theorem is verified in Lean 4 / Mathlib (with six native_decide computations); not yet read by an independent expert. Not checked by us; not in the Notebook (it has only $p=5$)."
+        "ru": "М. Кёглер, А. Шарма, Т. Мэддокс: ответ «да» при $p=7$, $n=6,7$ в обоих пунктах; вместе с результатами Конвиссера–Джоны и Глаубермана случай $p=7$ закрыт полностью (авторы замечают, что $n=5$, указанное в тетради как открытое при $p=7$, уже покрыто Конвиссером–Джоной); схема — Гун–Чэнь–Ли для $p=5$. Claude (Anthropic) использовался при поиске и проверке доказательства; основная теорема проверена в Lean 4 / Mathlib (с шестью вычислениями через native_decide); независимый эксперт статью ещё не читал. Нами не проверено; с обновления 14 декабря тетрадь упоминает эту работу в комментарии.",
+        "en": "M. Koegler, A. Sharma, T. Maddox: “yes” for $p=7$, $n=6,7$ in both parts; with Konvisser–Jonah and Glauberman this settles $p=7$ completely (they note that $n=5$, listed as open for $p=7$, is already covered by Konvisser–Jonah); the method follows Gong–Chen–Li for $p=5$. Claude (Anthropic) was used in developing and checking the proof; the main theorem is verified in Lean 4 / Mathlib (with six native_decide computations); not yet read by an independent expert. Not checked by us; since the update of 14 December the Notebook mentions this work in a comment."
       },
       "sources": [
         {
@@ -1909,11 +2038,11 @@
     },
     {
       "problem": "10.50",
-      "kind": "recent",
+      "kind": "ai",
       "date": "2026-12-07",
       "text": {
-        "ru": "Д. Гоэл: заявлено полное описание — $p$-локальный критерий, классификация разрешимых групп и (через КПГ и теорему Ашбахера о тонких группах) неразрешимых. По словам автора, работа сделана «в подавляющей части» ИИ-моделями (Claude, ChatGPT, Gemini) под его руководством; в Lean 4 теоремы 1.1–1.2 проверены от стандартных аксиом, а неразрешимый случай (теорема 1.3) — с шестью теоретико-групповыми фактами, принятыми как аксиомы. Расширенная версия добавляет независимое доказательство ключевого предложения по Холлу–Хигману и разобранные конструкции. Нами не проверено; в тетради нет.",
-        "en": "D. Goel: a complete description is claimed — a $p$-local criterion, a classification of the solvable groups and (via CFSG and Aschbacher's thin groups) of the nonsolvable ones. Per the author, the work was done “overwhelmingly by AI models” (Claude, ChatGPT, Gemini) steered by him; Lean 4 checks Theorems 1.1–1.2 from the standard axioms and the nonsolvable case (Theorem 1.3) with six group-theoretic inputs taken as axioms. An expanded version adds an independent Hall–Higman proof of a key proposition and worked constructions. Not checked by us; not in the Notebook."
+        "ru": "Д. Гоэл: заявлено полное описание — $p$-локальный критерий, классификация разрешимых групп и (через КПГ и теорему Ашбахера о тонких группах) неразрешимых. По словам автора, работа сделана «в подавляющей части» ИИ-моделями (Claude, ChatGPT, Gemini) под его руководством; в Lean 4 теоремы 1.1–1.2 проверены от стандартных аксиом, а неразрешимый случай (теорема 1.3) — с шестью теоретико-групповыми фактами, принятыми как аксиомы. Расширенная версия добавляет независимое доказательство ключевого предложения по Холлу–Хигману и разобранные конструкции. Нами не проверено; с обновления 14 декабря тетрадь отмечает это решение знаком ♯.",
+        "en": "D. Goel: a complete description is claimed — a $p$-local criterion, a classification of the solvable groups and (via CFSG and Aschbacher's thin groups) of the nonsolvable ones. Per the author, the work was done “overwhelmingly by AI models” (Claude, ChatGPT, Gemini) steered by him; Lean 4 checks Theorems 1.1–1.2 from the standard axioms and the nonsolvable case (Theorem 1.3) with six group-theoretic inputs taken as axioms. An expanded version adds an independent Hall–Higman proof of a key proposition and worked constructions. Not checked by us; since the update of 14 December the Notebook marks this solution with ♯."
       },
       "sources": [
         {
@@ -1960,86 +2089,6 @@
       "ai": true
     },
     {
-      "problem": "11.63",
-      "kind": "recent",
-      "date": "2026-12-05",
-      "text": {
-        "ru": "Ш. Чжан: положительный ответ — всякая подгруппа $H$ с $H\\cap N=1$ свободна (через $\\mathrm{cd}_{\\mathbb F_p}H\\le 1$ и теорему Столлингса–Суона). Claude Fable 5.2 нашёл доказательство и формализацию, Codex независимо проверил рассуждение и подготовил текст; в Lean опубликованные входные теоремы (о кручении, тождество Линдона, Столлингс–Суон, Курош и др.) приняты как гипотезы. Нами не проверено; в тетради нет.",
-        "en": "S. Zhang: a positive answer — every subgroup $H$ with $H\\cap N=1$ is free (via $\\mathrm{cd}_{\\mathbb F_p}H\\le 1$ and Stallings–Swan). Claude Fable 5.2 developed the proof and the formalization, Codex independently checked the argument and prepared the text; the Lean proof takes the published input theorems (torsion theorem, Lyndon's identity theorem, Stallings–Swan, Kurosh, etc.) as hypotheses. Not checked by us; not in the Notebook."
-      },
-      "sources": [
-        {
-          "text": "doi:10.5281/zenodo.24855517",
-          "url": "https://doi.org/10.5281/zenodo.24855517"
-        }
-      ],
-      "ai": true
-    },
-    {
-      "problem": "9.71",
-      "kind": "recent",
-      "date": "2026-12-04",
-      "text": {
-        "ru": "Ш. Чжан: отрицательный ответ — счётная дважды транзитивная группа с совершенными локально разрешимыми стабилизаторами точек, у которой все конечномерные представления над любым полем тривиальны; проверено в Lean 4. Claude Fable 5.2 предложил конструкцию и написал доказательство и формализацию, отдельные сессии Claude и GPT его проверяли, Codex подготовил текст. Нами не проверено; в тетради нет.",
-        "en": "S. Zhang: a negative answer — a countable doubly transitive group with perfect locally soluble point stabilizers all of whose finite-dimensional representations over every field are trivial; checked in Lean 4. Claude Fable 5.2 proposed the construction and wrote the proof and formalization, separate Claude and GPT sessions reviewed it, Codex prepared the text. Not checked by us; not in the Notebook."
-      },
-      "sources": [
-        {
-          "text": "doi:10.5281/zenodo.24836661",
-          "url": "https://doi.org/10.5281/zenodo.24836661"
-        }
-      ],
-      "ai": true
-    },
-    {
-      "problem": "18.105",
-      "kind": "recent",
-      "date": "2026-12-04",
-      "text": {
-        "ru": "Ш. Чжан: положительный ответ — идеал $U\\subsetneq I$ с $U+J=I$ (более того, по модулю $U$ каждый элемент $I$ есть $p$-я степень линейной формы); первое доказательство проверено в Lean 4 только со стандартными аксиомами. Доказательства и формализацию нашли агенты OpenAI Codex, Claude Code их проверял и выписал следствие для 18.104, Gemini выступал рецензентом. Нами не проверено; в тетради нет.",
-        "en": "S. Zhang: a positive answer — an ideal $U\\subsetneq I$ with $U+J=I$ (indeed every element of $I$ is a $p$th power of a linear form modulo $U$); the first proof is checked in Lean 4 with the standard axioms only. OpenAI Codex agents found the proofs and the formalization, Claude Code reviewed them and wrote out the corollary for 18.104, Gemini acted as referee. Not checked by us; not in the Notebook."
-      },
-      "sources": [
-        {
-          "text": "doi:10.5281/zenodo.24828360",
-          "url": "https://doi.org/10.5281/zenodo.24828360"
-        }
-      ],
-      "ai": true
-    },
-    {
-      "problem": "18.104",
-      "kind": "recent",
-      "date": "2026-12-04",
-      "text": {
-        "ru": "Ш. Чжан: пример по замечанию Уилсона из 18.105 — конгруэнц-подгруппа $G=\\ker(SL_3(R)\\to SL_3(\\mathbb F_p))$ является про-$p$-группой с собственной абстрактной нормальной подгруппой $K$ и совершенной $G/K$ ($K$ строится трансфинитным выбором; это следствие в Lean не формализовано). ИИ — как в 18.105 (Codex; следствие выписал Claude Code, Gemini вывел его независимо). Нами не проверено; в тетради нет.",
-        "en": "S. Zhang: an example via Wilson's remark in 18.105 — the congruence subgroup $G=\\ker(SL_3(R)\\to SL_3(\\mathbb F_p))$ is a pro-$p$ group with a proper abstract normal subgroup $K$ and $G/K$ perfect ($K$ is obtained by transfinite choice; this corollary is not formalized in Lean). AI as for 18.105 (Codex; Claude Code wrote out the corollary, Gemini derived it independently). Not checked by us; not in the Notebook."
-      },
-      "sources": [
-        {
-          "text": "doi:10.5281/zenodo.24828360",
-          "url": "https://doi.org/10.5281/zenodo.24828360"
-        }
-      ],
-      "ai": true
-    },
-    {
-      "problem": "8.23",
-      "kind": "recent",
-      "date": "2026-12-04",
-      "text": {
-        "ru": "Ш. Чжан: отрицательный ответ — двупорождённые разрешимые (не локально конечные) группы $A$, $B$, у которых диэдральная группа порядка 18 — секция $A\\times B$, но не $A$ и не $B$ (для локально конечных $A$, $B$ ответ «да» у Васильева–Скресанова); проверено в Lean 4. Конструкцию, доказательство и формализацию нашли агенты OpenAI Codex, Claude Code проверял и дорабатывал текст, Gemini выступал рецензентом. Нами не проверено; в тетради нет.",
-        "en": "S. Zhang: a negative answer — two-generated solvable (not locally finite) groups $A$, $B$ such that the dihedral group of order 18 is a section of $A\\times B$ but of neither $A$ nor $B$ (for locally finite $A$, $B$ the answer is “yes” by Vasil'ev–Skresanov); checked in Lean 4. OpenAI Codex agents found the construction, proof and formalization, Claude Code reviewed and revised, Gemini acted as referee. Not checked by us; not in the Notebook."
-      },
-      "sources": [
-        {
-          "text": "doi:10.5281/zenodo.24828141",
-          "url": "https://doi.org/10.5281/zenodo.24828141"
-        }
-      ],
-      "ai": true
-    },
-    {
       "problem": "21.2",
       "kind": "partial",
       "date": "2026-12-04",
@@ -2051,6 +2100,22 @@
         {
           "text": "doi:10.5281/zenodo.24815280",
           "url": "https://doi.org/10.5281/zenodo.24815280"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "21.40",
+      "kind": "ai",
+      "date": "2026-10-16",
+      "text": {
+        "ru": "Ч. Цзян: пример 5.1 предложен Gemini 3 Pro.",
+        "en": "Z. Jiang: Example 5.1 was suggested by Gemini 3 Pro."
+      },
+      "sources": [
+        {
+          "text": "arXiv:2610.23373",
+          "url": "https://arxiv.org/abs/2610.23373"
         }
       ],
       "ai": true
@@ -2280,6 +2345,11 @@
       "date": "2026-12-16",
       "ru": "Задача 20.84 решена: заметка о работе Max Marchenko (формализация в Lean 4, собрана и проверена нами) и A. Tursunbaev (arXiv:2612.21283).",
       "en": "Problem 20.84 solved: a note on the work of Max Marchenko (Lean 4 formalization, built and checked by us) and A. Tursunbaev (arXiv:2612.21283)."
+    },
+    {
+      "date": "2026-12-16",
+      "ru": "Тетрадь: source arXiv:1401.0300v51 -> arXiv:1401.0300v52; 1.5: AI - -> ai_unverified; 8.23: AI - -> ai_unverified; 9.52: open -> solved; 9.70: AI - -> ai_unverified; 9.71: AI - -> ai_unverified; 10.50: AI - -> ai_unverified; 11.63: open -> solved; 11.63: AI - -> ai_confirmed; 12.62: open -> solved; 13.30: open -> solved; 14.26: open -> solved; 14.26: AI ai_unverified -> ai_confirmed; 14.43: open -> solved; 15.78: open -> solved; 16.47: AI - -> ai_unverified; 17.68: open -> solved; 17.91: open -> solved; 17.91: AI ai_unverified -> ai_confirmed; 17.93: AI - -> ai_unverified; 17.112: open -> partial; 17.112: AI - -> ai_unverified; 18.42: open -> partial; 18.46: open -> solved; 18.84: open -> solved; 18.104: AI - -> ai_unverified; 18.105: AI - -> ai_unverified; 18.120: open -> solved; 19.18: AI - -> ai_unverified; 19.56: open -> solved; 19.56: AI ai_unverified -> ai_confirmed; 19.106: open -> solved; 19.106: AI ai_unverified -> ai_confirmed; 20.86: open -> solved; 20.116: AI - -> ai_unverified; 20.124: open -> solved; 21.40: open -> solved; 21.40: AI ai_unverified -> ai_cited; 21.41: AI - -> ai_unverified; 21.42: AI - -> ai_unverified; … (43 in all). Заметки «вне тетради» по 1.5, 8.23, 9.52, 9.71, 11.63, 13.30, 17.112, 18.104, 18.105, 21.41, 21.42 убраны: тетрадь теперь сама приводит эти решения. По 21.40 тетрадь ссылается на работу Ч. Цзяна; наша заметка о примере, предложенном Gemini, оставлена как подробность об ИИ. Заметки по 10.50, 20.37, 20.99, 21.51, 21.90 уточнены (тетрадь теперь ставит ♯ или упоминает их в комментарии); по 12.62 и 18.46 тетрадь приписывает решение К. Мулярчику, наши заметки о других работах оставлены. Новые заметки по работам 3–16 декабря (каждая — после чтения первоисточника, решения нами не проверены): arXiv — 1.12 и 9.29 (Макманус, Ванков), 16.3 (Дамеле), 16.66 (Турсунбаев), 17.90 (Турсунбаев, Игнатьев), 17.97 (Чжоу, Гао), 18.53, 18.54 (Ннуга Монго), 19.60 (Чжан, Ян), 21.46 (Цзи, Се, Ян), 21.50 (Гун, Чэнь, Цинь, Сюй), пропущенная ранее 20.59 (Минасян, март 2026); Zenodo — 12.52 (Лупини), 21.114 частично (Фэн), формализация 16.47 (Цзя, Чжан, Ян).",
+      "en": "Notebook: source arXiv:1401.0300v51 -> arXiv:1401.0300v52; 1.5: AI - -> ai_unverified; 8.23: AI - -> ai_unverified; 9.52: open -> solved; 9.70: AI - -> ai_unverified; 9.71: AI - -> ai_unverified; 10.50: AI - -> ai_unverified; 11.63: open -> solved; 11.63: AI - -> ai_confirmed; 12.62: open -> solved; 13.30: open -> solved; 14.26: open -> solved; 14.26: AI ai_unverified -> ai_confirmed; 14.43: open -> solved; 15.78: open -> solved; 16.47: AI - -> ai_unverified; 17.68: open -> solved; 17.91: open -> solved; 17.91: AI ai_unverified -> ai_confirmed; 17.93: AI - -> ai_unverified; 17.112: open -> partial; 17.112: AI - -> ai_unverified; 18.42: open -> partial; 18.46: open -> solved; 18.84: open -> solved; 18.104: AI - -> ai_unverified; 18.105: AI - -> ai_unverified; 18.120: open -> solved; 19.18: AI - -> ai_unverified; 19.56: open -> solved; 19.56: AI ai_unverified -> ai_confirmed; 19.106: open -> solved; 19.106: AI ai_unverified -> ai_confirmed; 20.86: open -> solved; 20.116: AI - -> ai_unverified; 20.124: open -> solved; 21.40: open -> solved; 21.40: AI ai_unverified -> ai_cited; 21.41: AI - -> ai_unverified; 21.42: AI - -> ai_unverified; … (43 in all). Notes \"not yet in the Notebook\" on 1.5, 8.23, 9.52, 9.71, 11.63, 13.30, 17.112, 18.104, 18.105, 21.41, 21.42 removed: the Notebook now cites these solutions itself. For 21.40 the Notebook cites Z. Jiang; our note on the example suggested by Gemini stays, as an AI detail. Notes on 10.50, 20.37, 20.99, 21.51, 21.90 revised (the Notebook now marks them ♯ or cites them in a comment); for 12.62 and 18.46 the Notebook credits K. Muliarchyk, and our notes on other work stay. New notes on work of 3–16 December (each written after reading the primary source; the solutions are not checked by us): arXiv — 1.12 and 9.29 (MacManus, Vankov), 16.3 (Damele), 16.66 (Tursunbaev), 17.90 (Tursunbaev, Ignatev), 17.97 (Zhou, Gao), 18.53, 18.54 (Nnuga Mongo), 19.60 (Zhang, Yang), 21.46 (Ji, Xie, Yang), 21.50 (Gong, Chen, Qin, Xu), and the earlier 20.59 (Minasyan, March 2026) we had missed; Zenodo — 12.52 (Lupini), 21.114 in part (Feng), a formalization of 16.47 (Jia, Zhang, Yang)."
     }
   ],
   "zenodo_dates": {
@@ -2296,6 +2366,7 @@
     "22750993": "2026-09-14",
     "22751423": "2026-09-14",
     "22752789": "2026-09-14",
+    "22752862": "2026-09-14",
     "22820770": "2026-09-18",
     "22821641": "2026-09-18",
     "22822596": "2026-09-18",
@@ -2310,6 +2381,7 @@
     "23445966": "2026-10-18",
     "23445980": "2026-10-18",
     "23453462": "2026-10-18",
-    "24498173": "2026-11-24"
+    "24498173": "2026-11-24",
+    "24855517": "2026-12-05"
   }
 }

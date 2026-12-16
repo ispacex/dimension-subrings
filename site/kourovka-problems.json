@@ -1,5 +1,5 @@
 {
-"source":"arXiv:1401.0300v51",
+"source":"arXiv:1401.0300v52",
 "file":"21tkt.tex",
 "macros":{
 "\\goth":"\\mathfrak",
@@ -111,11 +111,13 @@
 "ed":1,
 "archive":false,
 "status":"open",
-"mark":"",
-"ai":[],
+"mark":"♯",
+"ai":[
+"ai_unverified"
+],
 "authors":"L. A. Bokut'",
 "statement":"<p>(Well-known problem). Does there exist a group whose group ring does not contain zero divisors and is not embeddable into a skew field?</p>",
-"answer":""
+"answer":"<p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span> Yes, it does exist (unverified AI solution: N. Mghirbi, S. Douglas, <i>Preprint</i>, 2026, <a href=\"https://arxiv.org/abs/2611.36189\">https://arxiv.org/abs/2611.36189</a>).</p>"
 },
 {
 "n":"1.6",
@@ -3911,7 +3913,7 @@
 ],
 "authors":"K. W. Roggenkamp",
 "statement":"<p>Let $G$ be a finite group, and ${\\Bbb Z}_{(p)}$ the localization at $p$. Can every projective $\\Z_{(p)}G$-module be uniquely, up to permutations and isomorphisms, written as a direct sum of indecomposable projective $\\Z_{(p)}G$-modules?</p><p>It is known that the category of finitely generated projective $Z_{(p)}G$-modules is not a Krull–Schmidt category (S. M. Woods, <i>Canadian J. Math.</i>, <b>26</b>, no. 1 (1974), 121–129). See also (D. Johnston, D. Rumynin, <i>J. Algebra, to appear</i>, <a href=\"https://arxiv.org/pdf/2507.21316\">https://arxiv.org/pdf/2507.21316</a>).</p>",
-"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> No, not every (AI solution confirmed by D. Rumynin: Achyuth Jayadevan, <i>Preprint of 14 September 2026</i>, <a href=\"https://zenodo.org/records/22750727\">https://zenodo.org/records/22750727</a>; unverified AI solution: M. Kinyon, J. Urban, <i>Preprint of 17 September 2026</i>, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a>).</p>",
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> No, not every (AI solution confirmed by D. Rumynin: Achyuth Jayadevan, <i>Preprint of 14 September 2026</i>, <a href=\"https://zenodo.org/records/22750727\">https://zenodo.org/records/22750727</a>; unverified AI solution: M. Kinyon, J. Urban, <i>Preprint of 17 September 2026</i>, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a> with more details in <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf</a>).</p>",
 "solved_on":{
 "date":"2026-09",
 "source":"notebook",
@@ -4212,7 +4214,7 @@
 ],
 "authors":"V. P. Shunkov",
 "statement":"<p>Let $G$ be a periodic group containing an involution $i$ and suppose that the Sylow 2-subgroups of $G$ are either locally cyclic or generalized quaternion. Does the element $ iO_{2'}(G)$ of the factor-group $G/O_{2'}(G)$ always lie in its centre?</p>",
-"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> No, not always (AI solution confirmed by M. Amelio: M. Kinyon, J. Urban, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a>).</p>",
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> No, not always (AI solution confirmed by M. Amelio: M. Kinyon, J. Urban, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a> with more details in <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf</a>).</p>",
 "solved_on":{
 "date":"2026-09",
 "source":"notebook-upload",
@@ -6948,11 +6950,13 @@
 "ed":8,
 "archive":false,
 "status":"open",
-"mark":"",
-"ai":[],
+"mark":"♯",
+"ai":[
+"ai_unverified"
+],
 "authors":"L. G. Kovács",
 "statement":"<p>If the dihedral group $D$ of order 18 is a section of a direct product $A \\times B$, must at least one of $A$ and $B$ have a section isomorphic to $D$?</p>",
-"answer":""
+"answer":"<p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span> No, not necessarily (unverified AI solution: S. Zhang, <i>Preprint</i>, 2026, <a href=\"https://doi.org/10.5281/zenodo.24828141\">https://doi.org/10.5281/zenodo.24828141</a>).</p>"
 },
 {
 "n":"8.24",
@@ -7822,7 +7826,7 @@
 ],
 "authors":"A. A. Gvaramiya",
 "statement":"<p>It is known that if ${\\goth M}$ is a variety (quasivariety, pseudovariety) of groups, then the class $I{\\goth M}$ of all quasigroups that are isotopic to groups in ${\\goth M}$ is also a variety (quasivariety, pseudovariety), and $I{\\goth M}$ is finitely based if and only if ${\\goth M}$ is finitely based. Is it true that if ${\\goth M}$ is generated by a single finite group then $I{\\goth M}$ is generated by a single finite quasigroup?</p>",
-"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> No, it is not true (AI solutions verified by K. Muliarchyk: M. Kinyon, J. Urban, <i>Preprint of 17 September 2026</i>, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a>; Achyuth Jayadevan, <i>Preprint of 18 September 2026</i>, <a href=\"https://zenodo.org/records/22820770\">https://zenodo.org/records/22820770</a>). For pseudovarieties see (K. Muliarchyk, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka_9_4_solution.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka_9_4_solution.pdf</a>).</p>",
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> No, it is not true (AI solutions verified by K. Muliarchyk: M. Kinyon, J. Urban, <i>Preprint of 17 September 2026</i>, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a> with more details in <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf</a>; Achyuth Jayadevan, <i>Preprint of 18 September 2026</i>, <a href=\"https://zenodo.org/records/22820770\">https://zenodo.org/records/22820770</a>). For pseudovarieties see (K. Muliarchyk, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka_9_4_solution.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka_9_4_solution.pdf</a>).</p>",
 "solved_on":{
 "date":"2026-09",
 "source":"notebook",
@@ -8345,7 +8349,7 @@
 ],
 "authors":"Yu. D. Popov, I. V. Protasov",
 "statement":"<p>Let $a$ be a vector in ${\\Bbb R}^n$ with rational coordinates and set $$S(a)=\\{ ka + b\\mid k \\in {\\Bbb Z},\\,\\,\\, b \\in {\\Bbb Z}^n\\} .$$</p><p>It is obvious that $S(a)$ is a discrete subgroup in ${\\Bbb R}^n$ of rank $n$. Find necessary and sufficient conditions in terms of the coordinates of $a$ for $S(a)$ to have an orthogonal basis with respect to the standard scalar product in ${\\Bbb R}^n$.</p>",
-"answer":"<p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span> Conditions found (unverified AI solution: M. Kinyon, J. Urban, <i>Preprint</i>, 2026,</p><p><a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a>).</p>"
+"answer":"<p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span> Conditions found (unverified AI solution: M. Kinyon, J. Urban, <i>Preprint</i>, 2026,</p><p><a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a> with more details in <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf</a>).</p>"
 },
 {
 "n":"9.46",
@@ -8375,7 +8379,7 @@
 ],
 "authors":"I. V. Protasov",
 "statement":"<p>Is it true that every scattered compact can be homeomorphically embedded into the space of all closed non-compact subgroups with $ E$-topology of a suitable locally compact group?</p>",
-"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> No, not every (AI solution confirmed by I. V. Protasov: Achyuth Jayadevan, <i>Preprint of 18 September 2026</i>, <a href=\"https://zenodo.org/records/22838025\">https://zenodo.org/records/22838025</a>; unverified AI solution: M. Kinyon, J. Urban, <i>Preprint of 17 September 2026</i>, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a>).</p>",
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> No, not every (AI solution confirmed by I. V. Protasov: Achyuth Jayadevan, <i>Preprint of 18 September 2026</i>, <a href=\"https://zenodo.org/records/22838025\">https://zenodo.org/records/22838025</a>; unverified AI solution: M. Kinyon, J. Urban, <i>Preprint of 17 September 2026</i>, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a> with more details in <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf</a>).</p>",
 "solved_on":{
 "date":"2026-09",
 "source":"notebook",
@@ -8445,12 +8449,17 @@
 "n":"9.52",
 "ed":9,
 "archive":false,
-"status":"open",
-"mark":"",
+"status":"solved",
+"mark":"*",
 "ai":[],
 "authors":"D. J. S. Robinson",
 "statement":"<p>Does a finitely presented soluble group of finite rank have soluble conjugacy problem? Note: there is an algorithm to decide conjugacy to a given element of the group.</p>",
-"answer":""
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> Yes, it does (M. Brescia, E. Ingrosso, M. Trombetti, <i>Preprint</i>, 2026, <a href=\"https://arxiv.org/abs/2610.29563\">https://arxiv.org/abs/2610.29563</a>).</p>",
+"solved_on":{
+"date":"2026-10",
+"source":"arxiv-id",
+"ref":"arxiv.org/abs/2610.29563"
+}
 },
 {
 "n":"9.53",
@@ -8699,22 +8708,26 @@
 "ed":9,
 "archive":false,
 "status":"open",
-"mark":"",
-"ai":[],
+"mark":"♯",
+"ai":[
+"ai_unverified"
+],
 "authors":"A. N. Fomin",
 "statement":"<p>Prove or disprove the conjecture of P. Cameron (<i>Bull. London Math. Soc.</i>, <b>13</b>, no. 1 (1981), 1–22): if $G$ is a finite primitive permutation group of subrank $m$, then either the rank of $G$ is bounded by a function of $m$ or the order of a point stabilizer is at most $m$. The <i>subrank</i> of a transitive permutation group is defined to be the maximum rank of the transitive constituents of a point stabilizer.</p>",
-"answer":""
+"answer":"<p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span> The conjecture is proved (unverified AI solution: O. Khrulev, <i>Preprint</i>, 2026, <a href=\"https://zenodo.org/records/25119880\">https://zenodo.org/records/25119880</a>).</p>"
 },
 {
 "n":"9.71",
 "ed":9,
 "archive":false,
 "status":"open",
-"mark":"",
-"ai":[],
+"mark":"♯",
+"ai":[
+"ai_unverified"
+],
 "authors":"A. N. Fomin",
 "statement":"<p>Is it true that every infinite 2-transitive permutation groups with locally soluble point stabilizer has a non-trivial irreducible finite-dimensional representation over some field?</p>",
-"answer":""
+"answer":"<p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span> No, not every (unverified AI solution: S. Zhang, <i>Preprint</i>, 2026, <a href=\"https://doi.org/10.5281/zenodo.24836661\">https://doi.org/10.5281/zenodo.24836661</a>).</p>"
 },
 {
 "n":"9.72",
@@ -9285,7 +9298,7 @@
 ],
 "authors":"Yu. I. Merzlyakov",
 "statement":"<p>A group word is said to be <i>universal on a group</i> $G$ if its values on $G$ run over the whole of $G$. For an arbitrary constant $c \\gt 8/5$, J. L. Brenner, R. J. Evans, and D. M. Silberger (<i>Proc. Amer. Math. Soc.</i>, <b>96</b>, no. 1 (1986), 23–28) proved that there exists a number $N_0=N_0(c)$ such that the word $x^ry^s$, $rs \\ne 0$, is universal on the alternating group ${\\Bbb A}_n$ for any $ n \\geq \\max \\, \\{ N_0, \\; \\, c\\cdot \\log\\, m(r,s)\\} $, where $m(r,s)$ is the product of all primes dividing $rs$ if $r,s \\not\\in \\{ -1, 1\\} $, and $m(r,s)=1$ if $r,s \\in \\{ -1, 1\\} $. For example, one can take $ N_0(5/2)=5$ and $ N_0(2)=29$. Find an analogous bound for the degree of the symmetric group ${\\Bbb S}_n$ under hypothesis that at least one of the $r, s$ is odd: up to now, here only a more crude bound $ n \\geq \\max \\, \\{ 6, \\; \\, 4m(r,s) - 4\\} $ is known (M. Droste, <i>Proc. Amer. Math. Soc.</i>, <b>96</b>, no. 1 (1986), 18–22).</p>",
-"answer":"<p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span> A logarithmic bound is found (unverified AI solution: M. Kinyon, J. Urban, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a>).</p>"
+"answer":"<p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span> A logarithmic bound is found (unverified AI solution: M. Kinyon, J. Urban, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a> with more details in <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf</a>).</p>"
 },
 {
 "n":"10.33",
@@ -9513,11 +9526,13 @@
 "ed":10,
 "archive":false,
 "status":"open",
-"mark":"",
-"ai":[],
+"mark":"♯",
+"ai":[
+"ai_unverified"
+],
 "authors":"A. V. Rukolaine",
 "statement":"<p>Complex characters of a finite group $G$ induced by linear characters of cyclic subgroups are called <i>induced cyclic characters</i> of $G$. Computer-aided computations (A. V. Rukolaine, <i>Abstracts of the 10th All–Union Sympos. on Group Theory</i>, Gomel', 1986, p. 199 (Russian)) show that there exist groups (for example, ${\\Bbb S}_5$, $ SL_2(13)$, $M_{11}$) all of whose irreducible complex characters are integral linear combinations of induced cyclic characters and the principal character of the group. Describe all finite groups with this property.</p>",
-"answer":""
+"answer":"<p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span> They are described (unverified AI solution: D. Goel, <i>Preprint</i>, 2026, <a href=\"https://doi.org/10.5281/zenodo.24781797\">https://doi.org/10.5281/zenodo.24781797</a>).</p>"
 },
 {
 "n":"10.51",
@@ -9660,7 +9675,7 @@
 ],
 "authors":"A. I. Sozutov",
 "statement":"<p>Construct an example of a (periodic) group without subgroups of index 2 which is generated by a conjugacy class of involutions $X$ such that the order of the product of any two involutions from $X$ is odd.</p>",
-"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> Example constructed (AI solution confirmed by M. Amelio: M. Kinyon, J. Urban, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a>).</p>",
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> Example constructed (AI solution confirmed by M. Amelio: M. Kinyon, J. Urban, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a> with more details in <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf</a>).</p>",
 "solved_on":{
 "date":"2026-09",
 "source":"notebook-upload",
@@ -10704,12 +10719,19 @@
 "n":"11.63",
 "ed":11,
 "archive":false,
-"status":"open",
-"mark":"",
-"ai":[],
+"status":"solved",
+"mark":"*",
+"ai":[
+"ai_confirmed"
+],
 "authors":"D. I. Moldavanskiĭ",
 "statement":"<p>Suppose that $G$ is a one-relator group containing non-trivial elements of finite order and $N$ is a subgroup of $G$ generated by all elements of finite order. Is it true that any subgroup of $G$ that intersects $N$ trivially is a free group? One can show that the answer is affirmative in the cases where $ G/N$ has non-trivial centre or satisfies a non-trivial identity.</p>",
-"answer":""
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> Yes, it is true (AI solution confirmed by M. Linton: S. Zhang, <i>Preprint</i>, 2026, <a href=\"https://doi.org/10.5281/zenodo.24855517\">https://doi.org/10.5281/zenodo.24855517</a>).</p>",
+"solved_on":{
+"date":"2026-12",
+"source":"zenodo",
+"ref":"10.5281/zenodo.24855517"
+}
 },
 {
 "n":"11.64",
@@ -11390,7 +11412,7 @@
 ],
 "authors":"V. P. Shaptala",
 "statement":"<p>Suppose that $X$ is a free non-cyclic group, $N$ is a non-trivial normal subgroup of $X$ and $T$ is a proper subgroup of $ X$ containing $N$. Is it true that $[T,N] \\lt [X,N]$ if $N$ is not maximal in $X$?</p>",
-"answer":"<p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span> No, not always (unverified AI solution: M. Kinyon, J. Urban, <i>Preprint</i>, 2026,</p><p><a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a>).</p>"
+"answer":"<p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span> No, not always (unverified AI solution: M. Kinyon, J. Urban, <i>Preprint</i>, 2026,</p><p><a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a> with more details in <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf</a>).</p>"
 },
 {
 "n":"11.116",
@@ -11403,7 +11425,7 @@
 ],
 "authors":"L. N. Shevrin",
 "statement":"<p>The <i>dimension</i> of a partially ordered set $\\left\\lt P, \\, \\leq \\right\\gt $ is, by definition, the least cardinal number $\\delta$ such that the relation $\\leq$ is an intersection of $\\delta$ relations of linear order on $P$. Is it true that, for any Chernikov group which does not contain a direct product of two quasicyclic groups over the same prime number, the subgroup lattice has finite dimension? <i>Expected answer:</i> yes.</p>",
-"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> Yes, it is true (AI solution confirmed by P. Shumyatsky: M. Kinyon, J. Urban, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a>).</p>",
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> Yes, it is true (AI solution confirmed by P. Shumyatsky: M. Kinyon, J. Urban, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a> with more details in <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf</a>).</p>",
 "solved_on":{
 "date":"2026-09",
 "source":"notebook-upload",
@@ -12077,7 +12099,7 @@
 ],
 "authors":"A. S. Kondratiev",
 "statement":"<p>Let $\\varphi$ be an irreducible $p $-modular character of a finite group $G$. Find the best-possible estimate of the form $\\varphi (1)_p \\leq f(|G|_p)$, where $n_p$ is the $p $-part of a positive integer $n$,</p><p><span class=\"kmark solved\" title=\"solved\">*</span>a) for $p=2$;</p><p>b) for $p\\ne 2$.</p>",
-"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> a) There cannot be any estimate of this kind for $p=2$ (AI solution confirmed by A. S. Kondratiev: M. Kinyon, J. Urban, <i>Preprint</i>, 2026,</p><p><a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a>).</p>"
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> a) There cannot be any estimate of this kind for $p=2$ (AI solution confirmed by A. S. Kondratiev: M. Kinyon, J. Urban, <i>Preprint</i>, 2026,</p><p><a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a> with more details in <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf</a>).</p>"
 },
 {
 "n":"12.41",
@@ -12343,12 +12365,17 @@
 "n":"12.62",
 "ed":12,
 "archive":false,
-"status":"open",
-"mark":"",
+"status":"solved",
+"mark":"*",
 "ai":[],
 "authors":"P. M. Neumann",
 "statement":"<p>A <i>Frobenius group</i> is a transitive permutation group in which the stabilizer of any two points is trivial. Does there exist a Frobenius group of infinite degree which is primitive as permutation group, and in which the stabilizer of a point is cyclic and has only finitely many orbits?</p><p><i>Conjecture:</i> No. Note that such a group cannot be 2-transitive (Gy. Károlyi, S. J. Kovács, P. P. Pálfy, <i>Aequationes Math.</i>, <b>39</b> (1990), 161–166; V. D. Mazurov, <i>Siberian Math. J.</i>, <b>31</b> (1990), 615–617; P. M. Neumann, P. J. Rowley, in: <i>Geometry and cohomology in group theory $($London Math. Soc. Lect. Note Ser.</i>, <b>252</b>), Cambridge Univ. Press, 1998, 291–295).</p>",
-"answer":""
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> No, there are no such groups (K. Muliarchyk, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/17_68.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/17_68.pdf</a>).</p>",
+"solved_on":{
+"date":"2026-12",
+"source":"notebook-upload",
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/17_68.pdf"
+}
 },
 {
 "n":"12.63",
@@ -13244,12 +13271,17 @@
 "n":"13.30",
 "ed":13,
 "archive":false,
-"status":"open",
-"mark":"",
+"status":"solved",
+"mark":"*",
 "ai":[],
 "authors":"P. J. Cameron",
 "statement":"<p>A group $G$ is called a <i>$B$-group</i> if every primitive permutation group which contains the regular representation of $G$ is doubly transitive. Are there any countable $B $-groups?</p>",
-"answer":""
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> Yes, there are (A. J. Sutherland, <i>Preprint</i>, 2026, <a href=\"https://arxiv.org/abs/2610.25022\">https://arxiv.org/abs/2610.25022</a>).</p>",
+"solved_on":{
+"date":"2026-10",
+"source":"arxiv-id",
+"ref":"arxiv.org/abs/2610.25022"
+}
 },
 {
 "n":"13.31",
@@ -13411,7 +13443,7 @@
 ],
 "authors":"A. G. Myasnikov, V. N. Remeslennikov",
 "statement":"<p>Prove that the tensor $A $-completion (see A. G. Myasnikov, V. N. Remeslennikov, <i>Siberian Math. J.</i>, <b>35</b>, no. 5 (1994), 986–996) of a free nilpotent group can be non-nilpotent.</p>",
-"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> An example is produced (AI solution confirmed by A. G. Myasnikov: M. Kinyon, J. Urban, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a>).</p>",
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> An example is produced (AI solution confirmed by A. G. Myasnikov: M. Kinyon, J. Urban, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a> with more details in <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf</a>).</p>",
 "solved_on":{
 "date":"2026-09",
 "source":"notebook-upload",
@@ -14037,7 +14069,7 @@
 ],
 "authors":"G. Baumslag, A. G. Myasnikov, V. N. Remeslennikov",
 "statement":"<p>Prove that any irreducible system of equations $S(x_1, \\ldots,x_n) = 1$ with coefficients in a torsion-free linear group $G$ is equivalent over $G$ to a finite system $T(x_1, \\ldots,x_n) = 1$ satisfying an analogue of Hilbert's Nullstellensatz, i. e. $Rad_G(T) = \\sqrt T$. This is true if $G$ is a free group (O. Kharlampovich, A. Myasnikov, <i>J. Algebra</i>, <b>200</b> (1998), 472–570).</p><p>Here both $S$ and $T$ are regarded as subsets of $G[X] = G \\ast F(X)$, a free product of $G$ and a free group on $X = \\{x_1, \\ldots, x_n \\}$. By definition, $ Rad_G(T) = \\{ w(x_1, \\ldots,x_n) \\in G[X] \\mid w(g_1, \\ldots, g_n) = 1$ for any solution $g_1, \\ldots, g_n \\in G$ of the system $T(X) = 1\\}$, and $\\sqrt T$ is the minimal normal isolated subgroup of $G[X]$ containing $T$.</p>",
-"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> This is not true in general (AI solution confirmed by A. G. Myasnikov: Achyuth Jayadevan, <i>Preprint of 9 September 2026</i>, <a href=\"https://zenodo.org/records/22722075\">https://zenodo.org/records/22722075</a>; unverified AI solution: M. Kinyon, J. Urban, <i>Preprint of 17 September 2026</i>, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a>).</p>",
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> This is not true in general (AI solution confirmed by A. G. Myasnikov: Achyuth Jayadevan, <i>Preprint of 9 September 2026</i>, <a href=\"https://zenodo.org/records/22722075\">https://zenodo.org/records/22722075</a>; unverified AI solution: M. Kinyon, J. Urban, <i>Preprint of 17 September 2026</i>, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a> with more details in <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf</a>).</p>",
 "solved_on":{
 "date":"2026-09",
 "source":"notebook",
@@ -14091,14 +14123,19 @@
 "n":"14.26",
 "ed":14,
 "archive":false,
-"status":"open",
-"mark":"♯",
+"status":"solved",
+"mark":"*",
 "ai":[
-"ai_unverified"
+"ai_confirmed"
 ],
 "authors":"A. I. Budkin",
 "statement":"<p>A quasivariety ${\\cal M}$ is <i>closed under direct ${\\Bbb Z}$-wreath products</i> if the direct wreath product $G\\wr {\\Bbb Z}$ belongs to ${\\cal M}$ for every $G\\in {\\cal M}$ (here ${\\Bbb Z}$ is an infinite cyclic group). Is the quasivariety generated by the class of all nilpotent torsion-free groups closed under direct ${\\Bbb Z}$-wreath products?</p>",
-"answer":"<p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span> Yes, it is (unverified AI solution: M. Kinyon, J. Urban, <i>Preprint</i>, 2026,</p><p><a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a>).</p>"
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> Yes, it is (AI solution confirmed by A. I. Budkin: M. Kinyon, J. Urban, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a> with more details in <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf</a>).</p>",
+"solved_on":{
+"date":"2026-09",
+"source":"notebook-upload",
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf"
+}
 },
 {
 "n":"14.27",
@@ -14300,12 +14337,17 @@
 "n":"14.43",
 "ed":14,
 "archive":false,
-"status":"open",
-"mark":"",
+"status":"solved",
+"mark":"*",
 "ai":[],
 "authors":"L. S. Kazarin",
 "statement":"<p>Suppose that a finite group $G$ has the form $G=AB $, where $A$ and $B$ are nilpotent subgroups of classes $\\alpha$ and $\\beta$ respectively; then $G$ is soluble (O. H. Kegel, H. Wielandt, 1961). Although the derived length ${\\rm dl}(G)$ of $G$ need not be bounded by $\\alpha +\\beta$ (see Archive, 5.17), can one bound ${\\rm dl}(G)$ by a (linear) function of $\\alpha$ and $\\beta$?</p>",
-"answer":""
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> No, one cannot bound ${\\rm dl}(G)$ by any function of $\\alpha$ and $\\beta$ (B. Li, T. Nasybullov, L. Gong, <i>Preprint</i>, 2026, <a href=\"https://arxiv.org/abs/2612.14315\">https://arxiv.org/abs/2612.14315</a>).</p>",
+"solved_on":{
+"date":"2026-12",
+"source":"arxiv-id",
+"ref":"arxiv.org/abs/2612.14315"
+}
 },
 {
 "n":"14.44",
@@ -14691,7 +14733,7 @@
 ],
 "authors":"K. N. Ponomarëv",
 "statement":"<p>Let $X$ be a regular algebraic variety over a field of arbitrary characteristic, and $G$ a finite cyclic group of automorphisms of $X$. Suppose that the fixed point variety $X^G$ of $G$ is a regular hypersurface of $X$ (of codimension $1$). Is the quotient variety $X/G$ regular?</p>",
-"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> No, not always (AI solution confirmed by K. N. Ponomarëv: M. Kinyon, J. Urban, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a>).</p>",
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> No, not always (AI solution confirmed by K. N. Ponomarëv: M. Kinyon, J. Urban, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a> with more details in <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf</a>).</p>",
 "solved_on":{
 "date":"2026-09",
 "source":"notebook-upload",
@@ -15518,7 +15560,7 @@
 ],
 "authors":"Ya. G. Berkovich",
 "statement":"<p>Is it true that every finite abelian $p$-group is isomorphic to the Schur multiplier of some nonabelian finite $p$-group?</p>",
-"answer":"<p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span> Yes, it is true (unverified AI solution: S. Cao, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/11/15_30.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/11/15_30.pdf</a>).</p>"
+"answer":"<p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span> Yes, it is true (unverified AI solutions: S. Cao, <i>Preprint of 29 November 2026</i>, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/11/15_30.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/11/15_30.pdf</a>; F. Maloney, <i>Preprint of 3 December 2026</i>, <a href=\"https://kourovka-15-30.vercel.app\">https://kourovka-15-30.vercel.app</a>).</p>"
 },
 {
 "n":"15.31",
@@ -15991,7 +16033,7 @@
 ],
 "authors":"P. M. Neumann",
 "statement":"<p>A square matrix is said to be <i>separable</i> if its minimal polynomial has no repeated roots, and <i>cyclic</i> if its minimal and characteristic polynomials are equal. For a matrix group $G$ over a finite field define $s(G)$ and $c(G)$ to be the proportion of separable and of cyclic elements respectively in $G$. For a classical group ${\\rm X}(d,q)$ of dimension $d$ defined over the field with $q$ elements let $S(\\hbox{\\rm X}; q) := \\lim_{d \\to \\infty}s(\\hbox{\\rm X}(d,q))$ and $ C(\\hbox{\\rm X}; q) := \\lim_{d \\to \\infty}c(\\hbox{\\rm X}(d,q)).$ Independently G. E. Wall (<i>Bull. Austral. Math. Soc.</i>, <b>60</b>, no. 2 (1999), 253–284) and J. Fulman (<i>J. Group Theory</i>, <b>2</b>, no. 3 (1999), 251–289) have evaluated $S(\\hbox{\\rm GL}; q)$ and $C(\\hbox{\\rm GL}; q)$, and have found them to be rational functions of $q$. Are $S(\\hbox{\\rm X}; q)$ and $C(\\hbox{\\rm X}; q)$ rational functions of $q$ also for the unitary, symplectic, and orthogonal groups?</p>",
-"answer":"<p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span> No, they are not (unverified AI solution: M. Kinyon, J. Urban, <i>Preprint</i>, 2026,</p><p><a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a>).</p>"
+"answer":"<p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span> No, they are not (unverified AI solution: M. Kinyon, J. Urban, <i>Preprint</i>, 2026,</p><p><a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a> with more details in <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf</a>).</p>"
 },
 {
 "n":"15.66",
@@ -16123,7 +16165,7 @@
 ],
 "authors":"B. I. Plotkin",
 "statement":"<p>b) If $\\Theta$ is a variety of groups, then let $\\Theta ^0$ denote the category of all free groups of finite rank in $\\Theta$. It is proved (G. Mashevitzky, B. Plotkin, E. Plotkin <i>J. Algebra</i>, <b>282</b> (2004), 490–512) that if $\\Theta$ is the variety of all groups, then every automorphism of the category $\\Theta ^0$ is an inner one. The same is true if $\\Theta$ is the variety of all nilpotent groups of class $\\leq d$, for $d\\geq 2$ (A. Tsurkov, <i>Int. J. Algebra Comput.</i>, <b>17</b> (2007), 1273–1281). Is this true for the varieties of solvable groups? of metabelian groups?</p><p>An automorphism $\\varphi$ of a category is called <i>inner</i> if it is isomorphic to the identity automorphism. Let $s:1\\to\\varphi$ be a function defining this isomorphism. Then for every object $A$ we have an isomorphism $s_A: A\\to \\varphi(A)$ and for any morphism of objects $\\mu: A\\to B$ we have $\\varphi(\\mu)=s_B\\mu s_A^{-1}$.</p>",
-"answer":"<p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span> Yes, it is true (unverified AI solution: M. Kinyon, J. Urban, <i>Preprint</i>, 2026,</p><p><a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a>).</p>",
+"answer":"<p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span> Yes, it is true (unverified AI solution: M. Kinyon, J. Urban, <i>Preprint</i>, 2026,</p><p><a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a> with more details in <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf</a>).</p>",
 "archived_parts":{
 "statement":"<p>a) If $\\Theta$ is a variety of groups, then let $\\Theta ^0$ denote the category of all free groups of finite rank in $\\Theta$. It is proved (G. Mashevitzky, B. Plotkin, E. Plotkin <i>J. Algebra</i>, <b>282</b> (2004), 490–512) that if $\\Theta$ is the variety of all groups, then every automorphism of the category $\\Theta ^0$ is an inner one. The same is true if $\\Theta$ is the variety of all abelian groups. Is this true for the variety of nilpotent groups of class 2?</p><p>An automorphism $\\varphi$ of a category is called <i>inner</i> if it is isomorphic to the identity automorphism. Let $s:1\\to\\varphi$ be a function defining this isomorphism. Then for every object $A$ we have an isomorphism $s_A: A\\to \\varphi(A)$ and for any morphism of objects $\\mu: A\\to B$ we have $\\varphi(\\mu)=s_B\\mu s_A^{-1}$.</p>",
 "answer":"<p>Yes, it is, even for the variety of nilpotent groups of any class $n$ (A. Tsurkov, <i>Int. J. Algebra Comput.</i>, <b>17</b> (2007), 1273–1281).</p>"
@@ -16151,12 +16193,17 @@
 "n":"15.78",
 "ed":15,
 "archive":false,
-"status":"open",
-"mark":"",
+"status":"solved",
+"mark":"*",
 "ai":[],
 "authors":"I. V. Protasov",
-"statement":"<p>(R. I. Grigorchuk). Is it true that for any $n$-colouring of a free group of any rank there exists a monochrome subset that is symmetric with respect to some element of the group? This is true for $n=2$.</p>",
-"answer":""
+"statement":"<p>(R. I. Grigorchuk). Is it true that for any $n$-colouring of a free group of any rank $r\\gt 1$ there exists an infinite monochrome subset that is symmetric with respect to some element of the group? This is true for $n=2$.</p>",
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> No, not always (K. Muliarchyk, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/15_78.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/15_78.pdf</a>).</p>",
+"solved_on":{
+"date":"2026-12",
+"source":"notebook-upload",
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/15_78.pdf"
+}
 },
 {
 "n":"15.79",
@@ -16339,7 +16386,7 @@
 ],
 "authors":"J. Wiegold",
 "statement":"<p>A group $\\left\\lt x,y\\mid x^l=y^m=(xy)^n\\right\\gt $ is called the <i>triangle group</i> with parameters $(l,\\,m,\\,n)$. It is proved in (A. M. Brunner, R. G. Burns, J. Wiegold, <i>Math. Scientist</i>, <b>4</b> (1979), 93–98) that the triangle group $ (2,\\,3,\\,30)$ has uncountably many non-isomorphic homomorphic images that are residually finite alternating groups. Is the same true for the triangle group $(2,\\,3,\\,n)$ for all $ n \\gt 6$?</p>",
-"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> Yes, it is true (AI solution confirmed by D. Kielak: M. Kinyon, J. Urban, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a>).</p>",
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> Yes, it is true (AI solution confirmed by D. Kielak: M. Kinyon, J. Urban, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a> with more details in <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf</a>).</p>",
 "solved_on":{
 "date":"2026-09",
 "source":"notebook-upload",
@@ -16388,7 +16435,7 @@
 "ai":[],
 "authors":"E. I. Khukhro",
 "statement":"<p>An automorphism $\\f $ of a group $G$ is called a <i>splitting automorphism of order $n$</i> if $\\f ^n=1$ and $xx^{\\f}x^{\\f ^{2}}\\cdots x^{\\f ^{n-1}}=1$ for any $x\\in G$.</p><p><span class=\"kmark solved\" title=\"solved\">*</span>a) Is it true that the derived length of a $d$-generated nilpotent $p$-group admitting a splitting automorphism of order $p^n$ is bounded by a function of $d$, $p$, and $n$? This is true for $n=1$, see Archive, 7.53.</p><p>b) The same question for $p^n=4$.</p>",
-"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> (a) No, not always (J. Yang, <i>Preprint</i>, 2026, <a href=\"https://doi.org/10.13140/RG.2.2.34838.10568\">https://doi.org/10.13140/RG.2.2.34838.10568</a>).</p>"
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> (a) No, not always (J. Yang, <i>Preprint</i>, 2026, <a href=\"https://arxiv.org/abs/2611.38799\">https://arxiv.org/abs/2611.38799</a>).</p>"
 },
 {
 "n":"15.97",
@@ -16592,7 +16639,7 @@
 ],
 "authors":"V. G. Bardakov, V. A. Tolstykh, V. E. Shpilrain",
 "statement":"<p>An element $g$ of a free group $F_n$ on the free generators $x_1,\\ldots,x_n$ is called a <i>palindrome</i> with respect to these generators if the reduced word representing $g$ is the same when read from left to right or from right to left. The <i>palindromic length</i> of an element $w \\in F_n$ is the smallest number of palindromes in $F_n$ whose product is $w$. Is there an algorithm for finding the palindromic length of a given element of $F_n$?</p>",
-"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> Yes, there is (V. Diekert, A. E. Frid, S. Natterer, A. Thumm, <i>Preprint of 10 October 2026</i>, <a href=\"https://arxiv.org/abs/2610.14536\">https://arxiv.org/abs/2610.14536</a>; AI solution confirmed by V. Bardakov and V. A. Tolstykh: Achyuth Jayadevan, <i>Preprint of 11 September 2026</i>, <a href=\"https://zenodo.org/records/22722079\">https://zenodo.org/records/22722079</a>; unverified AI solutions: J. Liao, <i>Preprint of 15 September 2026</i>, <a href=\"https://arxiv.org/abs/2609.17027\">https://arxiv.org/abs/2609.17027</a>; M. Kinyon, J. Urban, <i>Preprint of 17 September 2026</i>, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a>).</p>",
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> Yes, there is (V. Diekert, A. E. Frid, S. Natterer, A. Thumm, <i>Preprint of 10 October 2026</i>, <a href=\"https://arxiv.org/abs/2610.14536\">https://arxiv.org/abs/2610.14536</a>; AI solution confirmed by V. Bardakov and V. A. Tolstykh: Achyuth Jayadevan, <i>Preprint of 11 September 2026</i>, <a href=\"https://zenodo.org/records/22722079\">https://zenodo.org/records/22722079</a>; unverified AI solutions: J. Liao, <i>Preprint of 15 September 2026</i>, <a href=\"https://arxiv.org/abs/2609.17027\">https://arxiv.org/abs/2609.17027</a>; M. Kinyon, J. Urban, <i>Preprint of 17 September 2026</i>, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a> with more details in <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf</a>).</p>",
 "solved_on":{
 "date":"2026-10",
 "source":"notebook",
@@ -16744,7 +16791,7 @@
 ],
 "authors":"A. I. Budkin",
 "statement":"<p>Let $M$ be a quasivariety of groups. The <i>dominion</i> ${\\rm dom}^M_A(H)$ of a subgroup $H$ of a group $A$ (in $M$) is the set of all elements $a\\in A$ such that for any two homomorphisms $f,g:A\\rightarrow B\\in M$, if $f,g$ coincide on $H$, then $f(a)=g(a)$. Suppose that the set $\\{ {\\rm dom}^N_A(H)\\mid N \\mbox{ is a quasivariety}, N\\subseteq M\\} $ forms a lattice with respect to set-theoretic inclusion. Can this lattice be modular and non-distributive?</p>",
-"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> Yes, it can (AI solution confirmed by A. I. Budkin: M. Kinyon, J. Urban, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a>).</p>",
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> Yes, it can (AI solution confirmed by A. I. Budkin: M. Kinyon, J. Urban, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a> with more details in <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf</a>).</p>",
 "solved_on":{
 "date":"2026-09",
 "source":"notebook-upload",
@@ -16855,7 +16902,7 @@
 ],
 "authors":"E. P. Vdovin",
 "statement":"<p>Let $G$ be a connected linear reductive algebraic group over a field of positive characteristic, $X$ a closed subset of $G$, and let $X^k=\\{x_1\\cdots x_k\\mid x_i\\in X\\}$.</p><p><span class=\"kmark solved\" title=\"solved\">*</span>a) Is it true that there always exists a positive integer $c=c(X)\\gt 1$ such that $X^c$ is closed?</p><p>b) If $X$ is a conjugacy class of $G$ such that $X^2$ contains an open subset of $G$, then is $X^2=G$?</p>",
-"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> No, not always (AI solution confirmed by E. P. Vdovin: Achyuth Jayadevan, <i>Preprint of 12 September 2026</i>, <a href=\"https://zenodo.org/records/22729229\">https://zenodo.org/records/22729229</a>; unverified AI solution: M. Kinyon, J. Urban, <i>Preprint of 17 September 2026</i>, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a>).</p>"
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> No, not always (AI solution confirmed by E. P. Vdovin: Achyuth Jayadevan, <i>Preprint of 12 September 2026</i>, <a href=\"https://zenodo.org/records/22729229\">https://zenodo.org/records/22729229</a>; unverified AI solution: M. Kinyon, J. Urban, <i>Preprint of 17 September 2026</i>, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a> with more details in <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf</a>).</p>"
 },
 {
 "n":"16.29",
@@ -16994,7 +17041,7 @@
 ],
 "authors":"F. de Giovanni",
 "statement":"<p>Let $G$ be a soluble group, and let $A$ and $B$ be periodic subgroups of $G$. Is it true that any subgroup of $G$ contained in the set $AB=\\{ ab\\;|\\; a\\in A,\\; b\\in B\\}$ is periodic? This is known to be true if $AB$ is a subgroup of $G$.</p>",
-"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> Yes, it is true (AI solution confirmed by M. De Falco: M. Kinyon, J. Urban, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a>).</p>",
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> Yes, it is true (AI solution confirmed by M. De Falco: M. Kinyon, J. Urban, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a> with more details in <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf</a>).</p>",
 "solved_on":{
 "date":"2026-09",
 "source":"notebook-upload",
@@ -17111,11 +17158,13 @@
 "ed":16,
 "archive":false,
 "status":"open",
-"mark":"",
-"ai":[],
+"mark":"♯",
+"ai":[
+"ai_unverified"
+],
 "authors":"V. M. Kopytov, N. Ya. Medvedev",
 "statement":"<p>(P. Conrad). Is it true that every torsion-free abelian group admits an Archimedean lattice ordering?</p>",
-"answer":""
+"answer":"<p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span> No, it is not true (unverified AI solution: Y. Jia, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/16-47.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/16-47.pdf</a>).</p>"
 },
 {
 "n":"16.48",
@@ -17684,7 +17733,7 @@
 ],
 "authors":"E. I. Timoshenko",
 "statement":"<p>Let ${\\frak M}$ be a variety of groups and let $G_r$ be a free $r$-generator group in $\\frak M$. A subset $S\\subseteq G_r$ is called a <i>test set</i> if every endomorphism of $G_r$ identical on $S$ is an automorphism. The minimum of the cardinalities of test sets is called the test rank of $G_r$. Suppose that the test rank of $G_r$ is $r$ for every $r \\geq 1$.</p><p>a) Is it true that ${\\frak M}$ is an abelian variety?</p><p>b) Suppose that ${\\frak M}$ is not a periodic variety. Is it true that ${\\frak M}$ is the variety of all abelian groups?</p>",
-"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> a), b) No, it is not true in both cases (AI solution confirmed by E. I. Timoshenko: M. Kinyon, J. Urban, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a>).</p>",
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> a), b) No, it is not true in both cases (AI solution confirmed by E. I. Timoshenko: M. Kinyon, J. Urban, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a> with more details in <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf</a>).</p>",
 "solved_on":{
 "date":"2026-09",
 "source":"notebook-upload",
@@ -18412,7 +18461,7 @@
 ],
 "authors":"A. I. Budkin",
 "statement":"<p>Can the quasivariety generated by the group $\\langle a,b\\mid a^{-1}ba=b^{-1}\\rangle$ be defined by a set of quasi-identities in a finite set of variables? The answer is known for all other groups with one defining relation.</p>",
-"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> No, it cannot (AI solution confirmed by A. I. Budkin: M. Kinyon, J. Urban, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a>).</p>",
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> No, it cannot (AI solution confirmed by A. I. Budkin: M. Kinyon, J. Urban, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a> with more details in <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf</a>).</p>",
 "solved_on":{
 "date":"2026-09",
 "source":"notebook-upload",
@@ -18507,7 +18556,7 @@
 ],
 "authors":"A. F. Vasil'ev, L. A. Shemetkov",
 "statement":"<p>Is there a positive integer $n$ such that the hypercenter of any finite soluble group coincides with the intersection of $n$ system normalizers of that group? What is the least number with this property?</p><p><i>Comment of 2017</i>: This is proved for groups with trivial Frattini subgroup (A. Ballester-Bolinches, J. Cossey, S. F. Kamornikov, H. Meng, <i>J. Algebra</i>, <b>499</b> (2018), 438–449).</p>",
-"answer":"<p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span> No, there is no such number (unverified AI solution: M. Kinyon, J. Urban, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a>).</p>"
+"answer":"<p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span> No, there is no such number (unverified AI solution: M. Kinyon, J. Urban, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a> with more details in <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf</a>).</p>"
 },
 {
 "n":"17.40",
@@ -18875,12 +18924,17 @@
 "n":"17.68",
 "ed":17,
 "archive":false,
-"status":"open",
-"mark":"",
+"status":"solved",
+"mark":"*",
 "ai":[],
 "authors":"V. D. Mazurov",
 "statement":"<p>Let $C$ be a cyclic subgroup of a group $G$ and $G=CFC$ where $F$ is a finite cyclic subgroup. Is it true that $|G:C|$ is finite? Cf. 12.62.</p>",
-"answer":""
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> Yes, it is true (K. Muliarchyk, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/17_68.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/17_68.pdf</a>).</p>",
+"solved_on":{
+"date":"2026-12",
+"source":"notebook-upload",
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/17_68.pdf"
+}
 },
 {
 "n":"17.69",
@@ -19185,14 +19239,19 @@
 "n":"17.91",
 "ed":17,
 "archive":false,
-"status":"open",
-"mark":"♯",
+"status":"solved",
+"mark":"*",
 "ai":[
-"ai_unverified"
+"ai_confirmed"
 ],
 "authors":"V. S. Monakhov",
 "statement":"<p>Let $d(X)$ denote the derived length of a group $X$.</p><p>a) Does there exist an absolute constant $k$ such that $d(G)-d(M)\\leq k$ for every finite soluble group $G$ and any maximal subgroup $M$?</p><p>b) Find the minimum $k$ with this property.</p>",
-"answer":"<p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span> No, there is no such constant (unverified AI solution: L. Sabatini, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/11/17-91-1.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/11/17-91-1.pdf</a>).</p>"
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> No, there is no such constant (AI solution confirmed by V. S. Monakhov: L. Sabatini, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/11/17-91-1.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/11/17-91-1.pdf</a>).</p>",
+"solved_on":{
+"date":"2026-11",
+"source":"notebook-upload",
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/11/17-91-1.pdf"
+}
 },
 {
 "n":"17.92",
@@ -19215,11 +19274,13 @@
 "ed":17,
 "archive":false,
 "status":"open",
-"mark":"",
-"ai":[],
+"mark":"♯",
+"ai":[
+"ai_unverified"
+],
 "authors":"J. Mycielski",
 "statement":"<p>(Well-known problem). Let $G$ be a compact topological group which has elements of arbitrarily high orders. Must $G$ contain an element of infinite order?</p>",
-"answer":""
+"answer":"<p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span> Yes, it must (unverified AI solution: D. Peng, J. Yang, <i>Preprint</i>, 2026, <a href=\"https://arxiv.org/abs/2612.17142\">https://arxiv.org/abs/2612.17142</a>).</p>"
 },
 {
 "n":"17.94",
@@ -19321,7 +19382,7 @@
 ],
 "authors":"B. I. Plotkin",
 "statement":"<p>According to P. Hall, a group $G$ is said to be <i>homogeneous</i> if every isomorphism of its finitely generated subgroups is induced by an automorphism of $G$. It is known (Higman–Neumann–Neumann) that every group is embeddable into a homogeneous one. Is the same true for the category of representations of groups? A representation $(V,G)$ is finitely generated if $G$ is a finitely generated group, and $V$ a finitely generated module over the group algebra of $G$.</p>",
-"answer":"<p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span> Yes, it is true (unverified AI solutions: Achyuth Jayadevan, <i>Preprint of 11 September 2026</i>, <a href=\"https://zenodo.org/records/22722081\">https://zenodo.org/records/22722081</a>; M. Kinyon, J. Urban, <i>Preprint of 17 September 2026</i>, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a>).</p>"
+"answer":"<p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span> Yes, it is true (unverified AI solutions: Achyuth Jayadevan, <i>Preprint of 11 September 2026</i>, <a href=\"https://zenodo.org/records/22722081\">https://zenodo.org/records/22722081</a>; M. Kinyon, J. Urban, <i>Preprint of 17 September 2026</i>, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a> with more details in <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf</a>).</p>"
 },
 {
 "n":"17.102",
@@ -19441,12 +19502,14 @@
 "n":"17.112",
 "ed":17,
 "archive":false,
-"status":"open",
-"mark":"",
-"ai":[],
+"status":"partial",
+"mark":"♯*",
+"ai":[
+"ai_unverified"
+],
 "authors":"A. N. Skiba, V. N. Tyutyanov",
-"statement":"<p>A subgroup $A$ of a group $G$ is said to be <i>$G$-permutable in $G$</i> if for every subgroup $B$ of $G$ there exists an element $x\\in G $ such that $AB^x=B^xA$. A subgroup $A$ is said to be <i>hereditarily $G$-permutable in $G$</i> if $A$ is $E$-permutable in every subgroup $E$ of $G$ containing $A$. Which finite non-abelian simple groups $G$ possess</p><p>a) a non-trivial $G$-permutable subgroup?</p><p>b) a non-trivial hereditarily $G$-permutable subgroup?</p><p><i>Comments of 2025</i>: Among sporadic groups, only $J_1$ has a proper $G$-permutable subgroup (A. A. Galt, V. N. Tyutyanov, <i>Siberian Math. J.</i>, <b>63</b>, no.  4 (2022), 691–698). Sporadic, alternating, and exceptional groups of Lie type have no proper hereditarily $G$-permutable subgroups (A. A. Galt, V. N. Tyutyanov, <i>Siberian Math. J.</i>, <b>63</b>, no.  4 (2022), 691–698; A. F. Vasilyev, V. N. Tyutyanov, <i>Izv. Gomel. Gos. Univ. F. Skoriny</i>, <b>2012</b>, no. 5(74) (2012), 148–150 (Russian)); A. A. Galt, V. N. Tyutyanov, <i>Siberian Math. J.</i>, <b>64</b>, no. 5 (2023), 1110–1116).</p>",
-"answer":""
+"statement":"<p>A subgroup $A$ of a group $G$ is said to be <i>$G$-permutable in $G$</i> if for every subgroup $B$ of $G$ there exists an element $x\\in G $ such that $AB^x=B^xA$. A subgroup $A$ is said to be <i>hereditarily $G$-permutable in $G$</i> if $A$ is $E$-permutable in every subgroup $E$ of $G$ containing $A$. Which finite non-abelian simple groups $G$ possess</p><p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span>a) a non-trivial $G$-permutable subgroup?</p><p><i>Comments of 2025</i>: Among sporadic groups, only $J_1$ has a proper $G$-permutable subgroup (A. A. Galt, V. N. Tyutyanov, <i>Siberian Math. J.</i>, <b>63</b>, no.  4 (2022), 691–698).</p><p><span class=\"kmark solved\" title=\"solved\">*</span>b) a non-trivial hereditarily $G$-permutable subgroup?</p>",
+"answer":"<p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span> a) The non-abelian finite simple groups $G$ with a proper non-trivial $G$-permutable subgroup are $PSL_2(q)$ with $q\\geq 4$ and $q\\not\\equiv 3\\,({\\rm mod}\\, 4)$, the Suzuki groups ${}^2B_2(2^{2a+1})$ with $a\\geq 1$, $J_1$, $Sp_4(4)$, and $PSp_4(p)$, where $p$ is a prime with $p\\equiv 1, 13, 17 \\,({\\rm mod}\\, 24)$ (unverified AI solution: S. Zhang, <i>Preprint</i>, 2026, <a href=\"https://arxiv.org/abs/2610.12329\">https://arxiv.org/abs/2610.12329</a>).</p><p><span class=\"kmark solved\" title=\"solved\">*</span> b) No non-abelian finite simple group $G$ has a proper non-trivial hereditarily $ G$-permutable subgroup: for sporadic, alternating, and exceptional groups of Lie type (A. A. Galt, V. N. Tyutyanov, <i>Siberian Math. J.</i>, <b>63</b>, no.  4 (2022), 691–698; A. F. Vasilyev, V. N. Tyutyanov, <i>Izv. Gomel. Gos. Univ. F. Skoriny</i>, <b>2012</b>, no. 5(74) (2012), 148–150 (Russian)); A. A. Galt, V. N. Tyutyanov, <i>Siberian Math. J.</i>, <b>64</b>, no. 5 (2023), 1110–1116); for all classical groups of Lie type (S. Zhang, <i>Preprint</i>, 2026, <a href=\"https://arxiv.org/abs/2610.12295\">https://arxiv.org/abs/2610.12295</a>).</p>"
 },
 {
 "n":"17.113",
@@ -19873,7 +19936,7 @@
 ],
 "authors":"O. V. Belegradek",
 "statement":"<p>Mal'cev proved that the set of sentences that hold in all finite groups is not computably enumerable, although its complement is. Is it true that both the set of sentences that hold in almost all finite groups and its complement are not computably enumerable?</p>",
-"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> Yes, it is true (AI solution confirmed by H. D. Macpherson and B. I. Zilber: M. Kinyon, J. Urban, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a>).</p>",
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> Yes, it is true (AI solution confirmed by H. D. Macpherson and B. I. Zilber: M. Kinyon, J. Urban, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a> with more details in <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf</a>).</p>",
 "solved_on":{
 "date":"2026-09",
 "source":"notebook-upload",
@@ -20174,12 +20237,12 @@
 "n":"18.42",
 "ed":18,
 "archive":false,
-"status":"open",
+"status":"partial",
 "mark":"",
 "ai":[],
 "authors":"D. Calegari, A. Walker",
-"statement":"<p>For an orientation-preserving homeomorphism $f:S^1\\to S^1$ of a unit circle $S^1$, let $\\tilde f$ be its lifting to a homeomorphism of ${\\Bbb R}$; then the <i>rotation number</i> of $f$ is defined to be the limit $\\lim _{n\\to \\infty} (\\tilde f^n(x)-x)/n$ (which is independent of the point $x\\in S^1$). Let $F$ be a free group of rank 2 with generators $a,b$. For $ w\\in F$ and $r,s\\in {\\Bbb R}$, let $R(w,r,s)$ denote the maximum value of the (real-valued) rotation number of $w$, under all representations from $F$ to the universal central extension of $Homeo^+(S^1)$ for which the rotation number of $a$ is $r$, and the rotation number of $b$ is $s$.</p><p>a) If $r,s$ are rational, must $R(w,r,s)$ be rational?</p><p>b) Let $R(w,r-,s-)$ denote the supremum of the rotation number of $w$ (as above) under all representations for which $a$ and $b$ are conjugate to rotations through $r$ and $s$, respectively (in the universal central extension of $Homeo^+(S^1)$). Is $R(w,r-,s-)$ always rational if $r$ and $s$ are rational?</p><p>c) <i>Weak Slippery Conjecture</i>: Let $w$ be a word containing only positive powers of $a$ and $b$. A pair of values $(r,s)$ is <i>slippery</i> if there is a strict inequality $R(w,r',s') \\lt R(w,r-,s-)$ for all $r'\\lt r$, $s'\\lt s$. Is it true that then $R(w,r-,s-) = h_a(w)r + h_b(w)s$, where $h_a(w)$ counts the number of $a$'s in $w$, and $h_b(w)$ counts the number of $b$'s in $w$?</p><p>d) <i>Slippery Conjecture</i>: More precisely, is it always (without assuming $(r,s)$ being slippery) true that if $w$ has the form $w=a^{\\alpha_1}b^{\\beta_1}\\cdots a^{\\alpha_m}b^{\\beta_m}$ (all positive) and $R(w,r,s) = p/q$ where $p/q$ is reduced, then $|p/q - h_a(w)r - h_b(w)s| \\le m/q$?</p>",
-"answer":""
+"statement":"<p>For an orientation-preserving homeomorphism $f:S^1\\to S^1$ of a unit circle $S^1$, let $\\tilde f$ be its lifting to a homeomorphism of ${\\Bbb R}$; then the <i>rotation number</i> of $f$ is defined to be the limit $\\lim _{n\\to \\infty} (\\tilde f^n(x)-x)/n$ (which is independent of the point $x\\in S^1$). Let $F$ be a free group of rank 2 with generators $a,b$. For $ w\\in F$ and $r,s\\in {\\Bbb R}$, let $R(w,r,s)$ denote the maximum value of the (real-valued) rotation number of $w$, under all representations from $F$ to the universal central extension of $Homeo^+(S^1)$ for which the rotation number of $a$ is $r$, and the rotation number of $b$ is $s$.</p><p>a) If $r,s$ are rational, must $R(w,r,s)$ be rational?</p><p>b) Let $R(w,r-,s-)$ denote the supremum of the rotation number of $w$ (as above) under all representations for which $a$ and $b$ are conjugate to rotations through $r$ and $s$, respectively (in the universal central extension of $Homeo^+(S^1)$). Is $R(w,r-,s-)$ always rational if $r$ and $s$ are rational?</p><p>c) <i>Weak Slippery Conjecture</i>: Let $w$ be a word containing only positive powers of $a$ and $b$. A pair of values $(r,s)$ is <i>slippery</i> if there is a strict inequality $R(w,r',s') \\lt R(w,r-,s-)$ for all $r'\\lt r$, $s'\\lt s$. Is it true that then $R(w,r-,s-) = h_a(w)r + h_b(w)s$, where $h_a(w)$ counts the number of $a$'s in $w$, and $h_b(w)$ counts the number of $b$'s in $w$?</p><p><span class=\"kmark solved\" title=\"solved\">*</span>d) <i>Slippery Conjecture</i>: More precisely, is it always (without assuming $(r,s)$ being slippery) true that if $w$ has the form $w=a^{\\alpha_1}b^{\\beta_1}\\cdots a^{\\alpha_m}b^{\\beta_m}$ (all positive) and $R(w,r,s) = p/q$ where $p/q$ is reduced, then $|p/q - h_a(w)r - h_b(w)s| \\le m/q$?</p>",
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> d) No, not always (K. Muliarchyk, <i>Preprint</i>, 2026,</p><p><a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/18_42_d.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/18_42_d.pdf</a>).</p>"
 },
 {
 "n":"18.43",
@@ -20223,12 +20286,17 @@
 "n":"18.46",
 "ed":18,
 "archive":false,
-"status":"open",
-"mark":"",
+"status":"solved",
+"mark":"*",
 "ai":[],
 "authors":"Ant. A. Klyachko",
 "statement":"<p>Every finite group $G$ can be embedded in a group $H$ in such a way that every element of $G$ is a square of an element of $H$. The overgroup $H$ can be chosen such that $|H| \\le 2|G|^2$. Is this estimate sharp?</p><p>It is known that the best possible estimate cannot be better than $|H| \\le |G|^2$ (D. V. Baranov, Ant. A. Klyachko, <i>Siber. Math. J.</i>, <b>53</b>, no. 2 (2012), 201–206).</p>",
-"answer":""
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> Yes, it is sharp (K. Muliarchyk, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/18_46.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/18_46.pdf</a>).</p>",
+"solved_on":{
+"date":"2026-12",
+"source":"notebook-upload",
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/18_46.pdf"
+}
 },
 {
 "n":"18.47",
@@ -20629,7 +20697,7 @@
 ],
 "authors":"E. A. Palyutin.",
 "statement":"<p>Let $A$ be a division ring, $G$ a subgroup of the multiplicative group of $A$, and $E$ an extension of the additive group of $A$ by $G$ such that $G$ acts by multiplication in $A$. Is it true that $E$ splits? This is true if $G$ is finite.</p>",
-"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> No, not always (AI solutions confirmed by B.A.F.Wehrfritz: Achyuth Jayadevan, <i>Preprint of 14 September 2026</i>, <a href=\"https://zenodo.org/records/22751423\">https://zenodo.org/records/22751423</a>; M. Kinyon, J. Urban, <i>Preprint of 17 September 2026</i>, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a>). ).</p>",
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> No, not always (AI solutions confirmed by B.A.F.Wehrfritz: Achyuth Jayadevan, <i>Preprint of 14 September 2026</i>, <a href=\"https://zenodo.org/records/22751423\">https://zenodo.org/records/22751423</a>; M. Kinyon, J. Urban, <i>Preprint of 17 September 2026</i>, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a> with more details in <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf</a>). ).</p>",
 "solved_on":{
 "date":"2026-09",
 "source":"notebook",
@@ -20724,12 +20792,17 @@
 "n":"18.84",
 "ed":18,
 "archive":false,
-"status":"open",
-"mark":"",
+"status":"solved",
+"mark":"*",
 "ai":[],
 "authors":"D. O. Revin",
 "statement":"<p>Let $\\pi$ be a set of primes. We say that a finite group is a $BS_\\pi$-group if every conjugacy class in this group any two elements of which generate a $\\pi$-subgroup itself generates a $\\pi$-subgroup. Is every normal subgroup of a $BS_\\pi$-group a $BS_\\pi$-group?</p><p>In the case $2\\not\\in\\pi$, an affirmative answer follows from (D. O. Revin, <i>Siberian Math. J.</i>, <b>52</b>, no. 2 (2011), 340–347).</p>",
-"answer":""
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> Yes, it is (K. Muliarchyk, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/18_84.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/18_84.pdf</a>).</p>",
+"solved_on":{
+"date":"2026-12",
+"source":"notebook-upload",
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/18_84.pdf"
+}
 },
 {
 "n":"18.85",
@@ -20838,7 +20911,7 @@
 ],
 "authors":"A. N. Skiba",
 "statement":"<p>A non-empty set $\\theta$ of formations is called a <i>complete lattice</i> of formations if the intersection of any set of formations in $\\theta$ belongs to $\\theta$ and $\\theta$ has the largest element (with respect to inclusion). If $L$ is a complete lattice, then an element $a\\in L$ is said to be compact if $ a\\leq \\bigvee X$ for any $X\\subseteq L$ implies that $a\\leq\\bigvee X_1$ for some finite $X_1\\subset X$. A complete lattice is called <i>algebraic</i> if every element is the join of a (possibly infinite) set of compact elements.</p><p>a) Is there a non-algebraic complete lattice of formations of finite groups?</p><p>b) Is there a non-modular complete lattice of formations of finite groups?</p>",
-"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> a), b) Yes, there are, in both cases (AI solution confirmed by A. N. Skiba: M. Kinyon, J. Urban, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a>).</p>",
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> a), b) Yes, there are, in both cases (AI solution confirmed by A. N. Skiba: M. Kinyon, J. Urban, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a> with more details in <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf</a>).</p>",
 "solved_on":{
 "date":"2026-09",
 "source":"notebook-upload",
@@ -20965,22 +21038,26 @@
 "ed":18,
 "archive":false,
 "status":"open",
-"mark":"",
-"ai":[],
+"mark":"♯",
+"ai":[
+"ai_unverified"
+],
 "authors":"John S. Wilson",
 "statement":"<p>Construct an example of a pro-$p$ group $G$ and a proper abstract normal subgroup $K$ such that $G/K$ is perfect.</p>",
-"answer":""
+"answer":"<p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span> An example is constructed due to 18.105 (unverified AI solution: S. Zhang, <i>Preprint</i>, 2026, <a href=\"https://doi.org/10.5281/zenodo.24828360\">https://doi.org/10.5281/zenodo.24828360</a>).</p>"
 },
 {
 "n":"18.105",
 "ed":18,
 "archive":false,
 "status":"open",
-"mark":"",
-"ai":[],
+"mark":"♯",
+"ai":[
+"ai_unverified"
+],
 "authors":"John S. Wilson",
 "statement":"<p>Let $R$ be the formal power series algebra in commuting indeterminates $x_1,\\dots x_n, \\dots$ over the field with $p$ elements, with $p$ a prime. (Thus its elements are (in general infinite) linear combinations of monomials $x_1^{a_1}\\dots x_n^{a_n}$ with $n, a_1,\\dots,a_n$ non-negative integers.) Let $I$ be the maximal ideal of $R$ and $J$ the (abstract) ideal generated by all products of two elements of $I$. Is there an ideal $U$ of $R$ such that $U\\lt I$ and $U+J=I$?</p><p>If so, then ${\\rm SL}_3(R)$ and the kernel of the map to ${\\rm SL}_3(R/U)$ provide an answer to the previous question.</p>",
-"answer":""
+"answer":"<p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span> Yes, there is (unverified AI solution: S. Zhang, <i>Preprint</i>, 2026, <a href=\"https://doi.org/10.5281/zenodo.24828360\">https://doi.org/10.5281/zenodo.24828360</a>).</p>"
 },
 {
 "n":"18.106",
@@ -21155,12 +21232,17 @@
 "n":"18.120",
 "ed":18,
 "archive":false,
-"status":"open",
-"mark":"",
+"status":"solved",
+"mark":"*",
 "ai":[],
 "authors":"E. Jabara",
 "statement":"<p>Let $P=AB$ be a finite $p$-group factorized by an abelian subgroup $A$ and a class-two subgroup $B$. Suppose, if necessary, $A \\cap B=1$. Then is it true that $ \\langle A, [B,B] \\rangle =AB_{0}$, where $B_{0}$ is an abelian subgroup of $ B$?</p>",
-"answer":""
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> No, not always (K. Muliarchyk, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/18_120.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/18_120.pdf</a>).</p>",
+"solved_on":{
+"date":"2026-12",
+"source":"notebook-upload",
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/18_120.pdf"
+}
 },
 {
 "n":"19.1",
@@ -21363,11 +21445,13 @@
 "ed":19,
 "archive":false,
 "status":"open",
-"mark":"",
-"ai":[],
+"mark":"♯",
+"ai":[
+"ai_unverified"
+],
 "authors":"P. J. Cameron",
 "statement":"<p>Given an infinite set $\\Omega$, define an algebra $A$ (the <i>reduced incidence algebra of finite subsets</i>) as follows. Let $V_n$ be the set of functions from the set of $n $-element subsets of $\\Omega$ to the rationals $\\Bbb Q$. Now let $A=\\bigoplus V_n$, with multiplication as follows: for $f\\in V_n$, $g\\in V_m$, and $|X|=m+n$, let $(fg)(X)=\\sum f(Y)g(X\\setminus Y)$, where the sum is over the $n $-element subsets $Y$ of $X$. If $G$ is a permutation group on $\\Omega$, let $A^G$ be the algebra of $G $-invariants in $A$.</p><p>Suppose that $G$ has no finite orbits on $\\Omega$. It is known that then $A^G$ is an integral domain (M. Pouzet, <i>Theor. Inf. App.</i> <b>42</b>, no. 1 (2008), 83–103). Is it true that the quotient of $A^G$ by the ideal generated by constant functions is also an integral domain?</p>",
-"answer":""
+"answer":"<p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span> Yes, it is true (unverified AI solution: O. Khrulev, <i>Preprint</i>, 2026, <a href=\"https://zenodo.org/records/25116085\">https://zenodo.org/records/25116085</a>).</p>"
 },
 {
 "n":"19.19",
@@ -21872,14 +21956,19 @@
 "n":"19.56",
 "ed":19,
 "archive":false,
-"status":"open",
-"mark":"♯",
+"status":"solved",
+"mark":"*",
 "ai":[
-"ai_unverified"
+"ai_confirmed"
 ],
 "authors":"V. S. Monakhov",
 "statement":"<p>A $\\star$-commutator is a commutator $[x,y]$ of two elements $x,y$ of coprime prime-power orders. Is a finite group $G$ soluble if $|ab|\\ge |a||b|$ for any $\\star$-commutators $a$ and $b$ of coprime orders?</p>",
-"answer":"<p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span> Yes, it is (unverified AI solution: M. Kinyon, J. Urban, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a>).</p>"
+"answer":"<p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span> Yes, it is (AI solution confirmed by V. S. Monakhov: M. Kinyon, J. Urban, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a> with more details in <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf</a>).</p>",
+"solved_on":{
+"date":"2026-09",
+"source":"notebook-upload",
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf"
+}
 },
 {
 "n":"19.57",
@@ -21950,7 +22039,7 @@
 ],
 "authors":"Ya. N. Nuzhin",
 "statement":"<p>Let $\\mathfrak{A}=\\{\\mathfrak{A}_r\\ |\\ r\\in \\Phi\\}$ be an elementary carpet of type $\\Phi$ over a commutative ring $K$ (see 7.28), and let $\\Phi(\\mathfrak{A})=\\langle x_r(\\mathfrak{A}_r)\\ |\\ r\\in\\Phi\\rangle$ be its carpet subgroup. Define the <i>closure</i> of the carpet $\\mathfrak{A}$ to be the set of additive subgroups $\\overline{\\mathfrak{A}}=\\{\\overline{\\mathfrak{A}}_r\\ |\\ r\\in \\Phi\\}, $ where $ \\overline{\\mathfrak{A}}_r=\\{t\\in K\\ |\\ x_r(t)\\in \\Phi(\\mathfrak{A})\\}. $ Is the closure $\\overline{\\mathfrak{A}}$ of a carpet $\\mathfrak{A}$ always a carpet?</p><p>An affirmative answer is known if $\\Phi=A_l, D_l, E_l$.</p>",
-"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> Yes, it is (AI solution confirmed by Ya. N. Nuzhin: M. Kinyon, J. Urban, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a>).</p>",
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> Yes, it is (AI solution confirmed by Ya. N. Nuzhin: M. Kinyon, J. Urban, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a> with more details in <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf</a>).</p>",
 "solved_on":{
 "date":"2026-09",
 "source":"notebook-upload",
@@ -21968,7 +22057,7 @@
 ],
 "authors":"Ya. N. Nuzhin",
 "statement":"<p>Let $\\mathfrak{A}=\\{\\mathfrak{A}_r\\ |\\ r\\in \\Phi\\}$ be an elementary carpet of type $\\Phi$ of rank $l\\geq 2$ (see 7.28). For $p\\in \\Phi$, define a set of additive subgroups $ \\mathfrak{B}_p=\\sum C_{ij,rs}\\mathfrak{A}_r^i\\mathfrak{A}_s^j$, where the sum is taken over all natural numbers $i$, $j$ and roots $r,s\\in \\Phi$ such that $ir+js=p$. It is known that the set $\\mathfrak{B}=\\{\\mathfrak{B}_p\\ |\\ p\\in \\Phi\\}$ is a carpet called the <i>derived carpet</i> of $\\mathfrak{A}$. It is also known that for $\\Phi=A_l$ the set $\\mathfrak{B}$ is a closed (admissible) carpet, which means that its carpet subgroup does not contain new root elements. Is every derived carpet of type $\\Phi$ over a commutative ring closed (admissible)?</p><p><i>Comment of 2025</i>: An affirmative answer was obtained for $\\Phi$ of type $B_l$, $C_l$, or $F_4$ when $\\mbox{GCD}(p,2)=1$, and for $\\Phi$ of type $G_2$ when $\\mbox{GCD}(p,6)=1$ (Ya. N. Nuzhin, <i>J. Siberian Fed. Univ. Ser. Math. Phys.</i>, <b>16</b>, no. 6 (2023), 732–737).</p>",
-"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> Yes, it is (AI solution confirmed by Ya. N. Nuzhin: M. Kinyon, J. Urban, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a>).</p>",
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> Yes, it is (AI solution confirmed by Ya. N. Nuzhin: M. Kinyon, J. Urban, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a> with more details in <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf</a>).</p>",
 "solved_on":{
 "date":"2026-09",
 "source":"notebook-upload",
@@ -22335,8 +22424,8 @@
 "mark":"",
 "ai":[],
 "authors":"A. Smoktunowicz, L. Vendramin",
-"statement":"<p>A <i>skew brace</i> is a set $B$ equipped with two operations $+$ and $\\cdot$ such that $(B,+)$ is an additively written (but not necessarily abelian) group, $(B,\\cdot )$ is a multiplicatively written group, and $a\\cdot (b+c)=ab-a+ac$ for any $a,b,c\\in B$.</p><p>b) Is there a skew brace with non-soluble additive group but nilpotent multiplicative group?</p><p>c) Is there a finite skew brace with soluble additive group but non-soluble multiplicative group?</p>",
-"answer":"",
+"statement":"<p>A <i>skew brace</i> is a set $B$ equipped with two operations $+$ and $\\cdot$ such that $(B,+)$ is an additively written (but not necessarily abelian) group, $(B,\\cdot )$ is a multiplicatively written group, and $a\\cdot (b+c)=ab-a+ac$ for any $a,b,c\\in B$.</p><p><span class=\"kmark solved\" title=\"solved\">*</span>b) Is there a skew brace with non-soluble additive group but nilpotent multiplicative group?</p><p>c) Is there a finite skew brace with soluble additive group but non-soluble multiplicative group?</p>",
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> b) Yes, there is (B. Li, T. Nasybullov, L. Gong, <i>Preprint</i>, 2026, <a href=\"https://arxiv.org/abs/2612.14315\">https://arxiv.org/abs/2612.14315</a>).</p>",
 "archived_parts":{
 "statement":"<p>A <i>skew brace</i> is a set $B$ equipped with two operations $+$ and $\\cdot$ such that $(B,+)$ is an additively written (but not necessarily abelian) group, $(B,\\cdot )$ is a multiplicatively written group, and $a\\cdot (b+c)=ab-a+ac$ for any $a,b,c\\in B$.</p><p>a) Is there a skew brace with soluble additive group but non-soluble multiplicative group?</p><p>d) Is there a finite skew brace with non-soluble additive group but nilpotent multiplicative group?</p>",
 "answer":"<p>a) Yes, there is (T. Nasybullov, <i>J. Algebra</i>, <b>540</b> (2019), 156–167).</p><p>d) No, there is not (C. Tsang, Q. Chao, <i> Int. J. Algebra Comput.</i>, <b>30</b>, no. 2 (2020), 253–265).</p>"
@@ -22380,7 +22469,7 @@
 ],
 "authors":"P. Spiga",
 "statement":"<p><i>Conjecture</i>: There exists a function $f:\\mathbb{N}\\times\\mathbb{N}\\to \\mathbb{N}$ such that, if $G$ is a finite $p$-group with $d$ generators and $G$ has no epimorphic images isomorphic to the wreath product $C_p\\wr C_p$, then each factor of the $p$-lower central series of $G$ has order bounded above by $f(p,d)$</p><p><span class=\"kmark solved\" title=\"solved\">*</span>a) for $p\\geq 7$;</p><p>b) for $p =2,3,5$.</p><p>It is interesting to compare this conjecture with the celebrated characterization of Aner Shalev of finitely generated $p$-adic analytic pro-$p$-groups.</p>",
-"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> a) The conjecture is refuted for $p\\geq 7$ (AI solution confirmed by P. Spiga: M. Kinyon, J. Urban, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a>).</p>"
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> a) The conjecture is refuted for $p\\geq 7$ (AI solution confirmed by P. Spiga: M. Kinyon, J. Urban, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a> with more details in <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf</a>).</p>"
 },
 {
 "n":"19.94",
@@ -22558,14 +22647,19 @@
 "n":"19.106",
 "ed":19,
 "archive":false,
-"status":"open",
-"mark":"♯",
+"status":"solved",
+"mark":"*",
 "ai":[
-"ai_unverified"
+"ai_confirmed"
 ],
 "authors":"F. Wagner",
 "statement":"<p>Let $G$ be a uniformly locally finite group (which means that there is a function $f$ on the natural numbers such that any subgroup generated by $n$ elements has size at most $f(n)$). Suppose that for any two definable subgroups $H$ and $K$, the intersection $H\\cap K$ has finite index either in $H$ or in $K$. Is $G$ necessarily nilpotent-by-finite? Or even finite-by-abelian-by-finite?</p>",
-"answer":"<p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span> No, it is not always nilpotent-by-finite or finite-by-abelian-by-finite (unverified AI solution: B. G. Di Siena, <i>Preprint</i>, 2026, <a href=\"https://www.proofforum.org/abs/PF:2026.000031\">https://www.proofforum.org/abs/PF:2026.000031</a>).</p>"
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> No, it is not always nilpotent-by-finite or finite-by-abelian-by-finite (AI solution confirmed by F. Wagner: B. G. Di Siena, <i>Preprint</i>, 2026, <a href=\"https://www.proofforum.org/abs/PF:2026.000031\">https://www.proofforum.org/abs/PF:2026.000031</a>).</p>",
+"solved_on":{
+"date":"2026",
+"source":"notebook",
+"ref":"Preprint, 2026"
+}
 },
 {
 "n":"19.107",
@@ -22638,7 +22732,7 @@
 ],
 "authors":"M. Arezoomand, M. A. Iranmanesh, C. E. Praeger, G. Tracey",
 "statement":"<p>For $k\\geq1$, a group $G$ is said to be <i>totally $k$-closed</i> if in each of its faithful permutation representations, say on a set $\\Omega$, $G$ is the largest subgroup of ${\\rm Sym}(\\Omega)$ which leaves invariant each of the $G$-orbits in the induced action on the set of ordered $k$-tuples $\\Omega^k$.</p><p>Are there any finite insoluble totally $2$-closed groups with nontrivial Fitting subgroup?</p><p>The finite totally $2$-closed groups which are either soluble or have trivial Fitting subgroup are known.</p>",
-"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> Yes, there are (AI solution confirmed by G. Tracey: M. Kinyon, J. Urban, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a>). Another solution follows from earlier work: by Theorem 1.1 in (M. Arezoomand, M. A. Iranmanesh, C. E. Praeger, G. Tracey, <i>Bull. Math. Sci.</i>, <b>14</b>, no. 1 (2024), 2350004), the sporadic groups $J_1, J_3, J_4, Ly, Th$ and $M$ are totally 2-closed. Cyclic groups are totally 2-closed by Theorem 2 in (A. Abdollahi, M. Arezoomand, <i>J. Algebra Appl.</i>, <b>17</b>, no.  4 (2018), 1850065). For $K$ one of the listed sporadic groups, and $H$ any cyclic group of order coprime to $|K|$, let $G=H\\times K$, and let $\\Omega$ be a set on which $G$ acts faithfully. Total 2-closure forces $H^{(2),\\Omega}=H$ and $K^{(2),\\Sigma}=K$, where $\\Sigma=\\{\\alpha^H : \\alpha\\in\\Omega\\}$. Then by Proposition 2 in (A. Abdollahi, M. Arezoomand, <i>J. Algebra Appl.</i>, <b>17</b>, no.  4 (2018), 1850065), $G^{(2),\\Omega}=G$. Hence, $G$ is totally 2-closed. For instance, $J_1 \\times C_p$ is totally 2-closed for all primes $p$ in $\\{13,17,p : p\\gt 19\\}$.</p>",
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> Yes, there are (AI solution confirmed by G. Tracey: M. Kinyon, J. Urban, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a> with more details in <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf</a>). Another solution follows from earlier work: by Theorem 1.1 in (M. Arezoomand, M. A. Iranmanesh, C. E. Praeger, G. Tracey, <i>Bull. Math. Sci.</i>, <b>14</b>, no. 1 (2024), 2350004), the sporadic groups $J_1, J_3, J_4, Ly, Th$ and $M$ are totally 2-closed. Cyclic groups are totally 2-closed by Theorem 2 in (A. Abdollahi, M. Arezoomand, <i>J. Algebra Appl.</i>, <b>17</b>, no.  4 (2018), 1850065). For $K$ one of the listed sporadic groups, and $H$ any cyclic group of order coprime to $|K|$, let $G=H\\times K$, and let $\\Omega$ be a set on which $G$ acts faithfully. Total 2-closure forces $H^{(2),\\Omega}=H$ and $K^{(2),\\Sigma}=K$, where $\\Sigma=\\{\\alpha^H : \\alpha\\in\\Omega\\}$. Then by Proposition 2 in (A. Abdollahi, M. Arezoomand, <i>J. Algebra Appl.</i>, <b>17</b>, no.  4 (2018), 1850065), $G^{(2),\\Omega}=G$. Hence, $G$ is totally 2-closed. For instance, $J_1 \\times C_p$ is totally 2-closed for all primes $p$ in $\\{13,17,p : p\\gt 19\\}$.</p>",
 "solved_on":{
 "date":"2026-09",
 "source":"notebook-upload",
@@ -23067,7 +23161,7 @@
 "mark":"",
 "ai":[],
 "authors":"M. H. Hooshmand",
-"statement":"<p>Is it true that for every finite group $G$ and every factorization $|G|=ab$ there exist subsets $A,B\\subseteq G$ with $|A|=a$ and $|B|=b$ such that $G=AB$? Cf. 19.35 in Archive.</p><p><i>Comment of 2025</i>: any minimal counterexample $G$ must be a simple group without prime-index subgroups (R. R. Bildanov, V. A. Goryachenko, A. V. Vasil'ev, <i>Siberian Electron. Math. Rep.</i>, <b>17</b> (2020), 683–689; M. H. Hooshmand, <i>Commun. Algebra</i>, <b>49</b>, no. 7 (2021), 2927–2933).</p>",
+"statement":"<p>Is it true that for every finite group $G$ and every factorization $|G|=ab$ there exist subsets $A,B\\subseteq G$ with $|A|=a$ and $|B|=b$ such that $G=AB$? Cf. 19.35 in Archive.</p><p><i>Comment of 2025</i>: any minimal counterexample $G$ must be a simple group without prime-index subgroups (R. R. Bildanov, V. A. Goryachenko, A. V. Vasil'ev, <i>Siberian Electron. Math. Rep.</i>, <b>17</b> (2020), 683–689; M. H. Hooshmand, <i>Commun. Algebra</i>, <b>49</b>, no. 7 (2021), 2927–2933).</p><p><i>Comment of 2026</i>: Further partial results obtained by AI (unverified) can be found in (G. Dutli, <i>Preprint</i>, 2026, <a href=\"https://doi.org/10.5281/zenodo.24729028\">https://doi.org/10.5281/zenodo.24729028</a>).</p>",
 "answer":""
 },
 {
@@ -23242,7 +23336,7 @@
 "mark":"",
 "ai":[],
 "authors":"D. MacHale",
-"statement":"<p>A famous result of Burnside states that if $k(G)$ is the number of conjugacy classes of a finite group $G$ of odd order, then $|G|- k(G)$ is divisible by 16. Is it true that for every integer $m \\gt 0$ there exists a finite non-abelian group $G(m)$ of odd order such that $|G(m)| - k(G(m)) = 16m$?</p><p><i>Comment of 2026</i>: The existence of such a group $G(m)$ is shown for every odd $m$ and for every $m$ in which $2$ occurs to an odd power (M.  Martí Salvador, <i>Preprint</i>, 2026, <a href=\"https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000085&amp;version=1\">https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000085&amp;version=1</a>; <a href=\"https://github.com/marcosmartinsalvador/conjecture-proofs\">https://github.com/marcosmartinsalvador/conjecture-proofs</a>).</p>",
+"statement":"<p>A famous result of Burnside states that if $k(G)$ is the number of conjugacy classes of a finite group $G$ of odd order, then $|G|- k(G)$ is divisible by 16. Is it true that for every integer $m \\gt 0$ there exists a finite non-abelian group $G(m)$ of odd order such that $|G(m)| - k(G(m)) = 16m$?</p><p><i>Comment of 2026</i>: The existence of such a group $G(m)$ is shown for every odd $m$ and for every $m$ in which $2$ occurs to an odd power (M.  Martín Salvador, <i>Preprint</i>, 2026, <a href=\"https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000085&amp;version=1\">https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000085&amp;version=1</a>; <a href=\"https://github.com/marcosmartinsalvador/conjecture-proofs\">https://github.com/marcosmartinsalvador/conjecture-proofs</a>).</p>",
 "answer":""
 },
 {
@@ -23658,12 +23752,17 @@
 "n":"20.86",
 "ed":20,
 "archive":false,
-"status":"open",
-"mark":"",
+"status":"solved",
+"mark":"*",
 "ai":[],
 "authors":"P. Schmid",
 "statement":"<p>Suppose $G$ is a finite group and $p$ a prime such that the number $s_p(G)=1+kp$ of Sylow $p$-subgroups $P$ of $G$ is greater than 1. By a theorem of Frobenius the set $G_p$ of all $p$-elements in $G$ has cardinality $|G_p|=|P|\\cdot f_p(G)$ for some positive integer $f_p(G)$, and one easily gets that $f_p(G)=1+\\ell(p-1)\\le k-{k-1\\over p-1}$. Usually, $\\ell \\lt k$ (but $\\ell =k$ if $k\\lt p$). Is always $\\ell^p\\ge k^{p-1}$?</p><p>Recently P. Gheri showed that $f_p(G)^p\\ge s_p(G)^{p-1}$ if $G$ is $p$-solvable (<i>Ann. Mat. Pura Appl. (4)</i>, <b>200</b> (2021), 1231–1243).</p>",
-"answer":""
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> No, not always (K. Muliarchyk, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/20_86.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/20_86.pdf</a>).</p>",
+"solved_on":{
+"date":"2026-12",
+"source":"notebook-upload",
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/20_86.pdf"
+}
 },
 {
 "n":"20.87",
@@ -23716,7 +23815,7 @@
 ],
 "authors":"P. Shumyatsky",
 "statement":"<p>A profinite group in which all centralizers of non-trivial elements are pronilpotent is called a CN-group. Find an example of a finitely generated infinite profinite CN-group which is not prosoluble.</p><p>The structure of profinite CN-groups is described in (P. Shumyatsky, <i>Israel J. Math.</i>, <b>235</b>, no. 1 (2020), 325–347).</p>",
-"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> An example is found (AI solution confirmed by P. Shumyatsky: M. Kinyon, J. Urban, <i>Preprint of 17 September 2026</i>, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a>; L. Mendonc, T. S. Weigel, T. Zapata, <i>Preprint of 30 October 2026</i>, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/11/20-90.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/11/20-90.pdf</a>).</p>",
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> An example is found (AI solution confirmed by P. Shumyatsky: M. Kinyon, J. Urban, <i>Preprint of 17 September 2026</i>, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a> with more details in <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf</a>; L. Mendonc, T. S. Weigel, T. Zapata, <i>Preprint of 30 October 2026</i>, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/11/20-90.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/11/20-90.pdf</a>).</p>",
 "solved_on":{
 "date":"2026-09",
 "source":"notebook",
@@ -23745,7 +23844,7 @@
 ],
 "authors":"A. Smoktunowicz",
 "statement":"<p>This question is about existence of an analogue of the Lazard correspondence for pre-Lie algebras and braces. A <i>pre-Lie algebra</i> $A$ is a vector space with a bilinear operation $(x, y) \\rightarrow xy$ satisfying $(xy)z -x(yz) = (yx)z - y(xz)$ for every $x,y,z\\in A$. A pre-Lie algebra $A$ is said to be <i>left nilpotent</i> if, for some $n\\in \\mathbb N$, $A\\cdot (A\\cdot( A\\cdots A)))=0$ where $A$ appears $n$ times in the product. Recall that a set $A$ with binary operations $+$ and $\\circ $ is a <i>left brace</i> if $(A, +)$ is an abelian group, $(A, \\circ )$ is a group, and $a\\circ (b+c)+a=a\\circ b+a\\circ c$ for every $a,b,c\\in A$. Let $p$ be a prime, and $\\mathbb F_{p}$ the field of $p$ elements. A left brace $A$ is called an $\\mathbb F_p$-brace if its additive group is an $\\mathbb F_p$-vector space such that $a*({\\alpha }b)={\\alpha }(a* b)$ for all $a,b\\in A$, $ {\\alpha }\\in \\mathbb F_p$, where $ a*b=a \\circ b -a -b$. The idea of a connection between braces and pre-Lie algebras comes from a paper by W. Rump (2014).</p><p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span>a) Let $A$ be an $\\mathbb F_{p}$-brace of cardinality $p^{k}$ for some $k$. Is it true that when $p$ is sufficiently large relative to $k$, the set $A$ with the same additive operation $+$ and with the operation $\\cdot $ defined as $a\\cdot b=-\\sum_{i=0}^{p-2}{\\frac 1{2^{i}}}((2^{i}a)* b)$ is a pre-Lie algebra?</p><p><i>Comment of 2025</i>: If $2\\equiv \\xi ^{p^{n-1}}$ when $\\xi $ is a primitive root modulo $p$, and if $A$ is strongly nilpotent of nilpotency index less than $p$, then the result follows by (A. Smoktunowicz, <i>Adv. Math.</i>, <b>409</b>, part B (2022), 108683). It is not known if the result follows when $A$ is not strongly nilpotent.</p><p><span class=\"kmark solved\" title=\"solved\">*</span>b) Let $k$ be a natural number, and let $p$ be a prime number such that $p\\gt 2^{k}$. Is there a bijective correspondence between $\\mathbb F_{p}$-braces of cardinality $p^{k}$ and left nilpotent pre-Lie algebras over ${\\mathbb F}_{p}$ of cardinality $p^{k}$?</p><p>An affirmative answer to any of the above questions would have consequences for the theory of set-theoretic solutions of the Yang–Baxter equation and for the theory of Hopf–Galois extensions.</p>",
-"answer":"<p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span> a) Yes, it is (unverified AI solution: M. Kinyon, J. Urban, <i>Preprint</i>, 2026,</p><p><a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a>).</p><p><span class=\"kmark solved\" title=\"solved\">*</span> b) Yes, there is (S. Trappeniers, <i>Preprint</i>, 2024, <a href=\"https://arxiv.org/abs/2406.02475\">https://arxiv.org/abs/2406.02475</a>).</p>"
+"answer":"<p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span> a) Yes, it is (unverified AI solution: M. Kinyon, J. Urban, <i>Preprint</i>, 2026,</p><p><a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a> with more details in <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf</a>).</p><p><span class=\"kmark solved\" title=\"solved\">*</span> b) Yes, there is (S. Trappeniers, <i>Preprint</i>, 2024, <a href=\"https://arxiv.org/abs/2406.02475\">https://arxiv.org/abs/2406.02475</a>).</p>"
 },
 {
 "n":"20.93",
@@ -23831,7 +23930,7 @@
 "mark":"",
 "ai":[],
 "authors":"Z.-W. Sun",
-"statement":"<p><i>Conjecture</i>: Let $a_1G_1,\\ldots,a_kG_k$, $k\\gt 1$, be finitely many pairwise disjoint left cosets in a group $G$ with $[G:G_i]\\lt \\infty$ for all $i=1,\\ldots,k$. Then $\\gcd([G:G_i],[G:G_j])\\ge k\\qquad \\text{for some }1\\leq i\\lt j\\leq k$.</p><p>The conjecture is known to hold for $k=2,3,4$.</p>",
+"statement":"<p><i>Conjecture</i>: Let $a_1G_1,\\ldots,a_kG_k$, $k\\gt 1$, be finitely many pairwise disjoint left cosets in a group $G$ with $[G:G_i]\\lt \\infty$ for all $i=1,\\ldots,k$. Then $\\gcd([G:G_i],[G:G_j])\\ge k\\qquad \\text{for some }1\\leq i\\lt j\\leq k$.</p><p>The conjecture is known to hold for $k=2,3,4$.</p><p><i>Comment of 2026</i>: The conjecture may have been shown to hold for $k=5,6$ in an unverified AI manuscript (Z. Lu, C. Veilleu, <i>Preprint</i>, 2026, <a href=\"https://doi.org/10.5281/zenodo.24892556\">https://doi.org/10.5281/zenodo.24892556</a>).</p>",
 "answer":""
 },
 {
@@ -23938,7 +24037,7 @@
 ],
 "authors":"C. Tsang",
 "statement":"<p>The <i>holomorph</i> $\\mathrm{Hol}(G)$ of a group $G$ can be defined as the normalizer of the subgroup of left translations in the group of all permutations of the set $G$. The <i>multiple holomorph</i> $\\mathrm{NHol}(G)$ of $G$ is the normalizer of the holomorph. Set $T(G) = \\mathrm{NHol}(G)/\\mathrm{Hol}(G)$.</p><p><span class=\"kmark solved\" title=\"solved\">*</span>a) Is there a centerless group $G$ for which $T(G)$ is not an elementary abelian 2-group?</p><p><span class=\"kmark solved\" title=\"solved\">*</span>b) Is there a finite centerless group $G$ for which $T(G)$ is not an elementary abelian 2-group?</p><p>c) (A. Caranti). Is there a finite $p$-group $G$ for which the order of $T(G)$ has a prime divisor not dividing $(p-1)p$?</p>",
-"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> a), b) Yes, there is, in both cases (AI solution confirmed by C. Tsang: M. Kinyon, J. Urban, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a>).</p>"
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> a), b) Yes, there is, in both cases (AI solution confirmed by C. Tsang: M. Kinyon, J. Urban, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a> with more details in <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf</a>).</p>"
 },
 {
 "n":"20.109",
@@ -24027,11 +24126,13 @@
 "ed":20,
 "archive":false,
 "status":"open",
-"mark":"",
-"ai":[],
+"mark":"♯",
+"ai":[
+"ai_unverified"
+],
 "authors":"John S. Wilson",
 "statement":"<p>(Well-known problem). Does a profinite torsion group have finite exponent?</p><p>This problem reduces to the case of pro-$p$ groups (cf. W. Herfort, <i>Arch. Math.</i>, <b>33</b> (1980), 404–410). Also cf. Archive 3.41.</p>",
-"answer":""
+"answer":"<p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span> Yes, it does (unverified AI solution: D. Peng, J. Yang, <i>Preprint</i>, 2026, <a href=\"https://arxiv.org/abs/2612.17142\">https://arxiv.org/abs/2612.17142</a>).</p>"
 },
 {
 "n":"20.117",
@@ -24109,7 +24210,7 @@
 ],
 "authors":"V. I. Zenkov",
 "statement":"<p>For nilpotent subgroups $A,B, C$ of a finite group $G$, let $\\operatorname{Min}_G(A,B,C)$ be the subgroup of $A$ generated by all minimal by inclusion intersections of the form $A\\cap B^x\\cap C^y$, where $ x, y\\in G$, and let $\\operatorname{min}_G(A,B,C)$ be the subgroup of $\\operatorname{Min}_G(A,B,C)$ generated by all intersections of this kind of minimal order.</p><p>a) Is it true that $\\operatorname{min}_G(A,B,C)\\leq F(G)$?</p><p>b) Is it true that $\\operatorname{Min}_G(A,B,C)\\leq F(G)$?</p><p>c) The same questions for soluble groups.</p>",
-"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> a), b), c) No, it is not always true in all three cases (AI solution confirmed by V. I. Zenkov: M. Kinyon, J. Urban, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a>).</p>",
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> a), b), c) No, it is not always true in all three cases (AI solution confirmed by V. I. Zenkov: M. Kinyon, J. Urban, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a> with more details in <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf</a>).</p>",
 "solved_on":{
 "date":"2026-09",
 "source":"notebook-upload",
@@ -24131,12 +24232,17 @@
 "n":"20.124",
 "ed":20,
 "archive":false,
-"status":"open",
-"mark":"",
+"status":"solved",
+"mark":"*",
 "ai":[],
 "authors":"V. G. Bardakov",
 "statement":"<p>A <i>Rota–Baxter operator</i> on a group $G$ is a mapping $B : G \\to G$ such that $B(g) B(h) = B\\left(gB(g)hB(g)^{-1} \\right)$ for all $g, h \\in G$. Let $F$ be a non-abelian free group. Is there a Rota–Baxter operator on $F$ such that its image is equal to the derived subgroup $[F, F]$?</p>",
-"answer":""
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> Yes, there is (K. Muliarchyk, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/20_124.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/20_124.pdf</a>).</p>",
+"solved_on":{
+"date":"2026-12",
+"source":"notebook-upload",
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/20_124.pdf"
+}
 },
 {
 "n":"20.125",
@@ -24665,36 +24771,45 @@
 "n":"21.40",
 "ed":21,
 "archive":false,
-"status":"open",
-"mark":"♯",
+"status":"solved",
+"mark":"*",
 "ai":[
-"ai_unverified"
+"ai_cited"
 ],
 "authors":"A. Dantas, E. de Melo",
 "statement":"<p>Let $G$ be a subgroup of $GL(n, \\mathbb{Q})$ with finitely many orbits under automorphisms. Is $G$ a virtually soluble group?</p>",
-"answer":"<p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span> Yes, it is (unverified AI solutions: Achyuth Jayadevan, <i>Preprint of 14 September 2026</i>, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-21-40-paper.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-21-40-paper.pdf</a>; M. Kinyon, J. Urban, <i>Preprint of 17 September 2026</i>, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a>).</p>"
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> Yes, it is (Z. Jiang, <i>Preprint of 16 October 2026</i>, <a href=\"https://arxiv.org/abs/2610.23373\">https://arxiv.org/abs/2610.23373</a>; unverified AI solutions: Achyuth Jayadevan, <i>Preprint of 14 September 2026</i>, <a href=\"https://zenodo.org/records/22752862\">https://zenodo.org/records/22752862</a>; M. Kinyon, J. Urban, <i>Preprint of 17 September 2026</i>, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a> with more details in <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf</a>).</p>",
+"solved_on":{
+"date":"2026-10",
+"source":"notebook",
+"ref":"Preprint of 16 October 2026"
+}
 },
 {
 "n":"21.41",
 "ed":21,
 "archive":false,
 "status":"open",
-"mark":"",
-"ai":[],
+"mark":"♯",
+"ai":[
+"ai_unverified"
+],
 "authors":"A. Dantas, S. Sidki",
 "statement":"<p>A group is said to be <i>self-similar</i> if it admits a faithful state-closed representation by automorphisms of a regular one-rooted $m$-tree for some $m$. Can a torsion-free finitely presented metabelian group which is self-similar contain a subgroup isomorphic to the restricted wreath product $H = \\mathbb{Z} \\wr\\mathbb{Z}$?</p><p>It is known that $\\mathbb{Z} \\wr \\mathbb{Z}$ itself is self-similar (A. C. Dantas, T. M. G. Santos, S. N. Sidki, <i>J. Algebra</i>, <b>567</b> (2021), 564–581).</p>",
-"answer":""
+"answer":"<p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span> No, it cannot (unverified AI solution: Z. Lu, C. Veilleu, <i>Preprint</i>, 2026, <a href=\"https://doi.org/10.5281/zenodo.24894811\">https://doi.org/10.5281/zenodo.24894811</a>).</p>"
 },
 {
 "n":"21.42",
 "ed":21,
 "archive":false,
 "status":"open",
-"mark":"",
-"ai":[],
+"mark":"♯",
+"ai":[
+"ai_unverified"
+],
 "authors":"A. Dantas, S. Sidki",
 "statement":"<p>Let $T_{d, c}$ denote the class of $d$-generated, torsion-free nilpotent groups having class $c$. It is known that $T_{d, 2}$-groups are self-similar for all $d$, that $T_{2, 3}$-groups are self-similar, and that there are $T_{4, 3}$-groups that are not self-similar (A. Berlatto, T. Santos, <i>Preprint</i>, 2025, <a href=\"https://arxiv.org/abs/2509.16947\">https://arxiv.org/abs/2509.16947</a>). Are there $T_{3,3}$-groups that are not self-similar?</p>",
-"answer":""
+"answer":"<p><span class=\"kmark ai\" title=\"unverified AI solution\">♯</span> No, there are no such groups (unverified AI solution: Z. Lu, C. Veilleu, <i>Preprint</i>, 2026, <a href=\"https://doi.org/10.5281/zenodo.24893478\">https://doi.org/10.5281/zenodo.24893478</a>).</p>"
 },
 {
 "n":"21.43",
@@ -24804,7 +24919,7 @@
 "mark":"",
 "ai":[],
 "authors":"G. Glauberman",
-"statement":"<p>Let $p$ be a prime, and $P$ a finite $p$-group.</p><p>(a) Suppose that $P$ has an abelian subgroup of order $p^n$. For which $n$ does $P$ necessarily have a normal abelian subgroup of order $p^n$?</p><p>(b) Suppose that $P$ has an elementary abelian subgroup of order $p^n$. For which $n$ does $P$ necessarily have a normal elementary abelian subgroup of order $p^n$?</p><p>It is easy to see that for $p=2$, the answer to (b) is “yes” only for $n=1$. The answer to both questions is “yes” for $n \\lt (p+2)/2$ (G. G. Glauberman, <i>J. Algebra</i>, <b>319</b>, no. 2 (2008), 800–805), as well as for $n\\leq 5$ when $p\\ne 2$ (M. Konvisser, D. Jonah, <i>J. Algebra</i>, <b>34</b> (1975), 309–330). The answer to both questions is “no” for $n\\geq (p+9)/2$ when $p\\geq 5$ (for $p\\geq 7$ due to G. Glauberman, <i>Contemp. Math.</i>, <b>524</b> (2010), 61–65; for $p=3, 5$ due to Ya. G. Berkovich, <i>J. Algebra</i>, <b>248</b>, no. 2 (2002), 472–553). Thus, the only open cases for $p\\geq 5$ are $n= 6$ for $p =5$ , and $n=(p+3)/2$, $(p+5)/2$, $(p+7)/2$ for $p \\gt 5$.</p><p><i>Comment of 2026</i>: The answer is “yes” for $p=5$ and $n=6$ for both parts (a) and (b) (L. Gong, J. Chen, B. Li, <i>Preprint</i>, 2026, <a href=\"https://arxiv.org/abs/2611.34205\">https://arxiv.org/abs/2611.34205</a>).</p>",
+"statement":"<p>Let $p$ be a prime, and $P$ a finite $p$-group.</p><p>(a) Suppose that $P$ has an abelian subgroup of order $p^n$. For which $n$ does $P$ necessarily have a normal abelian subgroup of order $p^n$?</p><p>(b) Suppose that $P$ has an elementary abelian subgroup of order $p^n$. For which $n$ does $P$ necessarily have a normal elementary abelian subgroup of order $p^n$?</p><p>It is easy to see that for $p=2$, the answer to (b) is “yes” only for $n=1$. The answer to both questions is “yes” for $n \\lt (p+2)/2$ (G. G. Glauberman, <i>J. Algebra</i>, <b>319</b>, no. 2 (2008), 800–805), as well as for $n\\leq 5$ when $p\\ne 2$ (M. Konvisser, D. Jonah, <i>J. Algebra</i>, <b>34</b> (1975), 309–330). The answer to both questions is “no” for $n\\geq (p+9)/2$ when $p\\geq 5$ (for $p\\geq 7$ due to G. Glauberman, <i>Contemp. Math.</i>, <b>524</b> (2010), 61–65; for $p=3, 5$ due to Ya. G. Berkovich, <i>J. Algebra</i>, <b>248</b>, no. 2 (2002), 472–553). Thus, the only open cases for $p\\geq 5$ are $n= 6$ for $p =5$ , and $n=(p+3)/2$, $(p+5)/2$, $(p+7)/2$ for $p \\gt 5$.</p><p><i>Comments of 2026</i>: The answer is “yes” for $p=5$ and $n=6$ for both parts (a) and (b) (L. Gong, J. Chen, B. Li, <i>Preprint</i>, 2026, <a href=\"https://arxiv.org/abs/2611.34205\">https://arxiv.org/abs/2611.34205</a>). An unverified AI manuscript may have completed the answers for $p=7$: for both parts (a) and (b) it is “yes” for $n\\leq 7$, and “no” for $n\\geq 8$ (M. Koegler, A. Sharma, T. Maddox, <i>Preprint</i>, 2026, <a href=\"https://zenodo.org/records/24963858\">https://zenodo.org/records/24963858</a>).</p>",
 "answer":""
 },
 {
@@ -24922,7 +25037,7 @@
 ],
 "authors":"D. Johnston, D. Rumynin",
 "statement":"<p>Let $G$ be a finite group, ${\\Bbb Z}_{(p)}$ the localization at $p$, and $\\F_p$ the field of $p$ elements. Let $X$ be the class of $\\F_pG$-modules obtained by reduction of simple $\\Q G$-modules. Is it true that $\\Z_{(p)}G$ is semiperfect if and only if each projective indecomposable $\\F_pG$-module can be written as an $\\N$-linear combination of modules in $X$ inside the Grothendieck group of $\\F_pG$?</p><p>The “only if” direction is proved, and the affirmative answer is obtained if $p$ does not divide $|G|$ (D. Johnston, D. Rumynin, <i>J. Algebra</i>, <b>687</b>, no. 1 (2026), 776–791).</p>",
-"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> No, not always (AI solution confirmed by D. Rumynin: M. Kinyon, J. Urban, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a>).</p>",
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> No, not always (AI solution confirmed by D. Rumynin: M. Kinyon, J. Urban, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a> with more details in <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf</a>).</p>",
 "solved_on":{
 "date":"2026-09",
 "source":"notebook-upload",
@@ -24957,12 +25072,17 @@
 "n":"21.63",
 "ed":21,
 "archive":false,
-"status":"open",
-"mark":"",
+"status":"solved",
+"mark":"*",
 "ai":[],
 "authors":"E. I. Khukhro",
 "statement":"<p>(E. Zelmanov). Let $F$ be a field of characteristic $p\\gt 0$, and let $\\Gamma$ be the principal congruence subgroup of $\\mathop{\\rm Aut}(F[x_1,\\dots , x_n])$ consisting of all automorphisms that send each variable $x_i$ to $x_i$ modulo terms of higher degree. Then $\\Gamma$ is a residually-$p$ group. Does $\\Gamma$ satisfy a pro-$p$ identity?</p>",
-"answer":""
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> No, it does not (R. Yao, J. Yang, <i>Preprint</i>, 2026, <a href=\"https://www.researchgate.net/publication/418869572_Pro-p_identities_and_finite_jets_of_polynomial_automorphisms\">https://www.researchgate.net/publication/418869572_Pro-p_identities_and_finite_jets_of_polynomial_automorphisms</a>).</p>",
+"solved_on":{
+"date":"2026",
+"source":"notebook",
+"ref":"Preprint, 2026"
+}
 },
 {
 "n":"21.64",
@@ -25292,7 +25412,7 @@
 "mark":"",
 "ai":[],
 "authors":"A. A. Makhnëv",
-"statement":"<p>Let $\\Gamma$ be a graph of diameter $d$. For $i\\in \\{1,2,\\dots ,d\\}$, let $\\Gamma_i$ be the graph on the same vertex set as $\\Gamma$ with vertices $u,w$ adjacent in $\\Gamma_i$ if and only if $d_{\\Gamma}(u,w)=i$. Does there exist a $Q$-polynomial distance-regular graph $\\Gamma$ of diameter 3 such that $\\Gamma_2$ and $\\Gamma_3$ are strongly regular?</p>",
+"statement":"<p>Let $\\Gamma$ be a graph of diameter $d$. For $i\\in \\{1,2,\\dots ,d\\}$, let $\\Gamma_i$ be the graph on the same vertex set as $\\Gamma$ with vertices $u,w$ adjacent in $\\Gamma_i$ if and only if $d_{\\Gamma}(u,w)=i$. Does there exist a $Q$-polynomial distance-regular graph $\\Gamma$ of diameter 3 such that $\\Gamma_2$ and $\\Gamma_3$ are strongly regular?</p><p><i>Comment of 2026</i>: Some evidence for the non-existence of such graphs may have been obtained in an unverified AI manuscript (Z. Lu, C. Veilleu, <i>Preprint</i>, 2026, <a href=\"https://doi.org/10.5281/zenodo.24894394\">https://doi.org/10.5281/zenodo.24894394</a>).</p>",
 "answer":""
 },
 {
@@ -25382,7 +25502,7 @@
 "ai":[],
 "authors":"R. Molinier",
 "statement":"<p>(M. Tărnăuceanu). Is it true that for every positive rational number $r$ there exists a finite group $G$ such that ${|\\operatorname{Aut}(G)|}/{|G|}=r$?</p><p>A similar question is answered in the positive for graphs, monoids, partial groups, and posets (R. Molinier, <i>Preprint</i>, 2025, <a href=\"https://arxiv.org/abs/2504.21059\">https://arxiv.org/abs/2504.21059</a>). It is also known that the set $\\{|\\operatorname{Aut}(G)| / |G|\\mid G\\text{ is a finite abelian group}\\}$ is dense in $[0, +\\infty)$ (M. Tărnăuceanu, <i>Elemente Math.</i> (2025), <a href=\"https://ems.press/journals/em/articles/14298544\">https://ems.press/journals/em/articles/14298544</a>).</p>",
-"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> Yes, it is true (S. Sureaux, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/08/21.97-solution.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/08/21.97-solution.pdf</a>); later also with abelian groups $G$ (R. McCulloch, <i>J. Algebra Appl.</i>, 2026, <a href=\"https://doi.org/10.1142/S0219498828500077\">https://doi.org/10.1142/S0219498828500077</a>).</p>",
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> Yes, it is true, even with nilpotent groups $G$ (S. Sureaux, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/08/21.97-solution.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/08/21.97-solution.pdf</a>), but not true with abelian groups $G$ (R. McCulloch, <i>J. Algebra Appl.</i>, 2026, <a href=\"https://doi.org/10.1142/S0219498828500077\">https://doi.org/10.1142/S0219498828500077</a>).</p>",
 "solved_on":{
 "date":"2026-08",
 "source":"notebook-upload",
@@ -25496,7 +25616,7 @@
 ],
 "authors":"M. Petschick",
 "statement":"<p>A first order formula $\\varphi(x)$ in the group language with one free variable is said to be <i>concise</i> in a class $\\mathfrak{C}$ of groups if for every group $G$ in $\\mathfrak{C}$ such that the set $G_\\varphi$ of elements in $G$ satisfying $\\varphi$ is finite, the subgroup $\\varphi(G)$ generated by $G_\\varphi$ is also finite (cf. 21.105 and Archive 2.45). Is every formula with one free variable concise in the class of residually finite groups?</p>",
-"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> No, not every (AI solution confirmed by M. Petschick: Achyuth Jayadevan, <i>Preprint of 12 September 2026</i>, <a href=\"https://zenodo.org/records/22723520\">https://zenodo.org/records/22723520</a>; unverified AI solution: M. Kinyon, J. Urban, <i>Preprint of 17 September 2026</i>, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a>).</p>",
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> No, not every (AI solution confirmed by M. Petschick: Achyuth Jayadevan, <i>Preprint of 12 September 2026</i>, <a href=\"https://zenodo.org/records/22723520\">https://zenodo.org/records/22723520</a>; unverified AI solution: M. Kinyon, J. Urban, <i>Preprint of 17 September 2026</i>, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a> with more details in <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf</a>).</p>",
 "solved_on":{
 "date":"2026-09",
 "source":"notebook",
@@ -25680,7 +25800,7 @@
 ],
 "authors":"C. Shramov",
 "statement":"<p>Let $p$ be a prime number. A group $\\Gamma$ is called <i>$p$-Jordan</i> if there exist constants $J$ and $e$ such that any finite subgroup $G\\subset\\Gamma$ contains a normal abelian subgroup of order coprime to $p$ and of index at most $J\\cdot |G_{(p)}|^e$. (For example by the results of Brauer–Feit and Larsen–Pink, for any field $\\mathbb{K}$ of characteristic $p$ the group $\\mathrm{GL}_n(\\mathbb{K})$ is $p$-Jordan with $e=3$.) Let the <i>$p$-Jordan exponent</i> $e(\\Gamma)$ of the group $\\Gamma$ be the infimum of all constants $e$ for which the above bound holds for some constant $J=J(e)$.</p><p><span class=\"kmark solved\" title=\"solved\">*</span> a) Is it true that this infimum is always attained?</p><p>b) Is it true that $e(\\Gamma)\\leqslant 3$ for any $p$-Jordan group $\\Gamma$?</p>",
-"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> No, not always (AI solution confirmed by C. Shramov: Achyuth Jayadevan, <i>Preprint of 14 September 2026</i>, <a href=\"https://zenodo.org/records/22751568\">https://zenodo.org/records/22751568</a>; M. Kinyon, J. Urban, <i>Preprint of 17 September 2026</i>, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a>).</p>"
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> No, not always (AI solution confirmed by C. Shramov: Achyuth Jayadevan, <i>Preprint of 14 September 2026</i>, <a href=\"https://zenodo.org/records/22751568\">https://zenodo.org/records/22751568</a>; M. Kinyon, J. Urban, <i>Preprint of 17 September 2026</i>, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf</a> with more details in <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/kourovka-mathematics-explanations.pdf</a>).</p>"
 },
 {
 "n":"21.122",
@@ -25774,12 +25894,17 @@
 "n":"21.130",
 "ed":21,
 "archive":false,
-"status":"open",
-"mark":"",
+"status":"solved",
+"mark":"*",
 "ai":[],
 "authors":"Z. W. Sun",
 "statement":"<p><i>Conjecture</i>: Let $G$ be a finite additive abelian group with $|G|$ odd. Then any subset $A$ of $G$ with $|A|=n\\gt 2$ can be written as $\\{a_1,\\ldots,a_n\\}$ in such a way that all the sums $a_1+a_2,\\ a_2+a_3,\\ \\ldots,\\ a_{n-1}+a_n,\\ a_n+a_1$ are distinct.</p>",
-"answer":""
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> The conjecture is proved (K. Muliarchyk, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/21_130.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/21_130.pdf</a>).</p>",
+"solved_on":{
+"date":"2026-12",
+"source":"notebook-upload",
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/21_130.pdf"
+}
 },
 {
 "n":"21.131",
@@ -25905,12 +26030,17 @@
 "n":"21.141",
 "ed":21,
 "archive":false,
-"status":"open",
-"mark":"",
+"status":"solved",
+"mark":"*",
 "ai":[],
 "authors":"P. A. Zalesskii",
 "statement":"<p>Let $G=G_1\\amalg_H G_2$ be a free pro-$p$ product of coherent pro-$p$ groups with polycyclic amalgamation. Is $G$ coherent?</p><p>For abstract groups this is known to be true. A group is said to be <i>coherent</i> if each of its finitely generated subgroups is finitely presented, and in the question the coherency is used in the pro-$p$ sense.</p>",
-"answer":""
+"answer":"<p><span class=\"kmark solved\" title=\"solved\">*</span> Yes, it is (K. Muliarchyk, <i>Preprint</i>, 2026, <a href=\"https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/21_141.pdf\">https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/21_141.pdf</a>).</p>",
+"solved_on":{
+"date":"2026-12",
+"source":"notebook-upload",
+"ref":"kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/21_141.pdf"
+}
 },
 {
 "n":"21.142",
