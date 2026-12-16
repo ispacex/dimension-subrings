@@ -1375,7 +1375,7 @@ of the summary. CPU: (a) ≈ 470 h, (c) ≈ 21 h, (b) ≈ 1 200 h per replica on
 ## $2^{12}$, rank 7: result (MATH-834, 16.12.2026)
 
 **Every candidate of order $2^{12}$ of rank 7 has $D_4 = D_5 = 1$**, so at $2^{12}$ only rank 8 is open (paper
-`prop:4096r7`, `lem:abq4`, [ispacex/mikh#116](https://github.com/ispacex/mikh/pull/116)). Same flags as ranks 5 and 6.
+`prop:4096r7`, `lem:abq4`, [ispacex/mikh#116](https://github.com/ispacex/mikh/pull/116)). Same flags as ranks 5 and 6. The step-2 descendants of $A$ below are settled by `lem:abq4`; `stepnuc.g` and the walk over them are a check, not a basis.
 
 The tree from $(\mathbb Z/2)^7$ (`run_rank.sh 7`, stage A in `ax42/tm/20261214-224334-m834-r7-12-34f8eae`) keeps no vertex
 of order $2^8$ and defers the steps 2 (LIBROOT) and 3 (root step), so part (c) is empty.
@@ -1405,8 +1405,8 @@ wrong model of the action. The evidence for the action is the comparison with Pq
 - the count is equal (104) for step 2 of $[4,4,2,2,2]$;
 - jobs: `kimmy/tm/20261216-005552-m834-stepnuc-test-a74e92f`, `kimmy/tm/20261216-011634-m834-stepnuc-test2-d5c9ee9`.
 
-Independently, `lem:abq4` (by hand; Kimi K3.1 Pro via Open Math OS, reviewed under 703 in MATH-834): if $P_4(Q) = 1$
+The proof is `lem:abq4` (by hand; Kimi K3.1 Pro via Open Math OS, reviewed under 703 in MATH-834): if $P_4(Q) = 1$
 and $Q/P_3(Q)$ is abelian, then $\gamma_2(Q) \le Q^4$, and every central $C_2$-extension of $Q$ has class $\le 2$. So
-over the step-2 descendants of $A$ there is no candidate at all, which agrees with the walk.
+over the step-2 descendants of $A$ there is no candidate at all; the walk agrees.
 
 Code review (703) of `stepnuc.g`: [#224](https://github.com/ispacex/dimension-subrings/pull/224).
