@@ -1370,4 +1370,43 @@ candidate lines = stat counts, PARFILE = `par[2^11]`); BOINC pieces in two repli
 equal in number to the counts of the $2^{11}$ runs (counts compared, not the lines); every candidate of the root pilots
 is found in the BOINC run, and its lattice answer is reproduced, 647/647 and 17/17 (only `id` and the timings in `stats`
 differ; same code, so this shows reproducibility, not an independent check), with negative controls of the comparison and
-of the summary. CPU: (a) ≈ 470 h, (c) ≈ 21 h, (b) ≈ 1 200 h per replica on BOINC (pilot estimate), lattice of (b) ≈ 60 h. Open at $2^{12}$: ranks 7 and 8.
+of the summary. CPU: (a) ≈ 470 h, (c) ≈ 21 h, (b) ≈ 1 200 h per replica on BOINC (pilot estimate), lattice of (b) ≈ 60 h. Open at $2^{12}$: ranks 7 and 8 (rank 7: next section).
+
+## $2^{12}$, rank 7: result (MATH-834, 16.12.2026)
+
+**Every candidate of order $2^{12}$ of rank 7 has $D_4 = D_5 = 1$**, so at $2^{12}$ only rank 8 is open (paper
+`prop:4096r7`, `lem:abq4`, [ispacex/mikh#116](https://github.com/ispacex/mikh/pull/116)). Same flags as ranks 5 and 6. The step-2 descendants of $A$ below are settled by `lem:abq4`; `stepnuc.g` and the walk over them are a check, not a basis.
+
+The tree from $(\mathbb Z/2)^7$ (`run_rank.sh 7`, stage A in `ax42/tm/20261214-224334-m834-r7-12-34f8eae`) keeps no vertex
+of order $2^8$ and defers the steps 2 (LIBROOT) and 3 (root step), so part (c) is empty.
+
+| part | parents $2^{11}$ / cand. $2^{12}$ | jobs |
+|---|---|---|
+| (b) root step to $2^{10}$ (`rootgen.g`, `keep=tahv`, $i \in \{20, 21\}$): 32 vertices, all pass (Г$_{12}$) | 16 113 / 12 | `ax42/tm/20261215-230709-m834-r7-root2-f1472d1` (exact sums: $i = 20$ $U_{\rm sum} = 178\,979\,254\,944$, $i = 21$ $11\,811$; dump sha256 `fa8972c4…`), walk `ax42/tm/20261216-002604-m834-r7-rootwalk-f1472d1`, lattice `ax42/tm/20261216-003958-m834-r7-root-lat-f1472d1` |
+| (a) LIBROOT: `TAHV` keeps only $A = (\mathbb Z/4)^2 \times (\mathbb Z/2)^5$ (multiplicator rank 28, nucleus rank 2), step 1: 14 descendants | 19 / 0 | probe `kimmy/tm/20261215-230957-m834-probe-f1472d1` (`m834_probe.g`), walk `ax42/tm/20261216-004314-m834-r7-a1walk-6f497bb` (`m834_a1.g`) |
+| (a) $A$, step 2: 896 descendants of order $2^{11}$ (`stepnuc.g`) | 0 / 0 | `kimmy/tm/20261216-010021-m834-r7-a2gen-a74e92f` (dump sha256 `65d57532…896c`, reproduced by d5c9ee9 in `kimmy/tm/20261216-011634-m834-stepnuc-test2-d5c9ee9`), walk `kimmy/tm/20261216-010512-m834-r7-a2walk-a74e92f` (all 896 `noexp`) |
+| **total** | **16 132 / 12** | lattice: all 12 with $D_n = \gamma_n$ at every level |
+
+**The root step at $D = 7$.** At $i = 21 = w$ ($A = W$) the stabiliser is all of $GL(7,2)$. Computing it through the
+action on $W^* \setminus 0$ (degree $2^{21} - 1$) ran out of 8 GB, so `rootgen.g` now takes the generators `MMs` directly
+when `a.Z = []`. Regression: `kimmy/tm/20261215-233453-m834-rgcheck2-f1472d1`, ok.
+
+**Step 2 of $A$ (`stepnuc.g`).** pq stops in `compute_degree`: there are $2^{52}$ allowable subgroups, the complements
+of the nucleus $N$ in the multiplicator $M$. `stepnuc.g` lists the step-$s$ descendants ($s = \dim N$) of an abelian
+2-group as $\mathrm{Aut}(A)$-orbits on these complements.
+- The complements are the graphs of $f \in \mathrm{Hom}(C, N)$, with $C$ a complement of $N$.
+- An automorphism with $M$-matrix $[[a, b], [0, d]]$ acts by $f \mapsto a^{-1}(b + fd)$.
+- The orbits are computed layer by layer along a composition series of the linear part (MeatAxe). For each layer, the stabiliser of a coset acts on the fibre.
+
+The fibre sums ($= 2^k$) check the index of each stabiliser. The final sum $\sum |\mathrm{Aut}(A)|/|\mathrm{Stab}| =
+2^{52}$ follows from them by telescoping: it is a consistency check, not an independent one, and neither can detect a
+wrong model of the action. The evidence for the action is the comparison with PqDescendants (`PQCHECK`):
+- the IdGroups are equal for step 2 of $[4,4]$, $[4,4,2]$, $[4,4,2,2]$ and step 1 of $[8,2]$, $[4,2,2]$;
+- the count is equal (104) for step 2 of $[4,4,2,2,2]$;
+- jobs: `kimmy/tm/20261216-005552-m834-stepnuc-test-a74e92f`, `kimmy/tm/20261216-011634-m834-stepnuc-test2-d5c9ee9`.
+
+The proof is `lem:abq4` (by hand; Kimi K3.1 Pro via Open Math OS, reviewed under 703 in MATH-834): if $P_4(Q) = 1$
+and $Q/P_3(Q)$ is abelian, then $\gamma_2(Q) \le Q^4$, and every central $C_2$-extension of $Q$ has class $\le 2$. So
+over the step-2 descendants of $A$ there is no candidate at all; the walk agrees.
+
+Code review (703) of `stepnuc.g`: [#224](https://github.com/ispacex/dimension-subrings/pull/224).
