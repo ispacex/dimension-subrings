@@ -332,7 +332,7 @@ def plain(s):
 PAGES = []  # (lang, file, title, body) of every page, for the search index
 ORIGIN = "https://ispacex.github.io"
 BASE = "/d5/"  # where GitHub Pages serves the site
-SECTION = {"ru": "Задача о D5", "en": "The D5 problem"}
+SECTION = {"ru": "Метабелевы группы", "en": "Metabelian groups"}
 
 
 def url(lang, fn):
@@ -342,10 +342,10 @@ def url(lang, fn):
 # Link previews (Telegram and the like): Open Graph tags on every page. The image is one card per
 # language, site/og-<lang>.png, drawn by site/og_card.py (run it again when the title changes); the
 # description is the page's first paragraph when it has no formulas, else the site's.
-SITE_DESC = {"ru": "Коуровская тетрадь, задача 20.84: размерные подгруппы и нижний центральный ряд. "
-                   "Вычисления, доказательства, черновик статьи.",
-             "en": "Kourovka notebook, Problem 20.84: dimension subgroups and the lower central series. "
-                   "Computations, proofs and a paper draft."}
+SITE_DESC = {"ru": "Размерные подгруппы метабелевых групп и смежные задачи теории групп; Коуровская тетрадь, "
+                   "история задачи 20.84 (решена). Доказательства, вычисления, черновики статей.",
+             "en": "Dimension subgroups of metabelian groups and related problems of group theory; the Kourovka "
+                   "notebook, the story of Problem 20.84 (solved). Proofs, computations, paper drafts."}
 
 
 def blurb(lang, body):
@@ -381,12 +381,12 @@ def palette(lang):
 
 
 FOOTER = {
-    "ru": """Ход работы над задачей 20.84 Коуровской тетради: верно ли $D_5(G)\\subseteq\\gamma_4(G)$ для всякой группы.
+    "ru": """Размерные подгруппы метабелевых групп и смежные задачи; раньше&nbsp;— задача 20.84 Коуровской тетради (решена).
 Состояние на {date}. Код и данные — <a href="{repo}">ispacex/dimension-subrings</a>.
 Распределённые вычислительные мощности щедро предоставлены <a href="https://boinc.berkeley.edu/">BOINC</a>.
 Проект поддержан программой <a href="https://www.anthropic.com/news/ai-for-science-program">Claude AI for Science</a> (Anthropic).<br>
 Раздел <a href="https://ispacex.github.io/ru/math/">«Математика»</a> на ispacex.github.io.""",
-    "en": """Progress on Problem 20.84 of the Kourovka notebook: is $D_5(G)\\subseteq\\gamma_4(G)$ for every group?
+    "en": """Dimension subgroups of metabelian groups and related problems; formerly Problem 20.84 of the Kourovka notebook (solved).
 As of {date}. Code and data: <a href="{repo}">ispacex/dimension-subrings</a>.
 Distributed computing power generously provided by <a href="https://boinc.berkeley.edu/">BOINC</a>.
 The project is supported by the <a href="https://www.anthropic.com/news/ai-for-science-program">Claude AI for Science</a> program (Anthropic).<br>
@@ -1064,8 +1064,8 @@ OPEN = [  # (id, ru, en, task, state): the id is the anchor on open.html; task i
      "<b>Probably answered: yes, there is.</b> By Theorem&nbsp;1.2 of A. Tursunbaev (<a href=\"https://arxiv.org/abs/2612.21283\">arXiv:2612.21283</a>), the quotients $D_5/\\gamma_5$ are exactly the abelian groups $A$ with $6A=0$; in particular there is a finite $3$-group with $D_5/\\gamma_5\\cong\\mathbb Z/3$. We have not checked this. Below is what we knew. Is there $3$-torsion in $D_5/\\gamma_5$, i.e. is Tahara's bound $6$ attained? A minimal example has order $\\ge3^{10}$, class $4$, cyclic centre, $\\gamma_2/\\gamma_3$ of exponent $\\ge9$ (hence at least two invariants $\\ge9$ in $Q/\\gamma_2$) and $\\gamma_4\\le Z(Q)$ cyclic. Now $D_5=\\gamma_5$ whenever $\\gamma_4^3\\subseteq\\gamma_5$ (Theorem [[thm:g4cube|#]]), and even whenever $\\gamma_4^9\\subseteq\\gamma_5$ (Theorem [[thm:g4nine|#]], computer-assisted), and always $D_5(Q)\\subseteq\\gamma_4(Q)^9$ in class $\\le4$ (Corollary [[cor:g4nine|#]]); so a minimal example has $\\gamma_4\\cong C_{3^k}$ with $k\\ge3$ and $D_5=\\Omega_1(\\gamma_4)$ (the case $\\gamma_4\\cong C_9$ of Remark [[rem:g4c9|#]] is settled), at least three invariants $\\ge9$ in $Q/\\gamma_2$ (Theorem [[thm:g4mu|#]]), and the second largest of them at least $27$. Open in general (the end of the paper's subsection “Groups with $\\gamma_4$ cyclic”; $s$ is the number of generators): elementary chains with $s\\ge6$ outside (T1) (except the cases of Remark [[rem:g4k3|#]] and Theorem [[thm:g4elem|#]](2)); non-elementary chains with $s\\ge5$ for $k=3$ and with $s\\ge4$ for every $k\\ge4$; for $s\\le3$ nothing is open (Theorem [[thm:g4three|#]], on paper, for every $k$). The settled cases are Theorems [[thm:g4small|#]], [[thm:g4t0|#]], [[thm:g4elem|#]] and [[thm:g4three|#]].", "D5-4", "likely"),
     ("q-c9c9", "<b>По-видимому, решено: не всегда.</b> У $3$-группы с $D_5\\ne\\gamma_5$ из работы A. Tursunbaev (<a href=\"https://arxiv.org/abs/2612.21283\">arXiv:2612.21283</a>, теорема&nbsp;1.2; не проверено нами) по теореме [[thm:exp3gen|#]] группа $\\gamma_2/\\gamma_3$ имеет экспоненту $\\ge9$. Ниже&nbsp;— что было известно нам. Верно ли $D_5=\\gamma_5$ для конечных $3$-групп с $\\gamma_2/\\gamma_3$ экспоненты $\\ge9$ (для этого у $Q/\\gamma_2$ нужно не меньше двух инвариантов $\\ge9$, например $C_9\\times C_9\\times C_3$)? При экспоненте $3$ $D_5=\\gamma_5$ при любых инвариантах (теорема [[thm:exp3gen|#]]). При любой экспоненте это верно, если $\\gamma_4^3\\subseteq\\gamma_5$ (теорема [[thm:g4cube|#]]; теорема [[thm:exp3h9|#]] — её частный случай), если $\\gamma_4^9\\subseteq\\gamma_5$ (теорема [[thm:g4nine|#]], с помощью компьютера) и если у $Q/\\gamma_2$ не больше двух инвариантов больше $3$ (теорема [[thm:g4mu|#]], на бумаге); всегда $D_5\\subseteq\\gamma_4^9\\gamma_5$ (следствие [[cor:g4nine|#]]). Поэтому минимальный контрпример имеет ступень $4$, циклический центр и $\\gamma_4\\cong C_{3^k}$ с $k\\ge3$, $D_5=\\Omega_1(\\gamma_4)$, а у $Q/\\gamma_2$ не меньше трёх инвариантов $\\ge9$, второй по величине из которых не меньше $27$; случай $\\gamma_4\\cong C_9$ (замечание [[rem:g4c9|#]]) закрыт. Открыто в общем случае (конец подраздела статьи «Группы с циклической $\\gamma_4$»; $s$ — число образующих): элементарные цепочки с $s\\ge6$ вне (T1) (кроме случаев замечания [[rem:g4k3|#]] и теоремы [[thm:g4elem|#]](2)); неэлементарные цепочки с $s\\ge5$ при $k=3$ и с $s\\ge4$ при каждом $k\\ge4$; при $s\\le3$ ничего не открыто (теорема [[thm:g4three|#]], на бумаге, при любом $k$). Закрытые случаи — теоремы [[thm:g4small|#]], [[thm:g4t0|#]], [[thm:g4elem|#]] и [[thm:g4three|#]].",
      "<b>Probably answered: not always.</b> A $3$-group with $D_5\\ne\\gamma_5$ from the work of A. Tursunbaev (<a href=\"https://arxiv.org/abs/2612.21283\">arXiv:2612.21283</a>, Theorem&nbsp;1.2; not checked by us) has, by Theorem [[thm:exp3gen|#]], $\\gamma_2/\\gamma_3$ of exponent $\\ge9$. Below is what we knew. Is $D_5=\\gamma_5$ for finite $3$-groups with $\\gamma_2/\\gamma_3$ of exponent $\\ge9$ (this needs at least two invariants $\\ge9$ in $Q/\\gamma_2$, e.g. $C_9\\times C_9\\times C_3$)? With exponent $3$, $D_5=\\gamma_5$ whatever the invariants (Theorem [[thm:exp3gen|#]]). With any exponent it holds if $\\gamma_4^3\\subseteq\\gamma_5$ (Theorem [[thm:g4cube|#]]; Theorem [[thm:exp3h9|#]] is a special case), if $\\gamma_4^9\\subseteq\\gamma_5$ (Theorem [[thm:g4nine|#]], computer-assisted), and if $Q/\\gamma_2$ has at most two invariants larger than $3$ (Theorem [[thm:g4mu|#]], on paper); always $D_5\\subseteq\\gamma_4^9\\gamma_5$ (Corollary [[cor:g4nine|#]]). So a minimal counterexample has class $4$, cyclic centre and $\\gamma_4\\cong C_{3^k}$ with $k\\ge3$, $D_5=\\Omega_1(\\gamma_4)$, and at least three invariants $\\ge9$ in $Q/\\gamma_2$, the second largest of them at least $27$; the case $\\gamma_4\\cong C_9$ (Remark [[rem:g4c9|#]]) is settled. Open in general (the end of the paper's subsection “Groups with $\\gamma_4$ cyclic”; $s$ is the number of generators): elementary chains with $s\\ge6$ outside (T1) (except the cases of Remark [[rem:g4k3|#]] and Theorem [[thm:g4elem|#]](2)); non-elementary chains with $s\\ge5$ for $k=3$ and with $s\\ge4$ for every $k\\ge4$; for $s\\le3$ nothing is open (Theorem [[thm:g4three|#]], on paper, for every $k$). The settled cases are Theorems [[thm:g4small|#]], [[thm:g4t0|#]], [[thm:g4elem|#]] and [[thm:g4three|#]].", "D5-49", "likely"),
-    ("q-theoremc", "Групповой аналог теоремы C: $D_{2c-1}(G)=1$ для метабелевых групп ступени $\\le c$? Для нечётных простых ответ положительный при всех $c$ (Гупта, 1991). При $p=2$ случай $c=3$ следует из $D_5\\subseteq\\gamma_4$ (Max Marchenko), случай $c=4$&nbsp;— из оценки $D_7(G)\\subseteq\\gamma_5(G)$ для всех групп (A. Tursunbaev, <a href=\"https://arxiv.org/abs/2612.21283\">arXiv:2612.21283</a>, (1.2); не проверено нами). Открыт случай $p=2$, $c\\ge5$.",
-     "The group analogue of Theorem C: $D_{2c-1}(G)=1$ for metabelian groups of class $\\le c$? For odd primes the answer is yes for every $c$ (Gupta, 1991). For $p=2$, the case $c=3$ follows from $D_5\\subseteq\\gamma_4$ (Max Marchenko), and $c=4$ from the bound $D_7(G)\\subseteq\\gamma_5(G)$ for all groups (A. Tursunbaev, <a href=\"https://arxiv.org/abs/2612.21283\">arXiv:2612.21283</a>, (1.2); not checked by us). Open for $p=2$, $c\\ge5$.", "D5-7", "open"),
+    ("q-theoremc", "Групповой аналог теоремы C: $D_{2c-1}(G)=1$ для метабелевых групп ступени $\\le c$? Для нечётных простых ответ положительный при всех $c$ (Гупта, 1991). При $p=2$ случай $c=3$ следует из $D_5\\subseteq\\gamma_4$ (Max Marchenko), случай $c=4$&nbsp;— из оценки $D_7(G)\\subseteq\\gamma_5(G)$ для всех групп (A. Tursunbaev, <a href=\"https://arxiv.org/abs/2612.21283\">arXiv:2612.21283</a>, (1.2); не проверено нами). Случай $c=5$: <b>да, условно</b>&nbsp;— $D_9=1$ для метабелевых групп ступени $\\le5$ (новый черновик статьи, на <a href=\"index.html\">главной</a>; через доказательство леммы 2.1(i) A. Tursunbaev, прочитанное чуть сильнее её формулировки). Открыт случай $p=2$, $c\\ge6$.",
+     "The group analogue of Theorem C: $D_{2c-1}(G)=1$ for metabelian groups of class $\\le c$? For odd primes the answer is yes for every $c$ (Gupta, 1991). For $p=2$, the case $c=3$ follows from $D_5\\subseteq\\gamma_4$ (Max Marchenko), and $c=4$ from the bound $D_7(G)\\subseteq\\gamma_5(G)$ for all groups (A. Tursunbaev, <a href=\"https://arxiv.org/abs/2612.21283\">arXiv:2612.21283</a>, (1.2); not checked by us). The case $c=5$: <b>yes, conditionally</b>: $D_9=1$ for metabelian groups of class $\\le5$ (the new paper draft, on the <a href=\"index.html\">home page</a>; via A. Tursunbaev's proof of his Lemma 2.1(i), read slightly more strongly than its statement). Open for $p=2$, $c\\ge6$.", "D5-53", "open"),
     ("q-central", "<b>Потерял смысл:</b> это был шаг сведения задачи 20.84, а она решена. Центральные произведения со склейкой по собственной подгруппе, когда $\\sigma$ не является $2^{j+1}$-й степенью: $12$ из $212$ разложений кандидатов порядков $2^8$–$2^9$ ничем не покрыты. Проекцией на $H$ это в общем случае не сделать: у $D_8\\circ_{\\langle t\\rangle}M_{16}$ кольцевое равенство нарушено при $n=4,5$.",
      "<b>Moot:</b> this was a step of the reduction of Problem 20.84, which is now solved. Central products glued along a proper subgroup when $\\sigma$ is not a $2^{j+1}$-th power: $12$ of the $212$ splittings of candidates of orders $2^8$–$2^9$ are covered by nothing. A projection to $H$ cannot do it in general: for $D_8\\circ_{\\langle t\\rangle}M_{16}$ the ring equality fails at $n=4,5$.", "D5-8", "closed"),
 ]
@@ -1470,8 +1470,8 @@ TIMELINE = [  # (iso date, [(ru, en)])
          "Order $2^{12}$ settled: $D_5=1$ for all $2$-groups of order $2^{12}$ and class $3$ (Proposition [[prop:4096|#]]), so a counterexample has order at least $2^{13}$. The last rank, $8$, is settled without a search: $D_5=1$ for every $2$-group of class $3$ with $|\\Phi(Q)|\\le16$ (Proposition [[prop:phi16|#]], on paper; review 703 — correct, MATH-840). If the abelianization has at most one invariant $\\ge4$, Tahara's Corollary 19 applies; otherwise $|\\gamma_2|=4$, the abelianization has exponent $4$, and $M_5=Q^8=1$."),
         ("Задача 20.84 решена, ответ «да»: решение нашёл Max Marchenko, $D_5(G)\\subseteq\\gamma_4(G)$ для всякой группы, с полной формализацией в Lean&nbsp;4 (<a href=\"https://github.com/madoka-wizard/fifth-dimension-subgroup\">github.com/madoka-wizard/fifth-dimension-subgroup</a>). Мы собрали её и проверили аксиомы (только стандартные, без sorry). Другое доказательство, как следствие классификации факторов размерных подгрупп,&nbsp;— A. Tursunbaev, <a href=\"https://arxiv.org/abs/2612.21283\">arXiv:2612.21283</a>.",
          "Problem 20.84 solved, the answer is yes: the solution was found by Max Marchenko, $D_5(G)\\subseteq\\gamma_4(G)$ for every group, fully formalized in Lean&nbsp;4 (<a href=\"https://github.com/madoka-wizard/fifth-dimension-subgroup\">github.com/madoka-wizard/fifth-dimension-subgroup</a>). We built it and checked its axioms (only the standard ones, no sorry). Another proof, as a corollary of a classification of dimension quotients: A. Tursunbaev, <a href=\"https://arxiv.org/abs/2612.21283\">arXiv:2612.21283</a>."),
-        ("Новое направление: размерные подгруппы метабелевых групп. Для метабелевых групп ступени $\\le5$ доказано $D_9=1$ (и для всех конечных $2$-групп ступени $\\le5$), для любой ступени $[D_m,G]=\\gamma_{m+1}$; начат новый черновик статьи, старый отправлен в архив. Сайт переименован: «Метабелевы группы и смежные задачи».",
-         "A new direction: dimension subgroups of metabelian groups. For metabelian groups of class $\\le5$ we prove $D_9=1$ (and for all finite $2$-groups of class $\\le5$), for every class $[D_m,G]=\\gamma_{m+1}$; a new paper draft is started and the old one archived. The site is renamed “Metabelian groups and related problems”.")]),
+        ("Новое направление: размерные подгруппы метабелевых групп. Для метабелевых групп ступени $\\le5$ доказано $D_9=1$ (и для всех конечных $2$-групп ступени $\\le5$)&nbsp;— условно: через доказательство леммы 2.1(i) из работы A. Tursunbaev, прочитанное чуть сильнее её формулировки; в каждой метабелевой группе $[D_m(G),G]=\\gamma_{m+1}(G)$. Эти рассуждения сначала предложили Kimi K3.1 Pro и GLM&nbsp;5.3, мы их проверили; начат новый черновик статьи, старый отправлен в архив. Сайт переименован: «Метабелевы группы и смежные задачи».",
+         "A new direction: dimension subgroups of metabelian groups. For metabelian groups of class $\\le5$ we prove $D_9=1$ (and for all finite $2$-groups of class $\\le5$), conditionally: via A. Tursunbaev's proof of his Lemma 2.1(i), read slightly more strongly than its statement; and $[D_m(G),G]=\\gamma_{m+1}(G)$ in every metabelian group. These arguments were first proposed by Kimi K3.1 Pro and GLM&nbsp;5.3 and checked by us; a new paper draft is started and the old one archived. The site is renamed “Metabelian groups and related problems”.")]),
 
 ]
 
@@ -2267,13 +2267,14 @@ $D_5(G)\\subseteq\\gamma_4(G)$; она <b>решена</b>: решение на�
 (<a href="https://github.com/madoka-wizard/fifth-dimension-subgroup">github.com/madoka-wizard/fifth-dimension-subgroup</a>), другое доказательство&nbsp;— A. Tursunbaev,
 <a href="https://arxiv.org/abs/2612.21283">arXiv:2612.21283</a>. Наши результаты по ней, карты покрытия и черновик статьи в архиве&nbsp;— на странице <a href="d5.html">«История $D_5$»</a>.</p></div>
 <h2>Сейчас в работе</h2>
-<p><b>Метабелев аналог теоремы C.</b> Верно ли, что $D_{{2c-1}}(G)=1$ для всякой метабелевой группы ступени не выше $c$? Для метабелевых колец Ли аналог известен (Михайлов).</p>
+<p><b>Метабелев аналог теоремы C.</b> Верно ли, что $D_{{2c-1}}(G)=1$ для всякой метабелевой группы ступени не выше $c$? Для метабелевых колец Ли это теорема C В. Ионина, Р. Михайлова, Т. Петрова (<a href="https://arxiv.org/abs/2610.02042">arXiv:2610.02042</a>).</p>
 <ul>
-<li>$c\\le4$&nbsp;— да для всех групп ($c=3$&nbsp;— задача 20.84, $c=4$&nbsp;— оценка Tursunbaev $D_7\\subseteq\\gamma_5$).</li>
-<li>$c=5$&nbsp;— <b>да</b>: $D_9(G)=1$ для метабелевых групп ступени $\\le5$, и даже для всех конечных $2$-групп ступени $\\le5$. Доказательство опирается на доказательство леммы Tursunbaev; сначала его предложили Kimi K3.1 Pro и GLM&nbsp;5.3, мы проверили.</li>
-<li>Для любого $c$: $[D_m(G),G]=\\gamma_{{m+1}}(G)$ в метабелевой группе, поэтому $D_{{2c-1}}(G)$&nbsp;— центральная элементарная абелева $2$-группа.</li>
+<li>$c\\le4$&nbsp;— да для всех групп ($c=3$&nbsp;— задача 20.84, $c=4$&nbsp;— оценка $D_7\\subseteq\\gamma_5$ из работы A. Tursunbaev; не проверено нами).</li>
+<li>$c=5$&nbsp;— <b>да, условно</b>: $D_9(G)=1$ для метабелевых групп ступени $\\le5$, и даже для всех конечных $2$-групп ступени $\\le5$. Доказательство опирается на доказательство леммы&nbsp;2.1(i) из работы A. Tursunbaev, прочитанное чуть сильнее её формулировки; это прочтение мы независимо не проверяли.</li>
+<li>Для любого $m$: $[D_m(G),G]=\\gamma_{{m+1}}(G)$ в метабелевой группе; вместе с $D_n(G)^2\\subseteq\\gamma_n(G)$ (A. Tursunbaev) отсюда следует, что при ступени $\\le c$ группа $D_{{2c-1}}(G)$&nbsp;— центральная элементарная абелева $2$-группа.</li>
 <li>$c\\ge6$&nbsp;— открыто; случай $c=6$ сейчас разбирается.</li>
 </ul>
+<p>Центральность, рассуждение для ступени $5$ и прочтение леммы A. Tursunbaev сначала предложили Kimi K3.1 Pro и GLM&nbsp;5.3 (Open Math OS); мы их проверили.</p>
 <p>Новый черновик статьи: «Dimension subgroups of metabelian groups of small class»{newpdf}. Все вопросы, над которыми мы работаем, со статусом&nbsp;— на странице <a href="open.html">«Открытые вопросы»</a>.</p>
 <h2>Коуровская тетрадь</h2>
 <p><a href="kourovka.html">Все задачи тетради</a> со статусами: кто решил и с чем, сначала недавние решения, в том числе найденные с помощью ИИ.</p>
@@ -2284,19 +2285,21 @@ $D_5(G)\\subseteq\\gamma_4(G)$; it is <b>solved</b>: the solution was found by M
 (<a href="https://github.com/madoka-wizard/fifth-dimension-subgroup">github.com/madoka-wizard/fifth-dimension-subgroup</a>); another proof is due to A. Tursunbaev,
 <a href="https://arxiv.org/abs/2612.21283">arXiv:2612.21283</a>. Our results on it, the coverage maps and the archived paper draft are on the <a href="d5.html">$D_5$ story</a> page.</p></div>
 <h2>Work in progress</h2>
-<p><b>The metabelian analogue of Theorem C.</b> Is $D_{{2c-1}}(G)=1$ for every metabelian group of class at most $c$? For metabelian Lie rings the analogue is known (Mikhailov).</p>
+<p><b>The metabelian analogue of Theorem C.</b> Is $D_{{2c-1}}(G)=1$ for every metabelian group of class at most $c$? For metabelian Lie rings this is Theorem C of V. Ionin, R. Mikhailov, T. Petrov (<a href="https://arxiv.org/abs/2610.02042">arXiv:2610.02042</a>).</p>
 <ul>
-<li>$c\\le4$: yes for all groups ($c=3$ is Problem 20.84, $c=4$ is Tursunbaev's bound $D_7\\subseteq\\gamma_5$).</li>
-<li>$c=5$: <b>yes</b>: $D_9(G)=1$ for metabelian groups of class $\\le5$, and even for all finite $2$-groups of class $\\le5$. The proof rests on the proof of a lemma of Tursunbaev; it was first proposed by Kimi K3.1 Pro and GLM&nbsp;5.3 and checked by us.</li>
-<li>For every $c$: $[D_m(G),G]=\\gamma_{{m+1}}(G)$ in a metabelian group, so $D_{{2c-1}}(G)$ is a central elementary abelian $2$-group.</li>
+<li>$c\\le4$: yes for all groups ($c=3$ is Problem 20.84, $c=4$ is A. Tursunbaev's bound $D_7\\subseteq\\gamma_5$; not checked by us).</li>
+<li>$c=5$: <b>yes, conditionally</b>: $D_9(G)=1$ for metabelian groups of class $\\le5$, and even for all finite $2$-groups of class $\\le5$. The proof uses A. Tursunbaev's proof of his Lemma&nbsp;2.1(i), read slightly more strongly than its printed statement; we have not checked that reading independently.</li>
+<li>For every $m$: $[D_m(G),G]=\\gamma_{{m+1}}(G)$ in a metabelian group; with $D_n(G)^2\\subseteq\\gamma_n(G)$ (A. Tursunbaev) this makes $D_{{2c-1}}(G)$ a central elementary abelian $2$-group in class $\\le c$.</li>
 <li>$c\\ge6$: open; the case $c=6$ is being worked on.</li>
 </ul>
+<p>The centrality statement, the class-$5$ argument and the reading of A. Tursunbaev's lemma were first proposed by Kimi K3.1 Pro and GLM&nbsp;5.3 (Open Math OS) and checked by us.</p>
 <p>New paper draft: “Dimension subgroups of metabelian groups of small class”{newpdf}. Every question we work on, with its status, is on the <a href="open.html">Open questions</a> page.</p>
 <h2>The Kourovka notebook</h2>
 <p><a href="kourovka.html">Every problem of the notebook</a> with its status: who solved what and how, recent solutions first, including those found with AI.</p>
 """) + t("""
 <h2>Последнее</h2>""", """
-<h2>Latest</h2>""") + "<ul>" + "".join(f"<li>{x[li]}</li>" for x in TIMELINE[-1][1]) + "</ul>", contact=True)
+<h2>Latest</h2>""") + "<ul>" + "".join(f"<li>{x[li]}</li>" for x in TIMELINE[-1][1][-1:]) + "</ul>" + t(
+        '<p>Вся история&nbsp;— <a href="timeline.html">хронология</a>.</p>', '<p>The whole story is in the <a href="timeline.html">timeline</a>.</p>'), contact=True)
 
     P("d5.html", t("История задачи о $D_5$ (Коуровская тетрадь, 20.84)", "The $D_5$ problem (Kourovka notebook, 20.84): the story"), t(f"""
 <div class="box"><p><b>Вопрос</b> (Коуровская тетрадь, задача 20.84). Пусть $\\Delta$&nbsp;— {term("augmentation ideal", "фундаментальный идеал")} $\\mathbb Z[G]$,
@@ -2796,12 +2799,12 @@ notebook, not to the preprint (whose numbering may differ).</small></p></div>"""
 Решение нашёл Max Marchenko, с полной формализацией в Lean&nbsp;4 (<a href="https://github.com/madoka-wizard/fifth-dimension-subgroup">github.com/madoka-wizard/fifth-dimension-subgroup</a>);
 другое доказательство, как следствие классификации факторов размерных подгрупп,&nbsp;— A. Tursunbaev, <a href="https://arxiv.org/abs/2612.21283">arXiv:2612.21283</a>.
 Эта статья сохранена как запись наших частичных результатов, полученных до решения; она больше не обновляется, и слова о том,
-что задача открыта, устарели. Новые результаты идут в <a href="paper/metabelian.pdf">новую статью</a>; что сейчас в работе&nbsp;— на странице <a href="open.html">«Открытые вопросы»</a>.</p></div>""",
+что задача открыта, устарели. Новые результаты идут в новую статью (на <a href="index.html">главной</a>); что сейчас в работе&nbsp;— на странице <a href="open.html">«Открытые вопросы»</a>.</p></div>""",
                  """<div class="box"><p><b>Archived, no longer current (16 December 2026).</b> Problem&nbsp;20.84 is solved: the answer is yes.
 The solution was found by Max Marchenko, with a full Lean&nbsp;4 formalization (<a href="https://github.com/madoka-wizard/fifth-dimension-subgroup">github.com/madoka-wizard/fifth-dimension-subgroup</a>);
 another proof, as a corollary of a classification of dimension quotients, is due to A. Tursunbaev, <a href="https://arxiv.org/abs/2612.21283">arXiv:2612.21283</a>.
 This paper is kept as a record of our partial results obtained before the solution; it is no longer updated, and its statements
-that the problem is open are out of date. New results go into <a href="paper/metabelian.pdf">a new paper</a>; work in progress is on the <a href="open.html">Open questions</a> page.</p></div>""")
+that the problem is open are out of date. New results go into a new paper (on the <a href="index.html">home page</a>); work in progress is on the <a href="open.html">Open questions</a> page.</p></div>""")
     P("paper.html", t("Черновик статьи (архив)", "Paper draft (archived)"), ARCHIVED + versions + t(f"""
 <p>Версия от {pdate['ru']}. Читать: <a href="viewer.html"><b>по-русски</b></a> ({pdfs.get('d5-ru')} с.),
 <a href="../viewer.html" hreflang="en"><b>по-английски</b></a> ({pdfs.get('d5')} с.); скачать PDF: <a href="paper/d5-ru.pdf">RU</a>,
