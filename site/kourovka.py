@@ -396,17 +396,19 @@ def parse(tex):
         # as TeX.run, the line end goes too, except before a problem heading (the split below needs it);
         # \% is a percent sign, \\% a line break and then a comment
         text = re.sub(r"(?<!\\)((?:\\\\)*)%[^\n]*(?:\n(?!\s*(?:\\textbf\{|\{\\bf)))?", r"\1", m.group(1))
-        pieces = re.split(r"\n\s*(?=(?:\\textbf\{|\{\\bf)\s*(?:\\zva?|\\ai)?\s*\d+\.\d+\.?\s*\})", text)
+        pieces = re.split(r"\n\s*(?=(?:\\textbf\{|\{\\bf)\s*(?:\\(?:zva?|o?ai)(?![A-Za-z]))*\s*\d+\.\d+\.?\s*\})", text)
         pieces = [x for x in pieces if x.strip()]
         for k, piece in enumerate(pieces):
             blocks.append((m.start(), piece, k + 1 < len(pieces)))
     pending = []  # pieces of one minipage waiting for the answer a later piece carries
     for start, body, more in blocks:
-        h = (re.match(r"\s*\\textbf\{\s*(\\zv|\\zva|\\ai|\\oai)?\s*(\d+\.\d+)\.?\s*\}", body)
-             or re.match(r"\s*\{\\bf\s*(\\zv|\\zva|\\ai|\\oai)?\s*(\d+\.\d+)\.?\s*\}", body))
+        h = (re.match(r"\s*\\textbf\{\s*((?:\\(?:zva?|o?ai)(?![A-Za-z]))*)\s*(\d+\.\d+)\.?\s*\}", body)
+             or re.match(r"\s*\{\\bf\s*((?:\\(?:zva?|o?ai)(?![A-Za-z]))*)\s*(\d+\.\d+)\.?\s*\}", body))
         if not h:
             continue
-        num, mark = h.group(2), (h.group(1) or "").strip("\\")
+        num = h.group(2)
+        marks = re.findall(r"zva?|o?ai", h.group(1) or "")  # "\ai\zv 17.112.": a part by AI, unconfirmed, and a part solved
+        mark = marks[0] if len(marks) == 1 else ""
         rest = body[h.end():]
         archive = arch >= 0 and start > arch
         stmt, authors, after = split_author(rest)
@@ -419,15 +421,17 @@ def parse(tex):
             status = "solved"
         elif mark in ("zv", "zva"):
             status = "solved"
+        elif len(marks) > 1 and {"zv", "zva"} & set(marks):
+            status = "partial"
         elif parts_solved:
             status = "partial"
         else:
             status = "open"
         fl = sorted(set(flags(after) + flags(stmt)))
-        if mark in ("ai", "oai") or parts_ai:
+        if {"ai", "oai"} & set(marks) or parts_ai:
             fl = sorted((set(fl) - {"ai_cited"}) | {"ai_unverified"})
         probs.append({"n": num, "ed": int(num.split(".")[0]), "archive": archive, "status": status,
-                      "mark": {"zv": "*", "zva": "*", "ai": "♯", "oai": "♯"}.get(mark, ""),
+                      "mark": "".join({"zv": "*", "zva": "*", "ai": "♯", "oai": "♯"}[x] for x in marks),
                       "ai": fl, "authors": authors,
                       "statement": st_html, "answer": an_html})
         if not an_html and more:
