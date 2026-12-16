@@ -30,7 +30,7 @@ SN_J := l -> Concatenation("[", JoinStringsWithSeparator(List(l, String), ","), 
 
 SN_Run := function()
   local t0, A0, R, pcs, d, n, m, c, vec, Mg, hom, Abar, AutA, iso, Gp, gensGp, auts, liftmat, Ms, Nb, s, C, B, Binv,
-        aff, affs, rho, k, x, y, g, h, dimV, lin, mod, ser, flag, Bv, Bvinv, affB, cuts, reps, j, lo, hi, kk, pts, nr,
+        aff, affs, rho, k, x, y, g, h, dimV, lin, gmod, ser, Bv, Bvinv, affB, cuts, reps, j, lo, hi, kk, pts, nr,
         rep, S, sg, perms, Am, img, orbs, o, st, newreps, act, sum, total, sizeG, out, idf, classes, U, f, gens, Vq,
         ids, pqids, pqn, stat, i, nm, fib, lay;
   t0 := SN_Rt();
@@ -104,8 +104,8 @@ SN_Run := function()
   SN_Log("setup", t0, ["|A|", Size(Abar), "d", d, "m", m, "s", s, "dimV", dimV, "|Aut(A)|", sizeG]);
   # the composition series of the linear part, and a basis of V adapted to it (V_j = the span of the last rows)
   lin := List(affs, X -> X{[1 .. dimV]}{[1 .. dimV]});
-  mod := GModuleByMats(lin, GF(2));
-  ser := MTX.BasesCompositionSeries(mod);   # increasing: [] = 0 < ... < V
+  gmod := GModuleByMats(lin, GF(2));
+  ser := MTX.BasesCompositionSeries(gmod);   # increasing: [] = 0 < ... < V
   ser := Reversed(ser);                     # V = V_0 > V_1 > ... > 0
   Bv := [];
   cuts := [0];
