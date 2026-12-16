@@ -91,9 +91,10 @@ PAPER, KERNEL = DIRS["--paper"], DIRS["--kernel"]
 OUT = pathlib.Path(args[0]) if args else HERE / "out"
 
 LANGS = ("ru", "en")
-SITE_TITLE = {"ru": "Задача о $D_5$", "en": "The $D_5$ problem"}
+SITE_TITLE = {"ru": "Метабелевы группы и смежные задачи", "en": "Metabelian groups and related problems"}
 REPO = "https://github.com/ispacex/dimension-subrings"
 PDF = {"en": "d5", "ru": "d5-ru"}  # paper/<name>.pdf of each language
+NEWPAPER = "metabelian"  # paper/<name>.tex: the new paper (D5-53), compiled and linked if PAPER has it
 PREPRINT = "d5-preprint"  # paper/<name>.tex: the concise preprint, compiled and shown only if PAPER has it
 ARXIV_ID = None  # e.g. "2611.01234" once the preprint is on arXiv: paper.html then links to arxiv.org/abs/<id>
 
@@ -157,13 +158,14 @@ def gh(path, text, symbol=None):
         href += f"#L{at[0]}"
     return f'<a href="{href}">{text}</a>'
 
-NAV = [("index.html", "Сводка", "Summary"), ("coverage.html", "Карта покрытия", "Coverage map"),
+NAV = [("index.html", "Главная", "Home"), ("open.html", "Открытые вопросы", "Open questions"),
+       ("kourovka.html", "Коуровская тетрадь", "Kourovka Notebook"),
+       ("d5.html", "История D₅", "D₅ story"), ("coverage.html", "Карта покрытия", "Coverage map"),
        ("results.html", "Результаты", "Results"), ("definitions.html", "Определения", "Definitions"),
        ("blueprint.html", "Blueprint", "Blueprint"),
        ("computations.html", "Вычисления", "Computations"),
        ("kernel.html", "Быстрое ядро", "Fast kernel"),
-       ("timeline.html", "Хронология", "Timeline"), ("open.html", "Открытые вопросы", "Open questions"),
-       ("kourovka.html", "Коуровская тетрадь", "Kourovka Notebook"),
+       ("timeline.html", "Хронология", "Timeline"),
        ("ai.html", "ИИ в проекте", "AI in the project"),
        ("paper.html", "Статья", "Paper"), ("search.html", "Поиск", "Search")]
 
@@ -1467,7 +1469,9 @@ TIMELINE = [  # (iso date, [(ru, en)])
         ("Порядок $2^{12}$ закрыт: $D_5=1$ для всех $2$-групп порядка $2^{12}$ ступени $3$ (предложение [[prop:4096|#]]), так что контрпример имеет порядок не меньше $2^{13}$. Последний ранг, $8$, закрыт без перебора: $D_5=1$ для всякой $2$-группы ступени $3$ с $|\\Phi(Q)|\\le16$ (предложение [[prop:phi16|#]], на бумаге; рецензия 703 — «верно», MATH-840). Если в абелианизации не больше одного инварианта $\\ge4$, работает следствие 19 Тахары; иначе $|\\gamma_2|=4$, абелианизация экспоненты $4$, и $M_5=Q^8=1$.",
          "Order $2^{12}$ settled: $D_5=1$ for all $2$-groups of order $2^{12}$ and class $3$ (Proposition [[prop:4096|#]]), so a counterexample has order at least $2^{13}$. The last rank, $8$, is settled without a search: $D_5=1$ for every $2$-group of class $3$ with $|\\Phi(Q)|\\le16$ (Proposition [[prop:phi16|#]], on paper; review 703 — correct, MATH-840). If the abelianization has at most one invariant $\\ge4$, Tahara's Corollary 19 applies; otherwise $|\\gamma_2|=4$, the abelianization has exponent $4$, and $M_5=Q^8=1$."),
         ("Задача 20.84 решена, ответ «да»: решение нашёл Max Marchenko, $D_5(G)\\subseteq\\gamma_4(G)$ для всякой группы, с полной формализацией в Lean&nbsp;4 (<a href=\"https://github.com/madoka-wizard/fifth-dimension-subgroup\">github.com/madoka-wizard/fifth-dimension-subgroup</a>). Мы собрали её и проверили аксиомы (только стандартные, без sorry). Другое доказательство, как следствие классификации факторов размерных подгрупп,&nbsp;— A. Tursunbaev, <a href=\"https://arxiv.org/abs/2612.21283\">arXiv:2612.21283</a>.",
-         "Problem 20.84 solved, the answer is yes: the solution was found by Max Marchenko, $D_5(G)\\subseteq\\gamma_4(G)$ for every group, fully formalized in Lean&nbsp;4 (<a href=\"https://github.com/madoka-wizard/fifth-dimension-subgroup\">github.com/madoka-wizard/fifth-dimension-subgroup</a>). We built it and checked its axioms (only the standard ones, no sorry). Another proof, as a corollary of a classification of dimension quotients: A. Tursunbaev, <a href=\"https://arxiv.org/abs/2612.21283\">arXiv:2612.21283</a>.")]),
+         "Problem 20.84 solved, the answer is yes: the solution was found by Max Marchenko, $D_5(G)\\subseteq\\gamma_4(G)$ for every group, fully formalized in Lean&nbsp;4 (<a href=\"https://github.com/madoka-wizard/fifth-dimension-subgroup\">github.com/madoka-wizard/fifth-dimension-subgroup</a>). We built it and checked its axioms (only the standard ones, no sorry). Another proof, as a corollary of a classification of dimension quotients: A. Tursunbaev, <a href=\"https://arxiv.org/abs/2612.21283\">arXiv:2612.21283</a>."),
+        ("Новое направление: размерные подгруппы метабелевых групп. Для метабелевых групп ступени $\\le5$ доказано $D_9=1$ (и для всех конечных $2$-групп ступени $\\le5$), для любой ступени $[D_m,G]=\\gamma_{m+1}$; начат новый черновик статьи, старый отправлен в архив. Сайт переименован: «Метабелевы группы и смежные задачи».",
+         "A new direction: dimension subgroups of metabelian groups. For metabelian groups of class $\\le5$ we prove $D_9=1$ (and for all finite $2$-groups of class $\\le5$), for every class $[D_m,G]=\\gamma_{m+1}$; a new paper draft is started and the old one archived. The site is renamed “Metabelian groups and related problems”.")]),
 
 ]
 
@@ -2141,7 +2145,7 @@ def build_pdfs(dest):
     named destination (hyperref's destlabel, passed on the command line: the sources stay as they are),
     and the preprint if PAPER has it. Yields the name, the number of pages and read_aux() of each draft
     (None for the preprint: nothing links into it by label)."""
-    names = list(PDF.values()) + ([PREPRINT] if (PAPER / f"{PREPRINT}.tex").exists() else [])
+    names = list(PDF.values()) + [n for n in (PREPRINT, NEWPAPER) if (PAPER / f"{n}.tex").exists()]
     with tempfile.TemporaryDirectory() as tmp:
         for f in PAPER.glob("*.tex"):
             shutil.copy(f, tmp)
@@ -2158,7 +2162,7 @@ def build_pdfs(dest):
             pages = re.search(r"Output written on .*?\((\d+) pages", log)
             shutil.copy(pathlib.Path(tmp) / (name + ".pdf"), dest / (name + ".pdf"))
             aux = read_aux((pathlib.Path(tmp) / (name + ".aux")).read_text(errors="replace"),
-                           (PAPER / (name + ".tex")).read_text(encoding="utf-8")) if name != PREPRINT else None
+                           (PAPER / (name + ".tex")).read_text(encoding="utf-8")) if name not in (PREPRINT, NEWPAPER) else None
             yield name, int(pages.group(1)) if pages else None, aux
 
 
@@ -2254,7 +2258,47 @@ def site(lang, date, paper, pdfs, pdate):
     o2 = sum(1 for n in range(4, 14) for d in range(2, 12) if cover2(n, d) and cover2(n, d)[0] == "o")
     qmark = claim_mark("q:main", t("Верно ли $D_5(G)\\subseteq\\gamma_4(G)$ для всякой группы?",
                                    "Is $D_5(G)\\subseteq\\gamma_4(G)$ for every group?"))
-    P("index.html", t("Задача о $D_5$: где мы сейчас", "The $D_5$ problem: where we are"), t(f"""
+    newpdf = (f' (<a href="paper/{NEWPAPER}.pdf">PDF</a>, {pdfs[NEWPAPER]} '
+              + t("с.", "pp.") + ")") if pdfs.get(NEWPAPER) else ""
+    P("index.html", t("Метабелевы группы и смежные задачи", "Metabelian groups and related problems"), t(f"""
+<div class="box"><p>Мы занимаемся {term("dimension subgroup", "размерными подгруппами")} $D_n(G)=G\\cap(1+\\Delta^n)$ и {term("lower central series", "нижним центральным рядом")} $\\gamma_n(G)$,
+прежде всего у метабелевых групп ($G''=1$), и смежными задачами теории групп. Раньше проект был посвящён задаче&nbsp;20.84 Коуровской тетради,
+$D_5(G)\\subseteq\\gamma_4(G)$; она <b>решена</b>: решение нашёл Max Marchenko, с полной формализацией в Lean&nbsp;4
+(<a href="https://github.com/madoka-wizard/fifth-dimension-subgroup">github.com/madoka-wizard/fifth-dimension-subgroup</a>), другое доказательство&nbsp;— A. Tursunbaev,
+<a href="https://arxiv.org/abs/2612.21283">arXiv:2612.21283</a>. Наши результаты по ней, карты покрытия и черновик статьи в архиве&nbsp;— на странице <a href="d5.html">«История $D_5$»</a>.</p></div>
+<h2>Сейчас в работе</h2>
+<p><b>Метабелев аналог теоремы C.</b> Верно ли, что $D_{{2c-1}}(G)=1$ для всякой метабелевой группы ступени не выше $c$? Для метабелевых колец Ли аналог известен (Михайлов).</p>
+<ul>
+<li>$c\\le4$&nbsp;— да для всех групп ($c=3$&nbsp;— задача 20.84, $c=4$&nbsp;— оценка Tursunbaev $D_7\\subseteq\\gamma_5$).</li>
+<li>$c=5$&nbsp;— <b>да</b>: $D_9(G)=1$ для метабелевых групп ступени $\\le5$, и даже для всех конечных $2$-групп ступени $\\le5$. Доказательство опирается на доказательство леммы Tursunbaev; сначала его предложили Kimi K3.1 Pro и GLM&nbsp;5.3, мы проверили.</li>
+<li>Для любого $c$: $[D_m(G),G]=\\gamma_{{m+1}}(G)$ в метабелевой группе, поэтому $D_{{2c-1}}(G)$&nbsp;— центральная элементарная абелева $2$-группа.</li>
+<li>$c\\ge6$&nbsp;— открыто; случай $c=6$ сейчас разбирается.</li>
+</ul>
+<p>Новый черновик статьи: «Dimension subgroups of metabelian groups of small class»{newpdf}. Все вопросы, над которыми мы работаем, со статусом&nbsp;— на странице <a href="open.html">«Открытые вопросы»</a>.</p>
+<h2>Коуровская тетрадь</h2>
+<p><a href="kourovka.html">Все задачи тетради</a> со статусами: кто решил и с чем, сначала недавние решения, в том числе найденные с помощью ИИ.</p>
+""", f"""
+<div class="box"><p>We work on {term("dimension subgroups")} $D_n(G)=G\\cap(1+\\Delta^n)$ and the {term("lower central series")} $\\gamma_n(G)$,
+above all for metabelian groups ($G''=1$), and on related problems of group theory. The project began with Problem&nbsp;20.84 of the Kourovka notebook,
+$D_5(G)\\subseteq\\gamma_4(G)$; it is <b>solved</b>: the solution was found by Max Marchenko, fully formalized in Lean&nbsp;4
+(<a href="https://github.com/madoka-wizard/fifth-dimension-subgroup">github.com/madoka-wizard/fifth-dimension-subgroup</a>); another proof is due to A. Tursunbaev,
+<a href="https://arxiv.org/abs/2612.21283">arXiv:2612.21283</a>. Our results on it, the coverage maps and the archived paper draft are on the <a href="d5.html">$D_5$ story</a> page.</p></div>
+<h2>Work in progress</h2>
+<p><b>The metabelian analogue of Theorem C.</b> Is $D_{{2c-1}}(G)=1$ for every metabelian group of class at most $c$? For metabelian Lie rings the analogue is known (Mikhailov).</p>
+<ul>
+<li>$c\\le4$: yes for all groups ($c=3$ is Problem 20.84, $c=4$ is Tursunbaev's bound $D_7\\subseteq\\gamma_5$).</li>
+<li>$c=5$: <b>yes</b>: $D_9(G)=1$ for metabelian groups of class $\\le5$, and even for all finite $2$-groups of class $\\le5$. The proof rests on the proof of a lemma of Tursunbaev; it was first proposed by Kimi K3.1 Pro and GLM&nbsp;5.3 and checked by us.</li>
+<li>For every $c$: $[D_m(G),G]=\\gamma_{{m+1}}(G)$ in a metabelian group, so $D_{{2c-1}}(G)$ is a central elementary abelian $2$-group.</li>
+<li>$c\\ge6$: open; the case $c=6$ is being worked on.</li>
+</ul>
+<p>New paper draft: “Dimension subgroups of metabelian groups of small class”{newpdf}. Every question we work on, with its status, is on the <a href="open.html">Open questions</a> page.</p>
+<h2>The Kourovka notebook</h2>
+<p><a href="kourovka.html">Every problem of the notebook</a> with its status: who solved what and how, recent solutions first, including those found with AI.</p>
+""") + t("""
+<h2>Последнее</h2>""", """
+<h2>Latest</h2>""") + "<ul>" + "".join(f"<li>{x[li]}</li>" for x in TIMELINE[-1][1]) + "</ul>", contact=True)
+
+    P("d5.html", t("История задачи о $D_5$ (Коуровская тетрадь, 20.84)", "The $D_5$ problem (Kourovka notebook, 20.84): the story"), t(f"""
 <div class="box"><p><b>Вопрос</b> (Коуровская тетрадь, задача 20.84). Пусть $\\Delta$&nbsp;— {term("augmentation ideal", "фундаментальный идеал")} $\\mathbb Z[G]$,
 $D_n(G)=G\\cap(1+\\Delta^n)$&nbsp;— {term("dimension subgroup", "размерные подгруппы")}, $\\gamma_n(G)$&nbsp;— {term("lower central series", "нижний центральный ряд")}. Всегда $\\gamma_n\\subseteq D_n$,
 и $D_n=\\gamma_n$ при $n\\le3$; при $n=4$ это неверно (Рипс). <b>{qmark}</b></p>
@@ -2752,12 +2796,12 @@ notebook, not to the preprint (whose numbering may differ).</small></p></div>"""
 Решение нашёл Max Marchenko, с полной формализацией в Lean&nbsp;4 (<a href="https://github.com/madoka-wizard/fifth-dimension-subgroup">github.com/madoka-wizard/fifth-dimension-subgroup</a>);
 другое доказательство, как следствие классификации факторов размерных подгрупп,&nbsp;— A. Tursunbaev, <a href="https://arxiv.org/abs/2612.21283">arXiv:2612.21283</a>.
 Эта статья сохранена как запись наших частичных результатов, полученных до решения; она больше не обновляется, и слова о том,
-что задача открыта, устарели. Новые результаты пойдут в новую статью; что сейчас в работе&nbsp;— на странице <a href="open.html">«Открытые вопросы»</a>.</p></div>""",
+что задача открыта, устарели. Новые результаты идут в <a href="paper/metabelian.pdf">новую статью</a>; что сейчас в работе&nbsp;— на странице <a href="open.html">«Открытые вопросы»</a>.</p></div>""",
                  """<div class="box"><p><b>Archived, no longer current (16 December 2026).</b> Problem&nbsp;20.84 is solved: the answer is yes.
 The solution was found by Max Marchenko, with a full Lean&nbsp;4 formalization (<a href="https://github.com/madoka-wizard/fifth-dimension-subgroup">github.com/madoka-wizard/fifth-dimension-subgroup</a>);
 another proof, as a corollary of a classification of dimension quotients, is due to A. Tursunbaev, <a href="https://arxiv.org/abs/2612.21283">arXiv:2612.21283</a>.
 This paper is kept as a record of our partial results obtained before the solution; it is no longer updated, and its statements
-that the problem is open are out of date. New results go into a new paper; work in progress is on the <a href="open.html">Open questions</a> page.</p></div>""")
+that the problem is open are out of date. New results go into <a href="paper/metabelian.pdf">a new paper</a>; work in progress is on the <a href="open.html">Open questions</a> page.</p></div>""")
     P("paper.html", t("Черновик статьи (архив)", "Paper draft (archived)"), ARCHIVED + versions + t(f"""
 <p>Версия от {pdate['ru']}. Читать: <a href="viewer.html"><b>по-русски</b></a> ({pdfs.get('d5-ru')} с.),
 <a href="../viewer.html" hreflang="en"><b>по-английски</b></a> ({pdfs.get('d5')} с.); скачать PDF: <a href="paper/d5-ru.pdf">RU</a>,
