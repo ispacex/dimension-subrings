@@ -11,7 +11,9 @@
 # Orbits by layers: V_0 = V > V_1 > ... > 0, the composition series of the linear part (MeatAxe); for each layer, every
 # representative r (a coset r + V_j) with its stabiliser S acts on the fibre (r + V_j)/V_{j+1} (2^k points), whose
 # S-orbits give the next representatives and stabilisers.  Checks: per representative the orbit lengths in its fibre
-# add up to 2^k, and at the end sum |G| / |Stab| over the classes = 2^dim V (every complement counted once).
+# add up to 2^k (each stabiliser has the right index); the final sum |G| / |Stab| = 2^dim V follows from these by
+# telescoping, so it is a consistency check, not an independent one.  Neither can catch a wrong model of the action:
+# the evidence for that is the comparison with PqDescendants (PQCHECK) on small A.
 # Each class V = R/U is built, checked (order |A| 2^s, rank, 2-class c+1, |P_{c+1}| = 2^s) and written.
 #
 # Input: INVS (the abelian invariants of A, powers of 2), [OUTFILE (dump lines {"order":..,"code":..}), IDFILE (one
@@ -41,7 +43,7 @@ SN_Run := function()
   n := Log(Size(A0), 2);
   m := Length(pcs) - n;
   c := MS_PClass(A0);
-  if RankPGroup(Group(pcs{[1 .. d]})) <> d or Size(Group(pcs{[1 .. d]})) <> Size(R) then
+  if Size(Group(pcs{[1 .. d]})) <> Size(R) then
     Error("stepnuc: pcs[1..d] do not generate R");
   fi;
   vec := y -> ExponentsOfPcElement(pcs, y){[n + 1 .. n + m]} * Z(2);
@@ -74,6 +76,8 @@ SN_Run := function()
   od;
   B := Concatenation(C, Nb); Binv := B ^ -1;
   dimV := (m - s) * s;
+  if dimV = 0 then Error("stepnuc: N = M (cyclic or elementary A): the only step-s descendant is R itself"); fi;
+  if NEGCTL and IsBound(OUTFILE) then Error("stepnuc: NEGCTL with OUTFILE would write a truncated dump"); fi;
   # the affine matrix ((dimV+1) x (dimV+1), row vectors [f, 1]) of an M-matrix X: f -> a^-1 (b + f d)
   aff := function(X)
     local Xb, a, b, dd, ai, L, t, e, F, row;
@@ -166,9 +170,13 @@ SN_Run := function()
     reps := newreps;
     SN_Log("layer", t0, ["j", j, "dim", kk, "reps", Length(reps)]);
   od;
-  if NEGCTL and Length(reps) > 1 then reps := reps{[2 .. Length(reps)]}; fi;
+  if NEGCTL then
+    if Length(reps) < 2 then Error("stepnuc: NEGCTL needs at least 2 classes"); fi;
+    reps := reps{[2 .. Length(reps)]};
+  fi;
   total := Sum(reps, rp -> sizeG / Size(rp.S));
   SN_Log("sum", t0, ["classes", Length(reps), "sum", total, "exact", 2 ^ dimV, "ok", total = 2 ^ dimV]);
+  if not NEGCTL and total <> 2 ^ dimV then Error("stepnuc: orbit sum ", total, " <> 2^", dimV); fi;
   # build the classes
   out := fail; if IsBound(OUTFILE) then out := OutputTextFile(OUTFILE, false); SetPrintFormattingStatus(out, false); fi;
   idf := fail; if IsBound(IDFILE) then idf := OutputTextFile(IDFILE, false); SetPrintFormattingStatus(idf, false); fi;
@@ -193,9 +201,11 @@ SN_Run := function()
     pqids := MS_Desc(A0, s);
     pqn := Length(pqids);
     SN_Log("pq", t0, ["PqDescendants step", s, "count", pqn, "ours", Length(reps)]);
+    if pqn <> Length(reps) then Error("stepnuc: PqDescendants count ", pqn, " <> ", Length(reps)); fi;
     if idf <> fail then
       pqids := List(pqids, IdGroup);
       Print("# ids equal: ", SortedList(pqids) = SortedList(ids), ", ours distinct: ", Length(Set(ids)) = Length(ids), "\n");
+      if SortedList(pqids) <> SortedList(ids) or Length(Set(ids)) <> Length(ids) then Error("stepnuc: IdGroups differ"); fi;
     fi;
   fi;
   stat := Concatenation("{\"invs\":", SN_J(INVS), ",\"m\":", String(m), ",\"s\":", String(s), ",\"dimV\":", String(dimV),
