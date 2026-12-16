@@ -168,6 +168,23 @@ jobs = ["ax42/tm/20261210-083652-m40-r56-12t-prod-9fda99a",
         "kimmy/tm/20261214-101608-m40-root12-lat-95953ec", "kimmy/tm/20261214-221040-m40-root12-latsum-95953ec",
         "kimmy/tm/20261214-221942-m40-r56-numbers-95953ec"]
 
+[nodes."lem:abq4"]
+tag = "005B"
+note = "On paper (MATH-834): if P_4(Q) = 1 and Q/P_3(Q) is abelian, then γ_2(Q) ≤ Q^4 and every central C_2-extension of Q has class ≤ 2. Proof by Kimi K3.1 Pro (Open Math OS), reviewed per 703 («верно», MATH-834 comments 36752, 36754); not in Lean. It settles the step-2 descendants of (Z/4)^2 × (Z/2)^5 in Proposition [[prop:4096r7|#]]; the computation of those 896 groups (stepnuc.g) is an independent check. Paper mikh#116."
+note_ru = "На бумаге (MATH-834): если P_4(Q) = 1 и Q/P_3(Q) абелева, то γ_2(Q) ≤ Q^4 и всякое центральное C_2-расширение Q имеет ступень ≤ 2. Доказательство Kimi K3.1 Pro (Open Math OS), рецензия по 703 — «верно» (MATH-834, комментарии 36752, 36754); в Lean нет. Закрывает потомков шага 2 группы (Z/4)^2 × (Z/2)^5 в предложении [[prop:4096r7|#]]; вычисление этих 896 групп (stepnuc.g) — независимая проверка. Статья mikh#116."
+
+[nodes."prop:4096r7"]
+# MATH-834: rank 7 at 2^12 — (b) the root step (rootgen.g, D = 7), (a) LIBROOT: only (Z/4)^2 x (Z/2)^5, its step 1 by ANUPQ,
+# its step 2 by lem:abq4 (and, as a check, stepnuc.g); (c) empty. The stage-A run ax42/tm/20261214-224334-m834-r7-12-34f8eae
+# failed in its other parts (memory, pq overflow), which the jobs below replace; it is not listed. The step-2 descendants of
+# A rest on lem:abq4; their computation is only a check, not a basis: kimmy/tm/20261216-010021-m834-r7-a2gen-a74e92f (stepnuc.g),
+# kimmy/tm/20261216-010512-m834-r7-a2walk-a74e92f (walk, no candidate).
+tag = "005C"
+computer = true
+uses = ["lem:abq4"]
+jobs = ["ax42/tm/20261215-230709-m834-r7-root2-f1472d1", "ax42/tm/20261216-002604-m834-r7-rootwalk-f1472d1",
+        "ax42/tm/20261216-003958-m834-r7-root-lat-f1472d1", "ax42/tm/20261216-004314-m834-r7-a1walk-6f497bb"]
+
 [nodes."rem:rank3"]
 tag = "002C"
 not_formalized = true
@@ -1119,9 +1136,15 @@ where = '''[[prop:4096r4]]'''
 
 [[results]]
 status = "cp"
-ru = '''Порядок $2^{12}$, ступень $3$, ранги $5$ и $6$: $D_5=1$ — <a href="computations.html#f212r56">перебором</a> с правилом Тахары на поддеревьях; корневой шаг до $2^{10}$ — через орбиты $GL(d,2)$ на наших машинах, обход над ним — на BOINC в двух копиях. $75{,}9$ млн родителей порядка $2^{11}$, $142\,865$ кандидатов порядка $2^{12}$, у всех $D_4=D_5=1$. Вместе с рангом $\le4$: контрпример порядка $2^{12}$ имеет ранг $7$ или $8$. ANUPQ здесь — с исправлениями аудита и в pq, и в GAP-библиотеке.'''
-en = '''Order $2^{12}$, class $3$, ranks $5$ and $6$: $D_5=1$ — <a href="computations.html#f212r56">by search</a> with Tahara's rule on subtrees; the root step to $2^{10}$ by orbits of $GL(d,2)$ on our machines, the walk above it on BOINC in two replicas. $75.9$ million parents of order $2^{11}$, $142\,865$ candidates of order $2^{12}$, all with $D_4=D_5=1$. With rank $\le4$: a counterexample of order $2^{12}$ has rank $7$ or $8$. ANUPQ here has the audit fixes both in pq and in its GAP-side library.'''
+ru = '''Порядок $2^{12}$, ступень $3$, ранги $5$ и $6$: $D_5=1$ — <a href="computations.html#f212r56">перебором</a> с правилом Тахары на поддеревьях; корневой шаг до $2^{10}$ — через орбиты $GL(d,2)$ на наших машинах, обход над ним — на BOINC в двух копиях. $75{,}9$ млн родителей порядка $2^{11}$, $142\,865$ кандидатов порядка $2^{12}$, у всех $D_4=D_5=1$. Вместе с рангом $\le4$: контрпример порядка $2^{12}$ имеет ранг $7$ или $8$ (ранг $7$ — следующая строка). ANUPQ здесь — с исправлениями аудита и в pq, и в GAP-библиотеке.'''
+en = '''Order $2^{12}$, class $3$, ranks $5$ and $6$: $D_5=1$ — <a href="computations.html#f212r56">by search</a> with Tahara's rule on subtrees; the root step to $2^{10}$ by orbits of $GL(d,2)$ on our machines, the walk above it on BOINC in two replicas. $75.9$ million parents of order $2^{11}$, $142\,865$ candidates of order $2^{12}$, all with $D_4=D_5=1$. With rank $\le4$: a counterexample of order $2^{12}$ has rank $7$ or $8$ (rank $7$: next row). ANUPQ here has the audit fixes both in pq and in its GAP-side library.'''
 where = '''[[prop:4096r56]]'''
+
+[[results]]
+status = "cp"
+ru = '''Порядок $2^{12}$, ступень $3$, ранг $7$: $D_5=1$ — <a href="computations.html#f212r7">перебором</a>: корневой шаг до $2^{10}$ ($32$ группы), $16\,132$ родителя порядка $2^{11}$, $12$ кандидатов порядка $2^{12}$, у всех $D_4=D_5=1$. Потомков шага $2$ группы $(\mathbb Z/4)^2\times(\mathbb Z/2)^5$ ANUPQ не берёт; их закрывает лемма [[lem:abq4|#]] (на бумаге), а вычисление их как орбит $\mathrm{Aut}$ ({{gh:compute/pq2048/stepnuc.g|stepnuc.g}}, $896$ групп) — проверка. Значит, контрпример порядка $2^{12}$ имеет ранг $8$.'''
+en = '''Order $2^{12}$, class $3$, rank $7$: $D_5=1$ — <a href="computations.html#f212r7">by search</a>: the root step to $2^{10}$ ($32$ groups), $16\,132$ parents of order $2^{11}$, $12$ candidates of order $2^{12}$, all with $D_4=D_5=1$. ANUPQ cannot take the step-$2$ descendants of $(\mathbb Z/4)^2\times(\mathbb Z/2)^5$; Lemma [[lem:abq4|#]] (on paper) settles them, and computing them as orbits of $\mathrm{Aut}$ ({{gh:compute/pq2048/stepnuc.g|stepnuc.g}}, $896$ groups) is a check. So a counterexample of order $2^{12}$ has rank $8$.'''
+where = '''[[prop:4096r7]], [[lem:abq4]]'''
 
 [[results]]
 status = "l"
