@@ -2755,9 +2755,9 @@ notebook, not to the preprint (whose numbering may differ).</small></p></div>"""
 что задача открыта, устарели. Новые результаты пойдут в новую статью; что сейчас в работе&nbsp;— на странице <a href="open.html">«Открытые вопросы»</a>.</p></div>""",
                  """<div class="box"><p><b>Archived, no longer current (16 December 2026).</b> Problem&nbsp;20.84 is solved: the answer is yes.
 The solution was found by Max Marchenko, with a full Lean&nbsp;4 formalization (<a href="https://github.com/madoka-wizard/fifth-dimension-subgroup">github.com/madoka-wizard/fifth-dimension-subgroup</a>);
-another proof, as a corollary of a classification of dimension quotients: A. Tursunbaev, <a href="https://arxiv.org/abs/2612.21283">arXiv:2612.21283</a>.
+another proof, as a corollary of a classification of dimension quotients, is due to A. Tursunbaev, <a href="https://arxiv.org/abs/2612.21283">arXiv:2612.21283</a>.
 This paper is kept as a record of our partial results obtained before the solution; it is no longer updated, and its statements
-that the problem is open are out of date. New results go into a new paper; what is in work is on the <a href="open.html">Open questions</a> page.</p></div>""")
+that the problem is open are out of date. New results go into a new paper; work in progress is on the <a href="open.html">Open questions</a> page.</p></div>""")
     P("paper.html", t("Черновик статьи (архив)", "Paper draft (archived)"), ARCHIVED + versions + t(f"""
 <p>Версия от {pdate['ru']}. Читать: <a href="viewer.html"><b>по-русски</b></a> ({pdfs.get('d5-ru')} с.),
 <a href="../viewer.html" hreflang="en"><b>по-английски</b></a> ({pdfs.get('d5')} с.); скачать PDF: <a href="paper/d5-ru.pdf">RU</a>,
