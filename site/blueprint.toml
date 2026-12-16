@@ -1159,8 +1159,8 @@ where = '''[[prop:4096r7]], [[lem:abq4]]'''
 
 [[results]]
 status = "cp"
-ru = '''Порядок $2^{12}$ закрыт: $D_5=1$ для всех $2$-групп порядка $2^{12}$ ступени $3$, так что контрпример имеет порядок не меньше $2^{13}$. Ранги $\le7$ — перебором, ранги $\ge8$ — вручную: $D_5=1$ для всякой $2$-группы ступени $3$ с $|\Phi(Q)|\le16$ (следствие 19 Тахары либо $M_5=Q^8=1$).'''
-en = '''Order $2^{12}$ settled: $D_5=1$ for all $2$-groups of order $2^{12}$ and class $3$, so a counterexample has order at least $2^{13}$. Ranks $\le7$ by search, ranks $\ge8$ by hand: $D_5=1$ for every $2$-group of class $3$ with $|\Phi(Q)|\le16$ (Tahara's Corollary 19, or $M_5=Q^8=1$).'''
+ru = '''Порядок $2^{12}$ закрыт: $D_5=1$ для всех $2$-групп порядка $2^{12}$ ступени $3$, так что контрпример имеет порядок не меньше $2^{13}$. Ранги $\le3$ — по Тахаре, $4$–$7$ — перебором, ранги $\ge8$ — вручную: $D_5=1$ для всякой $2$-группы ступени $3$ с $|\Phi(Q)|\le16$ (следствие 19 Тахары либо $M_5=Q^8=1$).'''
+en = '''Order $2^{12}$ settled: $D_5=1$ for all $2$-groups of order $2^{12}$ and class $3$, so a counterexample has order at least $2^{13}$. Ranks $\le3$ by Tahara, $4$–$7$ by search, ranks $\ge8$ by hand: $D_5=1$ for every $2$-group of class $3$ with $|\Phi(Q)|\le16$ (Tahara's Corollary 19, or $M_5=Q^8=1$).'''
 where = '''[[prop:4096]], [[prop:phi16]]'''
 
 [[results]]

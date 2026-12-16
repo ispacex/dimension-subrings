@@ -1454,10 +1454,10 @@ TIMELINE = [  # (iso date, [(ru, en)])
         ("$3$-кручение, доказательство мономной гипотезы M′ при $s=3$ (теорема [[thm:g4three|#]], на бумаге): каждый моном остатка $\\mathcal R$ обращается в ноль отдельно, для всех $c$, $A$ и пар решёток $L_0\\supseteq L_{\\rm top}$; случай $s=3$ закрыт при любом $k$ — $D_5=1$ при $s\\le3$ и $\\gamma_4\\cong C_{3^k}$. Доказательство Kimi K3.1 Pro (Open Math OS), рецензия 703 — «верно» (MATH-474); независимые проверки — переборы пунктов (3) и (5) теоремы [[thm:g4small|#]]. Следствие (с помощью компьютера): $D_5=\\gamma_5$, если $G/\\gamma_2$ — конечная $3$-группа не более чем на трёх образующих (следствие [[cor:g4three|#]]). Вики 891 §24.9.",
          "$3$-torsion, the monomial conjecture M′ proved for $s=3$ (Theorem [[thm:g4three|#]], on paper): each monomial of the remainder $\\mathcal R$ vanishes separately, for all $c$, $A$ and pairs of lattices $L_0\\supseteq L_{\\rm top}$; the case $s=3$ is closed for every $k$ — $D_5=1$ for $s\\le3$ and $\\gamma_4\\cong C_{3^k}$. Proof by Kimi K3.1 Pro (Open Math OS), review 703 — «верно» (MATH-474); the enumerations of items (3) and (5) of Theorem [[thm:g4small|#]] remain as independent checks. Corollary (computer-assisted): $D_5=\\gamma_5$ whenever $G/\\gamma_2$ is a finite $3$-group on at most three generators (Corollary [[cor:g4three|#]]). Wiki 891 §24.9.")]),
     ("2026-12-16", [
-        ("Порядок $2^{12}$ закрыт: $D_5=1$ для всех $2$-групп порядка $2^{12}$ ступени $3$ (предложение [[prop:4096|#]]), так что контрпример имеет порядок не меньше $2^{13}$. Последний ранг, $8$, закрыт без перебора: $D_5=1$ для всякой $2$-группы ступени $3$ с $|\\Phi(Q)|\\le16$ (предложение [[prop:phi16|#]], на бумаге; рецензия 703 — «верно», MATH-840). Если в абелианизации не больше одного инварианта $\\ge4$, работает следствие 19 Тахары; иначе $|\\gamma_2|=4$, абелианизация экспоненты $4$, и $M_5=Q^8=1$.",
-         "Order $2^{12}$ settled: $D_5=1$ for all $2$-groups of order $2^{12}$ and class $3$ (Proposition [[prop:4096|#]]), so a counterexample has order at least $2^{13}$. The last rank, $8$, is settled without a search: $D_5=1$ for every $2$-group of class $3$ with $|\\Phi(Q)|\\le16$ (Proposition [[prop:phi16|#]], on paper; review 703 — correct, MATH-840). If the abelianization has at most one invariant $\\ge4$, Tahara's Corollary 19 applies; otherwise $|\\gamma_2|=4$, the abelianization has exponent $4$, and $M_5=Q^8=1$."),
         ("Порядок $2^{12}$, ранг $7$: $D_5=1$ (предложение [[prop:4096r7|#]]). Корневой шаг до $2^{10}$ — $32$ группы (орбиты $GL(7,2)$), обход над ними — $16\\,113$ родителей и <a href=\"computations.html#f212r7\">$12$ кандидатов порядка $2^{12}$</a>, у всех $D_4=D_5=1$. Из библиотеки правило Тахары оставляет одну группу, $(\\mathbb Z/4)^2\\times(\\mathbb Z/2)^5$; её потомки шага $2$ ($2^{52}$ допустимых подгрупп) ANUPQ не берёт, и их закрывает лемма [[lem:abq4|#]] (на бумаге): если $P_4(Q)=1$ и $Q/P_3(Q)$ абелева, то всякое центральное расширение $Q$ с помощью $C_2$ имеет ступень $\\le2$. Доказательство Kimi K3.1 Pro (Open Math OS), рецензия 703 — «верно» (MATH-834); для проверки эти $896$ потомков вычислены как орбиты $\\mathrm{Aut}$ на дополнениях к ядру (" + gh("compute/pq2048/stepnuc.g", "stepnuc.g") + "), кандидатов над ними нет. Значит, контрпример порядка $2^{12}$ имеет ранг $8$.",
-         "Order $2^{12}$, rank $7$: $D_5=1$ (Proposition [[prop:4096r7|#]]). The root step to $2^{10}$ gives $32$ groups (orbits of $GL(7,2)$), the walk above them $16\\,113$ parents and <a href=\"computations.html#f212r7\">$12$ candidates of order $2^{12}$</a>, all with $D_4=D_5=1$. Of the library, Tahara's rule keeps one group, $(\\mathbb Z/4)^2\\times(\\mathbb Z/2)^5$; ANUPQ cannot take its step-$2$ descendants ($2^{52}$ allowable subgroups), and Lemma [[lem:abq4|#]] (on paper) settles them: if $P_4(Q)=1$ and $Q/P_3(Q)$ is abelian, every central extension of $Q$ by $C_2$ has class $\\le2$. Proof by Kimi K3.1 Pro (Open Math OS), review 703 — «верно» (MATH-834); as a check these $896$ descendants were computed as orbits of $\\mathrm{Aut}$ on the complements of the nucleus (" + gh("compute/pq2048/stepnuc.g", "stepnuc.g") + "), with no candidate over them. So a counterexample of order $2^{12}$ has rank $8$.")]),
+         "Order $2^{12}$, rank $7$: $D_5=1$ (Proposition [[prop:4096r7|#]]). The root step to $2^{10}$ gives $32$ groups (orbits of $GL(7,2)$), the walk above them $16\\,113$ parents and <a href=\"computations.html#f212r7\">$12$ candidates of order $2^{12}$</a>, all with $D_4=D_5=1$. Of the library, Tahara's rule keeps one group, $(\\mathbb Z/4)^2\\times(\\mathbb Z/2)^5$; ANUPQ cannot take its step-$2$ descendants ($2^{52}$ allowable subgroups), and Lemma [[lem:abq4|#]] (on paper) settles them: if $P_4(Q)=1$ and $Q/P_3(Q)$ is abelian, every central extension of $Q$ by $C_2$ has class $\\le2$. Proof by Kimi K3.1 Pro (Open Math OS), review 703 — «верно» (MATH-834); as a check these $896$ descendants were computed as orbits of $\\mathrm{Aut}$ on the complements of the nucleus (" + gh("compute/pq2048/stepnuc.g", "stepnuc.g") + "), with no candidate over them. So a counterexample of order $2^{12}$ has rank $8$."),
+        ("Порядок $2^{12}$ закрыт: $D_5=1$ для всех $2$-групп порядка $2^{12}$ ступени $3$ (предложение [[prop:4096|#]]), так что контрпример имеет порядок не меньше $2^{13}$. Последний ранг, $8$, закрыт без перебора: $D_5=1$ для всякой $2$-группы ступени $3$ с $|\\Phi(Q)|\\le16$ (предложение [[prop:phi16|#]], на бумаге; рецензия 703 — «верно», MATH-840). Если в абелианизации не больше одного инварианта $\\ge4$, работает следствие 19 Тахары; иначе $|\\gamma_2|=4$, абелианизация экспоненты $4$, и $M_5=Q^8=1$.",
+         "Order $2^{12}$ settled: $D_5=1$ for all $2$-groups of order $2^{12}$ and class $3$ (Proposition [[prop:4096|#]]), so a counterexample has order at least $2^{13}$. The last rank, $8$, is settled without a search: $D_5=1$ for every $2$-group of class $3$ with $|\\Phi(Q)|\\le16$ (Proposition [[prop:phi16|#]], on paper; review 703 — correct, MATH-840). If the abelianization has at most one invariant $\\ge4$, Tahara's Corollary 19 applies; otherwise $|\\gamma_2|=4$, the abelianization has exponent $4$, and $M_5=Q^8=1$.")]),
 
 ]
 
@@ -1478,6 +1478,8 @@ def cover2(n, d):
         return "cp", "[[prop:4096r56]]"
     if n == 12 and d == 7:  # by the search, and lem:abq4 for the step-2 descendants of (Z/4)^2 x (Z/2)^5 (MATH-834)
         return "cp", "[[prop:4096r7]]"
+    if d <= 3:  # Tahara, any order (rem:rank3)
+        return "p", "[[rem:rank3]]"
     if n >= 12 and d >= n - 4:  # |Phi(Q)| <= 16: by hand (MATH-840)
         return "p", "[[prop:phi16]]"
     return "o", None
@@ -2238,8 +2240,8 @@ def site(lang, date, paper, pdfs, pdate):
         page(lang, fn, title, body, date, contact, side)
 
     # ---------- summary ----------
-    n2 = sum(1 for n in range(4, 13) for d in range(2, 11) if cover2(n, d) and cover2(n, d)[0] != "o")
-    o2 = sum(1 for n in range(4, 13) for d in range(2, 11) if cover2(n, d) and cover2(n, d)[0] == "o")
+    n2 = sum(1 for n in range(4, 14) for d in range(2, 12) if cover2(n, d) and cover2(n, d)[0] != "o")
+    o2 = sum(1 for n in range(4, 14) for d in range(2, 12) if cover2(n, d) and cover2(n, d)[0] == "o")
     qmark = claim_mark("q:main", t("Верно ли $D_5(G)\\subseteq\\gamma_4(G)$ для всякой группы?",
                                    "Is $D_5(G)\\subseteq\\gamma_4(G)$ for every group?"))
     P("index.html", t("Задача о $D_5$: где мы сейчас", "The $D_5$ problem: where we are"), t(f"""
@@ -2252,7 +2254,7 @@ $D_n(G)=G\\cap(1+\\Delta^n)$&nbsp;— {term("dimension subgroup", "размер�
 <div class="cards">
 <div class="card"><h3>$2$-кручение: $D_5\\subseteq\\gamma_4$</h3><div class="big">до $2^{{10}}$</div>
 <p>Верно для всякой конечной группы с силовской $2$-подгруппой порядка $\\le2^{{10}}$, в частности для всех групп порядка $<2048$.</p>
-<p>Порядок $2^{{11}}$, ступень $3$: закрыт целиком, при всех рангах; контрпример, если он есть, имеет порядок $\\ge2^{{12}}$.</p></div>
+<p>Порядок $2^{{12}}$, ступень $3$: закрыт целиком, при всех рангах; контрпример, если он есть, имеет порядок $\\ge2^{{13}}$.</p></div>
 <div class="card"><h3>$3$-кручение: $D_5=\\gamma_5$</h3><div class="big">до $3^9$</div>
 <p>Нет $3$-кручения в $D_5/\\gamma_5$, если силовская $3$-подгруппа имеет порядок $\\le3^9$.</p>
 <p>На бумаге — для всех групп, у которых $G/\\gamma_2$&nbsp;— конечная $3$-группа, у которой не больше двух инвариантов, больших $3$ (например, экспоненты $3$ или вида $C_9\\times C_9\\times C_3^{{s-2}}$), любого порядка.</p></div>
@@ -2276,7 +2278,7 @@ our paper (preprint) approaches it from several sides. This site shows what is p
 <div class="cards">
 <div class="card"><h3>$2$-torsion: $D_5\\subseteq\\gamma_4$</h3><div class="big">up to $2^{{10}}$</div>
 <p>True for every finite group whose Sylow $2$-subgroup has order $\\le2^{{10}}$, in particular for all groups of order $<2048$.</p>
-<p>Order $2^{{11}}$, class $3$: settled for every rank; a counterexample, if any, has order $\\ge2^{{12}}$.</p></div>
+<p>Order $2^{{12}}$, class $3$: settled for every rank; a counterexample, if any, has order $\\ge2^{{13}}$.</p></div>
 <div class="card"><h3>$3$-torsion: $D_5=\\gamma_5$</h3><div class="big">up to $3^9$</div>
 <p>No $3$-torsion in $D_5/\\gamma_5$ when the Sylow $3$-subgroup has order $\\le3^9$.</p>
 <p>On paper for all groups whose $G/\\gamma_2$ is a finite $3$-group with at most two invariants larger than $3$ (e.g. of exponent $3$, or $C_9\\times C_9\\times C_3^{{s-2}}$), of any order.</p></div>
@@ -2307,13 +2309,13 @@ How we use language models and what Kimi K3.1 Pro proved is on the <a href="ai.h
 <h2 id="c2">$2$-группы ступени $3$: $D_5(Q)=1$?</h2>
 <p>Это и есть задача 20.84: по сведению (предложение [[prop:reduction|#]]) $D_5\\subseteq\\gamma_4$ для всех групп тогда и только тогда,
 когда $D_5(Q)=1$ для всех конечных $2$-групп ступени $3$. Ступень $3$ требует $d\\le n-2$ при порядке $2^n$.
-Порядок $2^{11}$ закрыт при всех рангах (предложение [[prop:2048|#]]); порядок $2^{12}$ закрыт при всех рангах (предложение [[prop:4096|#]]): ранги $\\le7$ перебором (предложения [[prop:4096r4|#]], [[prop:4096r56|#]] и [[prop:4096r7|#]]), ранги $\\ge8$ вручную (предложение [[prop:phi16|#]]: $D_5=1$ при $|\\Phi(Q)|\\le16$). Поэтому контрпример имеет порядок не меньше $2^{13}$; при порядке $2^{13}$ ранги $\\ge9$ закрыты тем же предложением.</p>""", """
+Порядок $2^{11}$ закрыт при всех рангах (предложение [[prop:2048|#]]); порядок $2^{12}$ закрыт при всех рангах (предложение [[prop:4096|#]]): ранги $\\le7$ перебором (предложения [[prop:4096r4|#]], [[prop:4096r56|#]] и [[prop:4096r7|#]]), ранги $\\ge8$ вручную (предложение [[prop:phi16|#]]: $D_5=1$ при $|\\Phi(Q)|\\le16$). Поэтому контрпример имеет порядок не меньше $2^{13}$; при порядке $2^{13}$ ранги $\\le3$ закрыты по Тахаре (замечание [[rem:rank3|#]]), ранги $\\ge9$ — предложением [[prop:phi16|#]]; открыты ранги $4$–$8$.</p>""", """
 <p>Each cell stands for all groups of the given order and rank (number of generators). The colour says what settles the
 question for all of them: a computation, a proof, or both. Hover over a cell for the statement of the draft it rests on; a click opens that statement.</p>
 <h2 id="c2">$2$-groups of class $3$: is $D_5(Q)=1$?</h2>
 <p>This is Problem 20.84 itself: by the reduction (Proposition [[prop:reduction|#]]), $D_5\\subseteq\\gamma_4$ for all groups if and only if
 $D_5(Q)=1$ for every finite $2$-group of class $3$. Class $3$ forces $d\\le n-2$ at order $2^n$.
-Order $2^{11}$ is settled for every rank (Proposition [[prop:2048|#]]); order $2^{12}$ is settled for every rank (Proposition [[prop:4096|#]]): ranks $\\le7$ by search (Propositions [[prop:4096r4|#]], [[prop:4096r56|#]] and [[prop:4096r7|#]]), ranks $\\ge8$ by hand (Proposition [[prop:phi16|#]]: $D_5=1$ when $|\\Phi(Q)|\\le16$). So a counterexample has order at least $2^{13}$; at order $2^{13}$ ranks $\\ge9$ are settled by the same proposition.</p>""")
+Order $2^{11}$ is settled for every rank (Proposition [[prop:2048|#]]); order $2^{12}$ is settled for every rank (Proposition [[prop:4096|#]]): ranks $\\le7$ by search (Propositions [[prop:4096r4|#]], [[prop:4096r56|#]] and [[prop:4096r7|#]]), ranks $\\ge8$ by hand (Proposition [[prop:phi16|#]]: $D_5=1$ when $|\\Phi(Q)|\\le16$). So a counterexample has order at least $2^{13}$; at order $2^{13}$ ranks $\\le3$ are settled by Tahara (Remark [[rem:rank3|#]]) and ranks $\\ge9$ by Proposition [[prop:phi16|#]]; ranks $4$–$8$ are open.</p>""")
       + grid(range(4, 14), range(2, 12), cover2, 2, lang, highlight=()) + legend(lang) + t("""
 <ul>
 <li>До $2^8$&nbsp;— решётка $\\Delta^n$ для всех групп; $2^9$&nbsp;— сито Дженнингса и решётка.</li>
