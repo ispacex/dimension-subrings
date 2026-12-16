@@ -171,7 +171,11 @@ RG_Run := function()
       for x in Wb do
         if RankMat(Concatenation(Arows, Kb, [x])) > i + Length(Kb) then Add(Kb, x); fi;
       od;
-      Hg := List(SmallGeneratingSet(a.S), g -> PreImagesRepresentative(psi, g)); sizeH := Size(a.S);
+      # H_A as matrices on M.  For A = W (c = 0, a.Z = []) H_A is all of GL(D,2): its generators MMs directly, without
+      # SmallGeneratingSet and the preimages under psi of P (degree 2^w - 1), which at D = 7 (w = 21, i = 21) ran out of
+      # 8 GB (MATH-834, job 20261214-224334-m834-r7-12)
+      if a.Z = [] then Hg := MMs; sizeH := sizeG;
+      else Hg := List(SmallGeneratingSet(a.S), g -> PreImagesRepresentative(psi, g)); sizeH := Size(a.S); fi;
       # Y_A: B over the t-dim subspaces of GF(2)^D (rows in Cb coordinates), phi over t x c matrices
       Ys := [];
       for Bsub in Subspaces(GF(2) ^ D, t) do
