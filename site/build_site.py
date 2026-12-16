@@ -569,11 +569,11 @@ function filt(){
     if(ai==='notes'&&!NOTES[p.n])return false;
     if(ai==='human'&&!human(p))return false;
     if(e&&String(p.ed)!==e)return false;
-    if(so==='new'&&!it.r)return false;
+    if(so&&!it.r)return false;if(so==='2026'&&it.r<'2026')return false;
     if(exact)return p.n===exact||p.n.indexOf(exact+'.')===0;
     for(var i=0;i<words.length;i++)if(it.t.indexOf(words[i])<0)return false;
     return true});
-  if(so==='new')list.sort(function(a,b){return a.r<b.r?1:a.r>b.r?-1:0});
+  if(so)list.sort(function(a,b){return a.r<b.r?1:a.r>b.r?-1:0});
   shown=0;$('klist').innerHTML='';more();
   $('kcount').textContent=T.found.replace('{n}',list.length).replace('{all}',ITEMS.length);
   var u=new URLSearchParams();if($('kq').value)u.set('q',$('kq').value);if(st)u.set('status',st);if(ai)u.set('ai',ai);if(e)u.set('ed',e);if(so)u.set('sort',so);
@@ -676,7 +676,7 @@ Last checked: <b>{d["checked"]}</b>; updated weekly.</p></div>""")
              + stat("ai_confirmed", t("ИИ, подтверждено", "AI, confirmed"), {"ai": "ai_confirmed"})
              + stat("ai_unverified", t("♯ ИИ, не проверено", "♯ AI, unverified"), {"ai": "ai_unverified"})
              + stat("ai_note", t("ИИ без пометки в тетради", "AI, not marked in the Notebook"), {"ai": "ai_note"})
-             + stat("new", t("решения 2026 г., новые сверху", "solutions of 2026, newest first"), {"sort": "new"}) + "</div>")
+             + stat("new", t("решения и заявленные решения 2026 г.", "solutions and claimed solutions of 2026"), {"sort": "2026"}) + "</div>")
     body += f"""<div id="kourovka-app" data-src="{pre}kourovka-problems.json">
 <div class="kctl"><input type="search" id="kq" placeholder="{t("номер (20.84), слова, автор…  нажмите /", "number (20.84), words, author…  press /")}" autocomplete="off" spellcheck="false" aria-label="{t("Поиск", "Search")}">
 <select id="kstatus" aria-label="{t("Статус", "Status")}"><option value="">{t("любой статус", "any status")}</option><option value="open">{t("открытые", "open")}</option>
@@ -688,7 +688,7 @@ Last checked: <b>{d["checked"]}</b>; updated weekly.</p></div>""")
 <option value="ai_cited">{t("упомянуто непроверенное решение ИИ (без ♯)", "an unverified AI solution cited (no ♯)")}</option>
 <option value="human">{t("решены без ИИ", "solved without AI")}</option><option value="none">{t("без ИИ", "no AI")}</option><option value="notes">{t("с нашей заметкой", "with our note")}</option></select>
 <select id="ked" aria-label="{t("Выпуск", "Issue")}"><option value="">{t("все выпуски", "all issues")}</option>{opts_ed}</select>
-<select id="ksort" aria-label="{t("Порядок", "Order")}"><option value="">{t("по номеру", "by number")}</option><option value="new">{t("недавние решения сверху", "recent solutions first")}</option></select></div>
+<select id="ksort" aria-label="{t("Порядок", "Order")}"><option value="">{t("по номеру", "by number")}</option><option value="new">{t("недавние решения сверху", "recent solutions first")}</option><option value="2026">{t("решения 2026 г., новые сверху", "solutions of 2026, newest first")}</option></select></div>
 <p id="kcount" class="muted" aria-live="polite">{t("Загрузка…", "Loading…")}</p>
 <div id="klist" class="knomath"></div><p><button id="kmore" type="button" hidden>{t("Показать ещё", "Show more")}</button></p>
 <noscript><p>{t("Для поиска нужен JavaScript; данные&nbsp;—", "The search needs JavaScript; the data:")} <a href="{pre}kourovka-problems.json">kourovka-problems.json</a>.</p></noscript></div>
@@ -704,7 +704,7 @@ Last checked: <b>{d["checked"]}</b>; updated weekly.</p></div>""")
 Формулировки&nbsp;— автоматическое преобразование LaTeX тетради; при расхождении верен PDF на arXiv.
 Когда решена задача: из ответа тетради, по первой ссылке с датой&nbsp;— дата письма или препринта в тексте тетради, номер arXiv
 (год и месяц), месяц выкладки файла на сайте тетради, дата записи Zenodo или год публикации (наведите на дату, чтобы увидеть источник); с 2026&nbsp;г.
-показаны год и месяц, раньше&nbsp;— год; где для 2026&nbsp;г. известен только год, показан год. Задача, решённая по частям,&nbsp;— по дате последней части. Если даты в ответе нет, ничего не показано. Порядок «недавние решения сверху» оставляет задачи, у которых есть дата решения или наша заметка о решении, и ставит сверху самые поздние; по кнопке «решения 2026 г.» видно, что решено за этот год.</p>
+показаны год и месяц, раньше&nbsp;— год; где для 2026&nbsp;г. известен только год, показан год. Задача, решённая по частям,&nbsp;— по дате последней части. Если даты в ответе нет, ничего не показано. Порядок «недавние решения сверху» оставляет задачи, у которых есть дата решения или наша заметка о решении, и ставит сверху самые поздние; кнопка «решения и заявленные решения 2026 г.» оставляет из них те, что датированы этим годом, включая ещё не проверенные и частичные.</p>
 <details><summary>Поисковые запросы</summary><ul>{queries}</ul></details>
 <h2>Журнал обновлений</h2><ul class="klog">{log}</ul>""", f"""<h2>How it is kept</h2>
 <p>Weekly: the latest source of the Notebook is fetched from arXiv and parsed again ({kgh("site/kourovka.py")}), changes of
@@ -715,7 +715,7 @@ The statements are converted from the Notebook's LaTeX automatically; where they
 When a problem was solved is read off the Notebook's answer, from the first reference that carries a date: the date of a letter
 or preprint in the Notebook's text, the arXiv id (year and month), the month the file was uploaded to the Notebook's site, the date of a Zenodo record, or the
 year of publication (hover over the date to see its source); from 2026 on the year and month are shown, before that the year;
-where only the year of a 2026 solution is known, the year is shown. A problem solved in parts takes the date of its last part. Where the answer has no date, none is shown. The order “recent solutions first” keeps the problems that have a date of solution or a note of ours on a solution, latest first; the button “solutions of 2026” shows what was solved this year.</p>
+where only the year of a 2026 solution is known, the year is shown. A problem solved in parts takes the date of its last part. Where the answer has no date, none is shown. The order “recent solutions first” keeps the problems that have a date of solution or a note of ours on a solution, latest first; the button “solutions and claimed solutions of 2026” keeps those dated this year, unverified and partial ones included.</p>
 <details><summary>Search queries</summary><ul>{queries}</ul></details>
 <h2>Update log</h2><ul class="klog">{log}</ul>""")
     body += KOUROVKA_JS

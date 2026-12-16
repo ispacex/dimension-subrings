@@ -396,14 +396,14 @@ def parse(tex):
         # as TeX.run, the line end goes too, except before a problem heading (the split below needs it);
         # \% is a percent sign, \\% a line break and then a comment
         text = re.sub(r"(?<!\\)((?:\\\\)*)%[^\n]*(?:\n(?!\s*(?:\\textbf\{|\{\\bf)))?", r"\1", m.group(1))
-        pieces = re.split(r"\n\s*(?=(?:\\textbf\{|\{\\bf)\s*(?:\\(?:zva?|o?ai)(?![A-Za-z]))*\s*\d+\.\d+\.?\s*\})", text)
+        pieces = re.split(r"\n\s*(?=(?:\\textbf\{|\{\\bf)\s*(?:\\(?:zva?|o?ai)(?![A-Za-z])\s*)*\s*\d+\.\d+\.?\s*\})", text)
         pieces = [x for x in pieces if x.strip()]
         for k, piece in enumerate(pieces):
             blocks.append((m.start(), piece, k + 1 < len(pieces)))
     pending = []  # pieces of one minipage waiting for the answer a later piece carries
     for start, body, more in blocks:
-        h = (re.match(r"\s*\\textbf\{\s*((?:\\(?:zva?|o?ai)(?![A-Za-z]))*)\s*(\d+\.\d+)\.?\s*\}", body)
-             or re.match(r"\s*\{\\bf\s*((?:\\(?:zva?|o?ai)(?![A-Za-z]))*)\s*(\d+\.\d+)\.?\s*\}", body))
+        h = (re.match(r"\s*\\textbf\{\s*((?:\\(?:zva?|o?ai)(?![A-Za-z])\s*)*)\s*(\d+\.\d+)\.?\s*\}", body)
+             or re.match(r"\s*\{\\bf\s*((?:\\(?:zva?|o?ai)(?![A-Za-z])\s*)*)\s*(\d+\.\d+)\.?\s*\}", body))
         if not h:
             continue
         num = h.group(2)
