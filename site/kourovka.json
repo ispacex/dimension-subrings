@@ -67,7 +67,7 @@
     },
     {
       "problem": "12.57",
-      "kind": "partial",
+      "kind": "recent",
       "date": "2026-12-23",
       "text": {
         "ru": "О. Хрулёв: отрицательный ответ на пункт (a): при нечётном $q\\equiv\\varepsilon\\pmod 4$ и $n$, делящемся на 2-часть $q-\\varepsilon$, образ $\\mathrm{diag}(i,1,\\dots,1)$ ($i$ порядка $4$) в $PGL_n(q)$, соответственно $PGU_n(q)$, — TI-подгруппа порядка $4$, тривиально пересекающая $L\\,C_G(L)$ и не централизующая $L=PSL_n(q)$, соответственно $PSU_n(q)$; наименьший случай — $PGU_4(3)$. Такие группы уже встречаются в списках Зюляркиной 1996 года, поэтому приоритет не заявляется; пункт (b) не рассматривается. По словам автора, в исследовании и подготовке рукописи использовались GPT, Claude и Gemini, исследование организовывалось собственной программой автора Flare Router, а доказательства автор проверил сам. Нами не проверено; в тетради нет.",
@@ -99,7 +99,7 @@
     },
     {
       "problem": "6.11",
-      "kind": "partial",
+      "kind": "recent",
       "date": "2026-12-22",
       "text": {
         "ru": "О. Хрулёв: элементарное прямое доказательство сформулированного утверждения — $g\\mapsto(g,1)$ вкладывает NSS-группу $G$ в $H=(G\\times G)\\rtimes C_2$, и образ пересекает $Z(H)$ тривиально, — вместе с доказательством того, что цель задачи недостижима: для вещественной группы Гейзенберга по модулю целых точек центра ни при какой NSS-группе $H$ присоединённое представление не точно на образе, и $H$ не может быть связной. Нового доказательства пятой проблемы Гильберта не заявляется. По словам автора, в исследовании и подготовке рукописи использовались GPT, Claude и Gemini, исследование организовывалось собственной программой автора Flare Router, а доказательства автор проверил сам. Нами не проверено; в тетради нет.",
@@ -166,8 +166,8 @@
       "kind": "literature",
       "date": "2026-12-20",
       "text": {
-        "en": "O. Khrulev: a second proof — for a finite transitive group with base size $b>2$, $\\kappa\\le r\\le F(s)\\kappa$, where $\\kappa$ is the largest rank of a quotient by orbits of a normal subgroup meeting the point stabilizer nontrivially; semiprimitivity gives $\\kappa=1$, and primitive groups are a special case of this. The monograph \"Fourteen problems of Cameron and collaborators\" collects both of the author's proofs. Per the author, AI tools (GPT, Claude and Gemini) were used in the research and in preparing the manuscript, with the research organized by the author's own software Flare Router. Not checked by us. The Notebook already records a solution (O. Khrulev, Zenodo 25119880, marked as an unverified AI solution).",
-        "ru": "О. Хрулёв: второе доказательство — для конечной транзитивной группы с размером базы $b>2$ выполнено $\\kappa\\le r\\le F(s)\\kappa$, где $\\kappa$ — наибольший ранг фактор-действия на орбитах нормальной подгруппы, нетривиально пересекающей стабилизатор точки; полупримитивность даёт $\\kappa=1$, а примитивные группы — частный случай. Оба доказательства автора собраны в монографии «Четырнадцать задач Кэмерона и его соавторов». По словам автора, инструменты ИИ (GPT, Claude и Gemini) использовались в исследовании и при подготовке рукописи, а работу организовывала его собственная программа Flare Router. Нами не проверено. В тетради уже есть решение (О. Хрулёв, Zenodo 25119880, с пометкой о непроверенном ИИ-решении)."
+        "en": "O. Khrulev: a second proof — for a finite transitive group with base size $b>2$, $\\kappa\\le r\\le F(s)\\kappa$, where $\\kappa$ is the largest rank of a quotient by orbits of a normal subgroup meeting the point stabilizer nontrivially; semiprimitivity gives $\\kappa=1$, and primitive groups are a special case of this. The monograph \"Fourteen problems of Cameron and collaborators\" collects both of the author's proofs. Per the author, AI tools (GPT, Claude and Gemini) were used in the research and in preparing the manuscript, with the research organized by the author's own software Flare Router, and the author verified the proofs. Not checked by us. The Notebook already records a solution (O. Khrulev, Zenodo 25119880, marked as an unverified AI solution).",
+        "ru": "О. Хрулёв: второе доказательство — для конечной транзитивной группы с размером базы $b>2$ выполнено $\\kappa\\le r\\le F(s)\\kappa$, где $\\kappa$ — наибольший ранг фактор-действия на орбитах нормальной подгруппы, нетривиально пересекающей стабилизатор точки; полупримитивность даёт $\\kappa=1$, а примитивные группы — частный случай. Оба доказательства автора собраны в монографии «Четырнадцать задач Кэмерона и его соавторов». По словам автора, инструменты ИИ (GPT, Claude и Gemini) использовались в исследовании и при подготовке рукописи, а работу организовывала его собственная программа Flare Router, а доказательства автор проверил сам. Нами не проверено. В тетради уже есть решение (О. Хрулёв, Zenodo 25119880, с пометкой о непроверенном ИИ-решении)."
       },
       "sources": [
         {
@@ -187,7 +187,7 @@
       "date": "2026-12-20",
       "text": {
         "ru": "Ю. Фэн (продолжение работы о нечётных $p$): у слабо ab-максимальной $2$-группы $G$ с $g$ порождающими ступень разрешимости не больше $\\log_2 g+\\log_2\\log_2(2+g)+O(1)$; оценка не равномерная, так что вопрос, по словам автора, не решён. В архиве — доказательства в Lean 4 / Mathlib. По словам автора (аспиранта-механика), доказательства сгенерировал GPT, он же помогал с изложением. Нами не проверено; в тетради нет.",
-        "en": "Y. Feng (following his paper on odd $p$): a weakly ab-maximal $2$-group $G$ with $g$ generators has derived length at most $\\log_2 g+\\log_2\\log_2(2+g)+O(1)$; the bound is not uniform, so, as the author says, the problem is not settled. The archive contains Lean 4 / Mathlib proofs. Per the author (a doctoral student in engineering mechanics), GPT generated the proofs and assisted with the exposition. Not checked by us; not in the Notebook."
+        "en": "Y. Feng (following the author's paper on odd $p$): a weakly ab-maximal $2$-group $G$ with $g$ generators has derived length at most $\\log_2 g+\\log_2\\log_2(2+g)+O(1)$; the bound is not uniform, so, as the author says, the problem is not settled. The archive contains Lean 4 / Mathlib proofs. Per the author (a doctoral student in engineering mechanics), GPT generated the proofs and assisted with the exposition. Not checked by us; not in the Notebook."
       },
       "sources": [
         {
@@ -202,8 +202,8 @@
       "kind": "recent",
       "date": "2026-12-19",
       "text": {
-        "en": "O. Khrulev: the answer to both (a) and (b) is yes — for every finite group with trivial soluble radical, every soluble subgroup has five conjugates with trivial intersection. The proof combines Vdovin's reduction and the published cases (Baykalov, Burness) with new arguments for the remaining standard orthogonal actions and the exceptional parabolic actions of $E_6(q)$, $E_7(q)$; Problem 21.4 is not addressed. Per the author, AI tools (GPT, Claude and Gemini) were used in the research and in preparing the manuscript, with the research organized by the author's own software Flare Router. Not checked by us; not in the Notebook.",
-        "ru": "О. Хрулёв: ответ на оба пункта a) и b) положителен — в любой конечной группе с тривиальным разрешимым радикалом у каждой разрешимой подгруппы найдутся пять сопряжённых с единичным пересечением. Доказательство объединяет редукцию Вдовина и опубликованные случаи (Байкалов, Бёрнесс) с новыми рассуждениями для оставшихся стандартных ортогональных действий и исключительных параболических действий $E_6(q)$, $E_7(q)$; задача 21.4 не рассматривается. По словам автора, инструменты ИИ (GPT, Claude и Gemini) использовались в исследовании и при подготовке рукописи, а работу организовывала его собственная программа Flare Router. Нами не проверено; в тетради нет."
+        "en": "O. Khrulev: the answer to both (a) and (b) is yes — for every finite group with trivial soluble radical, every soluble subgroup has five conjugates with trivial intersection. The proof combines Vdovin's reduction and the published cases (Baykalov, Burness) with new arguments for the remaining standard orthogonal actions and the exceptional parabolic actions of $E_6(q)$, $E_7(q)$; Problem 21.4 is not addressed. Per the author, AI tools (GPT, Claude and Gemini) were used in the research and in preparing the manuscript, with the research organized by the author's own software Flare Router, and the author verified the proofs. Not checked by us; not in the Notebook.",
+        "ru": "О. Хрулёв: ответ на оба пункта a) и b) положителен — в любой конечной группе с тривиальным разрешимым радикалом у каждой разрешимой подгруппы найдутся пять сопряжённых с единичным пересечением. Доказательство объединяет редукцию Вдовина и опубликованные случаи (Байкалов, Бёрнесс) с новыми рассуждениями для оставшихся стандартных ортогональных действий и исключительных параболических действий $E_6(q)$, $E_7(q)$; задача 21.4 не рассматривается. По словам автора, инструменты ИИ (GPT, Claude и Gemini) использовались в исследовании и при подготовке рукописи, а работу организовывала его собственная программа Flare Router, а доказательства автор проверил сам. Нами не проверено; в тетради нет."
       },
       "sources": [
         {
@@ -232,10 +232,10 @@
     {
       "problem": "15.31",
       "kind": "partial",
-      "date": "2026-12-19",
+      "date": "2026-12-21",
       "text": {
-        "ru": "Т. Хьюз: линейная оценка остаётся открытой; доказаны субквадратичные оценки ступени — $c<n\\cdot2^{19A}$ при $A\\ge8$, $2n\\le2^{A^2}$, то есть $c\\le n\\,e^{O(\\sqrt{\\log n})}$ (лучше оценки Манна лишь при $n>2^{380}$), а также $4c\\le(n+2)^2$; главная теорема, по словам автора, проверена в Lean 4. По словам автора, препринт подготовлен с помощью ИИ (система не названа) и людьми-математиками не рецензирован. Нами не проверено; в тетради нет.",
-        "en": "T. B. Hughes: the linear bound remains open; sub-quadratic class bounds are proved — $c<n\\cdot2^{19A}$ for $A\\ge8$, $2n\\le2^{A^2}$, i.e. $c\\le n\\,e^{O(\\sqrt{\\log n})}$ (better than Mann's bound only for $n>2^{380}$), and $4c\\le(n+2)^2$; per the author, the main theorem is checked in Lean 4. Per the author, an AI-assisted preprint (the system is not named), not refereed by any human mathematician. Not checked by us; not in the Notebook."
+        "ru": "Т. Б. Хьюз: линейная оценка остаётся открытой; доказаны субквадратичные оценки ступени — $c<n\\cdot2^{19A}$ при $A\\ge8$, $2n\\le2^{A^2}$, то есть $c\\le n\\,e^{O(\\sqrt{\\log n})}$ (лучше оценки Манна лишь при $n>2^{380}$); кроме того, квадратичная оценка $4c\\le(n+2)^2$; главная теорема, по словам автора, проверена в Lean 4. По словам автора, препринт подготовлен с помощью ИИ (система не названа) и людьми-математиками не рецензирован. Нами не проверено; в тетради нет.",
+        "en": "T. B. Hughes: the linear bound remains open; sub-quadratic class bounds are proved — $c<n\\cdot2^{19A}$ for $A\\ge8$, $2n\\le2^{A^2}$, i.e. $c\\le n\\,e^{O(\\sqrt{\\log n})}$ (better than Mann's bound only for $n>2^{380}$), and the quadratic bound $4c\\le(n+2)^2$; per the author, the main theorem is checked in Lean 4. Per the author, an AI-assisted preprint (the system is not named), not refereed by any human mathematician. Not checked by us; not in the Notebook."
       },
       "sources": [
         {
@@ -266,8 +266,8 @@
       "kind": "partial",
       "date": "2026-12-19",
       "text": {
-        "ru": "Д. Дубац: доказательства в Lean 4 / Mathlib равенств $\\liminf_{n\\ \\mathrm{odd}}\\gamma(S_n)/n=1/6$ (ответ на (ao)) и $\\liminf_{n\\ \\mathrm{even}}\\gamma(A_n)/n=1/6$ (половина (b)); обе теоремы приняты при условии леммы 3.2 (случаи 6–10) Эберхарда–Меллон о примитивных подгруппах, которая в Lean не доказана. Заявления об ИИ нет. Нами не проверено; в тетради нет.",
-        "en": "D. Dubats: Lean 4 / Mathlib proofs of $\\liminf_{n\\ \\mathrm{odd}}\\gamma(S_n)/n=1/6$ (answering (ao)) and $\\liminf_{n\\ \\mathrm{even}}\\gamma(A_n)/n=1/6$ (half of (b)); both theorems assume Eberhard–Mellon's Lemma 3.2 (cases 6–10) on primitive subgroups, which is not proved in Lean. No AI statement. Not checked by us; not in the Notebook."
+        "ru": "Д. Дубац: доказательства в Lean 4 / Mathlib равенств $\\liminf_{n\\ \\mathrm{odd}}\\gamma(S_n)/n=1/6$ (ответ на (ao)) и $\\liminf_{n\\ \\mathrm{even}}\\gamma(A_n)/n=1/6$ (половина (b)); обе теоремы приняты при условии леммы 3.2 (случаи 6–10) Эберхарда–Меллон о примитивных подгруппах, которая в Lean не доказана. По данным файлов formalization.yaml архива, формализация в Lean и слепая сверка формулировок выполнены агентом на GPT-6.3 Astra под руководством автора. Нами не проверено; в тетради нет.",
+        "en": "D. Dubats: Lean 4 / Mathlib proofs of $\\liminf_{n\\ \\mathrm{odd}}\\gamma(S_n)/n=1/6$ (answering (ao)) and $\\liminf_{n\\ \\mathrm{even}}\\gamma(A_n)/n=1/6$ (half of (b)); both theorems assume Eberhard–Mellon's Lemma 3.2 (cases 6–10) on primitive subgroups, which is not proved in Lean. Per the archive's formalization.yaml files, the Lean formalization and a blind read-back audit of the statements were done by an agent using GPT-6.3 Astra under the author's direction. Not checked by us; not in the Notebook."
       },
       "sources": [
         {
@@ -275,15 +275,15 @@
           "url": "https://doi.org/10.5281/zenodo.25406094"
         }
       ],
-      "ai": false
+      "ai": true
     },
     {
       "problem": "21.66",
       "kind": "recent",
       "date": "2026-12-18",
       "text": {
-        "ru": "Л. Гун, Л. Чжао, Э. Косме Льопес: ответ «да» — высота Фиттинга разрешимой $G$ ограничена в терминах $|A|$ и наибольшего секционного ранга силовской подгруппы $C_G(A)$ (а значит, $|A|$ и $|C_G(A)|$), без условия взаимной простоты; в ряде случаев найден оптимальный (логарифмический) рост. По словам авторов, OpenAI Codex помогал только с рисунками в TikZ. Нами не проверено; в тетради нет.",
-        "en": "L. Gong, L. Zhao, E. Cosme Llópez: the answer is yes — the Fitting height of soluble $G$ is bounded in terms of $|A|$ and the largest sectional rank of a Sylow subgroup of $C_G(A)$ (hence of $|A|$ and $|C_G(A)|$), with no coprimeness assumption; the optimal (logarithmic) growth is found in several cases. Per the authors, OpenAI Codex helped only with the TikZ diagrams. Not checked by us; not in the Notebook."
+        "ru": "Л. Гун, Л. Чжао, Э. Косме Льопес: ответ «да» — высота Фиттинга разрешимой $G$ ограничена в терминах $|A|$ и наибольшего секционного ранга силовской подгруппы $C_G(A)$ (а значит, $|A|$ и $|C_G(A)|$), без условия взаимной простоты; в ряде случаев найден оптимальный (логарифмический) рост. По словам авторов, OpenAI Codex (GPT-6.2, затем GPT-6) и Claude Code (Claude Opus 5.5) помогали в работе: с Codex разработаны и проверены приложения к периодическим группам, ряд примеров и оценок, контрпример теоремы 9.8, написаны и правлены доказательства и текст, подготовлены рисунки и проверки в GAP/Python; Claude помогал с рецензированием, рекурсией, примером, оценками роста и изложением. Нами не проверено; в тетради нет.",
+        "en": "L. Gong, L. Zhao, E. Cosme Llópez: the answer is yes — the Fitting height of soluble $G$ is bounded in terms of $|A|$ and the largest sectional rank of a Sylow subgroup of $C_G(A)$ (hence of $|A|$ and $|C_G(A)|$), with no coprimeness assumption; the optimal (logarithmic) growth is found in several cases. Per the authors, OpenAI Codex (GPT-6.2, later GPT-6) and Claude Code (Claude Opus 5.5) assisted: with Codex they developed and checked the periodic applications, several examples and bounds and the counterexample of Theorem 9.8, drafted and revised proofs and exposition, prepared the diagrams and ran GAP/Python checks; Claude assisted with review, the recursion, an example, growth estimates and exposition. Not checked by us; not in the Notebook."
       },
       "sources": [
         {
@@ -298,8 +298,8 @@
       "kind": "recent",
       "date": "2026-12-18",
       "text": {
-        "ru": "Л. Гун, Л. Чжао, Э. Косме Льопес: ответ «да» (случай циклической $A=\\langle\\varphi\\rangle$ их общей теоремы: высота Фиттинга ограничена в терминах $|A|$ и секционного ранга $C_G(A)$). По словам авторов, OpenAI Codex помогал только с рисунками в TikZ. Нами не проверено; в тетради нет.",
-        "en": "L. Gong, L. Zhao, E. Cosme Llópez: the answer is yes (the cyclic case $A=\\langle\\varphi\\rangle$ of their general theorem: the Fitting height is bounded in terms of $|A|$ and the sectional rank of $C_G(A)$). Per the authors, OpenAI Codex helped only with the TikZ diagrams. Not checked by us; not in the Notebook."
+        "ru": "Л. Гун, Л. Чжао, Э. Косме Льопес: ответ «да» (случай циклической $A=\\langle\\varphi\\rangle$ их общей теоремы: высота Фиттинга ограничена в терминах $|A|$ и секционного ранга $C_G(A)$). По словам авторов, OpenAI Codex (GPT-6.2, затем GPT-6) и Claude Code (Claude Opus 5.5) помогали в работе: с Codex разработаны и проверены приложения к периодическим группам, ряд примеров и оценок, контрпример теоремы 9.8, написаны и правлены доказательства и текст, подготовлены рисунки и проверки в GAP/Python; Claude помогал с рецензированием, рекурсией, примером, оценками роста и изложением. Нами не проверено; в тетради нет.",
+        "en": "L. Gong, L. Zhao, E. Cosme Llópez: the answer is yes (the cyclic case $A=\\langle\\varphi\\rangle$ of their general theorem: the Fitting height is bounded in terms of $|A|$ and the sectional rank of $C_G(A)$). Per the authors, OpenAI Codex (GPT-6.2, later GPT-6) and Claude Code (Claude Opus 5.5) assisted: with Codex they developed and checked the periodic applications, several examples and bounds and the counterexample of Theorem 9.8, drafted and revised proofs and exposition, prepared the diagrams and ran GAP/Python checks; Claude assisted with review, the recursion, an example, growth estimates and exposition. Not checked by us; not in the Notebook."
       },
       "sources": [
         {
@@ -314,8 +314,8 @@
       "kind": "recent",
       "date": "2026-12-18",
       "text": {
-        "ru": "Л. Гун, Л. Чжао, Э. Косме Льопес: ответ «да» — для периодической локально разрешимой группы, где неподвижные точки конечной нильпотентной группы операторов имеют конечный ранг Прюфера (в частности, черниковский централизатор), строится кратчайший вполне инвариантный ряд с локально нильпотентными факторами. По словам авторов, OpenAI Codex помогал только с рисунками в TikZ. Нами не проверено; в тетради нет.",
-        "en": "L. Gong, L. Zhao, E. Cosme Llópez: the answer is yes — for a periodic locally soluble group in which the fixed points of a finite nilpotent group of operators have finite Prüfer rank (in particular, a Chernikov centralizer), they construct a shortest fully invariant series with locally nilpotent factors. Per the authors, OpenAI Codex helped only with the TikZ diagrams. Not checked by us; not in the Notebook."
+        "ru": "Л. Гун, Л. Чжао, Э. Косме Льопес: ответ «да» — для периодической локально разрешимой группы, где неподвижные точки конечной нильпотентной группы операторов имеют конечный ранг Прюфера (в частности, черниковский централизатор), строится кратчайший вполне инвариантный ряд с локально нильпотентными факторами. По словам авторов, OpenAI Codex (GPT-6.2, затем GPT-6) и Claude Code (Claude Opus 5.5) помогали в работе: с Codex разработаны и проверены приложения к периодическим группам, ряд примеров и оценок, контрпример теоремы 9.8, написаны и правлены доказательства и текст, подготовлены рисунки и проверки в GAP/Python; Claude помогал с рецензированием, рекурсией, примером, оценками роста и изложением. Нами не проверено; в тетради нет.",
+        "en": "L. Gong, L. Zhao, E. Cosme Llópez: the answer is yes — for a periodic locally soluble group in which the fixed points of a finite nilpotent group of operators have finite Prüfer rank (in particular, a Chernikov centralizer), they construct a shortest fully invariant series with locally nilpotent factors. Per the authors, OpenAI Codex (GPT-6.2, later GPT-6) and Claude Code (Claude Opus 5.5) assisted: with Codex they developed and checked the periodic applications, several examples and bounds and the counterexample of Theorem 9.8, drafted and revised proofs and exposition, prepared the diagrams and ran GAP/Python checks; Claude assisted with review, the recursion, an example, growth estimates and exposition. Not checked by us; not in the Notebook."
       },
       "sources": [
         {
@@ -330,8 +330,8 @@
       "kind": "recent",
       "date": "2026-12-18",
       "text": {
-        "ru": "Л. Гун, Л. Чжао, Э. Косме Льопес: ответ «да» на б) — циклический случай их ответа на 13.9 (как и предсказывает комментарий тетради к 21.67). По словам авторов, OpenAI Codex помогал только с рисунками в TikZ. Нами не проверено; в тетради нет.",
-        "en": "L. Gong, L. Zhao, E. Cosme Llópez: the answer to b) is yes — the cyclic case of their answer to 13.9 (as the Notebook's comment to 21.67 anticipates). Per the authors, OpenAI Codex helped only with the TikZ diagrams. Not checked by us; not in the Notebook."
+        "ru": "Л. Гун, Л. Чжао, Э. Косме Льопес: ответ «да» на б) — циклический случай их ответа на 13.9 (как и предсказывает комментарий тетради к 21.67). По словам авторов, OpenAI Codex (GPT-6.2, затем GPT-6) и Claude Code (Claude Opus 5.5) помогали в работе: с Codex разработаны и проверены приложения к периодическим группам, ряд примеров и оценок, контрпример теоремы 9.8, написаны и правлены доказательства и текст, подготовлены рисунки и проверки в GAP/Python; Claude помогал с рецензированием, рекурсией, примером, оценками роста и изложением. Нами не проверено; в тетради нет.",
+        "en": "L. Gong, L. Zhao, E. Cosme Llópez: the answer to b) is yes — the cyclic case of their answer to 13.9 (as the Notebook's comment to 21.67 anticipates). Per the authors, OpenAI Codex (GPT-6.2, later GPT-6) and Claude Code (Claude Opus 5.5) assisted: with Codex they developed and checked the periodic applications, several examples and bounds and the counterexample of Theorem 9.8, drafted and revised proofs and exposition, prepared the diagrams and ran GAP/Python checks; Claude assisted with review, the recursion, an example, growth estimates and exposition. Not checked by us; not in the Notebook."
       },
       "sources": [
         {
@@ -344,12 +344,16 @@
     {
       "problem": "20.49",
       "kind": "recent",
-      "date": "2026-12-17",
+      "date": "2026-12-16",
       "ai": true,
       "sources": [
         {
           "text": "doi:10.5281/zenodo.25333241",
           "url": "https://doi.org/10.5281/zenodo.25333241"
+        },
+        {
+          "text": "doi:10.5281/zenodo.25296418 (v1)",
+          "url": "https://doi.org/10.5281/zenodo.25296418"
         }
       ],
       "text": {
@@ -378,8 +382,8 @@
       "kind": "partial",
       "date": "2026-12-16",
       "text": {
-        "ru": "О. Хрулёв: критерий над алгебраически замкнутыми полями (версия 4 записи): для гладкой $G$ и замкнутой нормальной $H$, $K=H\\cap G^\\circ$, отображение $G\\to G/H$ имеет рациональное сечение тогда и только тогда, когда $K$ гладкая и связная, $K\\cap(G^\\circ)_{\\mathrm{aff}}=K_{\\mathrm{aff}}$ и индуцированное отображение абелевых факторов $(G^\\circ)_{\\mathrm{ab}}\\to(Q^\\circ)_{\\mathrm{ab}}$ расщепляется; для аффинной $G$ достаточно гладкости и связности $K$ (новизна не заявляется). Над произвольными полями дан лишь когомологический критерий для конкретного расширения с редуктивным ядром; общая задача решённой не объявлена, приоритет относительно частичных результатов самого Мерзлякова («Рациональные группы», §37) не проверен. По словам автора, в исследовании и подготовке рукописи использовались GPT, Claude и Gemini, исследование организовывалось собственной программой автора Flare Router, а доказательства автор проверил сам; предыдущие версии также проверялись с помощью Claude и Gemini, ошибок в основной теореме не найдено (это проверки моделями, а не рецензирование). Нами не проверено; в тетради нет.",
-        "en": "O. Khrulev: a criterion over algebraically closed fields (version 4 of the record): for smooth $G$ and closed normal $H$, with $K=H\\cap G^\\circ$, the map $G\\to G/H$ has a rational section iff $K$ is smooth and connected, $K\\cap(G^\\circ)_{\\mathrm{aff}}=K_{\\mathrm{aff}}$, and the induced map of abelian-variety quotients $(G^\\circ)_{\\mathrm{ab}}\\to(Q^\\circ)_{\\mathrm{ab}}$ splits; for affine $G$ smoothness and connectedness of $K$ suffice (not claimed new). Over arbitrary fields only a cohomological criterion for a fixed extension with reductive kernel is given; the general problem is not claimed, and priority over Merzlyakov's own partial results (Rational Groups, §37) is left unchecked. Per the author, GPT, Claude and Gemini were used in the research and in preparing the manuscript, the research process was organized with the author's own software Flare Router, and the author verified the proofs; earlier versions were also reviewed with Claude and Gemini, which reported no error in the main theorem (model checks, not peer review). Not checked by us; not in the Notebook."
+        "ru": "О. Хрулёв: критерий над алгебраически замкнутыми полями (версия 4 записи): для гладкой $G$ и замкнутой нормальной подсхемы $H$, $K=H\\cap G^\\circ$, отображение $G\\to G/H$ имеет рациональное сечение тогда и только тогда, когда $K$ гладкая и связная, $K\\cap(G^\\circ)_{\\mathrm{aff}}=K_{\\mathrm{aff}}$ и индуцированное отображение абелевых факторов $(G^\\circ)_{\\mathrm{ab}}\\to(Q^\\circ)_{\\mathrm{ab}}$ расщепляется; для аффинной $G$ достаточно гладкости и связности $K$ (новизна не заявляется). Над произвольными полями — лишь когомологические критерии (для конкретного расширения и для фиксированного редуктивного ядра) и условное обобщение на совершенные поля; общая задача решённой не объявлена, приоритет относительно частичных результатов самого Мерзлякова («Рациональные группы», §37) не проверен. По словам автора, в исследовании и подготовке рукописи использовались GPT, Claude и Gemini, исследование организовывалось собственной программой автора Flare Router, а доказательства автор проверил сам; предыдущие версии также проверялись с помощью Claude и Gemini, ошибок в основной теореме не найдено (это проверки моделями, а не рецензирование). Нами не проверено; в тетради нет.",
+        "en": "O. Khrulev: a criterion over algebraically closed fields (version 4 of the record): for smooth $G$ and closed normal subgroup scheme $H$, with $K=H\\cap G^\\circ$, the map $G\\to G/H$ has a rational section iff $K$ is smooth and connected, $K\\cap(G^\\circ)_{\\mathrm{aff}}=K_{\\mathrm{aff}}$, and the induced map of abelian-variety quotients $(G^\\circ)_{\\mathrm{ab}}\\to(Q^\\circ)_{\\mathrm{ab}}$ splits; for affine $G$ smoothness and connectedness of $K$ suffice (not claimed new). Over arbitrary fields only cohomological criteria (for a fixed extension and for a fixed reductive kernel) and a conditional extension to perfect fields are given; the general problem is not claimed, and priority over Merzlyakov's own partial results (Rational Groups, §37) is left unchecked. Per the author, GPT, Claude and Gemini were used in the research and in preparing the manuscript, the research process was organized with the author's own software Flare Router, and the author verified the proofs; earlier versions were also reviewed with Claude and Gemini, which reported no error in the main theorem (model checks, not peer review). Not checked by us; not in the Notebook."
       },
       "sources": [
         {
@@ -481,8 +485,8 @@
         }
       ],
       "text": {
-        "ru": "С. Тертой: отрицательный ответ уже для $L=Alt_5$ — та же группа, что в заметке А. Хенрикссона: $G=\\langle SL(2,5),2I\\rangle\\le GL(2,5)$ ($=SL_2(5)\\circ C_4$, порядок $240$, центр $C_4$) имеет те же размеры классов, что $SL(2,5)$, но не $SL(2,5)\\times A$; то же для любой $H$ с нетривиальным центром. Это противоречит указанному в тетради результату для $Alt_5$ (J. Algebra Appl., 2022): по словам автора, в последнем абзаце доказательства пробел — равенство $R=M(L)$ выводится из отсутствия абелева прямого множителя, а оно верно лишь при $R\\le T'$. Заявления об ИИ нет. Нами не проверено; в тетради нет.",
-        "en": "S. Tertooy: a negative answer already for $L=Alt_5$ — the same group as in A. Henriksson's note: $G=\\langle SL(2,5),2I\\rangle\\le GL(2,5)$ ($=SL_2(5)\\circ C_4$, order $240$, centre $C_4$) has the class sizes of $SL(2,5)$ but is not $SL(2,5)\\times A$; likewise for any $H$ with nontrivial centre. This contradicts the $Alt_5$ result cited in the Notebook (J. Algebra Appl., 2022): per the author, the last paragraph of its proof has a gap — $R=M(L)$ is inferred from the absence of an abelian direct factor, which is only valid if $R\\le T'$. No AI statement. Not checked by us; not in the Notebook."
+        "ru": "С. Тертой: отрицательный ответ уже для $L=Alt_5$ — та же группа, что в заметке А. Хенрикссона: $G=\\langle SL(2,5),2I\\rangle\\le GL(2,5)$ ($=SL_2(5)\\circ C_4$, порядок $240$, центр $C_4$) имеет те же размеры классов, что $SL(2,5)$, но не $SL(2,5)\\times A$; то же для любой $H$ с нетривиальным центром. Это противоречит указанному в тетради результату для $Alt_5$ (J. Algebra Appl., 2022): по словам автора, в последнем абзаце доказательства, по-видимому, пробел — равенство $R=M(L)$ выводится из отсутствия абелева прямого множителя, а оно верно лишь при $R\\le T'$. Заявления об ИИ нет. Нами не проверено; в тетради нет.",
+        "en": "S. Tertooy: a negative answer already for $L=Alt_5$ — the same group as in A. Henriksson's note: $G=\\langle SL(2,5),2I\\rangle\\le GL(2,5)$ ($=SL_2(5)\\circ C_4$, order $240$, centre $C_4$) has the class sizes of $SL(2,5)$ but is not $SL(2,5)\\times A$; likewise for any $H$ with nontrivial centre. This contradicts the $Alt_5$ result cited in the Notebook (J. Algebra Appl., 2022): per the author, the last paragraph of its proof appears to have a gap — $R=M(L)$ is inferred from the absence of an abelian direct factor, which is only valid if $R\\le T'$. No AI statement. Not checked by us; not in the Notebook."
       }
     },
     {
@@ -497,8 +501,8 @@
         }
       ],
       "text": {
-        "ru": "Н. Абдул-Хади: $|G_4|=2^{268}$, ступень нильпотентности $10$ (факторы нижнего центрального ряда ранга $4,6,8,18,24,44,60,60,32,12$). Доказательство с компьютером: конечность — через сертификат о гиперцентре и теорему Санова, порядок — вычисления в GAP/ANUPQ; в Lean 4 проверены лишь отдельные части, не вся теорема. Заявления об ИИ нет. Нами не проверено; в тетради нет.",
-        "en": "N. Abdul-Hadi: $|G_4|=2^{268}$, nilpotency class $10$ (lower central factors of ranks $4,6,8,18,24,44,60,60,32,12$). A computer-assisted proof: finiteness via a hypercentre certificate and Sanov's theorem, the order via GAP/ANUPQ computations; Lean 4 checks only components, not the whole theorem. No AI statement. Not checked by us; not in the Notebook."
+        "ru": "Н. Абдул-Хади: $|G_4|=2^{268}$, ступень нильпотентности $10$ (двоичные размерности факторов нижнего центрального ряда $4,6,8,18,24,44,60,60,32,12$). Доказательство с компьютером: конечность — через сертификат о гиперцентре и теорему Санова, порядок — вычисления в GAP/ANUPQ; в Lean 4 проверены лишь отдельные части, не вся теорема. Заявления об ИИ нет. Нами не проверено; в тетради нет.",
+        "en": "N. Abdul-Hadi: $|G_4|=2^{268}$, nilpotency class $10$ (lower central factors of binary dimensions $4,6,8,18,24,44,60,60,32,12$). A computer-assisted proof: finiteness via a hypercentre certificate and Sanov's theorem, the order via GAP/ANUPQ computations; Lean 4 checks only components, not the whole theorem. No AI statement. Not checked by us; not in the Notebook."
       }
     },
     {
@@ -554,8 +558,8 @@
       "kind": "recent",
       "date": "2026-12-15",
       "text": {
-        "en": "O. Khrulev: answer to part (a) — if a nonabelian Sylow 2-subgroup $T$ of a finite simple group has class $n$, then $\\exp(T)\\le 2^n$, and this is attained for every $n\\ge 2$ (e.g. by dihedral Sylow 2-subgroups of $PSL_2(q)$). The proof uses the classification of finite simple groups; part (d) is not addressed. Per the author, AI tools (GPT, Claude and Gemini) were used in the research and in preparing the manuscript, with the research organized by the author's own software Flare Router. Not checked by us; not in the Notebook.",
-        "ru": "О. Хрулёв: ответ на пункт a) — если неабелева силовская 2-подгруппа $T$ конечной простой группы имеет класс $n$, то $\\exp(T)\\le 2^n$, и оценка достигается при каждом $n\\ge 2$ (например, на диэдральных силовских 2-подгруппах $PSL_2(q)$). Доказательство использует классификацию конечных простых групп; пункт d) не рассматривается. По словам автора, инструменты ИИ (GPT, Claude и Gemini) использовались в исследовании и при подготовке рукописи, а работу организовывала его собственная программа Flare Router. Нами не проверено; в тетради нет."
+        "en": "O. Khrulev: answer to part (a) — if a nonabelian Sylow 2-subgroup $T$ of a finite simple group has class $n$, then $\\exp(T)\\le 2^n$, and this is attained for every $n\\ge 2$ (e.g. by dihedral Sylow 2-subgroups of $PSL_2(q)$). The proof uses the classification of finite simple groups; part (d) is not addressed. Per the author, AI tools (GPT, Claude and Gemini) were used in the research and in preparing the manuscript, with the research organized by the author's own software Flare Router, and the author verified the proofs. Not checked by us; not in the Notebook.",
+        "ru": "О. Хрулёв: ответ на пункт a) — если неабелева силовская 2-подгруппа $T$ конечной простой группы имеет класс $n$, то $\\exp(T)\\le 2^n$, и оценка достигается при каждом $n\\ge 2$ (например, на диэдральных силовских 2-подгруппах $PSL_2(q)$). Доказательство использует классификацию конечных простых групп; пункт d) не рассматривается. По словам автора, инструменты ИИ (GPT, Claude и Gemini) использовались в исследовании и при подготовке рукописи, а работу организовывала его собственная программа Flare Router, а доказательства автор проверил сам. Нами не проверено; в тетради нет."
       },
       "sources": [
         {
@@ -586,8 +590,8 @@
       "kind": "literature",
       "date": "2026-12-15",
       "text": {
-        "ru": "О. Хрулёв: понимает задачу по исходной русской формулировке (соотношения между неразложимыми радикалами, а не тождества) и даёт положительный ответ: если $S$ — конечная неабелева простая группа и $S<T\\le\\mathrm{Aut}(S)$, где $T/S$ — нетривиальная $p$-группа, то $\\mathrm{Rad}(T)\\,\\mathrm{Rad}(C_p)=\\mathrm{Rad}(S,C_p)\\,\\mathrm{Rad}(C_p)$ с различными неразложимыми сомножителями (например, $S=A_5$, $T=S_5$, $p=2$), так что полугруппа не свободна. Для английской формулировки (тождества) автор отмечает, что нетривиальных тождеств полугруппа не имеет, и это следует уже из теоремы Плоткина 1969 года о свободе. По словам автора, в исследовании и подготовке рукописи использовались GPT, Claude и Gemini, исследование организовывалось собственной программой автора Flare Router, а доказательства автор проверил сам. Нами не проверено; в тетради нет.",
-        "en": "O. Khrulev: reads the problem by its original Russian wording (relations between indecomposable radicals, not identities) and gives an affirmative answer: if $S$ is a finite nonabelian simple group and $S<T\\le\\mathrm{Aut}(S)$ with $T/S$ a nontrivial $p$-group, then $\\mathrm{Rad}(T)\\,\\mathrm{Rad}(C_p)=\\mathrm{Rad}(S,C_p)\\,\\mathrm{Rad}(C_p)$ with distinct indecomposable factors (e.g. $S=A_5$, $T=S_5$, $p=2$), so the semigroup is not free. For the English wording (identities) the author notes that the semigroup satisfies no nontrivial identity, which already follows from Plotkin's 1969 freeness theorem. Per the author, GPT, Claude and Gemini were used in the research and in preparing the manuscript, the research process was organized with the author's own software Flare Router, and the author verified the proofs. Not checked by us; not in the Notebook."
+        "ru": "О. Хрулёв: понимает задачу по исходной русской формулировке (соотношения между неразложимыми радикалами, а не тождества) и даёт положительный ответ: если $S$ — конечная неабелева простая группа и $S<T\\le\\mathrm{Aut}(S)$, где $T/S$ — нетривиальная $p$-группа, то $\\mathrm{Rad}(T)\\,\\mathrm{Rad}(C_p)=\\mathrm{Rad}(S,C_p)\\,\\mathrm{Rad}(C_p)$ с различными неразложимыми сомножителями (например, $S=A_5$, $T=S_5$, $p=2$), так что полугруппа не свободна. Для английской формулировки (тождества) автор отмечает, что нетривиальных тождеств полугруппа не имеет, и это следует уже из теоремы Плоткина 1969 года о свободе. По словам автора, в исследовании и подготовке рукописи использовались GPT, Claude и Gemini, исследование организовывалось собственной программой автора Flare Router, а доказательства автор проверил сам. Нами не проверено; в тетради нет (задача там числится открытой).",
+        "en": "O. Khrulev: reads the problem by its original Russian wording (relations between indecomposable radicals, not identities) and gives an affirmative answer: if $S$ is a finite nonabelian simple group and $S<T\\le\\mathrm{Aut}(S)$ with $T/S$ a nontrivial $p$-group, then $\\mathrm{Rad}(T)\\,\\mathrm{Rad}(C_p)=\\mathrm{Rad}(S,C_p)\\,\\mathrm{Rad}(C_p)$ with distinct indecomposable factors (e.g. $S=A_5$, $T=S_5$, $p=2$), so the semigroup is not free. For the English wording (identities) the author notes that the semigroup satisfies no nontrivial identity, which already follows from Plotkin's 1969 freeness theorem. Per the author, GPT, Claude and Gemini were used in the research and in preparing the manuscript, the research process was organized with the author's own software Flare Router, and the author verified the proofs. Not checked by us; not in the Notebook (the Notebook lists the problem as open)."
       },
       "sources": [
         {
@@ -2950,7 +2954,7 @@
       "name": "O. Khrulev",
       "system": {
         "ru": "Записи на Zenodo с декабря 2026 о задачах тетради и задачах Кэмерона (14 из них — 13–23 декабря); часть собрана в монографии «Четырнадцать задач Кэмерона и его соавторов»; два его более ранних решения тетрадь отмечает как непроверенные решения ИИ (9.70, 19.18). По словам автора, в исследовании и подготовке рукописей использовались GPT, Claude и Gemini, работу организует его собственная программа Flare Router, доказательства автор проверяет сам; новые версии учитывают замечания моделей Claude и Gemini. Рецензии людей нет.",
-        "en": "Zenodo records since December 2026 on Notebook problems and on Cameron's problems (14 of them on 13–23 December); some are collected in the monograph “Fourteen problems of Cameron and collaborators”; the Notebook marks two of his earlier solutions as unverified AI solutions (9.70, 19.18). Per the author, GPT, Claude and Gemini were used in the research and in preparing the manuscripts, the work is organized with his own software Flare Router, and he checks the proofs himself; revised versions respond to comments by Claude and Gemini. No human review."
+        "en": "Zenodo records since December 2026 on Notebook problems and on Cameron's problems (14 of them on 13–23 December); some are collected in the monograph “Fourteen problems of Cameron and collaborators”; the Notebook marks two of the author's earlier solutions as unverified AI solutions (9.70, 19.18). Per the author, GPT, Claude and Gemini were used in the research and in preparing the manuscripts, the work is organized with the author's own software Flare Router, and the author checks the proofs himself; revised versions respond to comments by Claude and Gemini. No human review."
       },
       "sources": [
         {
@@ -2967,7 +2971,7 @@
       "name": "A. Uyar",
       "system": {
         "ru": "Пять записей на Zenodo 15–16 декабря 2026 (задачи 2.84, 3.44, 8.79, 13.17, 17.1). По словам автора, ИИ-агенты для программирования под его управлением (система не названа) помогали в разработке математики, формализации, вычислениях и написании текста; каждая работа полностью формализована в Lean 4 / Mathlib и перепроверена несколькими независимыми ядрами; рецензии людей пока нет.",
-        "en": "Five Zenodo records on 15–16 December 2026 (problems 2.84, 3.44, 8.79, 13.17, 17.1). Per the author, AI coding agents operated by him (no system named) assisted with the mathematics, formalization, computation and writing; each paper is formalized end to end in Lean 4 / Mathlib and replayed with several independent kernels; no human review yet."
+        "en": "Five Zenodo records on 15–16 December 2026 (problems 2.84, 3.44, 8.79, 13.17, 17.1). Per the author, AI coding agents operated by the author (no system named) assisted with the mathematics, formalization, computation and writing; each paper is formalized end to end in Lean 4 / Mathlib and replayed with several independent kernels; no human review yet."
       },
       "sources": [
         {
@@ -3031,8 +3035,8 @@
     },
     {
       "date": "2026-12-23",
-      "ru": "Тетрадь: arXiv:1401.0300v52 без изменений. Новые заметки по работам 13–23 декабря (40 заметок по 39 задачам; каждая — после чтения первоисточника, решения нами не проверены): arXiv — 11.125 (Ма, Ян), 14.5 а) (Ян, Чжан), 14.46 частично (Чжан), 20.49 (Ли, Люй); Zenodo — О. Хрулёв (3.49, 4.24, 6.10, 6.11, 7.49, 7.54, 7.56, 9.70, 10.31, 10.35, 10.62, 10.65, 12.57, 17.41), А. Уяр (2.84, 3.44, 8.79, 13.17, 17.1), С. Тертой (10.27 а), 20.28 — оспаривает результат для $Alt_5$, приведённый в тетради), Н. Абдул-Хади (20.49, 20.50), Л. Гун, Л. Чжао, Э. Косме Льопес (13.8 б), 13.9, 21.66, 21.67), С. Али (20.51, 20.52), Т. И (21.119), Т. Хьюз (15.31), Д. Ли (20.100), Ю. Фэн (21.114, $2$-группы), Д. Дубац (20.17), Р. Патель (20.75, 20.76 — меньший контрпример). У заметки Б. Джейна о 20.51 добавлена новая запись Zenodo. В «Кто стоит за решениями ИИ» добавлены О. Хрулёв и А. Уяр.",
-      "en": "Notebook: arXiv:1401.0300v52 unchanged. New notes on work of 13–23 December (40 notes on 39 problems; each written after reading the primary source; the solutions are not checked by us): arXiv — 11.125 (Ma, Yang), 14.5 a) (Yang, Zhang), 14.46 in part (Zhang), 20.49 (Li, Lv); Zenodo — O. Khrulev (3.49, 4.24, 6.10, 6.11, 7.49, 7.54, 7.56, 9.70, 10.31, 10.35, 10.62, 10.65, 12.57, 17.41), A. Uyar (2.84, 3.44, 8.79, 13.17, 17.1), S. Tertooy (10.27 a), 20.28 — disputing the $Alt_5$ result the Notebook cites), N. Abdul-Hadi (20.49, 20.50), L. Gong, L. Zhao, E. Cosme Llópez (13.8 b), 13.9, 21.66, 21.67), S. Ali (20.51, 20.52), T. Yi (21.119), T. B. Hughes (15.31), D. Li (20.100), Y. Feng (21.114, $2$-groups), D. Dubats (20.17), R. Patel (20.75, 20.76 — a smaller counterexample). B. Jain's note on 20.51 gets his new Zenodo record. O. Khrulev and A. Uyar added to “Who is behind the AI solutions”."
+      "ru": "Тетрадь: arXiv:1401.0300v52 без изменений. Новые заметки по работам 13–23 декабря (40 заметок по 39 задачам; каждая — после чтения первоисточника, решения нами не проверены): arXiv — 11.125 (Ма, Ян), 14.5 а) (Ян, Чжан), 14.46 частично (Чжан), 20.49 (Ли, Люй); Zenodo — О. Хрулёв (3.49, 4.24, 6.10, 6.11, 7.49, 7.54, 7.56, 9.70, 10.31, 10.35, 10.62, 10.65, 12.57, 17.41), А. Уяр (2.84, 3.44, 8.79, 13.17, 17.1), С. Тертой (10.27 а), 20.28 — оспаривает результат для $Alt_5$, приведённый в тетради), Н. Абдул-Хади (20.49, 20.50), Л. Гун, Л. Чжао, Э. Косме Льопес (13.8 б), 13.9, 21.66, 21.67), С. Али (20.51, 20.52), Т. И (21.119), Т. Хьюз (15.31), Д. Ли (20.100), Ю. Фэн (21.114, $2$-группы), Д. Дубац (20.17), Р. Патель (20.75, 20.76 — меньший контрпример). У заметки Б. Джейна о 20.51 добавлена новая запись Zenodo. Задача 17.1: первым положительный ответ дал проект Nilradical (А. Риццоли, 12 декабря); его запись мы ещё не прочли — на следующую неделю. В «Кто стоит за решениями ИИ» добавлены О. Хрулёв и А. Уяр.",
+      "en": "Notebook: arXiv:1401.0300v52 unchanged. New notes on work of 13–23 December (40 notes on 39 problems; each written after reading the primary source; the solutions are not checked by us): arXiv — 11.125 (Ma, Yang), 14.5 a) (Yang, Zhang), 14.46 in part (Zhang), 20.49 (Li, Lv); Zenodo — O. Khrulev (3.49, 4.24, 6.10, 6.11, 7.49, 7.54, 7.56, 9.70, 10.31, 10.35, 10.62, 10.65, 12.57, 17.41), A. Uyar (2.84, 3.44, 8.79, 13.17, 17.1), S. Tertooy (10.27 a), 20.28 — disputing the $Alt_5$ result the Notebook cites), N. Abdul-Hadi (20.49, 20.50), L. Gong, L. Zhao, E. Cosme Llópez (13.8 b), 13.9, 21.66, 21.67), S. Ali (20.51, 20.52), T. Yi (21.119), T. B. Hughes (15.31), D. Li (20.100), Y. Feng (21.114, $2$-groups), D. Dubats (20.17), R. Patel (20.75, 20.76 — a smaller counterexample). B. Jain's note on 20.51 gets a new Zenodo record by the same author. Problem 17.1: the first affirmative answer came from the Nilradical project (A. Rizzoli, 12 December); we have not read that record yet — next week. O. Khrulev and A. Uyar added to “Who is behind the AI solutions”."
     }
   ],
   "zenodo_dates": {
