@@ -1,9 +1,16 @@
 # dimension-subrings
 
-Computations and a Lean formalization around one open question about dimension subgroups:
+Computations and a Lean formalization around one question about dimension subgroups, now solved:
 
 > **Is $D_5(G) \subseteq \gamma_4(G)$ for every group $G$?**
 > (*The Kourovka notebook*, Problem 20.84.)
+
+**Solved: yes, for every group.** The proof was found by Max Marchenko and is fully formalized in
+Lean 4: **[madoka-wizard/fifth-dimension-subgroup](https://github.com/madoka-wizard/fifth-dimension-subgroup)**
+(December 2026). Another proof is due to A. Tursunbaev,
+[arXiv:2612.21283](https://arxiv.org/abs/2612.21283). The solution was not obtained here: this
+repository holds our earlier partial results, by exact computation, and is kept as their record. The
+text below was written while the question was open.
 
 Here $\Delta$ is the augmentation ideal of the integral group ring $\mathbb Z[G]$,
 $D_n(G) = G \cap (1 + \Delta^n)$ is the $n$-th dimension subgroup, and $\gamma_n(G)$ is the lower
@@ -96,6 +103,9 @@ can go to a remote machine through [`remote/`](remote/README.md).
 
 ## Related
 
+* The solution of Problem 20.84: M. Marchenko,
+  <https://github.com/madoka-wizard/fifth-dimension-subgroup> (Lean 4); another proof:
+  A. Tursunbaev, [arXiv:2612.21283](https://arxiv.org/abs/2612.21283).
 * V. Ionin, R. Mikhailov, T. Petrov, *Dimension subrings of Lie rings*,
   [arXiv:2610.02042](https://arxiv.org/abs/2610.02042) (2026);
   formalization: <https://github.com/TimmPeterson/lie-algebras>.
