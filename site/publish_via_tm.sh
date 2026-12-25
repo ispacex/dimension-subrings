@@ -20,7 +20,8 @@
 #   3. tm fetch; check that manifest.txt names the commits of step 1; unpack site.tar.gz into a fresh
 #      directory; check every file against files.sha256, and the guard: index.html, paper.html,
 #      blueprint/index.html, ru/index.html, kernel.html, kourovka.html, ru/kourovka.html, search-index.json non-empty.
-#   4. rsync --delete into a clean clone of ispacex/d5 (D5_CLONE, default ~/.cache/d5-publish/d5);
+#   4. rsync --delete into a clean clone of ispacex/d5 (D5_CLONE, default ~/.cache/d5-publish/d5),
+#      all but its README.md, which is written by hand there;
 #      stop if a file would be deleted (renames count as deletions; --allow-deletions if meant), stop
 #      with "no difference" if nothing changed; print what changed. --dry-run stops here and leaves
 #      the clone staged, for a look.
@@ -155,7 +156,7 @@ REGISTRY=$(awk '$1 == "registry" {print $2 " sha256 " $3}' "$M")
 [ -n "$(awk '$1 == "sitesearch" {print $2}' "$M")" ] || die "manifest of $JOB has no sitesearch line"
 
 # 4. into the clone of ispacex/d5
-rsync -a --delete --exclude .git "$S/site/" "$D5_CLONE/"
+rsync -a --delete --exclude .git --exclude /README.md "$S/site/" "$D5_CLONE/"
 git -C "$D5_CLONE" add -A
 if git -C "$D5_CLONE" diff --cached --quiet; then
   say "no difference from the live site: nothing to publish"
