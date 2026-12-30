@@ -2,6 +2,1574 @@
   "checked": "2026-12-30",
   "notes": [
     {
+      "problem": "2.25",
+      "kind": "recent",
+      "date": "2026-12-14",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 2.25 a)",
+          "url": "https://nilradical.ai/results/kourovka-2-25a/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: пункт (a): критерий конечности числа двусторонних порядков группы $G$: по подгруппам, прошедшим комбинаторную проверку знаков, и их ненулевым вещественным характерам строится явное семейство подмножеств $G$, и порядков конечно много в точности тогда, когда это семейство конечно. Это критерий, а не список групп. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: part (a): a criterion for a group $G$ to have only finitely many bi-orders: an explicit family of subsets of $G$ is built from the subgroups passing a combinatorial sign test and their nonzero real characters, and the number of orders is finite exactly when this family is finite. It is a criterion, not a list of groups. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "3.48",
+      "kind": "recent",
+      "date": "2026-12-14",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 3.48",
+          "url": "https://nilradical.ai/results/kourovka-3-48/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: критерий неразложимости наследственного радикала в терминах цепей пар групп и проверки расширений ограниченной мощности; для радикалов из локально конечных $p$-групп всё проверяется внутри этого класса. Явного списка неразложимых радикалов нет. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: a criterion for a hereditary radical to be indecomposable, in terms of chains of pairs of groups and tests on extensions of bounded cardinality; for radicals consisting of locally finite $p$-groups everything is tested inside that class. There is no explicit list of the indecomposable radicals. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "5.16",
+      "kind": "recent",
+      "date": "2026-12-14",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 5.16",
+          "url": "https://nilradical.ai/results/kourovka-5-16/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: нет: есть счётная группа, все конечно порождённые подгруппы которой линейны над $\\mathbb C$ (степень зависит от подгруппы), не вложимая ни в какую конечно представленную группу. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: no: there is a countable group all of whose finitely generated subgroups are linear over $\\mathbb C$ (the degree depends on the subgroup) that embeds in no finitely presented group. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "6.2",
+      "kind": "recent",
+      "date": "2026-12-14",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 6.2",
+          "url": "https://nilradical.ai/results/kourovka-6-2/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: критерий на графе некоммутирования смежных классов $G/Z(G)$ (через ультрафильтры, а при конечной $G/Z(G)$ — через конечную проверку) и параметризация всех таких групп центральными расширениями с точностью до изоморфизма. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: a criterion on the non-commuting graph of the cosets forming $G/Z(G)$ (via ultrafilters, and by a finite test when $G/Z(G)$ is finite), and a parametrization of all such groups by central extensions up to isomorphism. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "7.39",
+      "kind": "recent",
+      "date": "2026-12-14",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 7.39",
+          "url": "https://nilradical.ai/results/kourovka-7-39/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: (a) нет: $N^{ab}$ конечна при каждом $\\sigma$ только для $p=2,3,5$ — при $p\\ge7$ она бесконечна уже для $\\sigma\\equiv1$; (b) дан критерий: $N^{ab}$ конечна тогда и только тогда, когда отличен от нуля явный определитель, зависящий от $\\sigma$ по модулю $p$ (размер матрицы растёт с $p$). При $\\sigma\\equiv1$ последнее соотношение, как отмечает проект, излишне; заметим, что с этим не согласуется замечание условия о $p=43$ в буквальном прочтении. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: (a) no: $N^{ab}$ is finite for every $\\sigma$ only for $p=2,3,5$ — for $p\\ge7$ it is infinite already for $\\sigma\\equiv1$; (b) a criterion is given: $N^{ab}$ is finite iff an explicit determinant depending on $\\sigma$ modulo $p$ is nonzero (the matrix grows with $p$). For $\\sigma\\equiv1$ the last relation is redundant, as the project notes; we remark that this does not agree with the statement's remark on $p=43$ read literally. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "8.14",
+      "kind": "partial",
+      "date": "2026-12-14",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 8.14 b)",
+          "url": "https://nilradical.ai/results/kourovka-8-14b/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: пункт (b), нет для класса $L\\mathfrak N^{+}$: есть экзистенциально замкнутая в нём группа, не являющаяся характеристически простой. Три класса локально разрешимых групп не рассматриваются. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: part (b), no for the class $L\\mathfrak N^{+}$: there is a group existentially closed in it that is not characteristically simple. The three classes of locally soluble groups are not treated. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "9.44",
+      "kind": "recent",
+      "date": "2026-12-14",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 9.44",
+          "url": "https://nilradical.ai/results/kourovka-9-44/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: критерий для всех хаусдорфовых топологических групп: слойная компактность равносильна росту разделённых множеств — для каждых $r\\ge2$ и компакта $K$ есть компакт $L$ такой, что для любого $L$-разделённого множества $A\\ni1$ из $r$ элементов в $AA$ есть $K$-разделённое множество из $r+1$ элементов. Структурного описания нет. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: a criterion for all Hausdorff topological groups: layer compactness is equivalent to growth of separated sets — for every $r\\ge2$ and compact $K$ there is a compact $L$ such that, for every $L$-separated set $A\\ni1$ of $r$ elements, $AA$ contains a $K$-separated set of $r+1$ elements. There is no structural description. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "12.23",
+      "kind": "partial",
+      "date": "2026-12-14",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 12.23",
+          "url": "https://nilradical.ai/results/kourovka-12-23/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: точная рекуррентная формула по подмножествам группы $\\mathbb S_n$, которая определяет индекс при каждом $n$, но требует таблицы размера порядка $n!\\cdot2^{n!}$, и новая нижняя оценка: индекс больше $k$, если $r^3\\le n$ и $(r+1)k^3\\le2^r$ для некоторого $r$. Явной формулы для индекса нет. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: an exact recurrence over subsets of $\\mathbb S_n$ that determines the index for every $n$ but needs a table of size about $n!\\cdot2^{n!}$, and a new lower bound: the index exceeds $k$ if $r^3\\le n$ and $(r+1)k^3\\le2^r$ for some $r$. There is no closed formula for the index. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "12.34",
+      "kind": "recent",
+      "date": "2026-12-14",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 12.34",
+          "url": "https://nilradical.ai/results/kourovka-12-34/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: необходимое и достаточное условие: сумма кубов степеней выражена через средние по наборам коммутаторов в расширении с абелевым ядром, так что неравенство проверяется по факторгруппе и коммутаторам. Структурного списка групп нет. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: a necessary and sufficient condition: the sum of cubes of the degrees is expressed through averages over tuples of commutators in an extension with abelian kernel, so the inequality is tested on the quotient and the commutators. There is no structural list of groups. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "12.54",
+      "kind": "recent",
+      "date": "2026-12-14",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 12.54",
+          "url": "https://nilradical.ai/results/kourovka-12-54/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: да: есть нормальнозначная $l$-группа $G$, решётка выпуклых $l$-подгрупп которой не изоморфна $C(A)$ ни для какой абелевой $l$-группы $A$. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: yes: there is a normal valued $l$-group $G$ whose lattice of convex $l$-subgroups is not isomorphic to $C(A)$ for any abelian $l$-group $A$. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "13.41",
+      "kind": "recent",
+      "date": "2026-12-14",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 13.41",
+          "url": "https://nilradical.ai/results/kourovka-13-41/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: нет, общая элементарная теория таких групп (для всех линейно упорядоченных абелевых $\\Lambda$) алгоритмически неразрешима. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: no, the common elementary theory of these groups (over all linearly ordered abelian $\\Lambda$) is undecidable. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "14.17",
+      "kind": "recent",
+      "date": "2026-12-14",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 14.17",
+          "url": "https://nilradical.ai/results/kourovka-14-17/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: явное бесконечное копредставление: две бесконечные серии образующих и в качестве соотношений — все положительные слова длины не больше $30$, действующие тождественно. Конечного множества образующих нет (Т. Сато). Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: an explicit infinite presentation: two infinite series of generators and, as relations, all positive words of length at most $30$ that act trivially. There is no finite generating set (T. Satoh). The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "15.104",
+      "kind": "recent",
+      "date": "2026-12-14",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 15.104",
+          "url": "https://nilradical.ai/results/kourovka-15-104/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: нет уже при $n=2$: для $w=[u,xux^{-1}]$, $u=[x^4,y]$, есть финитно аппроксимируемая группа с тождеством $w^2=1$, в которой произведение двух значений $w$ имеет бесконечный порядок. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: no, already for $n=2$: for $w=[u,xux^{-1}]$, $u=[x^4,y]$, there is a residually finite group satisfying $w^2=1$ in which a product of two values of $w$ has infinite order. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "17.45",
+      "kind": "recent",
+      "date": "2026-12-14",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 17.45 c)",
+          "url": "https://nilradical.ai/results/kourovka-17-45c/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: пункт (c), нет: в $GL_6(23)$ есть холлова подгруппа порядка $5\\cdot11^6$ с силовской башней, не являющаяся сильно пронормальной. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: part (c), no: $GL_6(23)$ has a Hall subgroup of order $5\\cdot11^6$ with a Sylow tower that is not strongly pronormal. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "20.111",
+      "kind": "recent",
+      "date": "2026-12-14",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 20.111",
+          "url": "https://nilradical.ai/results/kourovka-20-111/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: да: пример — группа подстановок $(x+f,\\,y+g)$ с формальными степенными рядами $f,g$ над $\\mathbb F_3$ без членов степени меньше $2$, самоподобно действующая на троичном дереве. Группа несчётна. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: yes: the example is the group of substitutions $(x+f,\\,y+g)$ with formal power series $f,g$ over $\\mathbb F_3$ having no terms of degree below $2$, acting self-similarly on the ternary tree. The group is uncountable. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "2.28",
+      "kind": "recent",
+      "date": "2026-12-13",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 2.28",
+          "url": "https://nilradical.ai/results/kourovka-2-28/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: да: каждая двусторонне упорядоченная группа вкладывается с сохранением порядка в группу, где любой двусторонне инвариантный частичный порядок продолжается до линейного. Для свободных групп это доказал В. М. Копытов. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: yes: every bi-ordered group embeds, preserving the order, in a group on which every bi-invariant partial order extends to a total one. For free groups this was proved by V. M. Kopytov. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "4.19",
+      "kind": "partial",
+      "date": "2026-12-13",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 4.19",
+          "url": "https://nilradical.ai/results/kourovka-4-19/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: для любой локально конечной $Q$ есть локально конечная локально разрешимая $R$ такая, что все максимальные локально разрешимые подгруппы в $Q\\times R$ изоморфны $R$, так что условие изоморфности строения почти не ограничивает. Если же все такие подгруппы сопряжены, то конечные факторгруппы разрешимы; для финитно аппроксимируемых локально конечных групп сопряжённость равносильна локальной разрешимости. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: for every locally finite $Q$ there is a locally finite, locally soluble $R$ such that all maximal locally soluble subgroups of $Q\\times R$ are isomorphic to $R$, so the isomorphism condition restricts the structure very little. If all such subgroups are conjugate, then finite quotients are soluble; for residually finite locally finite groups conjugacy is equivalent to local solubility. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "5.44",
+      "kind": "recent",
+      "date": "2026-12-13",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 5.44",
+          "url": "https://nilradical.ai/results/kourovka-5-44/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: нет: есть нетривиальное многообразие групп, в любом представлении которого объединением неразложимых подмногообразий любое одно слагаемое можно выбросить. По письменному рассуждению (вне Lean), его можно взять локально конечным. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: no: there is a nontrivial variety of groups such that, whenever it is the union of indecomposable subvarieties, any single member can be dropped. By a written argument (outside Lean), it can be taken locally finite. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "6.1",
+      "kind": "recent",
+      "date": "2026-12-13",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 6.1",
+          "url": "https://nilradical.ai/results/kourovka-6-1/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: параметризация: такие группы — в точности прямые пределы направленных систем конечных групп, в которых от каждой группы есть вложение, удовлетворяющее явному конечному условию на централизаторы элементов примарного порядка; дан и критерий изоморфизма. Это не структурный список. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: a parametrization: these groups are exactly the direct limits of directed systems of finite groups in which each group has an embedding satisfying an explicit finite condition on centralizers of elements of prime-power order; an isomorphism criterion is also given. It is not a structural list. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "6.29",
+      "kind": "recent",
+      "date": "2026-12-13",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 6.29",
+          "url": "https://nilradical.ai/results/kourovka-6-29/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: нет: группа $V\\rtimes B$ порядка $32\\,928$, где $V=\\mathbb F_7^2$, а $B$ — матрицы с определителем $\\pm1$, — полная группа топологических автоморфизмов некоторой компактной группы, но не группа автоморфизмов никакой дискретной группы. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: no: the group $V\\rtimes B$ of order $32{,}928$, where $V=\\mathbb F_7^2$ and $B$ consists of the matrices of determinant $\\pm1$, is the full group of topological automorphisms of some compact group but not the automorphism group of any discrete group. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "8.62",
+      "kind": "recent",
+      "date": "2026-12-13",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 8.62",
+          "url": "https://nilradical.ai/results/kourovka-8-62/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: критерий для всех локально компактных групп: пространство компактно тогда и только тогда, когда некомпактные замкнутые нормальные подгруппы удовлетворяют условию обрыва убывающих цепей и выполнено явное условие конечного покрытия в терминах нормальных замыканий отдельных элементов. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: a criterion for all locally compact groups: the space is compact iff noncompact closed normal subgroups satisfy the descending chain condition and an explicit finite cover condition holds in terms of normal closures of single elements. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "9.57",
+      "kind": "recent",
+      "date": "2026-12-13",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 9.57",
+          "url": "https://nilradical.ai/results/kourovka-9-57/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: необходимое и достаточное условие: дистрибутивность решётки подформаций достаточно проверять на тройках особых минимальных нормальных подгрупп групп из формации, через накрытие группы и три её фактора. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: a necessary and sufficient condition: distributivity of the lattice of subformations need only be tested on triples of special minimal normal subgroups of members of the formation, through a cover of the group and its three quotients. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "12.6",
+      "kind": "recent",
+      "date": "2026-12-13",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 12.6",
+          "url": "https://nilradical.ai/results/kourovka-12-6/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: нет: контрпример при $p=7$; по письменной конструкции, $G$ порождается двумя элементами и разрешима ступени не выше $6$, а $G/C_G(H^G)\\cong C_3^6\\rtimes C_7$. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: no: a counterexample at $p=7$; in the written construction $G$ is two-generated and soluble of derived length at most $6$, and $G/C_G(H^G)\\cong C_3^6\\rtimes C_7$. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "17.15",
+      "kind": "recent",
+      "date": "2026-12-13",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 17.15",
+          "url": "https://nilradical.ai/results/kourovka-17-15/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: алгоритм, выдающий для каждого $f$ эффективно заданное, вообще говоря бесконечное, множество образующих группы $G_f$ с разрешимым вхождением и единственной нормальной формой элементов. Конечного множества образующих может не быть уже для $f=x$ в $\\mathbb Z[x,y]$. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: an algorithm that, for every $f$, outputs an effectively described, in general infinite, generating set of $G_f$ with decidable membership and unique normal forms of elements. A finite generating set may fail to exist already for $f=x$ in $\\mathbb Z[x,y]$. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "18.28",
+      "kind": "recent",
+      "date": "2026-12-13",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 18.28",
+          "url": "https://nilradical.ai/results/kourovka-18-28/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: да для непустых подформаций: любая непустая подформация формации $\\mathrm{form}(G)$ порождается одной конечной группой. Разрешимый случай раньше разобрали Брайант, Брайс и Хартли. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: yes for nonempty subformations: every nonempty subformation of $\\mathrm{form}(G)$ is generated by one finite group. The soluble case was treated earlier by Bryant, Bryce and Hartley. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "18.29",
+      "kind": "recent",
+      "date": "2026-12-13",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 18.29",
+          "url": "https://nilradical.ai/results/kourovka-18-29/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: да; более того, такой класс $\\mathfrak F$ замкнут относительно подгрупп и описывается разбиением множества простых чисел: $p$-элементы и $q$-элементы для $p,q$ из разных блоков перестановочны. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: yes; moreover, such a class $\\mathfrak F$ is closed under subgroups and is described by a partition of its set of primes: $p$-elements and $q$-elements commute for $p,q$ in different blocks. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "21.116",
+      "kind": "recent",
+      "date": "2026-12-13",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 21.116",
+          "url": "https://nilradical.ai/results/kourovka-21-116/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: нет: есть ветвящаяся группа с ненулевыми вторыми ограниченными когомологиями; конечно порождённый пример дан только в письменном рассуждении вне Lean. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: no: there is a branch group with nonzero second bounded cohomology; a finitely generated example is given only in a written argument outside Lean. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "21.122",
+      "kind": "recent",
+      "date": "2026-12-13",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 21.122",
+          "url": "https://nilradical.ai/results/kourovka-21-122/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: нет: есть проконечная группа, в которой множество значений слова $x^4$ счётно и бесконечно. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: no: there is a profinite group in which the set of values of the word $x^4$ is countably infinite. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "3.45",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 3.45",
+          "url": "https://nilradical.ai/results/kourovka-3-45/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: нет: есть наследственный радикал $\\mathfrak X$ и локально нильпотентная группа $G$ без кручения с элементом $x\\notin\\mathfrak X(G)$, для которого $x^2\\in\\mathfrak X(G)$. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: no: there are a hereditary radical $\\mathfrak X$ and a torsion-free locally nilpotent group $G$ with an element $x\\notin\\mathfrak X(G)$ such that $x^2\\in\\mathfrak X(G)$. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "4.9",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 4.9",
+          "url": "https://nilradical.ai/results/kourovka-4-9/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: нет: построена конечно порождённая нильпотентная группа $G$ без кручения, у которой группы $\\alpha^iG$ и $\\alpha^jG$ неизоморфны при любых различных $i,j\\ge1$. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: no: a finitely generated torsion-free nilpotent group $G$ is built for which $\\alpha^iG$ and $\\alpha^jG$ are non-isomorphic for all distinct $i,j\\ge1$. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "5.5",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 5.5",
+          "url": "https://nilradical.ai/results/kourovka-5-5/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: нет: построена трёхпорождённая абелево-полициклическая группа, которая не вкладывается в $\\mathrm{Aut}(M)$ ни для какой конечно порождённой метабелевой группы $M$. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: no: a three-generator abelian-by-polycyclic group is built that does not embed in $\\mathrm{Aut}(M)$ for any finitely generated metabelian group $M$. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "6.39",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 6.39",
+          "url": "https://nilradical.ai/results/kourovka-6-39/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: да на последний вопрос: есть радикальный класс, замкнутый относительно декартовых произведений, содержащий все абелевы группы и отличный от класса всех групп. Вопрос об определимости формулами остаётся вне результата. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: yes to the last question: there is a radical class closed under Cartesian products that contains all abelian groups and differs from the class of all groups. The question about definability by formulae is outside the result. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "8.33",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 8.33",
+          "url": "https://nilradical.ai/results/kourovka-8-33/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: критерий: равенство верно тогда и только тогда, когда на группе есть функция со значениями в $\\{0,1,\\frac12,\\frac13,\\dots\\}$, равная нулю в точности на $\\langle b\\rangle$, постоянная на смежных классах $x\\langle b\\rangle$ и такая, что её сдвиги $x\\mapsto f(xa^k)$, $k\\ge0$, образуют вполне ограниченное семейство в равномерной норме. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: a criterion: the equality holds iff the group carries a function with values in $\\{0,1,\\frac12,\\frac13,\\dots\\}$ that vanishes exactly on $\\langle b\\rangle$, is constant on the cosets $x\\langle b\\rangle$, and whose translates $x\\mapsto f(xa^k)$, $k\\ge0$, form a totally bounded family in the uniform norm. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "8.45",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 8.45",
+          "url": "https://nilradical.ai/results/kourovka-8-45/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: необходимое и достаточное условие на пару классов: замыкание любого множества слов по двум правилам (проверки гомоморфизмами в $\\mathfrak X$ и в $\\mathfrak Y$) должно содержать всё, что видят проверки в $\\mathfrak X\\cap\\mathfrak Y$. Кроме того, наследственный класс $\\mathfrak X$ годится в паре с любым $\\mathfrak Y$ тогда и только тогда, когда он — многообразие. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: a necessary and sufficient condition on a pair of classes: the closure of any set of words under two rules (tests by homomorphisms into $\\mathfrak X$ and into $\\mathfrak Y$) must contain everything seen by tests into $\\mathfrak X\\cap\\mathfrak Y$. Moreover, a hereditary class $\\mathfrak X$ works with every $\\mathfrak Y$ iff it is a variety. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "8.50",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 8.50",
+          "url": "https://nilradical.ai/results/kourovka-8-50/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: да, вопреки гипотезе П. Ноймана: есть конечно порождённая метабелева группа $G$ и ненулевой циклический $\\mathbb ZG$-модуль $V\\cong V\\oplus V$; по письменному рассуждению (вне Lean), годится и $G=\\mathbb Z\\wr\\mathbb Z$. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: yes, contrary to P. Neumann's conjecture: there are a finitely generated metabelian group $G$ and a nonzero cyclic $\\mathbb ZG$-module $V\\cong V\\oplus V$; by a written argument (outside Lean), $G=\\mathbb Z\\wr\\mathbb Z$ also works. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "8.55",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 8.55",
+          "url": "https://nilradical.ai/results/kourovka-8-55/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: да: квазимногообразия с нетривиальным тождеством образуют относительно умножения свободный моноид, а без тривиального класса — свободную полугруппу. Важные частные случаи раньше доказал А. Н. Фёдоров. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: yes: the quasivarieties with a nontrivial identity form a free monoid under multiplication, and a free semigroup once the trivial class is removed. Important cases were proved earlier by A. N. Fëdorov. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "8.59",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 8.59",
+          "url": "https://nilradical.ai/results/kourovka-8-59/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: да, для любой хаусдорфовой локально компактной группы, все конечно порождённые подгруппы которой нильпотентны. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: yes, for every Hausdorff locally compact group all of whose finitely generated subgroups are nilpotent. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "8.86",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 8.86",
+          "url": "https://nilradical.ai/results/kourovka-8-86/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: да: некомпактная хаусдорфова локально компактная локально нильпотентная группа, все собственные замкнутые подгруппы которой компактны, абелева. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: yes: a noncompact Hausdorff locally compact locally nilpotent group all of whose proper closed subgroups are compact is abelian. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "9.14",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 9.14",
+          "url": "https://nilradical.ai/results/kourovka-9-14/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: да: группа, порождённая любым семейством попарно перестановочных ($AB=BA$ как множества) периодических абелевых подгрупп, локально конечна. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: yes: a group generated by any family of pairwise permutable ($AB=BA$ as sets) periodic abelian subgroups is locally finite. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "9.37",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 9.37",
+          "url": "https://nilradical.ai/results/kourovka-9-37/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: нет: есть компактно порождённая локально компактная группа, все топологически конечно порождённые замкнутые подгруппы которой разрешимы, с неединичным элементом, лежащим в ядре каждого гомоморфизма в разрешимую группу. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: no: there is a compactly generated locally compact group, all of whose topologically finitely generated closed subgroups are soluble, with a nontrivial element in the kernel of every homomorphism to a soluble group. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "9.39",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 9.39",
+          "url": "https://nilradical.ai/results/kourovka-9-39/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: да в ZFC, для каждого $\\mathfrak m$ между $\\aleph_0$ и $2^{\\aleph_0}$; раньше это было известно при аксиоме Мартина (Шелах и Томас). Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: yes in ZFC, for every $\\mathfrak m$ between $\\aleph_0$ and $2^{\\aleph_0}$; this was known under Martin's Axiom (Shelah and Thomas). The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "9.65",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 9.65",
+          "url": "https://nilradical.ai/results/kourovka-9-65/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: нет: есть локально разрешимая группа $G=AB$ с периодическими $A$ и $B$, содержащая элемент бесконечного порядка. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: no: there is a locally soluble group $G=AB$ with $A$ and $B$ periodic that contains an element of infinite order. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "10.3",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 10.3",
+          "url": "https://nilradical.ai/results/kourovka-10-3/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: критерий на языке базисов смешанных тождеств: минимальность равносильна двум условиям на одновременную подстановку слов вместо коэффициентов — для каждой конечной системы и компактности для бесконечных. Явного списка нет. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: a criterion in terms of bases of mixed identities: minimality is equivalent to two conditions on simultaneous substitution of words for coefficients — one for every finite system and a compactness condition for infinite ones. There is no explicit list. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "10.8",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 10.8",
+          "url": "https://nilradical.ai/results/kourovka-10-8/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: да: есть хаусдорфова топологическая группа, не вложимая топологически в мультипликативную полугруппу никакого топологического кольца. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: yes: there is a Hausdorff topological group with no topological embedding in the multiplicative semigroup of any topological ring. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "10.12",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 10.12",
+          "url": "https://nilradical.ai/results/kourovka-10-12/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: да: есть конечно порождённая полугруппа с сокращением субэкспоненциального роста, группа левых частных которой имеет экспоненциальный рост. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: yes: there is a finitely generated cancellative semigroup of subexponential growth whose group of left quotients has exponential growth. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "10.19",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 10.19",
+          "url": "https://nilradical.ai/results/kourovka-10-19/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: критерий для всех ассоциативных радикальных колец: для каждого элемента должны совпадать два явно заданных замыкания, и ещё два аддитивных условия должны выполняться для пар элементов; для конечных колец нечётного порядка достаточно первого условия. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: a criterion for all associative radical rings: two explicitly defined closures of each element must coincide, and two further additive conditions must hold for pairs of elements; for finite rings of odd order the first condition suffices. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "10.55",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 10.55",
+          "url": "https://nilradical.ai/results/kourovka-10-55/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: критерий для всех абелевых $p$-групп $A$: через действия кольца эндоморфизмов на $A[p]$ и $A/pA$ — отсутствие полных отделимых убывающих цепей и условие на бесконечные матрицы. Как отмечает проект, алгоритма по инвариантам Ульма это не даёт. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: a criterion for all abelian $p$-groups $A$, through the actions of the endomorphism ring on $A[p]$ and $A/pA$: absence of complete separated descending chains and a condition on infinite matrices. As the project notes, it gives no algorithm from Ulm invariants. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "11.50",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 11.50",
+          "url": "https://nilradical.ai/results/kourovka-11-50/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: описаны все изоморфизмы между группами $X_f$ и $X_g$ при фиксированных $A$, $C$, $n$: они взаимно однозначно соответствуют явным тройкам из двух эндоморфизмов группы $A\\oplus C$ и подгруппы. При $nC=0$ так получаются все расширения. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: all isomorphisms between the groups $X_f$ and $X_g$ for fixed $A$, $C$, $n$ are described: they correspond bijectively to explicit triples of two endomorphisms of $A\\oplus C$ and a subgroup. If $nC=0$, all extensions arise in this way. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "11.69",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 11.69",
+          "url": "https://nilradical.ai/results/kourovka-11-69/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: критерий и параметризация: каждая такая группа восстанавливается по стабилизатору неупорядоченной пары точек и одной перестановке, удовлетворяющим явному условию на произведения; дан и критерий изоморфизма действий. Списка групп нет. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: a criterion and a parametrization: every such group is recovered from the stabilizer of an unordered pair of points and one permutation satisfying an explicit condition on products; a criterion for isomorphism of the actions is also given. There is no list of groups. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "11.89",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 11.89",
+          "url": "https://nilradical.ai/results/kourovka-11-89/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: критерий для любого бесконечного $k$: абелева группа $A$ — такой образ тогда и только тогда, когда $|A|\\le2^k$ и есть гомоморфизм в $A$ из группы ограниченных функций $k\\to\\mathbb Z$, для которого разрешимы явные счётные системы уравнений; дана и конструкция всех таких групп. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: a criterion for every infinite $k$: an abelian group $A$ is such an image iff $|A|\\le2^k$ and there is a homomorphism to $A$ from the group of bounded functions $k\\to\\mathbb Z$ for which explicit countable systems of equations are solvable; a construction of all such groups is also given. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "12.52",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 12.52",
+          "url": "https://nilradical.ai/results/kourovka-12-52/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: да: каждый сюръективный $l$-эндоморфизм свободной $l$-группы любого конечного ранга инъективен. Положительное решение М. Лупини датировано 14 декабря. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: yes: every surjective $l$-endomorphism of a free $l$-group of any finite rank is injective. M. Lupini's affirmative solution is dated 14 December. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "13.3",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 13.3",
+          "url": "https://nilradical.ai/results/kourovka-13-3/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: нет: в многообразии метабелевых групп экспоненты, делящей $6$, есть несчётная проективная группа, не разложимая в свободное произведение (в этом многообразии) счётно порождённых групп. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: no: the variety of metabelian groups of exponent dividing $6$ contains an uncountable projective group that is not a free product (in this variety) of countably generated groups. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "13.24",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 13.24",
+          "url": "https://nilradical.ai/results/kourovka-13-24/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: да для любых хаусдорфовых топологических групп; счётный и абелев случаи раньше доказал Е. Г. Зеленюк. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: yes for all Hausdorff topological groups; the countable and abelian cases were proved earlier by E. G. Zelenyuk. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "13.31",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 13.31",
+          "url": "https://nilradical.ai/results/kourovka-13-31/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: нет: для каждого $t$ есть конечная примитивная группа с минимальной базой размера $3$, для которой жадный алгоритм может дать базу длины не меньше $t$. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: no: for every $t$ there is a finite primitive group with minimal base size $3$ for which the greedy algorithm can produce a base of length at least $t$. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "13.44",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 13.44",
+          "url": "https://nilradical.ai/results/kourovka-13-44/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: нет: свободная группа счётного ранга разбивается на четыре множества так, что $A_i^{-1}A_iF\\ne G$ для каждого $A_i$ и каждого $F$ с $|F|\\le4$. Вместе с оценкой С. Слободянюка это даёт точное значение $5$ для $n=4$. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: no: the free group of countable rank has a partition into four sets with $A_i^{-1}A_iF\\ne G$ for every $A_i$ and every $F$ with $|F|\\le4$. Together with S. Slobodianiuk's bound this gives the exact value $5$ for $n=4$. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "13.49",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 13.49",
+          "url": "https://nilradical.ai/results/kourovka-13-49/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: да для любых хаусдорфовых топологических групп (с опорой на решение 17.51 того же проекта). Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: yes for all Hausdorff topological groups (building on the same project's solution of 17.51). The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "13.52",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 13.52",
+          "url": "https://nilradical.ai/results/kourovka-13-52/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: да: размерность многообразия, порождённого нетривиальной конечной абелевой группой, равна $2$. Новое — верхняя оценка (она и проверена в Lean), нижняя принадлежит Д. М. Смирнову. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: yes: the variety generated by a nontrivial finite abelian group has dimension $2$. New is the upper bound (the part checked in Lean); the lower bound is due to D. M. Smirnov. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "14.5",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 14.5 c)",
+          "url": "https://nilradical.ai/results/kourovka-14-5c/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: пункт (c), да: есть счётная группа с неуплотняемой цепью хаусдорфовых групповых топологий $\\tau_0<\\tau_1<\\tau_2$, между концами которой есть и бесконечная возрастающая цепь. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: part (c), yes: there is a countable group with a non-refinable chain of Hausdorff group topologies $\\tau_0<\\tau_1<\\tau_2$ and also an infinite increasing chain between its endpoints. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "14.8",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 14.8",
+          "url": "https://nilradical.ai/results/kourovka-14-8/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: критерий: $\\langle\\alpha,\\beta\\rangle$ свободна ранга $2$ тогда и только тогда, когда для каждого порога на прямой и каждого $n$ существует непрерывная функция с компактным носителем, удовлетворяющая явным неравенствам для $\\alpha$ и $\\beta$ по отдельности. Перечня таких $\\beta$ нет. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: a criterion: $\\langle\\alpha,\\beta\\rangle$ is free of rank $2$ iff, for every cutoff on the line and every $n$, there is a continuous compactly supported function satisfying explicit inequalities for $\\alpha$ and $\\beta$ separately. There is no list of such $\\beta$. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "14.11",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 14.11",
+          "url": "https://nilradical.ai/results/kourovka-14-11/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: построено множество $A$, минимальное по включению; оно бесконечно, и конечных множеств с этим свойством нет. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: a set $A$ minimal under inclusion is constructed; it is infinite, and no finite set has the required property. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "14.84",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 14.84",
+          "url": "https://nilradical.ai/results/kourovka-14-84/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: да на (a) и (b): одно многообразие и один непримитивный элемент группы ранга $3$ дают оба примера (в (b) — при $n=4$). Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: yes to both (a) and (b): one variety and one non-primitive element of its group of rank $3$ provide both examples (with $n=4$ in (b)). The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "14.89",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 14.89 a)",
+          "url": "https://nilradical.ai/results/kourovka-14-89a/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: пункт (a), да: кокласс ограничен функцией только от $a$, одной для всех простых $p$. На пункт (b), как отмечает проект, ответил А. Хайкин-Сапирайн. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: part (a), yes: the coclass is bounded by a function of $a$ alone, the same for all primes $p$. Part (b), as the project notes, was settled by A. Jaikin-Zapirain. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "14.90",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 14.90",
+          "url": "https://nilradical.ai/results/kourovka-14-90/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: да: такое $t=t(a)$ существует, одно для всех простых $p$; явной формулы для него нет. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: yes: such a $t=t(a)$ exists, the same for all primes $p$; no explicit formula for it is given. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "15.37",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 15.37",
+          "url": "https://nilradical.ai/results/kourovka-15-37/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: да, без ограничения на числа $f(x,y)$: подгруппа $\\langle X\\rangle$ локально нильпотентна и гиперцентральна. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: yes, with no bound on the numbers $f(x,y)$: the subgroup $\\langle X\\rangle$ is locally nilpotent and hypercentral. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "16.16",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 16.16",
+          "url": "https://nilradical.ai/results/kourovka-16-16/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: нет на все четыре вопроса (для левых энгелевых элементов): в одной двусторонне упорядоченной группе есть два таких элемента, произведение которых не энгелево. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: no to all four questions (for left Engel elements): one bi-ordered group contains two such elements whose product is not Engel. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "16.18",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 16.18 b)",
+          "url": "https://nilradical.ai/results/kourovka-16-18b/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: пункт (b), да для каждого $n>4$, причём группу можно взять двупорождённой. На пункт (a), как указывает проект, отрицательно ответили Блудов и Мартьянов. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: part (b), yes for every $n>4$, and the group can be taken two-generated. Part (a), as the project notes, was answered negatively by Bludov and Martyanov. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "16.47",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 16.47",
+          "url": "https://nilradical.ai/results/kourovka-16-47/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: отрицательное решение: контрпример мощности $\\mathfrak c^+$, наименьшей возможной (минимальность — письменное рассуждение вне Lean). В тетради отмечено решение И. Цзя. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: a negative solution: a counterexample of cardinality $\\mathfrak c^+$, the least possible (minimality is a written argument outside Lean). The Notebook marks Y. Jia's solution. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "16.89",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 16.89",
+          "url": "https://nilradical.ai/results/kourovka-16-89/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: да для любого бесконечного ранга; счётный случай доказал В. Толстых. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: yes for every infinite rank; the countable case was proved by V. Tolstykh. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "16.91",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 16.91",
+          "url": "https://nilradical.ai/results/kourovka-16-91/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: да для любого бесконечного ранга; более того, каждый $IA$-автоморфизм — произведение элемента, сопряжённого с одним фиксированным $t$, и элемента, сопряжённого с $t^{-1}$. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: yes for every infinite rank; moreover, every $IA$-automorphism is the product of a conjugate of one fixed $t$ and a conjugate of $t^{-1}$. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "17.23",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 17.23",
+          "url": "https://nilradical.ai/results/kourovka-17-23/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: нет: есть подгруппы $G$ и $H$, вместе порождающие $S$, для которых $S$ не порождается ни $G$, ни $H$ вместе даже со счётным множеством элементов. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: no: there are subgroups $G$ and $H$ that together generate $S$, while $S$ is not generated by $G$, nor by $H$, together with even a countable set of elements. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "17.51",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 17.51",
+          "url": "https://nilradical.ai/results/kourovka-17-51/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: да для любых хаусдорфовых топологических групп: такая группа разбивается и на два, и на счётное число плотных подмножеств. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: yes for all Hausdorff topological groups: such a group can be partitioned both into two and into countably many dense subsets. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "17.98",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 17.98 a)",
+          "url": "https://nilradical.ai/results/kourovka-17-98a/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: пункт (a), да. Отсюда следует и импликация «малое многообразие $\\Rightarrow$ хопфовость» из пункта (b); обратная импликация остаётся вне результата. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: part (a), yes. This also gives the implication “small variety $\\Rightarrow$ Hopf property” of part (b); the converse is outside the result. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "18.3",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 18.3",
+          "url": "https://nilradical.ai/results/kourovka-18-3/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: нет: есть группа $G=AB$ с абелевой $B$ и $|A:Z(A)|\\le25$, никакая подгруппа конечного индекса которой не метабелева. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: no: there is a group $G=AB$ with $B$ abelian and $|A:Z(A)|\\le25$ in which no subgroup of finite index is metabelian. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "18.45",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 18.45",
+          "url": "https://nilradical.ai/results/kourovka-18-45/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: да: логарифмическая оценка верна для любой конечной $p$-группы максимального класса, без условия на характеры. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: yes: a logarithmic bound holds for every finite $p$-group of maximal class, without the condition on characters. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "18.73",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 18.73 a)",
+          "url": "https://nilradical.ai/results/kourovka-18-73a/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: пункт (a), да для любой конечно порождённой разрешимой группы ступени $l\\ge2$. Раньше В. А. Романьков доказал это при абелианизации без кручения. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: part (a), yes for every finitely generated solvable group of derived length $l\\ge2$. V. A. Roman'kov had proved this for groups with torsion-free abelianization. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "18.83",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 18.83",
+          "url": "https://nilradical.ai/results/kourovka-18-83/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: нет: в каждой счётной бесконечной группе есть бесконечное медленное порождающее множество. Отсюда следует и отрицательный ответ на 16.88. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: no: every countably infinite group has an infinite slow generating set. This also gives a negative answer to 16.88. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "16.88",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 18.83",
+          "url": "https://nilradical.ai/results/kourovka-18-83/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: нет: ни одна счётная бесконечная группа не имеет конечной ширины относительно каждого порождающего множества. Это следствие результата о 18.83. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: no: no countably infinite group has finite width with respect to every generating set. This is a consequence of the result on 18.83. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "18.85",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 18.85",
+          "url": "https://nilradical.ai/results/kourovka-18-85/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: да, гипотеза верна; достаточно, чтобы пересечение любых двух рациональных подмножеств было рационально. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: yes, the conjecture holds; it is enough that the intersection of any two rational subsets is rational. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "19.6",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 19.6 b)",
+          "url": "https://nilradical.ai/results/kourovka-19-6b/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: пункт (b), да, если $H$ — собственная подгруппа в обоих сомножителях; мощность групп не ограничена. Пункт (a) не рассматривается. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: part (b), yes when $H$ is a proper subgroup of both factors; the cardinality of the groups is not restricted. Part (a) is not treated. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "19.14",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 19.14",
+          "url": "https://nilradical.ai/results/kourovka-19-14/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: нет: есть конечная группа $G$, для которой квазимногообразие, порождённое силовскими подгруппами, содержит конечное число подквазимногообразий, а порождённое самой $G$ — бесконечное. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: no: there is a finite group $G$ for which the quasivariety generated by the Sylow subgroups has finitely many subquasivarieties, while the one generated by $G$ itself has infinitely many. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "19.26",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 19.26",
+          "url": "https://nilradical.ai/results/kourovka-19-26/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: да для любых групп; абелев случай доказал Д. Гринкевич. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: yes for all groups; the abelian case was proved by D. J. Grynkiewicz. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "19.39",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 19.39",
+          "url": "https://nilradical.ai/results/kourovka-19-39/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: нет: построена такая формация $\\{2,5\\}$-групп, не являющаяся насыщенной; это показывает группа порядка $50\\,000$. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: no: such a formation of $\\{2,5\\}$-groups that is not saturated is constructed; a group of order $50{,}000$ witnesses this. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "20.4",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 20.4 b)",
+          "url": "https://nilradical.ai/results/kourovka-20-4b/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: пункт (b), нет: есть cut-группа порядка $4\\cdot3^{17}$, силовская $3$-подгруппа которой не является cut-группой. Пункты (a) и (c) не рассматриваются. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: part (b), no: there is a cut group of order $4\\cdot3^{17}$ whose Sylow $3$-subgroup is not a cut group. Parts (a) and (c) are not treated. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "20.14",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 20.14",
+          "url": "https://nilradical.ai/results/kourovka-20-14/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: да на (a) и (b): одна и та же группа $G$ с порождённым ею многообразием отвечает на оба вопроса. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: yes to both (a) and (b): one group $G$, with the variety it generates, answers both questions. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "20.19",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 20.19",
+          "url": "https://nilradical.ai/results/kourovka-20-19/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: да, уже в свободной группе ранга $2$; она же — пример неэлементарной гиперболической группы. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: yes, already in the free group of rank $2$, which is also an example of a non-elementary hyperbolic group. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "20.44",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 20.44",
+          "url": "https://nilradical.ai/results/kourovka-20-44/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: нет: есть подгруппа, порождённая конечным множеством классовых транспозиций, с бесконечным числом орбит, у которой любое множество представителей орбит имеет нулевую плотность. Проект отмечает более раннее частичное продвижение в репозитории SauersML/group-approximation. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: no: there is a subgroup generated by finitely many class transpositions with infinitely many orbits for which every set of orbit representatives has density zero. The project credits earlier partial progress in the SauersML/group-approximation repository. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "20.46",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 20.46",
+          "url": "https://nilradical.ai/results/kourovka-20-46/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: да на (a) и (b): один пример — две кокомпактные решётки в одной группе, граница Фюрстенберга которой однородна. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: yes to both (a) and (b): one example, two cocompact lattices in one group whose Furstenberg boundary is homogeneous. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "20.47",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 20.47",
+          "url": "https://nilradical.ai/results/kourovka-20-47/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: нет: контрпример — действие свободной группы ранга $7$ на канторовом множестве. О других рангах результат ничего не утверждает. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: no: the counterexample is an action of the free group of rank $7$ on a Cantor set. The result makes no claim about other ranks. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "20.85",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 20.85",
+          "url": "https://nilradical.ai/results/kourovka-20-85/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: нет: непримитивный элемент с этим свойством в свободной группе конечного ранга $r\\ge2$ в подходящем базисе равен $u$ или $v$ на всём базисе. Используется определение из книги, на которую ссылается тетрадь. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: no: a nonprimitive element with this property in a free group of finite rank $r\\ge2$ is, in a suitable basis, $u$ or $v$ on the whole basis. The definition used is that of the book cited in the Notebook. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "21.11",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 21.11 b)",
+          "url": "https://nilradical.ai/results/kourovka-21-11b/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: пункт (b), нет: ни для какого бесконечного $X$ эта группа не является гомоморфным образом такого ультрапроизведения. Пункт (a) не рассматривается. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: part (b), no: for no infinite $X$ is this group a homomorphic image of such an ultraproduct. Part (a) is not treated. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "21.13",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 21.13",
+          "url": "https://nilradical.ai/results/kourovka-21-13/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: да, наибольшего возможного ранга $2^{2^{\\aleph_0}}$: доказано, что подходит подгруппа, предложенная самим Дж. Бергманом. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: yes, of the largest possible rank $2^{2^{\\aleph_0}}$: a subgroup proposed by G. M. Bergman is proved to work. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "21.16",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 21.16",
+          "url": "https://nilradical.ai/results/kourovka-21-16/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: да, такие группы существуют. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: yes, such groups exist. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "21.17",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 21.17",
+          "url": "https://nilradical.ai/results/kourovka-21-17/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: нет: контрпример — класс из одной метабелевой группы порядка $625$. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: no: the counterexample is a class consisting of one metabelian group of order $625$. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "21.48",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 21.48",
+          "url": "https://nilradical.ai/results/kourovka-21-48/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: нет: есть группа без неабелевых свободных подгрупп с неограниченным однородным квазиморфизмом, не являющимся гомоморфизмом. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: no: there is a group without non-abelian free subgroups that has an unbounded homogeneous quasimorphism that is not a homomorphism. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "21.79",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 21.79",
+          "url": "https://nilradical.ai/results/kourovka-21-79/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: да: построена нетривиальная конечно порождённая левоупорядочиваемая группа, все элементы которой искажены. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: yes: a nontrivial finitely generated left-orderable group with all elements distorted is constructed. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "21.80",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 21.80",
+          "url": "https://nilradical.ai/results/kourovka-21-80/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: да: есть конечно порождённая левоупорядочиваемая группа, все неединичные элементы которой сопряжены. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: yes: there is a finitely generated left-orderable group in which all nontrivial elements are conjugate. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "21.103",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 21.103",
+          "url": "https://nilradical.ai/results/kourovka-21-103/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: нет: уже счётное произведение локально компактных полных по Райкову минимальных групп может не быть минимальным. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: no: even a countable product of locally compact Raikov complete minimal groups can fail to be minimal. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
+      "problem": "21.118",
+      "kind": "recent",
+      "date": "2026-12-12",
+      "ai": true,
+      "sources": [
+        {
+          "text": "nilradical.ai: 21.118",
+          "url": "https://nilradical.ai/results/kourovka-21-118/"
+        }
+      ],
+      "text": {
+        "ru": "Проект Nilradical: да, такая группа существует; более того, ядро любого гомоморфизма финитно аппроксимируемой группы на неё содержит свободную подгруппу ранга $2$. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: yes, such a group exists; moreover, the kernel of any homomorphism from a residually finite group onto it contains a free subgroup of rank $2$. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+      }
+    },
+    {
       "problem": "2.6",
       "kind": "recent",
       "date": "2026-12-29",
@@ -4592,8 +6160,8 @@
     {
       "name": "Nilradical",
       "system": {
-        "ru": "Агент nilradical.ai с формализацией в Lean; итог утверждает человек (для 21.35 — А. Риццоли). По их словам, это «текст, написанный агентом, не рецензированный». На сайте проекта (версия 2.0.0, декабрь 2026) — записи более чем о ста задачах тетради; из новых мы пока прочли три (7.25 c), 17.1, 18.10).",
-        "en": "The nilradical.ai agent with Lean formalization; a human final-stage approver (A. Rizzoli for 21.35). In their words, “an agent-written mathematical account, not a refereed article”. The project's site (version 2.0.0, December 2026) has records on more than a hundred Notebook problems; of the new ones we have read three so far (7.25 c), 17.1, 18.10)."
+        "ru": "Агент nilradical.ai с формализацией в Lean; итог утверждает человек (для 21.35 — А. Риццоли). По их словам, это «текст, написанный агентом, не рецензированный». На сайте проекта (версия 2.0.0, декабрь 2026) — записи более чем о ста задачах тетради; все, что были там 30 декабря, мы прочли и, кроме уже отмеченных в тетради (21.3 a), 21.68) и отозванной (21.106), описали в заметках. Репозиторий: github.com/alunik/kourovka-lean.",
+        "en": "The nilradical.ai agent with Lean formalization; a human final-stage approver (A. Rizzoli for 21.35). In their words, “an agent-written mathematical account, not a refereed article”. The project's site (version 2.0.0, December 2026) has records on more than a hundred Notebook problems; we have read all those listed on 30 December and describe them in the notes, except the ones already recorded in the Notebook (21.3 a), 21.68) and a withdrawn one (21.106). Repository: github.com/alunik/kourovka-lean."
       },
       "sources": [
         {
@@ -4801,6 +6369,11 @@
       "date": "2026-12-30",
       "ru": "Тетрадь: arXiv:1401.0300v52 без изменений. Новые заметки, главным образом по работам 23–29 декабря (101 заметка по 94 задачам; каждая — после чтения первоисточника, решения нами не проверены): arXiv — 1.86 и 1.87 (Юэ), 11.119 (Ли), 17.41 и 21.4 (Ян, Ян, Чжун), 18.119 (Детоми, Луккини, Мориджи), 20.26 (Гань, Омиров, Жуань), 21.31 (Ди Маттео, Феррара, Тромбетти), 21.93 частично (Менон); Zenodo — О. Хрулёв (1.27, 1.46, 1.51, 1.65, 2.6, 2.74, 4.18, 4.56, 5.15, 6.5, 6.31, 7.19, 7.33, 7.35, 7.38, 8.12, 8.30, 8.41, 8.58, 9.11, 9.28, 9.55, 9.72, 10.11, 10.32, 10.39, 10.45, 10.47, 10.53, 10.73, 12.9, 12.11, 12.21, 12.57, 12.92, 13.14, 14.29, 15.11, 16.94, 19.15, 21.98, 21.127, 21.132), К. Озолс (5.59, 6.47, 7.45, 9.61, 10.2, 11.18, 12.35, 12.56, 12.88, 14.30, 15.46, 15.59, 16.23, 17.80, 17.87, 18.35, 19.17, 20.103, 20.112, 21.128), Б. Сюэ (19.108, 20.100, 21.2, 21.25, 21.26, 21.28), А. Джаядеван (2.22 a), 2.40 c), 3.16, 7.25, 10.26 b), 11.78 a)), Цзинчжи Чэнь (7.19, 10.11, 21.119), А. Хенрикссон (12.92, 16.94), Цянь Пэн и Пэйвэй У (14.70), Б. Йылмаз (16.14), А. Дуктан (17.128, $p=5$), С. Браун (20.52), Д. Пушкарев (21.2), А. Р. Икбал (21.93 частично); GitHub и сайты — К. Дж. Балодис (11.123), Sauers (17.31, 17.59), Nilradical (7.25 c), 17.1, 18.10). У заметки о 10.50 добавлена версия 3. В «Кто стоит за решениями ИИ» добавлены К. Озолс и Б. Сюэ. Не прочитаны и оставлены на потом: ещё около ста записей Nilradical от 12–14 декабря и другие ответы на задачи тетради из репозитория Sauers, а также статья Д. Туццоло о группах автоморфизмов $p$-групп (J. Algebra, 2027), возможно, относящаяся к 20.26.",
       "en": "Notebook: arXiv:1401.0300v52 unchanged. New notes, mostly on work of 23–29 December (101 notes on 94 problems; each written after reading the primary source; the solutions are not checked by us): arXiv — 1.86 and 1.87 (Yue), 11.119 (Li), 17.41 and 21.4 (Yang, Yang, Zhong), 18.119 (Detomi, Lucchini, Morigi), 20.26 (Gan, Omirov, Ruan), 21.31 (Di Matteo, Ferrara, Trombetti), 21.93 in part (Menon); Zenodo — O. Khrulev (1.27, 1.46, 1.51, 1.65, 2.6, 2.74, 4.18, 4.56, 5.15, 6.5, 6.31, 7.19, 7.33, 7.35, 7.38, 8.12, 8.30, 8.41, 8.58, 9.11, 9.28, 9.55, 9.72, 10.11, 10.32, 10.39, 10.45, 10.47, 10.53, 10.73, 12.9, 12.11, 12.21, 12.57, 12.92, 13.14, 14.29, 15.11, 16.94, 19.15, 21.98, 21.127, 21.132), C. Ozols (5.59, 6.47, 7.45, 9.61, 10.2, 11.18, 12.35, 12.56, 12.88, 14.30, 15.46, 15.59, 16.23, 17.80, 17.87, 18.35, 19.17, 20.103, 20.112, 21.128), B. Xue (19.108, 20.100, 21.2, 21.25, 21.26, 21.28), A. Jayadevan (2.22 a), 2.40 c), 3.16, 7.25, 10.26 b), 11.78 a)), Jingzhi Chen (7.19, 10.11, 21.119), A. Henriksson (12.92, 16.94), Qian Peng and Peiwei Wu (14.70), B. Yılmaz (16.14), A. Ductan (17.128, $p=5$), S. Brown (20.52), D. Pushkarev (21.2), A. R. Iqbal (21.93 in part); GitHub and project sites — K. J. Balodis (11.123), Sauers (17.31, 17.59), Nilradical (7.25 c), 17.1, 18.10). The note on 10.50 now has version 3. C. Ozols and B. Xue added to “Who is behind the AI solutions”. Not read yet and left for later: about a hundred more Nilradical records of 12–14 December and other answers to Notebook problems in Sauers's repository, and D. Tuzzolo's paper on automorphism groups of $p$-groups (J. Algebra, 2027), which may bear on 20.26."
+    },
+    {
+      "date": "2026-12-30",
+      "ru": "Проект Nilradical: прочитаны остальные записи от 12–14 декабря, 98 заметок (2.25 a), 2.28, 3.45, 3.48, 4.9, 4.19, 5.5, 5.16, 5.44, 6.1, 6.2, 6.29, 6.39, 7.39, 8.14 b), 8.33, 8.45, 8.50, 8.55, 8.59, 8.62, 8.86, 9.14, 9.37, 9.39, 9.44, 9.57, 9.65, 10.3, 10.8, 10.12, 10.19, 10.55, 11.50, 11.69, 11.89, 12.6, 12.23, 12.34, 12.52, 12.54, 13.3, 13.24, 13.31, 13.41, 13.44, 13.49, 13.52, 14.5 c), 14.8, 14.11, 14.17, 14.84, 14.89 a), 14.90, 15.37, 15.104, 16.16, 16.18 b), 16.47, 16.88, 16.89, 16.91, 17.15, 17.23, 17.45 c), 17.51, 17.98 a), 18.3, 18.28, 18.29, 18.45, 18.73 a), 18.83, 18.85, 19.6 b), 19.14, 19.26, 19.39, 20.4 b), 20.14, 20.19, 20.44, 20.46, 20.47, 20.85, 20.111, 21.11 b), 21.13, 21.16, 21.17, 21.48, 21.79, 21.80, 21.103, 21.116, 21.118, 21.122). По 21.3 a) и 21.68 ответы проекта уже отмечены в тетради, запись о 21.106 отозвана — заметок о них не добавлено. В «Кто стоит за решениями ИИ» обновлена запись Nilradical.",
+      "en": "Nilradical project: the remaining records of 12–14 December read, 98 notes (2.25 a), 2.28, 3.45, 3.48, 4.9, 4.19, 5.5, 5.16, 5.44, 6.1, 6.2, 6.29, 6.39, 7.39, 8.14 b), 8.33, 8.45, 8.50, 8.55, 8.59, 8.62, 8.86, 9.14, 9.37, 9.39, 9.44, 9.57, 9.65, 10.3, 10.8, 10.12, 10.19, 10.55, 11.50, 11.69, 11.89, 12.6, 12.23, 12.34, 12.52, 12.54, 13.3, 13.24, 13.31, 13.41, 13.44, 13.49, 13.52, 14.5 c), 14.8, 14.11, 14.17, 14.84, 14.89 a), 14.90, 15.37, 15.104, 16.16, 16.18 b), 16.47, 16.88, 16.89, 16.91, 17.15, 17.23, 17.45 c), 17.51, 17.98 a), 18.3, 18.28, 18.29, 18.45, 18.73 a), 18.83, 18.85, 19.6 b), 19.14, 19.26, 19.39, 20.4 b), 20.14, 20.19, 20.44, 20.46, 20.47, 20.85, 20.111, 21.11 b), 21.13, 21.16, 21.17, 21.48, 21.79, 21.80, 21.103, 21.116, 21.118, 21.122). The project's answers to 21.3 a) and 21.68 are already recorded in the Notebook, and its record on 21.106 is withdrawn, so no notes were added for them. The Nilradical entry in “Who is behind the AI solutions” is updated."
     }
   ],
   "zenodo_dates": {
