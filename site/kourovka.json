@@ -1684,7 +1684,7 @@
       "kind": "literature",
       "date": "2026-09-18",
       "text": {
-        "ru": "Sauers: да, $\\mathrm{CT}(\\mathbb Z)$ — в точности группа всех таких перестановок. По словам автора, ответ следует из опубликованных теорем К. Ли и Х. Матуи, а элементарное доказательство проверено в Lean; основной шаг независимо доказан и А. Хенрикссоном (7 декабря). Рассуждение, доказательство в Lean и текст, как указано в репозитории, сделали агенты Claude под руководством автора, а эксперт-человек их не проверял. Приоритет не заявляется; формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "ru": "Sauers: да, $\\mathrm{CT}(\\mathbb Z)$ — в точности группа всех таких перестановок. По словам автора, ответ следует из опубликованных теорем С. Ли и Х. Матуи, а элементарное доказательство проверено в Lean; основной шаг независимо доказан и А. Хенрикссоном (7 декабря). Рассуждение, доказательство в Lean и текст, как указано в репозитории, сделали агенты Claude под руководством автора, а эксперт-человек их не проверял. Приоритет не заявляется; формализацию мы не собирали. Нами не проверено; в тетради нет.",
         "en": "Sauers: yes, $\\mathrm{CT}(\\mathbb Z)$ is exactly the group of all such permutations. Per the author, the answer follows from published theorems of X. Li and H. Matui, and an elementary proof is checked in Lean; A. Henriksson proved the main step independently (7 December). The repository says that Claude agents directed by the author found the argument and wrote the Lean proof and the text, and that no human expert has reviewed it. No priority is claimed; we have not built the formalization. Not checked by us; not in the Notebook."
       },
       "sources": [
