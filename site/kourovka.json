@@ -2,6 +2,408 @@
   "checked": "2026-12-30",
   "notes": [
     {
+      "problem": "6.39",
+      "kind": "recent",
+      "date": "2026-12-16",
+      "text": {
+        "ru": "Sauers: да на первый вопрос: одно предложение языка первого порядка задаёт радикальный класс, который не локально конечен и отличен от класса всех групп; он замкнут относительно декартовых произведений. Неединичных абелевых групп в нём нет, поэтому на последний вопрос (о классе с бесконечной циклической группой) он не отвечает; там первым проект называет ответ Nilradical. Есть ли один класс для обоих вопросов, остаётся открытым. По словам проекта, ответ на первый вопрос полностью доказан в Lean. Доказательство нашли и проверяли ИИ-агенты проекта; о проверке экспертом-человеком не сообщается. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Sauers: yes to the first question: a single first-order sentence defines a radical class that is not locally finite and is not the class of all groups; it is closed under Cartesian products. It contains no nontrivial abelian group, so it does not answer the last question (about a class containing the infinite cyclic group); there the project credits Nilradical with the first answer. Whether one class can serve both questions stays open. The project says that the answer to the first question is fully proved in Lean. The proof was found and checked by the project's AI agents; no check by a human expert is reported. We have not built the formalization. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "github.com/SauersML/group-approximation",
+          "url": "https://github.com/SauersML/group-approximation/blob/main/research/first-order-radical-class-not-locally-finite.md"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "7.19",
+      "kind": "recent",
+      "date": "2026-12-16",
+      "text": {
+        "ru": "Sauers: да, в таком смысле: фиксированная программа без поиска неизвестной длины выписывает конечное задание простой группы, проблема равенства в которой не решается примитивно рекурсивной функцией. Само задание не напечатано. Вывод опирается на доказательство гипотезы Буна — Хигмана, опубликованное OpenAI в сентябре 2026 года; что из этой гипотезы следует существование таких групп, было известно (Бирже; Роузи). Доказательство нашли и проверяли ИИ-агенты проекта; о проверке экспертом-человеком не сообщается. Нами не проверено; в тетради нет.",
+        "en": "Sauers: yes, in this sense: a fixed program, without a search of unknown length, writes down a finite presentation of a simple group whose word problem is not solvable by a primitive recursive function. The presentation itself is not printed. The argument rests on the proof of the Boone–Higman conjecture published by OpenAI in September 2026; that the conjecture implies the existence of such groups was known (Birget; Rauzy). The proof was found and checked by the project's AI agents; no check by a human expert is reported. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "github.com/SauersML/group-approximation",
+          "url": "https://github.com/SauersML/group-approximation/blob/main/research/kourovka-7-19-explicit-fp-simple-group-with-non-pr-word-problem.md"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "10.12",
+      "kind": "recent",
+      "date": "2026-12-16",
+      "text": {
+        "ru": "Sauers: второе доказательство ответа «да», с другой конструкцией; первым проект называет ответ Nilradical (12 декабря). Дополнительно: полугруппа супераменабельна, а её группа левых частных — нет. Ответ на вопрос тетради и это дополнение, по словам проекта, доказаны в Lean для небольшого варианта конструкции. Доказательство нашли и проверяли ИИ-агенты проекта; о проверке экспертом-человеком не сообщается. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Sauers: a second proof of the answer “yes”, by another construction; the project credits Nilradical (12 December) with the first. In addition, the semigroup is supramenable, while its group of left quotients is not. The project says that the answer to the Notebook's question and this addition are proved in Lean for a small variant of the construction. The proof was found and checked by the project's AI agents; no check by a human expert is reported. We have not built the formalization. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "github.com/SauersML/group-approximation",
+          "url": "https://github.com/SauersML/group-approximation/blob/main/research/op-subexp-monoid-with-exponential-quotient-group.md"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "16.73",
+      "kind": "recent",
+      "date": "2026-12-16",
+      "text": {
+        "ru": "Sauers: часть b), да: построена неаменабельная сжимающая группа; она порождена конечным автоматом и действует на дереве слов в конечном алфавите. По словам проекта, ответ доказан в Lean для близкой группы (алфавит из $410$ букв), сжатие там определено через длины слов, как в тетради. Доказательство нашли и проверяли ИИ-агенты проекта; о проверке экспертом-человеком не сообщается. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Sauers: part b), yes: a non-amenable contracting group is constructed; it is generated by a finite automaton and acts on the tree of words over a finite alphabet. The project says that the answer is proved in Lean for a closely related group (an alphabet of $410$ letters), with contraction defined by word lengths as in the Notebook. The proof was found and checked by the project's AI agents; no check by a human expert is reported. We have not built the formalization. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "github.com/SauersML/group-approximation",
+          "url": "https://github.com/SauersML/group-approximation/blob/main/research/contracting-group-that-is-not-amenable.md"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "21.11",
+      "kind": "partial",
+      "date": "2026-12-16",
+      "text": {
+        "ru": "Sauers: часть a), частично: не все. Свободная бернсайдова группа с $m\\ge2$ порождающими, показатель которой имеет нечётный делитель не меньше $665$, не является таким образом. Является ли им хоть одна бесконечная конечно порождённая группа конечного показателя, остаётся открытым. Отдельно доказано, что прямая сумма бесконечного числа копий конечной группы $A$ — такой образ в точности тогда, когда $A$ нильпотентна. В части b) первым проект называет ответ Nilradical. Доказательство нашли и проверяли ИИ-агенты проекта; о проверке экспертом-человеком не сообщается. Нами не проверено; в тетради нет.",
+        "en": "Sauers: part a), partially: not all of them. A free Burnside group with $m\\ge2$ generators whose exponent has an odd divisor of at least $665$ is not such an image. Whether any infinite finitely generated group of finite exponent is one stays open. It is also proved that the direct sum of infinitely many copies of a finite group $A$ is such an image exactly when $A$ is nilpotent. For part b) the project credits Nilradical with the first answer. The proof was found and checked by the project's AI agents; no check by a human expert is reported. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "github.com/SauersML/group-approximation",
+          "url": "https://github.com/SauersML/group-approximation/blob/main/research/countable-ultraproduct-images-obey-finite-counting.md"
+        },
+        {
+          "text": "direct sums",
+          "url": "https://github.com/SauersML/group-approximation/blob/main/research/direct-sums-of-finite-groups-as-ultraproduct-images.md"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "21.22",
+      "kind": "recent",
+      "date": "2026-12-16",
+      "text": {
+        "ru": "Sauers: нет: для каждого простого $p$ есть конечно порождённая хопфова группа $H$ (конечно определённая гиперболическая), для которой $C_p\\wr H$ не хопфова. Это следствие теоремы Брэдфорда и Фурнье-Фасио и препринта Мгирби и Дугласа (arXiv:2611.04599) о контрпримерах к прямой конечности. Первым проект называет ответ А. Крибеля ($p=2$, 6 октября). О случае неабелева основания ничего не утверждается. Доказательство нашли и проверяли ИИ-агенты проекта; о проверке экспертом-человеком не сообщается. Нами не проверено; в тетради нет.",
+        "en": "Sauers: no: for every prime $p$ there is a finitely generated Hopfian group $H$ (finitely presented and hyperbolic) for which $C_p\\wr H$ is not Hopfian. This follows from a theorem of Bradford and Fournier-Facio and a preprint of Mghirbi and Douglas (arXiv:2611.04599) with counterexamples to direct finiteness. The project credits A. Kriebel ($p=2$, 6 October) with the first answer. Nothing is claimed about a nonabelian base. The proof was found and checked by the project's AI agents; no check by a human expert is reported. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "github.com/SauersML/group-approximation",
+          "url": "https://github.com/SauersML/group-approximation/blob/main/research/wreath-of-hopfian-groups-can-be-non-hopfian.md"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "21.47",
+      "kind": "recent",
+      "date": "2026-12-16",
+      "text": {
+        "ru": "Sauers: да: второе доказательство. Нетривиальная конечно определённая группа $G\\cong G\\times G$ — группа Стейнберга $\\mathrm{St}_5(R)$ над конечно определённым кольцом $R\\cong R\\times R$. Первыми проект называет Вэй Цзи и Цзян Яна (14 декабря); кольцо здесь другое. По словам проекта, ответ доказан в Lean. Доказательство нашли и проверяли ИИ-агенты проекта; о проверке экспертом-человеком не сообщается. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Sauers: yes: a second proof. A nontrivial finitely presented group $G\\cong G\\times G$ is the Steinberg group $\\mathrm{St}_5(R)$ over a finitely presented ring $R\\cong R\\times R$. The project credits Wei Ji and Jiang Yang (14 December) with the first answer; the ring here is a different one. The project says that the answer is proved in Lean. The proof was found and checked by the project's AI agents; no check by a human expert is reported. We have not built the formalization. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "github.com/SauersML/group-approximation",
+          "url": "https://github.com/SauersML/group-approximation/blob/main/research/fp-group-isomorphic-to-its-direct-square.md"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "21.85",
+      "kind": "recent",
+      "date": "2026-12-16",
+      "text": {
+        "ru": "Sauers: нет, если верен препринт А. Тома (arXiv:2612.24298): при $n\\ge6$ группа $SL_n(\\mathbb Z)$ гибко устойчива в перестановках, но не устойчива — второе доказали Беккер и Любоцкий. Вывод немедленный; более раннего явного упоминания проект не нашёл. Доказательство нашли и проверяли ИИ-агенты проекта; о проверке экспертом-человеком не сообщается. Нами не проверено; в тетради нет.",
+        "en": "Sauers: no, if A. Thom's preprint (arXiv:2612.24298) is correct: for $n\\ge6$ the group $SL_n(\\mathbb Z)$ is flexibly permutation-stable but not permutation-stable; the latter was proved by Becker and Lubotzky. The deduction is immediate; the project found no earlier explicit statement. The proof was found and checked by the project's AI agents; no check by a human expert is reported. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "github.com/SauersML/group-approximation",
+          "url": "https://github.com/SauersML/group-approximation/blob/main/research/flexible-and-strict-permutation-stability-differ.md"
+        },
+        {
+          "text": "arXiv:2612.24298",
+          "url": "https://arxiv.org/abs/2612.24298"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "21.116",
+      "kind": "recent",
+      "date": "2026-12-16",
+      "text": {
+        "ru": "Sauers: нет: другая конструкция ветвящейся группы с ненулевыми вторыми ограниченными когомологиями, причём конечно порождённой и совершенной. Первым проект называет ответ Nilradical (13 декабря). Формального доказательства здесь нет. Доказательство нашли и проверяли ИИ-агенты проекта; о проверке экспертом-человеком не сообщается. Нами не проверено; в тетради нет.",
+        "en": "Sauers: no: another construction of a branch group with nonzero second bounded cohomology, here finitely generated and perfect. The project credits Nilradical (13 December) with the first answer. There is no formal proof here. The proof was found and checked by the project's AI agents; no check by a human expert is reported. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "github.com/SauersML/group-approximation",
+          "url": "https://github.com/SauersML/group-approximation/blob/main/research/branch-groups-need-not-be-boundedly-acyclic.md"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "21.84",
+      "kind": "partial",
+      "date": "2026-12-15",
+      "text": {
+        "ru": "А. Том: да при $n\\ge6$ — группа $SL_n(\\mathbb Z)$ гибко устойчива в перестановках (и $Sp_{2g}(\\mathbb Z)$ при $g\\ge5$). Случаи $3\\le n\\le5$ этим не закрыты. По словам автора, при поиске доказательства и подготовке текста использовался ChatGPT. Нами не проверено; в тетради нет.",
+        "en": "A. Thom: yes for $n\\ge6$ — the group $SL_n(\\mathbb Z)$ is flexibly permutation-stable (and so is $Sp_{2g}(\\mathbb Z)$ for $g\\ge5$). The cases $3\\le n\\le5$ are not covered. Per the author, ChatGPT was used in developing the proof and preparing the manuscript. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "arXiv:2612.24298",
+          "url": "https://arxiv.org/abs/2612.24298"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "21.47",
+      "kind": "recent",
+      "date": "2026-12-14",
+      "text": {
+        "ru": "Вэй Цзи, Цзян Ян: да — конечно определённая группа со свойством (T), изоморфная своему прямому квадрату (препринт на ResearchGate, DOI зарегистрирован 14 декабря). Сам препринт мы не читали: заметка опирается на его название и на описание в репозитории Sauers, ИИ-агенты которого прочли текст и пробелов не нашли. Использовался ли ИИ авторами, нам неизвестно. Нами не проверено; в тетради нет.",
+        "en": "Wei Ji, Jiang Yang: yes — a finitely presented group with property (T) isomorphic to its direct square (a ResearchGate preprint, DOI registered on 14 December). We have not read the preprint itself: this note rests on its title and on the description in Sauers's repository, whose AI agents read the text and found no gap. We do not know whether the authors used AI. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.13140/RG.2.2.26320.14080",
+          "url": "https://doi.org/10.13140/RG.2.2.26320.14080"
+        },
+        {
+          "text": "github.com/SauersML/group-approximation",
+          "url": "https://github.com/SauersML/group-approximation/blob/main/research/fp-group-isomorphic-to-its-direct-square.md"
+        }
+      ]
+    },
+    {
+      "problem": "20.52",
+      "kind": "recent",
+      "date": "2026-11-28",
+      "text": {
+        "ru": "Х. Цзяо: отрицательный ответ — нет группы нечётного порядка с $|G|-k(G)=2^{18}$, а для всех $m<2^{14}$ неабелевы группы есть. Доказательство с перебором на компьютере оставляет пять порядков, которые исключены вручную. По данным статьи, исследование и доказательство вёл GPT-6.2 Astra, задачу выбрал Gemini 4 Neon; рецензии и формального доказательства нет. Нами не проверено; в тетради нет.",
+        "en": "H. Jiao: a negative answer — no group of odd order has $|G|-k(G)=2^{18}$, while for all $m<2^{14}$ nonabelian groups exist. A computer sieve leaves five orders, which are excluded by hand. According to the paper, GPT-6.2 Astra led the investigation and the proof and Gemini 4 Neon chose the problem; there is no refereeing and no formal proof. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "github.com/MortisQAQ/kourovka-20-52",
+          "url": "https://github.com/MortisQAQ/kourovka-20-52"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "1.35",
+      "kind": "recent",
+      "date": "2026-10-16",
+      "text": {
+        "ru": "М. Лупини: часть c), да — коммутант $F'$ группы Томпсона $F$ прост, и на нём каждый двусторонне инвариантный частичный порядок продолжается до двусторонне инвариантного линейного; это явный счётный пример. Мы читали аннотацию записи, а не сам текст. По данным репозитория Sauers, существование такой группы следует и из более ранней работы В. Багайоко (arXiv:2509.09186, сентябрь 2025), а третий пример с доказательством в Lean дан Y. Bearzi (ноябрь 2026). Нами не проверено; в тетради нет.",
+        "en": "M. Lupini: part c), yes — the commutator subgroup $F'$ of Thompson's group $F$ is simple, and on it every bi-invariant partial order extends to a bi-invariant total order; this is an explicit countable example. We have read the record's abstract, not the text itself. According to Sauers's repository, the existence of such a group also follows from earlier work of V. Bagayoko (arXiv:2509.09186, September 2025), and a third example, with a Lean proof, is due to Y. Bearzi (November 2026). Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.23419996",
+          "url": "https://doi.org/10.5281/zenodo.23419996"
+        },
+        {
+          "text": "arXiv:2509.09186",
+          "url": "https://arxiv.org/abs/2509.09186"
+        },
+        {
+          "text": "github.com/SauersML/group-approximation",
+          "url": "https://github.com/SauersML/group-approximation/blob/main/research/simple-pro-orderable-group-exists.md"
+        }
+      ]
+    },
+    {
+      "problem": "21.22",
+      "kind": "recent",
+      "date": "2026-10-06",
+      "text": {
+        "ru": "А. Крибель: нет: существует конечно порождённая хопфова группа $H$, для которой $C_2\\wr H$ не хопфова. Это следствие контрпримера OpenAI к гипотезе Капланского о прямой конечности и вложения конечно порождённых групп в хопфовы; приоритет не заявляется. По словам автора, ИИ широко использовался в исследовании, написании и проверке; рецензии не было, а приложенные файлы Lean этого результата не проверяют. Нами не проверено; в тетради нет.",
+        "en": "A. Kriebel: no: there is a finitely generated Hopfian group $H$ for which $C_2\\wr H$ is not Hopfian. This is a consequence of OpenAI's counterexample to Kaplansky's direct finiteness conjecture and of embedding finitely generated groups in Hopfian ones; no priority is claimed. Per the author, AI was used extensively in research, drafting and verification; there was no refereeing, and the accompanying Lean files do not verify this result. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "doi:10.5281/zenodo.23203143",
+          "url": "https://doi.org/10.5281/zenodo.23203143"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "18.47",
+      "kind": "partial",
+      "date": "2026-09-20",
+      "text": {
+        "ru": "Sauers: часть a), частично: для групп, порождённых конечным, но не ограниченным числом классовых транспозиций, вопрос о конечности всех орбит алгоритмически неразрешим (через теорему Кари и Оллингера об обратимых счётчиковых машинах). Для трёх порождающих, как в задаче, вопрос остаётся открытым; часть b) не затронута. Приоритет не заявляется. Доказательство нашли и проверяли ИИ-агенты проекта; о проверке экспертом-человеком не сообщается. Нами не проверено; в тетради нет.",
+        "en": "Sauers: part a), partially: for groups generated by finitely many class transpositions, with no bound on their number, it is undecidable whether all orbits are finite (via a theorem of Kari and Ollinger on reversible counter machines). For three generators, as in the problem, the question stays open; part b) is not touched. No priority is claimed. The proof was found and checked by the project's AI agents; no check by a human expert is reported. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "github.com/SauersML/group-approximation",
+          "url": "https://github.com/SauersML/group-approximation/blob/main/research/class-transposition-groups-finite-orbits-is-undecidable.md"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "19.45",
+      "kind": "partial",
+      "date": "2026-09-19",
+      "text": {
+        "ru": "Sauers: задача не решена, но показано, что из ответа «да» следовала бы гипотеза Коллатца: группа Коля с тремя порождающими, транзитивность которой равносильна этой гипотезе, удовлетворяет всем условиям задачи. Приоритет не заявляется. Доказательство нашли и проверяли ИИ-агенты проекта; о проверке экспертом-человеком не сообщается. Нами не проверено; в тетради нет.",
+        "en": "Sauers: the problem is not solved, but a “yes” is shown to imply the Collatz conjecture: Kohl's three-generator group, whose transitivity is equivalent to that conjecture, satisfies all the hypotheses of the problem. No priority is claimed. The proof was found and checked by the project's AI agents; no check by a human expert is reported. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "github.com/SauersML/group-approximation",
+          "url": "https://github.com/SauersML/group-approximation/blob/main/research/kourovka-19-45-yes-implies-the-collatz-conjecture.md"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "5.15",
+      "kind": "literature",
+      "date": "2026-09-18",
+      "text": {
+        "ru": "Sauers: да, как следствие теоремы Харлампович, Мясникова и Сапира: такая группа есть среди разрешимых ступени $3$. То же наблюдение позднее опубликовано у О. Хрулёва (заметка от 26 декабря). Приоритет не заявляется. Доказательство нашли и проверяли ИИ-агенты проекта; о проверке экспертом-человеком не сообщается. Нами не проверено; в тетради нет.",
+        "en": "Sauers: yes, as a consequence of a theorem of Kharlampovich, Myasnikov and Sapir: such a group exists among soluble groups of derived length $3$. The same observation was published later by O. Khrulev (note of 26 December). No priority is claimed. The proof was found and checked by the project's AI agents; no check by a human expert is reported. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "github.com/SauersML/group-approximation",
+          "url": "https://github.com/SauersML/group-approximation/blob/main/research/fp-rf-groups-with-non-primitive-recursive-word-problem.md"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "14.10",
+      "kind": "recent",
+      "date": "2026-09-18",
+      "text": {
+        "ru": "Sauers: часть c): одна явно заданная конечно определённая группа — группа Стейнберга $\\mathrm{St}_{10}(R)$ над кольцом $R$ с шестью порождающими и девятью соотношениями — содержит $GL_n(\\mathbb Q)$ для всех $n$. «Естественность» в условии — понятие неформальное: проект считает, что конструкция ему отвечает, это суждение остаётся за специалистами. По словам проекта, вложение и конечная определённость доказаны в Lean. Доказательство нашли и проверяли ИИ-агенты проекта; о проверке экспертом-человеком не сообщается. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Sauers: part c): one explicitly given finitely presented group, the Steinberg group $\\mathrm{St}_{10}(R)$ over a ring $R$ with six generators and nine relations, contains $GL_n(\\mathbb Q)$ for all $n$. “Natural” in the question is an informal notion: the project considers that the construction meets it, and this judgement is left to specialists. The project says that the embedding and the finite presentation are proved in Lean. The proof was found and checked by the project's AI agents; no check by a human expert is reported. We have not built the formalization. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "github.com/SauersML/group-approximation",
+          "url": "https://github.com/SauersML/group-approximation/blob/main/research/gl-n-q-explicit-natural-fp-overgroup.md"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "17.57",
+      "kind": "recent",
+      "date": "2026-09-18",
+      "text": {
+        "ru": "Sauers: да, $\\mathrm{Out}(\\mathrm{CT}(\\mathbb Z))\\cong C_2$. Доказательство использует теорему Адамчевского и Белла о функциях Малера. По данным проекта, оно открыто опубликовано с 18 сентября; тот же ответ с теми же основными шагами независимо дан в работе А. Хенрикссона (7 декабря). Доказательство нашли и проверяли ИИ-агенты проекта; о проверке экспертом-человеком не сообщается. Нами не проверено; в тетради нет.",
+        "en": "Sauers: yes, $\\mathrm{Out}(\\mathrm{CT}(\\mathbb Z))\\cong C_2$. The proof uses a theorem of Adamczewski and Bell on Mahler functions. According to the project it has been public since 18 September; the same answer with the same main steps is given independently in A. Henriksson's paper (7 December). The proof was found and checked by the project's AI agents; no check by a human expert is reported. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "github.com/SauersML/group-approximation",
+          "url": "https://github.com/SauersML/group-approximation/blob/main/research/out-ct-z-is-c2.md"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "17.60",
+      "kind": "recent",
+      "date": "2026-09-18",
+      "text": {
+        "ru": "Sauers: да: если $\\mathrm{CT}_{\\mathcal P}(\\mathbb Z)\\cong\\mathrm{CT}_{\\mathcal Q}(\\mathbb Z)$, то $\\mathcal P=\\mathcal Q$, для любых множеств нечётных простых. Доказательство опирается на теорему Х. Матуи об изоморфизмах топологических полных групп. Приоритет не заявляется. Доказательство нашли и проверяли ИИ-агенты проекта; о проверке экспертом-человеком не сообщается. Нами не проверено; в тетради нет.",
+        "en": "Sauers: yes: if $\\mathrm{CT}_{\\mathcal P}(\\mathbb Z)\\cong\\mathrm{CT}_{\\mathcal Q}(\\mathbb Z)$, then $\\mathcal P=\\mathcal Q$, for arbitrary sets of odd primes. The proof rests on H. Matui's theorem on isomorphisms of topological full groups. No priority is claimed. The proof was found and checked by the project's AI agents; no check by a human expert is reported. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "github.com/SauersML/group-approximation",
+          "url": "https://github.com/SauersML/group-approximation/blob/main/research/ct-p-z-groups-are-pairwise-nonisomorphic.md"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "17.61",
+      "kind": "recent",
+      "date": "2026-09-18",
+      "text": {
+        "ru": "Sauers: да: для конечного $\\mathcal P$ группа $\\mathrm{CT}_{\\mathcal P}(\\mathbb Z)$ имеет тип $F_\\infty$, в частности конечно определена. Она отождествлена с топологической полной группой, дальше применяется теорема Синь Ли. Тот же ответ, тоже через теорему Синь Ли, позднее появился у А. Хенрикссона (7 декабря). Доказательство нашли и проверяли ИИ-агенты проекта; о проверке экспертом-человеком не сообщается. Нами не проверено; в тетради нет.",
+        "en": "Sauers: yes: for finite $\\mathcal P$ the group $\\mathrm{CT}_{\\mathcal P}(\\mathbb Z)$ is of type $F_\\infty$, in particular finitely presented. It is identified with a topological full group, and then a theorem of Xin Li applies. The same answer, also through Xin Li's theorem, appeared later in A. Henriksson's paper (7 December). The proof was found and checked by the project's AI agents; no check by a human expert is reported. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "github.com/SauersML/group-approximation",
+          "url": "https://github.com/SauersML/group-approximation/blob/main/research/ct-p-z-is-a-one-vertex-k-graph-full-group.md"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "21.73",
+      "kind": "recent",
+      "date": "2026-09-18",
+      "text": {
+        "ru": "Sauers: нет: проблема сопряжённости в $\\mathrm{CT}(\\mathbb Z)$ неразрешима, и уже в подгруппе с модулями, все простые делители которых не больше $13$. Доказательство сводит к ней проблему остановки обратимых счётчиковых машин (Морита, 1996). Приоритет не заявляется. Доказательство нашли и проверяли ИИ-агенты проекта; о проверке экспертом-человеком не сообщается. Нами не проверено; в тетради нет.",
+        "en": "Sauers: no: the conjugacy problem in $\\mathrm{CT}(\\mathbb Z)$ is undecidable, already in the subgroup with moduli all of whose prime divisors are at most $13$. The proof reduces to it the halting problem for reversible counter machines (Morita, 1996). No priority is claimed. The proof was found and checked by the project's AI agents; no check by a human expert is reported. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "github.com/SauersML/group-approximation",
+          "url": "https://github.com/SauersML/group-approximation/blob/main/research/ct-z-conjugacy-problem-is-undecidable.md"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "21.74",
+      "kind": "recent",
+      "date": "2026-09-18",
+      "text": {
+        "ru": "Sauers: части b) и c), нет: алгоритма нет ни для вопроса, все ли циклы конечны, ни для вопроса, нет ли конечных циклов. Доказательство опирается на теоремы Кари и Оллингера об обратимых счётчиковых машинах (2008), в самой статье доказанные лишь в набросках. Часть a) остаётся открытой, проект разбирает только частные случаи. Приоритет не заявляется. Доказательство нашли и проверяли ИИ-агенты проекта; о проверке экспертом-человеком не сообщается. Нами не проверено; в тетради нет.",
+        "en": "Sauers: parts b) and c), no: there is no algorithm deciding whether all cycles are finite, nor one deciding whether there are no finite cycles. The proof rests on theorems of Kari and Ollinger on reversible counter machines (2008), for which that paper gives only proof sketches. Part a) stays open; the project treats only special cases. No priority is claimed. The proof was found and checked by the project's AI agents; no check by a human expert is reported. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "github.com/SauersML/group-approximation",
+          "url": "https://github.com/SauersML/group-approximation/blob/main/research/ct-z-finite-cycle-problems-are-undecidable.md"
+        }
+      ],
+      "ai": true
+    },
+    {
+      "problem": "21.75",
+      "kind": "recent",
+      "date": "2026-09-18",
+      "text": {
+        "ru": "Sauers: нет: группы $\\mathrm{CT}_{\\mathcal P_1}(\\mathbb Z)$ и $\\mathrm{CT}_{\\mathcal P_2}(\\mathbb Z)$ всегда порождают $\\mathrm{CT}_{\\mathcal P_1\\cup\\mathcal P_2}(\\mathbb Z)$; каждая классовая транспозиция объединения — произведение не более $60$ транспозиций из двух групп. Файл датирован в репозитории 18 сентября, раньше препринта А. Искры (3 октября), на который ссылается тетрадь. Приоритет не заявляется. Доказательство нашли и проверяли ИИ-агенты проекта; о проверке экспертом-человеком не сообщается. Нами не проверено; этого доказательства в тетради нет.",
+        "en": "Sauers: no: the groups $\\mathrm{CT}_{\\mathcal P_1}(\\mathbb Z)$ and $\\mathrm{CT}_{\\mathcal P_2}(\\mathbb Z)$ always generate $\\mathrm{CT}_{\\mathcal P_1\\cup\\mathcal P_2}(\\mathbb Z)$; each class transposition of the union is a product of at most $60$ transpositions from the two groups. The file is dated 18 September in the repository, before A. Iskra's preprint (3 October), which the Notebook cites. No priority is claimed. The proof was found and checked by the project's AI agents; no check by a human expert is reported. Not checked by us; this proof is not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "github.com/SauersML/group-approximation",
+          "url": "https://github.com/SauersML/group-approximation/blob/main/research/ct-p1-and-ct-p2-always-generate-ct-p1-union-p2.md"
+        }
+      ],
+      "ai": true
+    },
+    {
       "problem": "2.25",
       "kind": "recent",
       "date": "2026-12-14",
@@ -6175,6 +6577,19 @@
       ]
     },
     {
+      "name": "Sauers (group-approximation)",
+      "system": {
+        "ru": "ИИ-агенты под руководством автора: ищут доказательства, пишут тексты и формализацию в Lean, а другие агенты того же проекта их проверяют; внешней рецензии нет. В описании 17.59 названы агенты Claude, в других местах системы не названы. Кроме собственных ответов, репозиторий пересказывает чужие, с указанием авторов. Записи о задачах тетради, бывшие там 30 декабря, прочитаны.",
+        "en": "AI agents directed by the author: they search for proofs and write the texts and the Lean formalization, and other agents of the same project review them; there is no outside review. The page on 17.59 names Claude agents, elsewhere the systems are not named. Besides its own answers the repository reports those of others, with credit. The records on Notebook problems that were there on 30 December have been read."
+      },
+      "sources": [
+        {
+          "text": "github.com/SauersML/group-approximation",
+          "url": "https://github.com/SauersML/group-approximation"
+        }
+      ]
+    },
+    {
       "name": "A. Ferudun (Mercury Software)",
       "system": {
         "ru": "«Инструменты с ИИ», не названы.",
@@ -6374,6 +6789,11 @@
       "date": "2026-12-30",
       "ru": "Проект Nilradical: прочитаны остальные записи от 12–14 декабря, 98 заметок (2.25 a), 2.28, 3.45, 3.48, 4.9, 4.19, 5.5, 5.16, 5.44, 6.1, 6.2, 6.29, 6.39, 7.39, 8.14 b), 8.33, 8.45, 8.50, 8.55, 8.59, 8.62, 8.86, 9.14, 9.37, 9.39, 9.44, 9.57, 9.65, 10.3, 10.8, 10.12, 10.19, 10.55, 11.50, 11.69, 11.89, 12.6, 12.23, 12.34, 12.52, 12.54, 13.3, 13.24, 13.31, 13.41, 13.44, 13.49, 13.52, 14.5 c), 14.8, 14.11, 14.17, 14.84, 14.89 a), 14.90, 15.37, 15.104, 16.16, 16.18 b), 16.47, 16.88, 16.89, 16.91, 17.15, 17.23, 17.45 c), 17.51, 17.98 a), 18.3, 18.28, 18.29, 18.45, 18.73 a), 18.83, 18.85, 19.6 b), 19.14, 19.26, 19.39, 20.4 b), 20.14, 20.19, 20.44, 20.46, 20.47, 20.85, 20.111, 21.11 b), 21.13, 21.16, 21.17, 21.48, 21.79, 21.80, 21.103, 21.116, 21.118, 21.122). По 21.3 a) и 21.68 ответы проекта уже отмечены в тетради, запись о 21.106 отозвана — заметок о них не добавлено. В «Кто стоит за решениями ИИ» обновлена запись Nilradical.",
       "en": "Nilradical project: the remaining records of 12–14 December read, 98 notes (2.25 a), 2.28, 3.45, 3.48, 4.9, 4.19, 5.5, 5.16, 5.44, 6.1, 6.2, 6.29, 6.39, 7.39, 8.14 b), 8.33, 8.45, 8.50, 8.55, 8.59, 8.62, 8.86, 9.14, 9.37, 9.39, 9.44, 9.57, 9.65, 10.3, 10.8, 10.12, 10.19, 10.55, 11.50, 11.69, 11.89, 12.6, 12.23, 12.34, 12.52, 12.54, 13.3, 13.24, 13.31, 13.41, 13.44, 13.49, 13.52, 14.5 c), 14.8, 14.11, 14.17, 14.84, 14.89 a), 14.90, 15.37, 15.104, 16.16, 16.18 b), 16.47, 16.88, 16.89, 16.91, 17.15, 17.23, 17.45 c), 17.51, 17.98 a), 18.3, 18.28, 18.29, 18.45, 18.73 a), 18.83, 18.85, 19.6 b), 19.14, 19.26, 19.39, 20.4 b), 20.14, 20.19, 20.44, 20.46, 20.47, 20.85, 20.111, 21.11 b), 21.13, 21.16, 21.17, 21.48, 21.79, 21.80, 21.103, 21.116, 21.118, 21.122). The project's answers to 21.3 a) and 21.68 are already recorded in the Notebook, and its record on 21.106 is withdrawn, so no notes were added for them. The Nilradical entry in “Who is behind the AI solutions” is updated."
+    },
+    {
+      "date": "2026-12-30",
+      "ru": "Репозиторий Sauers (group-approximation): прочитаны страницы о задачах тетради, 19 заметок (5.15, 6.39, 7.19, 10.12, 14.10 c), 16.73 b), 17.57, 17.60, 17.61, 18.47 a), частично, 19.45 (связь с гипотезой Коллатца), 21.11 a), частично, 21.22, 21.47, 21.73, 21.74 b), c), 21.75, 21.85, 21.116; 17.31 и 17.59 были раньше). По найденным там ссылкам добавлены заметки о работах других авторов: 1.35 c) (Лупини, Багайоко, Bearzi), 20.52 (Цзяо), 21.22 (Крибель), 21.47 (Вэй Цзи и Цзян Ян), 21.84 частично (Том). Без заметки: 15.19 a) — сам проект считает вопрос открытым, пока не прочитана статья Гарзона и Залцштейна (1991); 14.70 — результат только о левоупорядочиваемых энгелевых группах; 16.88, 18.83, 20.44, 20.47, 21.48 — частные случаи, полный ответ дан в заметках о Nilradical; 5.48, 8.9, 11.39, 12.88, 16.74, 17.58, 17.90, 18.87, 19.46, 20.43, 20.49, 20.66, 20.84, 20.116, 21.41, 21.46, 21.118, 21.119, 21.140, 21.146 — только обзоры, чужие результаты или условные и вспомогательные утверждения. В «Кто стоит за решениями ИИ» добавлен проект Sauers.",
+      "en": "Sauers's repository (group-approximation): the pages on Notebook problems read, 19 notes (5.15, 6.39, 7.19, 10.12, 14.10 c), 16.73 b), 17.57, 17.60, 17.61, 18.47 a), in part, 19.45 (link to the Collatz conjecture), 21.11 a), in part, 21.22, 21.47, 21.73, 21.74 b), c), 21.75, 21.85, 21.116; 17.31 and 17.59 were there before). Following references found there, notes were added on work of other authors: 1.35 c) (Lupini, Bagayoko, Bearzi), 20.52 (Jiao), 21.22 (Kriebel), 21.47 (Wei Ji and Jiang Yang), 21.84 in part (Thom). No note: 15.19 a) — the project itself treats the question as open until a paper of Garzon and Zalcstein (1991) has been read; 14.70 — the result is only about left-orderable Engel groups; 16.88, 18.83, 20.44, 20.47, 21.48 — special cases, with the full answer in the Nilradical notes; 5.48, 8.9, 11.39, 12.88, 16.74, 17.58, 17.90, 18.87, 19.46, 20.43, 20.49, 20.66, 20.84, 20.116, 21.41, 21.46, 21.118, 21.119, 21.140, 21.146 — only surveys, results of others, or conditional and auxiliary statements. The Sauers project is added to “Who is behind the AI solutions”."
     }
   ],
   "zenodo_dates": {
