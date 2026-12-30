@@ -253,8 +253,8 @@
         }
       ],
       "text": {
-        "ru": "Проект Nilradical: да: каждая двусторонне упорядоченная группа вкладывается с сохранением порядка в группу, где любой двусторонне инвариантный частичный порядок продолжается до линейного. Для свободных групп это было известно раньше (В. М. Копытов). Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
-        "en": "Nilradical project: yes: every bi-ordered group embeds, preserving the order, in a group on which every bi-invariant partial order extends to a total one. For free groups this was proved by V. M. Kopytov. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+        "ru": "Проект Nilradical: да: каждая двусторонне упорядоченная группа вкладывается с сохранением порядка в группу, где любой двусторонне инвариантный частичный порядок продолжается до двусторонне инвариантного линейного порядка. Для свободных групп это было известно раньше (В. М. Копытов). Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: yes: every bi-ordered group embeds, preserving the order, in a group on which every bi-invariant partial order extends to a bi-invariant total order. For free groups this was proved by V. M. Kopytov. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
       }
     },
     {
@@ -301,8 +301,8 @@
         }
       ],
       "text": {
-        "ru": "Проект Nilradical: параметризация: такие группы — в точности прямые пределы направленных систем конечных групп с инъективными отображениями, в которых от каждой группы есть вложение, удовлетворяющее явному конечному условию на централизаторы элементов примарного порядка; дан и критерий изоморфизма. Это не структурный список. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
-        "en": "Nilradical project: a parametrization: these groups are exactly the direct limits of directed systems of finite groups and injective maps in which each group has an embedding satisfying an explicit finite condition on centralizers of elements of prime-power order; an isomorphism criterion is also given. It is not a structural list. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+        "ru": "Проект Nilradical: параметризация: такие группы — в точности прямые пределы направленных систем конечных групп с инъективными отображениями, в которых для каждой группы хотя бы одно из отображений системы, выходящих из неё (возможно, тождественное), удовлетворяет явному конечному условию на централизаторы элементов примарного порядка; дан и критерий изоморфизма. Это не структурный список. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: a parametrization: these groups are exactly the direct limits of directed systems of finite groups and injective maps in which, for each group, at least one of the system's maps out of it (possibly the identity) satisfies an explicit finite condition on centralizers of elements of prime-power order; an isomorphism criterion is also given. It is not a structural list. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
       }
     },
     {
@@ -397,8 +397,8 @@
         }
       ],
       "text": {
-        "ru": "Проект Nilradical: да для непустых подформаций: любая непустая подформация формации $\\mathrm{form}(G)$ порождается одной конечной группой. Для разрешимой $G$ раньше была известна конечность (Брайант, Брайс, Хартли). Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
-        "en": "Nilradical project: yes for nonempty subformations: every nonempty subformation of $\\mathrm{form}(G)$ is generated by one finite group. For soluble $G$ finiteness was known earlier (Bryant, Bryce, Hartley). The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+        "ru": "Проект Nilradical: да для непустых подформаций: любая непустая подформация формации $\\mathrm{form}(G)$ порождается одной конечной группой. Для разрешимой $G$ раньше была известна конечность числа подформаций (Брайант, Брайс, Хартли). Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: yes for nonempty subformations: every nonempty subformation of $\\mathrm{form}(G)$ is generated by one finite group. For soluble $G$ it was known earlier that there are only finitely many subformations (Bryant, Bryce, Hartley). The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
       }
     },
     {
@@ -685,7 +685,7 @@
         }
       ],
       "text": {
-        "ru": "Проект Nilradical: критерий на языке базисов смешанных тождеств: минимальность нетривиального смешанного многообразия равносильна двум условиям на одновременную подстановку слов вместо коэффициентов — для каждой конечной системы и компактности для бесконечных. Явного списка нет. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "ru": "Проект Nilradical: критерий на языке базисов смешанных тождеств: минимальность нетривиального смешанного многообразия равносильна двум условиям на одновременную подстановку слов вместо коэффициентов: одно относится к каждой конечной системе, другое — условие компактности для бесконечных систем. Явного списка нет. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
         "en": "Nilradical project: a criterion in terms of bases of mixed identities: minimality of a nontrivial mixed variety is equivalent to two conditions on simultaneous substitution of words for coefficients — one for every finite system and a compactness condition for infinite ones. There is no explicit list. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
       }
     },
@@ -1133,8 +1133,8 @@
         }
       ],
       "text": {
-        "ru": "Проект Nilradical: да, для хаусдорфовых групп: любая недискретная хаусдорфова топологическая группа без счётной открытой подгруппы экспоненты $2$ разбивается и на два, и на счётное число плотных подмножеств. Счётный и абелев случаи были известны раньше. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
-        "en": "Nilradical project: yes, for Hausdorff groups: every non-discrete Hausdorff topological group with no countable open subgroup of exponent $2$ can be partitioned both into two and into countably many dense subsets. The countable and abelian cases were known earlier. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
+        "ru": "Проект Nilradical: да, для хаусдорфовых групп: любая недискретная хаусдорфова топологическая группа без счётной открытой подгруппы экспоненты $2$ разбивается и на два, и на счётное бесконечное число плотных подмножеств. Счётный и абелев случаи были известны раньше. Проект сообщает, что доказательство проверено в Lean, а соответствие формулировки принял рецензент-человек; пояснительный текст написан агентом и не рецензирован. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Nilradical project: yes, for Hausdorff groups: every non-discrete Hausdorff topological group with no countable open subgroup of exponent $2$ can be partitioned both into two and into countably infinitely many dense subsets. The countable and abelian cases were known earlier. The project reports that the proof is checked in Lean and that a human reviewer accepted the match with the question; the expository note is agent-written and not refereed. We have not built the formalization. Not checked by us; not in the Notebook."
       }
     },
     {
@@ -6160,8 +6160,8 @@
     {
       "name": "Nilradical",
       "system": {
-        "ru": "Агент nilradical.ai с формализацией в Lean; итог утверждает человек (для 21.35 — А. Риццоли). По их словам, это «текст, написанный агентом, не рецензированный». На сайте проекта (версия 2.0.0, декабрь 2026) — записи более чем о ста задачах тетради; все, что были там 30 декабря, мы прочли и, кроме уже отмеченных в тетради (21.3 a), 21.68) и отозванной (21.106), описали в заметках. Репозиторий: github.com/alunik/kourovka-lean.",
-        "en": "The nilradical.ai agent with Lean formalization; a human final-stage approver (A. Rizzoli for 21.35). In their words, “an agent-written mathematical account, not a refereed article”. The project's site (version 2.0.0, December 2026) has records on more than a hundred Notebook problems; we have read all those listed on 30 December and describe them in the notes, except the ones already recorded in the Notebook (21.3 a), 21.68) and a withdrawn one (21.106). Repository: github.com/alunik/kourovka-lean."
+        "ru": "Агент nilradical.ai с формализацией в Lean; итог утверждает человек (для 21.35 — А. Риццоли). По их словам, это «текст, написанный агентом, не рецензированный». На сайте проекта (версия 2.0.0, декабрь 2026) — записи более чем о ста задачах тетради; записи, которые были там 30 декабря, описаны в наших заметках, кроме тех, чьи ответы уже отмечены в тетради (16.68, 21.3 a), 21.35, 21.38, 21.44, 21.53, 21.68), и отозванной (21.106). Репозиторий: github.com/alunik/kourovka-lean.",
+        "en": "The nilradical.ai agent with Lean formalization; a human final-stage approver (A. Rizzoli for 21.35). In their words, “an agent-written mathematical account, not a refereed article”. The project's site (version 2.0.0, December 2026) has records on more than a hundred Notebook problems; the records listed there on 30 December are described in our notes, except those whose answers are already recorded in the Notebook (16.68, 21.3 a), 21.35, 21.38, 21.44, 21.53, 21.68) and a withdrawn one (21.106). Repository: github.com/alunik/kourovka-lean."
       },
       "sources": [
         {
