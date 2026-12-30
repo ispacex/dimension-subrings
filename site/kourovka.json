@@ -22,8 +22,8 @@
       "kind": "recent",
       "date": "2026-12-29",
       "text": {
-        "ru": "Б. Сюэ: гипотеза доказана для всех $n$ и всех допустимых групп $G$, конечных и бесконечных; в Lean 4 проверены лишь вспомогательные модули. По словам автора, работа сделана с помощью ИИ (gpt-6.3-astra). Нами не проверено; в тетради нет.",
-        "en": "B. Xue: the conjecture is proved for all $n$ and all admissible groups $G$, finite or infinite; only auxiliary modules are checked in Lean 4. Per the author, the work was done with AI assistance (gpt-6.3-astra). Not checked by us; not in the Notebook."
+        "ru": "Б. Сюэ: гипотеза доказана для всех $n$ и всех допустимых групп $G$, конечных и бесконечных; доказательство компьютерное, в Lean 4 проверены лишь вспомогательные модули. По словам автора, работа сделана с помощью ИИ (gpt-6.3-astra). Нами не проверено; в тетради нет.",
+        "en": "B. Xue: the conjecture is proved for all $n$ and all admissible groups $G$, finite or infinite; the proof is computer-assisted, and only auxiliary modules are checked in Lean 4. Per the author, the work was done with AI assistance (gpt-6.3-astra). Not checked by us; not in the Notebook."
       },
       "sources": [
         {
@@ -38,8 +38,8 @@
       "kind": "recent",
       "date": "2026-12-29",
       "text": {
-        "ru": "Б. Сюэ: нет: $3$-группа $P$ порядка $3^{112}$ с характером степени $\\chi(1)=3^{55}$ и элементом $x$ порядка $27$, для которого $\\chi(x)=3^{37}\\ne0$, хотя $|P|/\\chi(1)^2=9$ не делится на $27$. По словам автора, контрпример целиком проверен в Lean 4 (только стандартные аксиомы); формализацию мы не собирали. По словам автора, работа сделана с помощью ИИ (gpt-6.3-astra). Нами не проверено; в тетради нет.",
-        "en": "B. Xue: no: a $3$-group $P$ of order $3^{112}$ with a character of degree $\\chi(1)=3^{55}$ and an element $x$ of order $27$ with $\\chi(x)=3^{37}\\ne0$, although $|P|/\\chi(1)^2=9$ is not divisible by $27$. Per the author, the counterexample is fully checked in Lean 4 (standard axioms only); we have not built the formalization. Per the author, the work was done with AI assistance (gpt-6.3-astra). Not checked by us; not in the Notebook."
+        "ru": "Б. Сюэ: нет: $3$-группа $P$ порядка $3^{112}$ с характером степени $\\chi(1)=3^{55}$ и элементом $x$ порядка $27$, для которого $\\chi(x)=3^{37}\\ne0$, хотя $|P|/\\chi(1)^2=9$ не делится на $27$. По словам автора, отрицательный ответ целиком проверен в Lean 4 (только стандартные аксиомы), а значение $3^{37}$ — вручную и программой на Python; формализацию мы не собирали. По словам автора, работа сделана с помощью ИИ (gpt-6.3-astra). Нами не проверено; в тетради нет.",
+        "en": "B. Xue: no: a $3$-group $P$ of order $3^{112}$ with a character of degree $\\chi(1)=3^{55}$ and an element $x$ of order $27$ with $\\chi(x)=3^{37}\\ne0$, although $|P|/\\chi(1)^2=9$ is not divisible by $27$. Per the author, the negative answer is fully checked in Lean 4 (standard axioms only), and the value $3^{37}$ by hand and by a Python program; we have not built the formalization. Per the author, the work was done with AI assistance (gpt-6.3-astra). Not checked by us; not in the Notebook."
       },
       "sources": [
         {
@@ -101,8 +101,8 @@
       "kind": "recent",
       "date": "2026-12-28",
       "text": {
-        "ru": "О. Хрулёв: да: для любого бесконечномерного векторного пространства $V$ над любым телом ширина коммутанта группы $GL(V)$ равна единице; более того, $GL(V)=K^2$, где $K$ — класс прямой суммы двусторонних сдвигов. Тот же ответ раньше дан в препринте А. Хенрикссона (5 декабря). По словам автора, в исследовании и подготовке рукописи использовались GPT, Claude и Gemini, исследование организовывалось собственной программой автора Flare Router, а доказательства автор проверил сам. Нами не проверено; в тетради нет.",
-        "en": "O. Khrulev: yes: for every infinite-dimensional vector space $V$ over any division ring, $GL(V)$ has commutator width one; moreover $GL(V)=K^2$ for the class $K$ of a direct sum of bilateral shifts. The same answer was given earlier in A. Henriksson's preprint (5 December). Per the author, GPT, Claude and Gemini were used in the research and in preparing the manuscript, the research process was organized with the author's own software Flare Router, and the author verified the proofs. Not checked by us; not in the Notebook."
+        "ru": "О. Хрулёв: да: для любого бесконечномерного векторного пространства $V$ над любым телом ширина коммутанта группы $GL(V)$ равна единице; более того, $GL(V)=K^2$, где $K$ — класс сопряжённости прямой суммы двусторонних сдвигов. Тот же ответ раньше дан в препринте А. Хенрикссона (5 декабря). По словам автора, в исследовании и подготовке рукописи использовались GPT, Claude и Gemini, исследование организовывалось собственной программой автора Flare Router, а доказательства автор проверил сам. Нами не проверено; в тетради нет.",
+        "en": "O. Khrulev: yes: for every infinite-dimensional vector space $V$ over any division ring, $GL(V)$ has commutator width one; moreover $GL(V)=K^2$ for the conjugacy class $K$ of a direct sum of bilateral shifts. The same answer was given earlier in A. Henriksson's preprint (5 December). Per the author, GPT, Claude and Gemini were used in the research and in preparing the manuscript, the research process was organized with the author's own software Flare Router, and the author verified the proofs. Not checked by us; not in the Notebook."
       },
       "sources": [
         {
@@ -117,8 +117,8 @@
       "kind": "recent",
       "date": "2026-12-28",
       "text": {
-        "ru": "О. Хрулёв: отрицательный ответ (таких классов нет) при более слабом условии: достаточно требовать $A\\cap B\\subseteq G_{\\mathfrak F}$ лишь для $G=AB$ с $A,B\\in\\mathfrak F$; каждый такой класс — наследственная насыщенная формация, состоящая из прямых произведений разрешимых групп по блокам некоторого разбиения множества простых. Тот же ответ раньше дан А. Хенрикссоном. По словам автора, в исследовании и подготовке рукописи использовались GPT, Claude и Gemini, исследование организовывалось собственной программой автора Flare Router, а доказательства автор проверил сам. Нами не проверено; в тетради нет.",
-        "en": "O. Khrulev: a negative answer (no such class) under a weaker hypothesis: it suffices to require $A\\cap B\\subseteq G_{\\mathfrak F}$ only for $G=AB$ with $A,B\\in\\mathfrak F$; every such class is a hereditary saturated formation consisting of direct products of soluble groups over the blocks of a partition of the primes. The same answer was given earlier by A. Henriksson. Per the author, GPT, Claude and Gemini were used in the research and in preparing the manuscript, the research process was organized with the author's own software Flare Router, and the author verified the proofs. Not checked by us; not in the Notebook."
+        "ru": "О. Хрулёв: отрицательный ответ (таких классов нет) при более слабом условии: достаточно требовать $A\\cap B\\subseteq G_{\\mathfrak F}$ лишь для $G=AB$ с $A,B\\in\\mathfrak F$; каждый такой класс — наследственная насыщенная формация, состоящая из прямых произведений разрешимых групп по блокам некоторого разбиения множества простых, делящих порядки групп класса. Тот же ответ раньше дан А. Хенрикссоном. По словам автора, в исследовании и подготовке рукописи использовались GPT, Claude и Gemini, исследование организовывалось собственной программой автора Flare Router, а доказательства автор проверил сам. Нами не проверено; в тетради нет.",
+        "en": "O. Khrulev: a negative answer (no such class) under a weaker hypothesis: it suffices to require $A\\cap B\\subseteq G_{\\mathfrak F}$ only for $G=AB$ with $A,B\\in\\mathfrak F$; every such class is a hereditary saturated formation consisting of direct products of soluble groups over the blocks of a partition of the set of primes dividing the orders of its groups. The same answer was given earlier by A. Henriksson. Per the author, GPT, Claude and Gemini were used in the research and in preparing the manuscript, the research process was organized with the author's own software Flare Router, and the author verified the proofs. Not checked by us; not in the Notebook."
       },
       "sources": [
         {
@@ -133,8 +133,8 @@
       "kind": "recent",
       "date": "2026-12-28",
       "text": {
-        "ru": "О. Хрулёв: да: для каждой нетривиальной конечной абелевой $p$-группы $P$ экспоненты $p^k$ построена бесконечная группа $G$ с $\\max(2,d(P))$ образующими, циклическим центром порядка $p^k$ и $\\mathrm{PAut}(G)\\cong P$. Реализация конечной группой $G$ не утверждается (задача её и не требует), приоритет не заявляется. По словам автора, в исследовании и подготовке рукописи использовались GPT, Claude и Gemini, исследование организовывалось собственной программой автора Flare Router, а доказательства автор проверил сам. Нами не проверено; в тетради нет.",
-        "en": "O. Khrulev: yes: for every nontrivial finite abelian $p$-group $P$ of exponent $p^k$ there is an infinite group $G$ with $\\max(2,d(P))$ generators, cyclic centre of order $p^k$ and $\\mathrm{PAut}(G)\\cong P$. No realization by a finite $G$ is claimed (the problem does not ask for one), and no priority. Per the author, GPT, Claude and Gemini were used in the research and in preparing the manuscript, the research process was organized with the author's own software Flare Router, and the author verified the proofs. Not checked by us; not in the Notebook."
+        "ru": "О. Хрулёв: да: для каждой нетривиальной конечной абелевой $p$-группы $P$ экспоненты $p^k$ построена бесконечная группа $G$ с $\\max(2,d(P))$ образующими, циклическим центром порядка $p^k$ и $\\mathrm{PAut}(G)\\cong P$. Реализация конечной группой $G$ не утверждается (задача её и не требует), приоритет не заявляется. Независимой проверки специалистом, как отмечает автор, ещё не было. По словам автора, в исследовании и подготовке рукописи использовались GPT, Claude и Gemini, исследование организовывалось собственной программой автора Flare Router, а доказательства автор проверил сам. Нами не проверено; в тетради нет.",
+        "en": "O. Khrulev: yes: for every nontrivial finite abelian $p$-group $P$ of exponent $p^k$ there is an infinite group $G$ with $\\max(2,d(P))$ generators, cyclic centre of order $p^k$ and $\\mathrm{PAut}(G)\\cong P$. No realization by a finite $G$ is claimed (the problem does not ask for one), and no priority. The author notes that independent specialist review is still outstanding. Per the author, GPT, Claude and Gemini were used in the research and in preparing the manuscript, the research process was organized with the author's own software Flare Router, and the author verified the proofs. Not checked by us; not in the Notebook."
       },
       "sources": [
         {
@@ -165,8 +165,8 @@
       "kind": "recent",
       "date": "2026-12-28",
       "text": {
-        "ru": "О. Хрулёв: да: уже предпоследний коэффициент $s_{m-1}$ определяет конечную группу, причём над любым полем, характеристика которого не делит порядков групп; коэффициентов $s_1,s_2$ не хватает уже для порядка $9$. Для групп нечётного порядка в характеристике $2$ тот же ответ раньше дан в препринте А. Хенрикссона (5 декабря). По словам автора, в работе использовался GPT. Нами не проверено; в тетради нет.",
-        "en": "O. Khrulev: yes: the penultimate coefficient $s_{m-1}$ alone determines a finite group, over any field whose characteristic does not divide the group orders; $s_1,s_2$ do not suffice already for order $9$. For groups of odd order in characteristic $2$ the same answer was given earlier in A. Henriksson's preprint (5 December). Per the author, GPT was used in the work. Not checked by us; not in the Notebook."
+        "ru": "О. Хрулёв: да: уже предпоследний коэффициент $s_{m-1}$ определяет конечную группу, причём над любым полем, характеристика которого не делит порядков групп; коэффициентов $s_1,s_2$ не хватает уже для порядка $9$ (в характеристике $2$). Для групп нечётного порядка в характеристике $2$ тот же ответ раньше дан в препринте А. Хенрикссона (5 декабря). По словам автора, в работе использовался GPT. Нами не проверено; в тетради нет.",
+        "en": "O. Khrulev: yes: the penultimate coefficient $s_{m-1}$ alone determines a finite group, over any field whose characteristic does not divide the group orders; $s_1,s_2$ do not suffice already for order $9$ (in characteristic $2$). For groups of odd order in characteristic $2$ the same answer was given earlier in A. Henriksson's preprint (5 December). Per the author, GPT was used in the work. Not checked by us; not in the Notebook."
       },
       "sources": [
         {
@@ -197,8 +197,8 @@
       "kind": "recent",
       "date": "2026-12-28",
       "text": {
-        "ru": "О. Хрулёв: уточнение к ответу, отмеченному в тетради знаком ♯: в условии $n\\ge\\max\\{N_0(C),\\,C\\log m\\}$ годится любая постоянная $C>1$ (с явным $N_0(C)$), а $C=1$ — уже нет; то же для $A_n$. По словам автора, в исследовании и подготовке рукописи использовались GPT, Claude и Gemini, исследование организовывалось собственной программой автора Flare Router, а доказательства автор проверил сам. Нами не проверено; в тетради нет.",
-        "en": "O. Khrulev: a sharpening of the answer marked ♯ in the Notebook: in the condition $n\\ge\\max\\{N_0(C),\\,C\\log m\\}$ every constant $C>1$ works (with an explicit $N_0(C)$), while $C=1$ does not; likewise for $A_n$. Per the author, GPT, Claude and Gemini were used in the research and in preparing the manuscript, the research process was organized with the author's own software Flare Router, and the author verified the proofs. Not checked by us; not in the Notebook."
+        "ru": "О. Хрулёв: уточнение к ответу, отмеченному в тетради знаком ♯: в условии $n\\ge\\max\\{N_0(C),\\,C\\log m\\}$ годится любая постоянная $C>1$ (с явным $N_0(C)$), а $C=1$ — уже нет (последнее, как указывает автор, известно из построения Кондаредди); то же для $A_n$. По словам автора, в исследовании и подготовке рукописи использовались GPT, Claude и Gemini, исследование организовывалось собственной программой автора Flare Router, а доказательства автор проверил сам. Нами не проверено; в тетради нет.",
+        "en": "O. Khrulev: a sharpening of the answer marked ♯ in the Notebook: in the condition $n\\ge\\max\\{N_0(C),\\,C\\log m\\}$ every constant $C>1$ works (with an explicit $N_0(C)$), while $C=1$ does not (the latter, as the author notes, is known from Kondareddy's construction); likewise for $A_n$. Per the author, GPT, Claude and Gemini were used in the research and in preparing the manuscript, the research process was organized with the author's own software Flare Router, and the author verified the proofs. Not checked by us; not in the Notebook."
       },
       "sources": [
         {
@@ -277,8 +277,8 @@
       "kind": "recent",
       "date": "2026-12-28",
       "text": {
-        "ru": "Б. Сюэ: да для всех конечных групп. Доказательство компьютерное и опирается на КПГ; в Lean 4 проверены лишь редукции и отдельные случаи. По словам автора, доказательство, программы и «слепое» рецензирование сделаны с помощью ИИ (gpt-6.3-astra). Нами не проверено; в тетради нет.",
-        "en": "B. Xue: yes for all finite groups. The proof is computer-assisted and uses CFSG; only the reductions and some cases are checked in Lean 4. Per the author, the proof, the programs and the “blind” refereeing were done with AI assistance (gpt-6.3-astra). Not checked by us; not in the Notebook."
+        "ru": "Б. Сюэ: да для всех конечных групп. Приоритет не заявляется. Доказательство компьютерное и опирается на КПГ; в Lean 4 проверены лишь редукции и отдельные случаи. По словам автора, доказательство, программы и критическое рецензирование сделаны с помощью ИИ (gpt-6.3-astra). Нами не проверено; в тетради нет.",
+        "en": "B. Xue: yes for all finite groups. No priority is claimed. The proof is computer-assisted and uses CFSG; only the reductions and some cases are checked in Lean 4. Per the author, the proof, the programs and the adversarial refereeing were done with AI assistance (gpt-6.3-astra). Not checked by us; not in the Notebook."
       },
       "sources": [
         {
@@ -341,8 +341,8 @@
       "kind": "recent",
       "date": "2026-12-27",
       "text": {
-        "ru": "О. Хрулёв: явное конечное представление такой группы: $1\\,993\\,443$ образующих и $2\\,114\\,386$ соотношений (данные в архиве). Построение идёт через скрученные группы Брина–Томпсона; само существование, как отмечает автор, следует из теоремы вложения в препринте OpenAI от 23 сентября 2026 года, и приоритет на неё не заявляется. По словам автора, в исследовании и подготовке рукописи использовались GPT, Claude и Gemini, исследование организовывалось собственной программой автора Flare Router, а доказательства автор проверил сам. Нами не проверено; в тетради нет.",
-        "en": "O. Khrulev: an explicit finite presentation of such a group, with $1{,}993{,}443$ generators and $2{,}114{,}386$ relators (data in the archive). The construction goes through twisted Brin–Thompson groups; existence itself, as the author notes, follows from the embedding theorem in OpenAI's preprint of 23 September 2026, and no priority is claimed for it. Per the author, GPT, Claude and Gemini were used in the research and in preparing the manuscript, the research process was organized with the author's own software Flare Router, and the author verified the proofs. Not checked by us; not in the Notebook."
+        "ru": "О. Хрулёв: явное конечное представление такой группы: $1\\,993\\,443$ образующих и $2\\,114\\,386$ соотношений (данные в архиве). Построение идёт через скрученные группы Брина–Томпсона; само существование, как отмечает автор, следует из теоремы вложения в препринте OpenAI от 23 сентября 2026 года, и приоритет на неё не заявляется. Приоритет и минимальность самого представления тоже не заявляются, а независимую экспертную проверку новых доказательств автор считает ещё нужной. По словам автора, в исследовании и подготовке рукописи использовались GPT, Claude и Gemini, исследование организовывалось собственной программой автора Flare Router, а доказательства автор проверил сам. Нами не проверено; в тетради нет.",
+        "en": "O. Khrulev: an explicit finite presentation of such a group, with $1{,}993{,}443$ generators and $2{,}114{,}386$ relators (data in the archive). The construction goes through twisted Brin–Thompson groups; existence itself, as the author notes, follows from the embedding theorem in OpenAI's preprint of 23 September 2026, and no priority is claimed for it. Neither priority nor minimality is claimed for the presentation itself, and the author considers independent expert review of the new proofs still appropriate. Per the author, GPT, Claude and Gemini were used in the research and in preparing the manuscript, the research process was organized with the author's own software Flare Router, and the author verified the proofs. Not checked by us; not in the Notebook."
       },
       "sources": [
         {
@@ -373,8 +373,8 @@
       "kind": "recent",
       "date": "2026-12-27",
       "text": {
-        "ru": "О. Хрулёв: нет: контрпример — группа Стейнберга $St_4(R)$ над бесконечной конечно представленной алгеброй $R$ над $\\mathbb F_2$. Автор не заявляет первого ответа: отрицательный ответ сразу следует из существования бесконечной конечно представленной периодической группы (препринт OpenAI от 23 сентября 2026 года). По словам автора, в исследовании и подготовке рукописи использовались GPT, Claude и Gemini, исследование организовывалось собственной программой автора Flare Router, а доказательства автор проверил сам. Нами не проверено; в тетради нет.",
-        "en": "O. Khrulev: no: the counterexample is the Steinberg group $St_4(R)$ over an infinite finitely presented $\\mathbb F_2$-algebra $R$. The author does not claim the first answer: a negative one follows at once from the existence of an infinite finitely presented periodic group (OpenAI's preprint of 23 September 2026). Per the author, GPT, Claude and Gemini were used in the research and in preparing the manuscript, the research process was organized with the author's own software Flare Router, and the author verified the proofs. Not checked by us; not in the Notebook."
+        "ru": "О. Хрулёв: нет: контрпример — группа Стейнберга $St_4(R)$ над бесконечной конечно представленной алгеброй $R$ над $\\mathbb F_2$; независимая проверка доказательства, что такая $R$ есть, по словам автора, ещё нужна. Автор не заявляет первого ответа: отрицательный ответ сразу следует из существования бесконечной конечно представленной периодической группы (препринт OpenAI от 23 сентября 2026 года). По словам автора, в исследовании и подготовке рукописи использовались GPT, Claude и Gemini, исследование организовывалось собственной программой автора Flare Router, а доказательства автор проверил сам. Нами не проверено; в тетради нет.",
+        "en": "O. Khrulev: no: the counterexample is the Steinberg group $St_4(R)$ over an infinite finitely presented $\\mathbb F_2$-algebra $R$; per the author, the proof that such an $R$ exists still needs independent verification. The author does not claim the first answer: a negative one follows at once from the existence of an infinite finitely presented periodic group (OpenAI's preprint of 23 September 2026). Per the author, GPT, Claude and Gemini were used in the research and in preparing the manuscript, the research process was organized with the author's own software Flare Router, and the author verified the proofs. Not checked by us; not in the Notebook."
       },
       "sources": [
         {
@@ -389,7 +389,7 @@
       "kind": "literature",
       "date": "2026-12-27",
       "text": {
-        "ru": "О. Хрулёв: нет, как прямое следствие теоремы жёсткости А. Вейса (1988): для конечной $p$-группы каждый сохраняющий пополнение автоморфизм $p$-адического группового кольца — произведение внутреннего и индуцированного автоморфизмом группы, и центральность не нужна. По словам автора, в работе использовался GPT. Нами не проверено; в тетради нет.",
+        "ru": "О. Хрулёв: нет, как прямое следствие теоремы жёсткости А. Вейсса (1988): для конечной $p$-группы каждый сохраняющий аугментацию автоморфизм $p$-адического группового кольца — произведение внутреннего и индуцированного автоморфизмом группы, и центральность не нужна. По словам автора, в работе использовался GPT. Нами не проверено; в тетради нет.",
         "en": "O. Khrulev: no, as a direct consequence of A. Weiss's rigidity theorem (1988): for a finite $p$-group every augmentation-preserving automorphism of the $p$-adic group ring is the product of an inner automorphism and one induced by a group automorphism; centrality is not needed. Per the author, GPT was used in the work. Not checked by us; not in the Notebook."
       },
       "sources": [
@@ -405,8 +405,8 @@
       "kind": "partial",
       "date": "2026-12-27",
       "text": {
-        "ru": "О. Хрулёв: рекурсивная независимая система универсальных аксиом (в том числе из квазитождеств и транзитивности коммутирования); для каждого $k\\ge1$ построена конечно представленная группа без кручения, в которой верны все универсальные предложения свободной группы от $k$ переменных, но не все от $k+1$. По словам автора, в исследовании и подготовке рукописи использовались GPT, Claude и Gemini, исследование организовывалось собственной программой автора Flare Router, а доказательства автор проверил сам. Нами не проверено; в тетради нет.",
-        "en": "O. Khrulev: a recursive independent system of universal axioms (including one made of quasi-identities and commutative transitivity); for every $k\\ge1$ a finitely presented torsion-free group is built that satisfies all universal sentences of a free group in $k$ variables but not all in $k+1$. Per the author, GPT, Claude and Gemini were used in the research and in preparing the manuscript, the research process was organized with the author's own software Flare Router, and the author verified the proofs. Not checked by us; not in the Notebook."
+        "ru": "О. Хрулёв: рекурсивная независимая система универсальных аксиом (в том числе из квазитождеств и транзитивности коммутирования); для каждого $k\\ge1$ построена конечно представленная группа без кручения, в которой верны все универсальные предложения свободной группы от $k$ переменных, но не все от $k+1$. Как отмечает автор, существование независимой системы аксиом было известно раньше; приоритет не заявляется. По словам автора, в исследовании и подготовке рукописи использовались GPT, Claude и Gemini, исследование организовывалось собственной программой автора Flare Router, а доказательства автор проверил сам. Нами не проверено; в тетради нет.",
+        "en": "O. Khrulev: a recursive independent system of universal axioms (including one made of quasi-identities and commutative transitivity); for every $k\\ge1$ a finitely presented torsion-free group is built that satisfies all universal sentences of a free group in $k$ variables but not all in $k+1$. As the author notes, the existence of an independent axiom system was known before; no priority is claimed. Per the author, GPT, Claude and Gemini were used in the research and in preparing the manuscript, the research process was organized with the author's own software Flare Router, and the author verified the proofs. Not checked by us; not in the Notebook."
       },
       "sources": [
         {
@@ -421,8 +421,8 @@
       "kind": "recent",
       "date": "2026-12-27",
       "text": {
-        "ru": "О. Хрулёв: полное описание: это в точности многообразие всех групп и многообразия, порождённые конечной группой с абелевыми силовскими подгруппами. Используются классификация А. Ю. Ольшанского (1969) и ослабленная проблема Бернсайда. По словам автора, в исследовании и подготовке рукописи использовались GPT, Claude и Gemini, исследование организовывалось собственной программой автора Flare Router, а доказательства автор проверил сам. Нами не проверено; в тетради нет.",
-        "en": "O. Khrulev: a complete description: exactly the variety of all groups and the varieties generated by a finite group with abelian Sylow subgroups. The proof uses A. Yu. Olshanskii's classification (1969) and the restricted Burnside problem. Per the author, GPT, Claude and Gemini were used in the research and in preparing the manuscript, the research process was organized with the author's own software Flare Router, and the author verified the proofs. Not checked by us; not in the Notebook."
+        "ru": "О. Хрулёв: полное описание: это в точности многообразие всех групп и многообразия, порождённые конечной группой с абелевыми силовскими подгруппами. Используются классификация А. Ю. Ольшанского (1969) и ослабленная проблема Бернсайда. Независимой проверки специалистом, как отмечает автор, ещё не было. По словам автора, в исследовании и подготовке рукописи использовались GPT, Claude и Gemini, исследование организовывалось собственной программой автора Flare Router, а доказательства автор проверил сам. Нами не проверено; в тетради нет.",
+        "en": "O. Khrulev: a complete description: exactly the variety of all groups and the varieties generated by a finite group with abelian Sylow subgroups. The proof uses A. Yu. Olshanskii's classification (1969) and the restricted Burnside problem. The author notes that independent specialist review is still outstanding. Per the author, GPT, Claude and Gemini were used in the research and in preparing the manuscript, the research process was organized with the author's own software Flare Router, and the author verified the proofs. Not checked by us; not in the Notebook."
       },
       "sources": [
         {
@@ -453,8 +453,8 @@
       "kind": "recent",
       "date": "2026-12-27",
       "text": {
-        "ru": "О. Хрулёв: необходимое и достаточное условие через универсальные центральные расширения и мультипликаторы Шура, с конечной проверкой. Автор отмечает, что этой задаче прямо посвящена работа В. А. Ведерникова (1990), приоритет не заявляет, а новизну по сравнению с ней считает ещё не выясненной. По словам автора, в исследовании и подготовке рукописи использовались GPT, Claude и Gemini, исследование организовывалось собственной программой автора Flare Router, а доказательства автор проверил сам. Нами не проверено; в тетради нет.",
-        "en": "O. Khrulev: a necessary and sufficient condition in terms of universal central extensions and Schur multipliers, with finite tests. The author notes that V. A. Vedernikov's paper of 1990 directly addresses the problem, claims no priority and regards the novelty relative to that paper as still to be assessed. Per the author, GPT, Claude and Gemini were used in the research and in preparing the manuscript, the research process was organized with the author's own software Flare Router, and the author verified the proofs. Not checked by us; not in the Notebook."
+        "ru": "О. Хрулёв: необходимое и достаточное условие через универсальные центральные расширения и мультипликаторы Шура, с конечной проверкой. Автор отмечает, что о решении задачи сообщалось уже в работе В. А. Ведерникова (1990), первым решением свою работу не объявляет, а новизну по сравнению с ней считает ещё не выясненной. По словам автора, в исследовании и подготовке рукописи использовались GPT, Claude и Gemini, исследование организовывалось собственной программой автора Flare Router, а доказательства автор проверил сам. Нами не проверено; в тетради нет.",
+        "en": "O. Khrulev: a necessary and sufficient condition in terms of universal central extensions and Schur multipliers, with finite tests. The author notes that V. A. Vedernikov's paper of 1990 already reports a solution, does not claim the first solution and regards the novelty relative to that paper as still to be assessed. Per the author, GPT, Claude and Gemini were used in the research and in preparing the manuscript, the research process was organized with the author's own software Flare Router, and the author verified the proofs. Not checked by us; not in the Notebook."
       },
       "sources": [
         {
@@ -469,8 +469,8 @@
       "kind": "recent",
       "date": "2026-12-27",
       "text": {
-        "ru": "О. Хрулёв: нет, оценок не существует: для $K=\\mathbb R$ и $\\mathbb C$ построены группы, удовлетворяющие всем условиям задачи, в которых размерность и ступень нильпотентности $B_1B_2$ сколь угодно велики; во второй версии статьи это сделано и при $G=\\langle G_1,G_2\\rangle$. По словам автора, в работе использовался GPT. Нами не проверено; в тетради нет.",
-        "en": "O. Khrulev: no, there are no such bounds: for $K=\\mathbb R$ and $\\mathbb C$ groups satisfying all hypotheses are built in which the dimension and the nilpotency class of $B_1B_2$ are arbitrarily large; version 2 of the paper does this also with $G=\\langle G_1,G_2\\rangle$. Per the author, GPT was used in the work. Not checked by us; not in the Notebook."
+        "ru": "О. Хрулёв: нет, оценок не существует: для $K=\\mathbb R$ и $\\mathbb C$ построены группы, удовлетворяющие всем условиям задачи, в которых размерность и ступень нильпотентности $B_1B_2$ сколь угодно велики; в тексте второй версии статьи это сделано и при $G=\\langle G_1,G_2\\rangle$ (описание записи на Zenodo говорит только о более слабом варианте). По словам автора, в работе использовался GPT. Нами не проверено; в тетради нет.",
+        "en": "O. Khrulev: no, there are no such bounds: for $K=\\mathbb R$ and $\\mathbb C$ groups satisfying all hypotheses are built in which the dimension and the nilpotency class of $B_1B_2$ are arbitrarily large; the text of version 2 does this also with $G=\\langle G_1,G_2\\rangle$ (the description on the Zenodo page covers only the weaker version). Per the author, GPT was used in the work. Not checked by us; not in the Notebook."
       },
       "sources": [
         {
@@ -549,8 +549,8 @@
       "kind": "recent",
       "date": "2026-12-27",
       "text": {
-        "ru": "О. Хрулёв: пункт (c), нет: конечные нильпотентные группы $P_n$ с двумя образующими и двумя соотношениями имеют ступень разрешимости не меньше $\\lceil\\log_2 n\\rceil$. Частично к пункту (d): композиционными факторами $D0$-групп бывают $PSL_2(p)$, $p\\ge5$. По словам автора, в исследовании и подготовке рукописи использовались GPT, Claude и Gemini, исследование организовывалось собственной программой автора Flare Router, а доказательства автор проверил сам. Нами не проверено; в тетради нет.",
-        "en": "O. Khrulev: part (c), no: finite nilpotent groups $P_n$ with two generators and two relators have derived length at least $\\lceil\\log_2 n\\rceil$. In part on (d): the groups $PSL_2(p)$, $p\\ge5$, occur as composition factors of $D0$-groups. Per the author, GPT, Claude and Gemini were used in the research and in preparing the manuscript, the research process was organized with the author's own software Flare Router, and the author verified the proofs. Not checked by us; not in the Notebook."
+        "ru": "О. Хрулёв: пункт (c), нет: конечные нильпотентные группы $P_n$ с двумя образующими и двумя соотношениями имеют ступень разрешимости не меньше $\\lceil\\log_2 n\\rceil$. Частично к пункту (d): любой конечный набор групп $PSL_2(p)$ ($p\\ge5$ простые) — в точности набор неабелевых композиционных факторов некоторой $D0$-группы; для отдельных $p$ это известно из работы Кэмпбелла и Робертсона (1980). По словам автора, в исследовании и подготовке рукописи использовались GPT, Claude и Gemini, исследование организовывалось собственной программой автора Flare Router, а доказательства автор проверил сам. Нами не проверено; в тетради нет.",
+        "en": "O. Khrulev: part (c), no: finite nilpotent groups $P_n$ with two generators and two relators have derived length at least $\\lceil\\log_2 n\\rceil$. In part on (d): every finite set of groups $PSL_2(p)$ ($p\\ge5$ prime) is exactly the set of nonabelian composition factors of some $D0$-group; for individual $p$ this was known from Campbell and Robertson (1980). Per the author, GPT, Claude and Gemini were used in the research and in preparing the manuscript, the research process was organized with the author's own software Flare Router, and the author verified the proofs. Not checked by us; not in the Notebook."
       },
       "sources": [
         {
@@ -613,8 +613,8 @@
       "kind": "recent",
       "date": "2026-12-27",
       "text": {
-        "ru": "Б. Сюэ: да: доля перестановок без неподвижных точек не меньше $89/325$; равенство даёт группа Титса ${}^2F_4(2)'$ на $2925$ точках. Доказательство компьютерное и опирается на КПГ; в Lean 4 проверена лишь часть рассуждения. По словам автора, доказательство, программы и «слепое» рецензирование сделаны с помощью ИИ (gpt-6.3-astra). Нами не проверено; в тетради нет.",
-        "en": "B. Xue: yes: the proportion of derangements is at least $89/325$, with equality for the Tits group ${}^2F_4(2)'$ on $2925$ points. The proof is computer-assisted and uses CFSG; only part of the argument is checked in Lean 4. Per the author, the proof, the programs and the “blind” refereeing were done with AI assistance (gpt-6.3-astra). Not checked by us; not in the Notebook."
+        "ru": "Б. Сюэ: да: доля перестановок без неподвижных точек не меньше $89/325$; равенство даёт группа Титса ${}^2F_4(2)'$ на $2925$ точках. Доказательство компьютерное и опирается на КПГ; в Lean 4 проверена лишь часть рассуждения. По словам автора, доказательство, программы и критическое рецензирование сделаны с помощью ИИ (gpt-6.3-astra). Нами не проверено; в тетради нет.",
+        "en": "B. Xue: yes: the proportion of derangements is at least $89/325$, with equality for the Tits group ${}^2F_4(2)'$ on $2925$ points. The proof is computer-assisted and uses CFSG; only part of the argument is checked in Lean 4. Per the author, the proof, the programs and the adversarial refereeing were done with AI assistance (gpt-6.3-astra). Not checked by us; not in the Notebook."
       },
       "sources": [
         {
@@ -629,8 +629,8 @@
       "kind": "recent",
       "date": "2026-12-27",
       "text": {
-        "ru": "Б. Сюэ: да для всех конечных простых групп и всех пар простых делителей порядка, включая $p_1=p_2$. Доказательство компьютерное и опирается на КПГ; в Lean 4 проверены $32$ вспомогательные теоремы. По словам автора, доказательство, программы и «слепое» рецензирование сделаны с помощью ИИ (gpt-6.3-astra). Нами не проверено; в тетради нет.",
-        "en": "B. Xue: yes for all finite simple groups and all pairs of prime divisors of the order, including $p_1=p_2$. The proof is computer-assisted and uses CFSG; $32$ auxiliary theorems are checked in Lean 4. Per the author, the proof, the programs and the “blind” refereeing were done with AI assistance (gpt-6.3-astra). Not checked by us; not in the Notebook."
+        "ru": "Б. Сюэ: да для всех конечных простых групп и всех пар простых делителей порядка, включая $p_1=p_2$. Доказательство компьютерное и опирается на КПГ; в Lean 4 проверены $32$ вспомогательные теоремы. По словам автора, доказательство, программы и критическое рецензирование сделаны с помощью ИИ (gpt-6.3-astra). Нами не проверено; в тетради нет.",
+        "en": "B. Xue: yes for all finite simple groups and all pairs of prime divisors of the order, including $p_1=p_2$. The proof is computer-assisted and uses CFSG; $32$ auxiliary theorems are checked in Lean 4. Per the author, the proof, the programs and the adversarial refereeing were done with AI assistance (gpt-6.3-astra). Not checked by us; not in the Notebook."
       },
       "sources": [
         {
@@ -645,8 +645,8 @@
       "kind": "recent",
       "date": "2026-12-27",
       "text": {
-        "ru": "Б. Сюэ: да, $G$ обязана быть простой. Доказательство компьютерное и опирается на КПГ; в Lean 4 проверены лишь отдельные леммы. По словам автора, доказательство, программы и «слепое» рецензирование сделаны с помощью ИИ (gpt-6.3-astra). Нами не проверено; в тетради нет.",
-        "en": "B. Xue: yes, $G$ must be simple. The proof is computer-assisted and uses CFSG; only some lemmas are checked in Lean 4. Per the author, the proof, the programs and the “blind” refereeing were done with AI assistance (gpt-6.3-astra). Not checked by us; not in the Notebook."
+        "ru": "Б. Сюэ: да, $G$ обязана быть простой. Приоритет не заявляется. Доказательство компьютерное и опирается на КПГ; в Lean 4 проверены лишь отдельные леммы. По словам автора, доказательство, программы и критическое рецензирование сделаны с помощью ИИ (gpt-6.3-astra). Нами не проверено; в тетради нет.",
+        "en": "B. Xue: yes, $G$ must be simple. No priority is claimed. The proof is computer-assisted and uses CFSG; only some lemmas are checked in Lean 4. Per the author, the proof, the programs and the adversarial refereeing were done with AI assistance (gpt-6.3-astra). Not checked by us; not in the Notebook."
       },
       "sources": [
         {
@@ -677,8 +677,8 @@
       "kind": "recent",
       "date": "2026-12-26",
       "text": {
-        "ru": "О. Хрулёв: да для любого полилинейного коммутаторного слова $w$ и любой группы $G$: в $w(G)$ есть конечная характеристическая подгруппа с циклической фактор-группой. По словам автора, в исследовании и подготовке рукописи использовались GPT, Claude и Gemini, исследование организовывалось собственной программой автора Flare Router, а доказательства автор проверил сам. Нами не проверено; в тетради нет.",
-        "en": "O. Khrulev: yes for every multilinear commutator word $w$ and every group $G$: $w(G)$ has a finite characteristic subgroup with cyclic quotient. Per the author, GPT, Claude and Gemini were used in the research and in preparing the manuscript, the research process was organized with the author's own software Flare Router, and the author verified the proofs. Not checked by us; not in the Notebook."
+        "ru": "О. Хрулёв: да для любого полилинейного коммутаторного слова $w$ и любой группы $G$: в $w(G)$ есть конечная характеристическая подгруппа с циклической фактор-группой. Независимой проверки специалистом, как отмечает автор, ещё не было. По словам автора, в исследовании и подготовке рукописи использовались GPT, Claude и Gemini, исследование организовывалось собственной программой автора Flare Router, а доказательства автор проверил сам. Нами не проверено; в тетради нет.",
+        "en": "O. Khrulev: yes for every multilinear commutator word $w$ and every group $G$: $w(G)$ has a finite characteristic subgroup with cyclic quotient. The author notes that independent specialist review is still outstanding. Per the author, GPT, Claude and Gemini were used in the research and in preparing the manuscript, the research process was organized with the author's own software Flare Router, and the author verified the proofs. Not checked by us; not in the Notebook."
       },
       "sources": [
         {
@@ -693,8 +693,8 @@
       "kind": "recent",
       "date": "2026-12-26",
       "text": {
-        "ru": "О. Хрулёв: предложено доказательство положительного ответа на (a): рациональный ранг группы длин $n$-порождённой группы, свободно и без инверсий действующей на $\\Lambda$-дереве, не больше $3n-1$, откуда следует и конечная представимость. Пункт (b), по словам автора, следует из теоремы Харлампович, Мясникова и Сербина. Автор пишет, что новые технические леммы ещё нуждаются в проверке специалистом. По словам автора, в исследовании и подготовке рукописи использовались GPT, Claude и Gemini, исследование организовывалось собственной программой автора Flare Router, а доказательства автор проверил сам. Нами не проверено; в тетради нет.",
-        "en": "O. Khrulev: a proposed proof of a positive answer to (a): the rational rank of the length group of an $n$-generated group acting freely and without inversions on a $\\Lambda$-tree is at most $3n-1$, which also gives finite presentability. Per the author, part (b) follows from a theorem of Kharlampovich, Myasnikov and Serbin. The author writes that the new technical lemmas remain subject to specialist verification. Per the author, GPT, Claude and Gemini were used in the research and in preparing the manuscript, the research process was organized with the author's own software Flare Router, and the author verified the proofs. Not checked by us; not in the Notebook."
+        "ru": "О. Хрулёв: предложено доказательство положительного ответа на (a): рациональный ранг группы базовых длин $n$-порождённой группы, свободно и без инверсий действующей на $\\Lambda$-дереве, не больше $3n-1$, откуда следует и конечная представимость. Пункт (b), по словам автора, следует из теоремы Харлампович, Мясникова и Сербина. Автор пишет, что новые технические леммы ещё нуждаются в проверке специалистом. По словам автора, использовались GPT, Claude и Gemini и собственная программа автора Flare Router; фраза о том, что автор проверил доказательства, в статье есть, но с оговоркой, что она «оставлена для подтверждения автором», а редакция учитывает проверки ИИ, а не независимое рецензирование. Нами не проверено; в тетради нет.",
+        "en": "O. Khrulev: a proposed proof of a positive answer to (a): the rational rank of the based length group of an $n$-generated group acting freely and without inversions on a $\\Lambda$-tree is at most $3n-1$, which also gives finite presentability. Per the author, part (b) follows from a theorem of Kharlampovich, Myasnikov and Serbin. The author writes that the new technical lemmas remain subject to specialist verification. Per the author, GPT, Claude and Gemini and the author's own software Flare Router were used; the paper contains the statement that the author verified the proofs, but adds that it is “retained for author confirmation” and that the revision incorporates AI reviews, not an independent referee report. Not checked by us; not in the Notebook."
       },
       "sources": [
         {
@@ -915,8 +915,8 @@
       "kind": "recent",
       "date": "2026-12-25",
       "text": {
-        "ru": "О. Хрулёв: пункт (b): строение нормального замыкания $A$ по модулю нечётного ядра (с КПГ). Если слой квадратов абелев — полная классификация, если неабелев — необходимый и достаточный критерий без явного списка; среди активных компонент остаются три вида: торические пары в нечётной характеристике, $L_3(3)$ с графовым автоморфизмом и одно накрытие $L_3(4)$. По словам автора, в исследовании и подготовке рукописи использовались GPT, Claude и Gemini, а исследование организовывалось собственной программой автора Flare Router. Нами не проверено; в тетради нет.",
-        "en": "O. Khrulev: part (b): the structure of the normal closure of $A$ modulo the odd core (using CFSG). For an abelian square layer there is a full classification, for a nonabelian one a necessary and sufficient criterion without an explicit list; three kinds of active components remain: toric pairs in odd characteristic, $L_3(3)$ with a graph automorphism, and one cover of $L_3(4)$. Per the author, GPT, Claude and Gemini were used in the research and in preparing the manuscript, and the research process was organized with the author's own software Flare Router. Not checked by us; not in the Notebook."
+        "ru": "О. Хрулёв: пункт (b): предложено описание строения нормального замыкания $A$ по модулю нечётного ядра (с КПГ). Если слой квадратов абелев — полная классификация, если неабелев — необходимый и достаточный критерий без явного списка; среди активных компонент остаются три вида: торические пары в нечётной характеристике, $L_3(3)$ с графовым автоморфизмом и одно накрытие $L_3(4)$. По словам автора, в исследовании и подготовке рукописи использовались GPT, Claude и Gemini, а исследование организовывалось собственной программой автора Flare Router. Нами не проверено; в тетради нет.",
+        "en": "O. Khrulev: part (b): a proposed description of the structure of the normal closure of $A$ modulo the odd core (using CFSG). For an abelian square layer there is a full classification, for a nonabelian one a necessary and sufficient criterion without an explicit list; three kinds of active components remain: toric pairs in odd characteristic, $L_3(3)$ with a graph automorphism, and one cover of $L_3(4)$. Per the author, GPT, Claude and Gemini were used in the research and in preparing the manuscript, and the research process was organized with the author's own software Flare Router. Not checked by us; not in the Notebook."
       },
       "sources": [
         {
@@ -1127,8 +1127,8 @@
       "kind": "recent",
       "date": "2026-12-24",
       "text": {
-        "ru": "К. Озолс: ответ зависит от аксиом теории множеств: такой класс существует тогда и только тогда, когда неверен слабый принцип Вопенки. По словам автора, в Lean 4 проверено при условии теоремы Пшездзецкого о функторе (и для «полуслабого» варианта принципа). Доказательство найдено системами ИИ (модели OpenAI и Anthropic) в проекте ColdHarvest; эксперты-люди, насколько известно автору, его не проверяли. Нами не проверено; в тетради нет.",
-        "en": "C. Ozols: the answer depends on the axioms of set theory: such a class exists iff Weak Vopěnka's Principle fails. Per the author, checked in Lean 4 assuming Przeździecki's functor theorem (and for the “semi-weak” form of the principle). The proof was found by AI systems (OpenAI and Anthropic models) in the ColdHarvest project; to the author's knowledge, no human expert has checked it. Not checked by us; not in the Notebook."
+        "ru": "К. Озолс: такой класс существует тогда и только тогда, когда неверен слабый принцип Вопенки; поэтому, если непротиворечиво существование суперкомпактного кардинала, обычные аксиомы теории множеств (ZFC) вопроса не решают. По словам автора, в Lean 4 проверено при условии теоремы Пшездзецкого о функторе (и для «полуслабого» варианта принципа). Доказательство найдено системами ИИ (модели OpenAI и Anthropic) в проекте ColdHarvest; эксперты-люди, насколько известно автору, его не проверяли. Нами не проверено; в тетради нет.",
+        "en": "C. Ozols: such a class exists iff Weak Vopěnka's Principle fails; hence, if a supercompact cardinal is consistent, the usual axioms of set theory (ZFC) do not decide the question. Per the author, checked in Lean 4 assuming Przeździecki's functor theorem (and for the “semi-weak” form of the principle). The proof was found by AI systems (OpenAI and Anthropic models) in the ColdHarvest project; to the author's knowledge, no human expert has checked it. Not checked by us; not in the Notebook."
       },
       "sources": [
         {
@@ -1227,8 +1227,8 @@
       "kind": "recent",
       "date": "2026-12-24",
       "text": {
-        "ru": "К. Озолс: нет: контрпример в $SL_3(\\mathbb F_3(x))$ — недопустимый ковёр, все подковры ранга один которого допустимы. По словам автора, ответ проверен в Lean 4 без дополнительных предположений. Доказательство найдено системами ИИ (модели OpenAI и Anthropic) в проекте ColdHarvest; эксперты-люди, насколько известно автору, его не проверяли. Нами не проверено; в тетради нет.",
-        "en": "C. Ozols: no: a counterexample in $SL_3(\\mathbb F_3(x))$, a carpet that is not admissible although all its rank-one subcarpets are. Per the author, the answer is checked in Lean 4 without extra assumptions. The proof was found by AI systems (OpenAI and Anthropic models) in the ColdHarvest project; to the author's knowledge, no human expert has checked it. Not checked by us; not in the Notebook."
+        "ru": "К. Озолс: нет: контрпример в $SL_3(\\mathbb F_3(x))$ — недопустимый ковёр, все подковры ранга один которого допустимы. По словам автора, контрпример в матричной форме проверен в Lean 4 без дополнительных предположений. Доказательство найдено системами ИИ (модели OpenAI и Anthropic) в проекте ColdHarvest; эксперты-люди, насколько известно автору, его не проверяли. Нами не проверено; в тетради нет.",
+        "en": "C. Ozols: no: a counterexample in $SL_3(\\mathbb F_3(x))$, a carpet that is not admissible although all its rank-one subcarpets are. Per the author, the counterexample in matrix form is checked in Lean 4 without extra assumptions. The proof was found by AI systems (OpenAI and Anthropic models) in the ColdHarvest project; to the author's knowledge, no human expert has checked it. Not checked by us; not in the Notebook."
       },
       "sources": [
         {
@@ -1247,8 +1247,8 @@
       "kind": "recent",
       "date": "2026-12-24",
       "text": {
-        "ru": "К. Озолс: да, для каждого $n\\ge3$ и $A=\\mathbb C[t]$; главное основание — теорема Денниса и Васерштейна (1988) о бесконечной ширине коммутанта $SL_n(\\mathbb C[t])$. По словам автора, ответ проверен в Lean 4 без дополнительных предположений. Доказательство найдено системами ИИ (модели OpenAI и Anthropic) в проекте ColdHarvest; эксперты-люди, насколько известно автору, его не проверяли. Нами не проверено; в тетради нет.",
-        "en": "C. Ozols: yes, for every $n\\ge3$ and $A=\\mathbb C[t]$; the main input is a theorem of Dennis and Vaserstein (1988) that $SL_n(\\mathbb C[t])$ has infinite commutator width. Per the author, the answer is checked in Lean 4 without extra assumptions. The proof was found by AI systems (OpenAI and Anthropic models) in the ColdHarvest project; to the author's knowledge, no human expert has checked it. Not checked by us; not in the Notebook."
+        "ru": "К. Озолс: да, для каждого $n\\ge3$ и $A=\\mathbb C[t]$; главное основание — теорема Денниса и Васерштейна (1988) о бесконечной ширине коммутанта $SL_n(\\mathbb C[t])$. По словам автора, случай $n=3$ (его достаточно для ответа) проверен в Lean 4 без дополнительных предположений. Доказательство найдено системами ИИ (модели OpenAI и Anthropic) в проекте ColdHarvest; эксперты-люди, насколько известно автору, его не проверяли. Нами не проверено; в тетради нет.",
+        "en": "C. Ozols: yes, for every $n\\ge3$ and $A=\\mathbb C[t]$; the main input is a theorem of Dennis and Vaserstein (1988) that $SL_n(\\mathbb C[t])$ has infinite commutator width. Per the author, the case $n=3$ (enough for the answer) is checked in Lean 4 without extra assumptions. The proof was found by AI systems (OpenAI and Anthropic models) in the ColdHarvest project; to the author's knowledge, no human expert has checked it. Not checked by us; not in the Notebook."
       },
       "sources": [
         {
@@ -1387,8 +1387,8 @@
       "kind": "literature",
       "date": "2026-12-24",
       "text": {
-        "ru": "К. Озолс: да: ответ дал М. Джарден ещё в 1995 году (замечание без подробного доказательства); работа восполняет доказательство. По словам автора, ответ проверен в Lean 4 без дополнительных предположений. Доказательство найдено системами ИИ (модели OpenAI и Anthropic) в проекте ColdHarvest; эксперты-люди, насколько известно автору, его не проверяли. Нами не проверено; в тетради нет.",
-        "en": "C. Ozols: yes: M. Jarden gave the answer already in 1995 (a remark without a detailed proof); the paper supplies the proof. Per the author, the answer is checked in Lean 4 without extra assumptions. The proof was found by AI systems (OpenAI and Anthropic models) in the ColdHarvest project; to the author's knowledge, no human expert has checked it. Not checked by us; not in the Notebook."
+        "ru": "К. Озолс: да: ответ дал М. Джарден ещё в 1995 году (замечание без подробного доказательства); работа восполняет доказательство. По словам автора, положительный ответ проверен в Lean 4 без дополнительных предположений — для близкой, но другой группы. Доказательство найдено системами ИИ (модели OpenAI и Anthropic) в проекте ColdHarvest; эксперты-люди, насколько известно автору, его не проверяли. Нами не проверено; в тетради нет.",
+        "en": "C. Ozols: yes: M. Jarden gave the answer already in 1995 (a remark without a detailed proof); the paper supplies the proof. Per the author, the positive answer is checked in Lean 4 without extra assumptions, for a closely related group rather than Jarden's. The proof was found by AI systems (OpenAI and Anthropic models) in the ColdHarvest project; to the author's knowledge, no human expert has checked it. Not checked by us; not in the Notebook."
       },
       "sources": [
         {
@@ -1407,8 +1407,8 @@
       "kind": "recent",
       "date": "2026-12-24",
       "text": {
-        "ru": "К. Озолс: равенство может нарушаться: по словам автора, это показывает пример проекта Nilradical к задаче 18.10 (формация Фиттинга без свойства Виландта для корадикалов); сама заметка Nilradical о 12.35 не говорит. Нами не проверено; в тетради нет.",
-        "en": "C. Ozols: the equality can fail: per the author, this is shown by the Nilradical project's example for Problem 18.10 (a Fitting formation without the Wielandt property for residuals); the Nilradical note itself does not mention 12.35. Not checked by us; not in the Notebook."
+        "ru": "К. Озолс: равенство может нарушаться: по словам автора, это показывает пример проекта Nilradical к задаче 18.10 (формация Фиттинга без свойства Виландта для корадикалов); сама заметка Nilradical о 12.35 не говорит. Вывод получен ИИ (gpt-6.3-astra) в проекте ColdHarvest; приоритет не заявляется. Нами не проверено; в тетради нет.",
+        "en": "C. Ozols: the equality can fail: per the author, this is shown by the Nilradical project's example for Problem 18.10 (a Fitting formation without the Wielandt property for residuals); the Nilradical note itself does not mention 12.35. The deduction was made by AI (gpt-6.3-astra) in the ColdHarvest project; no priority is claimed. Not checked by us; not in the Notebook."
       },
       "sources": [
         {
@@ -1427,8 +1427,8 @@
       "kind": "literature",
       "date": "2026-12-24",
       "text": {
-        "ru": "К. Озолс: нет — по словам автора, следует из предложения 2.7 работы Дж. Уиллиса (2016): в локально компактной вполне несвязной группе с периодической решёткой каждый элемент порождает подгруппу с компактным замыканием. Сам Уиллис о задаче не упоминает. Нами не проверено; в тетради нет.",
-        "en": "C. Ozols: no — per the author, this follows from Proposition 2.7 of G. A. Willis's paper (2016): in a totally disconnected locally compact group with a periodic lattice every element generates a subgroup with compact closure. Willis does not mention the problem. Not checked by us; not in the Notebook."
+        "ru": "К. Озолс: нет — по словам автора, следует из предложения 2.7 работы Дж. Уиллиса (2016): в локально компактной вполне несвязной группе с периодической решёткой каждый элемент порождает подгруппу с компактным замыканием. Сам Уиллис о задаче не упоминает. Вывод получен ИИ (gpt-6.3-astra) в проекте ColdHarvest; приоритет не заявляется. Нами не проверено; в тетради нет.",
+        "en": "C. Ozols: no — per the author, this follows from Proposition 2.7 of G. A. Willis's paper (2016): in a totally disconnected locally compact group with a periodic lattice every element generates a subgroup with compact closure. Willis does not mention the problem. The deduction was made by AI (gpt-6.3-astra) in the ColdHarvest project; no priority is claimed. Not checked by us; not in the Notebook."
       },
       "sources": [
         {
@@ -1447,13 +1447,21 @@
       "kind": "literature",
       "date": "2026-12-23",
       "text": {
-        "ru": "Б. Йылмаз: да — это сразу следует из упражнения 4.8 в книге Айзекса о характерах: в $2$-группе с $d$ образующими число решений $x^2=1$ делится на $2^{\\lceil d/2\\rceil}$; дано и элементарное доказательство, проверенное, по словам автора, в Lean 4. По словам автора, задачу предложила, а доказательства, код и текст подготовила модель Claude Opus 5.6; специалист работу ещё не проверял. К. Озолс выводит тот же ответ из теоремы А. Р. Мак-Вильямс (1970). Нами не проверено; в тетради нет.",
-        "en": "B. Yılmaz: yes — this follows at once from Problem 4.8 in Isaacs's book on characters: in a $2$-group with $d$ generators the number of solutions of $x^2=1$ is divisible by $2^{\\lceil d/2\\rceil}$; an elementary proof is also given and, per the author, checked in Lean 4. Per the author, Claude Opus 5.6 proposed the problem and produced the proofs, code and text; no specialist has checked the work yet. C. Ozols derives the same answer from a theorem of A. R. MacWilliams (1970). Not checked by us; not in the Notebook."
+        "ru": "Б. Йылмаз: да — это сразу следует из упражнения 4.8 в книге Айзекса о характерах: в $2$-группе с минимальным числом образующих $d$ число решений $x^2=1$ делится на $2^{\\lceil d/2\\rceil}$; дано и элементарное доказательство, проверенное, по словам автора, в Lean 4. По словам автора, задачу предложила, а доказательства, код и текст подготовила модель Claude Opus 5.6; специалист работу ещё не проверял. К. Озолс выводит тот же ответ из теоремы А. Р. Мак-Вильямс (1970), а отчёт М. Киньона и Й. Урбана (сентябрь 2026, ИИ-система Codex) — из оценки Б. Замбале (2014). Нами не проверено; в тетради нет.",
+        "en": "B. Yılmaz: yes — this follows at once from Problem 4.8 in Isaacs's book on characters: in a $2$-group whose minimal number of generators is $d$ the number of solutions of $x^2=1$ is divisible by $2^{\\lceil d/2\\rceil}$; an elementary proof is also given and, per the author, checked in Lean 4. Per the author, Claude Opus 5.6 proposed the problem and produced the proofs, code and text; no specialist has checked the work yet. C. Ozols derives the same answer from a theorem of A. R. MacWilliams (1970), and the report of M. Kinyon and J. Urban (September 2026, AI system Codex) from a bound of B. Sambale (2014). Not checked by us; not in the Notebook."
       },
       "sources": [
         {
           "text": "doi:10.5281/zenodo.25579490",
           "url": "https://doi.org/10.5281/zenodo.25579490"
+        },
+        {
+          "text": "doi:10.5281/zenodo.25610632",
+          "url": "https://doi.org/10.5281/zenodo.25610632"
+        },
+        {
+          "text": "kourovka-mathematics.pdf",
+          "url": "https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf"
         }
       ],
       "ai": true
@@ -1463,14 +1471,10 @@
       "kind": "partial",
       "date": "2026-12-23",
       "text": {
-        "ru": "М. Менон (7 ноября): гипотеза верна для всех разрешимых групп, конечных и бесконечных; по словам автора, доказательство формализовано в Lean 4. А. Р. Икбал (23 декабря) распространяет метод на некоторые неразрешимые группы, например на конечные группы с единственным неабелевым композиционным фактором $PSL_2(r)$, $r\\ge7$ простое (кратности один), и также сообщает о формализации в Lean 4. Для всех групп вопрос остаётся открытым; формализаций мы не собирали. Нами не проверено; в тетради нет.",
-        "en": "M. Menon (7 November): the conjecture holds for all soluble groups, finite or infinite; per the author, the proof is formalized in Lean 4. A. R. Iqbal (23 December) extends the method to some insoluble groups, for example finite groups whose only nonabelian composition factor is $PSL_2(r)$, $r\\ge7$ prime (with multiplicity one), and also reports a Lean 4 formalization. The question remains open for all groups; we have not built the formalizations. Not checked by us; not in the Notebook."
+        "ru": "А. Р. Икбал: метод Менона (разрешимый случай) распространён на некоторые неразрешимые группы, например на конечные группы с единственным неабелевым композиционным фактором $PSL_2(r)$, $r\\ge7$ простое (кратности один); автор сообщает и о формализации в Lean 4. Для всех групп вопрос остаётся открытым. Об использовании ИИ в статье не сказано; формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "A. R. Iqbal: Menon's method (the soluble case) is extended to some insoluble groups, for example finite groups whose only nonabelian composition factor is $PSL_2(r)$, $r\\ge7$ prime (with multiplicity one); the author also reports a Lean 4 formalization. The question remains open for all groups. The paper does not say whether AI was used; we have not built the formalization. Not checked by us; not in the Notebook."
       },
       "sources": [
-        {
-          "text": "arXiv:2611.11002",
-          "url": "https://arxiv.org/abs/2611.11002"
-        },
         {
           "text": "doi:10.5281/zenodo.25581981",
           "url": "https://doi.org/10.5281/zenodo.25581981"
@@ -1498,8 +1502,8 @@
       "kind": "recent",
       "date": "2026-12-23",
       "text": {
-        "ru": "Ц. Ян, Ю. Ян, Л. Чжун: да на (b), а значит, и на (a): это случай $H_1=\\dots=H_5=S$ их теоремы о пяти разрешимых подгруппах (задача 21.4). По словам авторов, ChatGPT использовался для математических поисков и редактуры. Нами не проверено; в тетради нет.",
-        "en": "Q. Yang, Y. Yang, L. Zhong: yes to (b), hence also to (a): this is the case $H_1=\\dots=H_5=S$ of their theorem on five solvable subgroups (Problem 21.4). Per the authors, ChatGPT was used for mathematical exploration and editorial assistance. Not checked by us; not in the Notebook."
+        "ru": "Ц. Ян, Ю. Ян, Л. Чжун: да на (b), а значит, и на (a): это случай $H_1=\\dots=H_5=S$ их теоремы о пяти разрешимых подгруппах (задача 21.4). Ответ «да» на оба вопроса раньше дал О. Хрулёв (19 декабря). По словам авторов, ChatGPT использовался для математических поисков и редактуры. Нами не проверено; в тетради нет.",
+        "en": "Q. Yang, Y. Yang, L. Zhong: yes to (b), hence also to (a): this is the case $H_1=\\dots=H_5=S$ of their theorem on five solvable subgroups (Problem 21.4). The answer yes to both parts was given earlier by O. Khrulev (19 December). Per the authors, ChatGPT was used for mathematical exploration and editorial assistance. Not checked by us; not in the Notebook."
       },
       "sources": [
         {
@@ -1514,8 +1518,8 @@
       "kind": "recent",
       "date": "2026-12-20",
       "text": {
-        "ru": "К. Дж. Балодис: да: метабелева группа $G_0$ порядка $9\\,461\\,760$, для которой в последовательности $G_{m+1}=\\mathrm{Aut}(G_m)$ порядок $|G_m|$ — собственный делитель $|G_{m+1}|$ при каждом $m$. По словам автора, большую часть доказательства сделал ИИ под его руководством, а расходимость проверена в Lean 4 (только стандартные аксиомы); сверка формальных утверждений со статьёй человеком ещё не закончена. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
-        "en": "K. J. Balodis: yes: a metabelian group $G_0$ of order $9{,}461{,}760$ such that, for $G_{m+1}=\\mathrm{Aut}(G_m)$, the order $|G_m|$ is a proper divisor of $|G_{m+1}|$ for every $m$. Per the author, AI produced most of the proof under the author's guidance, and the divergence is checked in Lean 4 (standard axioms only); human review of how the formal statements match the paper is still pending. We have not built the formalization. Not checked by us; not in the Notebook."
+        "ru": "К. Дж. Балодис: да: метабелева группа $G_0$ порядка $9\\,461\\,760$, для которой в последовательности $G_{m+1}=\\mathrm{Aut}(G_m)$ порядок $|G_m|$ — собственный делитель $|G_{m+1}|$ при каждом $m$. По словам автора, большую часть доказательства сделал ИИ под его руководством, а расходимость проверена в Lean 4 (только стандартные аксиомы); проверка людьми — и доказательства, и соответствия формальных утверждений статье — ещё не проведена. Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "K. J. Balodis: yes: a metabelian group $G_0$ of order $9{,}461{,}760$ such that, for $G_{m+1}=\\mathrm{Aut}(G_m)$, the order $|G_m|$ is a proper divisor of $|G_{m+1}|$ for every $m$. Per the author, AI produced most of the proof under the author's guidance, and the divergence is checked in Lean 4 (standard axioms only); human review, both of the proof and of how the formal statements match the paper, is still pending. We have not built the formalization. Not checked by us; not in the Notebook."
       },
       "sources": [
         {
@@ -1645,8 +1649,8 @@
       "kind": "recent",
       "date": "2026-11-12",
       "text": {
-        "ru": "Ю. Гань, Б. Омиров, Ц. Жуань (версия 2): нет на (a) и (b): для любого $\\alpha>0$ и каждого простого $p\\ge7$ есть конечная $p$-группа $P$ с $|\\mathrm{Aut}(P)|<\\varphi(|P|)^\\alpha$. Авторы называют текст предварительной версией, часть разделов ещё перерабатывается. Нами не проверено; в тетради нет.",
-        "en": "Y. Gan, B. Omirov, J. Ruan (version 2): no to both (a) and (b): for every $\\alpha>0$ and every prime $p\\ge7$ there is a finite $p$-group $P$ with $|\\mathrm{Aut}(P)|<\\varphi(|P|)^\\alpha$. The authors call the text a preliminary version, with some sections still being revised. Not checked by us; not in the Notebook."
+        "ru": "Ю. Гань, Б. Омиров, Цз. Жуань (версия 2): объявлен ответ «нет» на (a) и (b): для любого $\\alpha>0$ и каждого простого $p\\ge7$ должна существовать конечная $p$-группа $P$ с $|\\mathrm{Aut}(P)|<\\varphi(|P|)^\\alpha$. Построение приведено, но завершение доказательства отложено до готовящейся работы; авторы называют текст предварительной версией. По словам авторов, ИИ использовался только для правки языка и вёрстки. Нами не проверено; в тетради нет.",
+        "en": "Y. Gan, B. Omirov, J. Ruan (version 2): the answer no to both (a) and (b) is announced: for every $\\alpha>0$ and every prime $p\\ge7$ there should be a finite $p$-group $P$ with $|\\mathrm{Aut}(P)|<\\varphi(|P|)^\\alpha$. The construction is given, but the completion of the proof is deferred to a paper in preparation; the authors call the text a preliminary version. Per the authors, AI was used only for language editing and typesetting. Not checked by us; not in the Notebook."
       },
       "sources": [
         {
@@ -1656,12 +1660,28 @@
       ]
     },
     {
+      "problem": "21.93",
+      "kind": "partial",
+      "date": "2026-11-07",
+      "text": {
+        "ru": "М. Менон: гипотеза верна для всех разрешимых групп, конечных и бесконечных; по словам автора, доказательство формализовано в Lean 4. По словам автора, существенную часть рассуждений и формализацию под руководством автора сделали модели OpenAI (GPT-5.6 Sol) и Anthropic (Claude Opus 5 и 5.5). Формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "M. Menon: the conjecture holds for all soluble groups, finite or infinite; per the author, the proof is formalized in Lean 4. Per the author, models of OpenAI (GPT-5.6 Sol) and Anthropic (Claude Opus 5 and 5.5) contributed substantial parts of the argument and the formalization under the author's direction. We have not built the formalization. Not checked by us; not in the Notebook."
+      },
+      "sources": [
+        {
+          "text": "arXiv:2611.11002",
+          "url": "https://arxiv.org/abs/2611.11002"
+        }
+      ],
+      "ai": true
+    },
+    {
       "problem": "17.59",
       "kind": "literature",
       "date": "2026-09-18",
       "text": {
-        "ru": "Sauers: да, $\\mathrm{CT}(\\mathbb Z)$ — в точности группа всех таких перестановок. По словам автора, ответ следует из опубликованных теорем К. Ли и Х. Матуи, а элементарное доказательство проверено в Lean; основной шаг независимо доказан и А. Хенрикссоном (7 декабря). Приоритет не заявляется; формализацию мы не собирали. Нами не проверено; в тетради нет.",
-        "en": "Sauers: yes, $\\mathrm{CT}(\\mathbb Z)$ is exactly the group of all such permutations. Per the author, the answer follows from published theorems of X. Li and H. Matui, and an elementary proof is checked in Lean; A. Henriksson proved the main step independently (7 December). No priority is claimed; we have not built the formalization. Not checked by us; not in the Notebook."
+        "ru": "Sauers: да, $\\mathrm{CT}(\\mathbb Z)$ — в точности группа всех таких перестановок. По словам автора, ответ следует из опубликованных теорем К. Ли и Х. Матуи, а элементарное доказательство проверено в Lean; основной шаг независимо доказан и А. Хенрикссоном (7 декабря). По словам автора, рассуждение, доказательство в Lean и текст сделали агенты Claude под руководством автора, а эксперт-человек их не проверял. Приоритет не заявляется; формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "Sauers: yes, $\\mathrm{CT}(\\mathbb Z)$ is exactly the group of all such permutations. Per the author, the answer follows from published theorems of X. Li and H. Matui, and an elementary proof is checked in Lean; A. Henriksson proved the main step independently (7 December). Per the author, Claude agents directed by the author found the argument and wrote the Lean proof and the text, and no human expert has reviewed it. No priority is claimed; we have not built the formalization. Not checked by us; not in the Notebook."
       },
       "sources": [
         {
@@ -1676,8 +1696,8 @@
       "kind": "recent",
       "date": "2026-07-24",
       "text": {
-        "ru": "М. Ди Маттео, М. Феррара, М. Тромбетти: нет — построена конечная косая скоба с разрешимой аддитивной и неразрешимой мультипликативной группой порядка $7^8\\cdot3^7\\cdot2^3$ (среди факторов последней — $PSL_2(7)$), то есть контрпример к гипотезе Байотта. Boundless Research (28 декабря) перестроили конструкцию в пример порядка $21^8\\cdot8=302\\,582\\,882\\,408$ и, по их словам, проверили его в Lean 4; формализацию мы не собирали. Нами не проверено; в тетради нет.",
-        "en": "M. Di Matteo, M. Ferrara, M. Trombetti: no — a finite skew brace with soluble additive group and insoluble multiplicative group of order $7^8\\cdot3^7\\cdot2^3$ (the latter with a quotient $PSL_2(7)$), a counterexample to Byott's conjecture. Boundless Research (28 December) reorganized the construction into an example of order $21^8\\cdot8=302{,}582{,}882{,}408$ and, they say, checked it in Lean 4; we have not built the formalization. Not checked by us; not in the Notebook."
+        "ru": "М. Ди Маттео, М. Феррара, М. Тромбетти: нет — построена конечная косая скоба с разрешимой аддитивной и неразрешимой мультипликативной группой порядка $7^8\\cdot3^7\\cdot2^3$ (среди факторов последней — $PSL_2(7)$), то есть контрпример к гипотезе Байотта. ShaoweiWangGZHU и Boundless Research (28 декабря) перестроили конструкцию в пример порядка $21^8\\cdot8$ и, по их словам, проверили его в Lean 4; формализацию мы не собирали. Нами не проверено; в тетради нет.",
+        "en": "M. Di Matteo, M. Ferrara, M. Trombetti: no — a finite skew brace with soluble additive group and insoluble multiplicative group of order $7^8\\cdot3^7\\cdot2^3$ (the latter with a quotient $PSL_2(7)$), a counterexample to Byott's conjecture. ShaoweiWangGZHU and Boundless Research (28 December) reorganized the construction into an example of order $21^8\\cdot8$ and, they say, checked it in Lean 4; we have not built the formalization. Not checked by us; not in the Notebook."
       },
       "sources": [
         {
@@ -4701,8 +4721,8 @@
     {
       "name": "B. Xue",
       "system": {
-        "ru": "Шесть записей на Zenodo 27–29 декабря 2026 (задачи 19.108, 20.100, 21.2, 21.25, 21.26, 21.28). По словам автора, доказательства, программы, частичная формализация в Lean 4 и рецензирование сделаны с помощью ИИ (gpt-6.3-astra) под руководством автора; рецензии людей пока нет.",
-        "en": "Six Zenodo records on 27–29 December 2026 (problems 19.108, 20.100, 21.2, 21.25, 21.26, 21.28). Per the author, the proofs, programs, partial Lean 4 formalization and refereeing were done with AI assistance (gpt-6.3-astra) under the author's direction; no human review yet."
+        "ru": "Шесть записей на Zenodo 27–29 декабря 2026 (задачи 19.108, 20.100, 21.2, 21.25, 21.26, 21.28). По словам автора, доказательства, программы, формализация в Lean 4 (полная для 19.108, для остальных частичная) и рецензирование сделаны с помощью ИИ (gpt-6.3-astra) под руководством автора.",
+        "en": "Six Zenodo records on 27–29 December 2026 (problems 19.108, 20.100, 21.2, 21.25, 21.26, 21.28). Per the author, the proofs, programs, Lean 4 formalization (complete for 19.108, partial for the others) and refereeing were done with AI assistance (gpt-6.3-astra) under the author's direction."
       },
       "sources": [
         {
@@ -4775,8 +4795,8 @@
     },
     {
       "date": "2026-12-30",
-      "ru": "Тетрадь: arXiv:1401.0300v52 без изменений. Новые заметки, главным образом по работам 23–29 декабря (100 заметок по 94 задачам; каждая — после чтения первоисточника, решения нами не проверены): arXiv — 1.86 и 1.87 (Юэ), 11.119 (Ли), 17.41 и 21.4 (Ян, Ян, Чжун), 18.119 (Детоми, Луккини, Мориджи), 20.26 (Гань, Омиров, Жуань), 21.31 (Ди Маттео, Феррара, Тромбетти), 21.93 частично (Менон; Икбал); Zenodo — О. Хрулёв (1.27, 1.46, 1.51, 1.65, 2.6, 2.74, 4.18, 4.56, 5.15, 6.5, 6.31, 7.19, 7.33, 7.35, 7.38, 8.12, 8.30, 8.41, 8.58, 9.11, 9.28, 9.55, 9.72, 10.11, 10.32, 10.39, 10.45, 10.47, 10.53, 10.73, 12.9, 12.11, 12.21, 12.57, 12.92, 13.14, 14.29, 15.11, 16.94, 19.15, 21.98, 21.127, 21.132), К. Озолс (5.59, 6.47, 7.45, 9.61, 10.2, 11.18, 12.35, 12.56, 12.88, 14.30, 15.46, 15.59, 16.23, 17.80, 17.87, 18.35, 19.17, 20.103, 20.112, 21.128), Б. Сюэ (19.108, 20.100, 21.2, 21.25, 21.26, 21.28), А. Джаядеван (2.22 a), 2.40 c), 3.16, 7.25, 10.26 b), 11.78 a)), Цзинчжи Чэнь (7.19, 10.11, 21.119), А. Хенрикссон (12.92, 16.94), Цянь Пэн и Пэйвэй У (14.70), Б. Йылмаз (16.14), А. Дуктан (17.128, $p=5$), С. Браун (20.52), Д. Пушкарев (21.2); GitHub и сайты — К. Дж. Балодис (11.123), Sauers (17.31, 17.59), Nilradical (7.25 c), 17.1, 18.10). У заметки о 10.50 добавлена версия 3. В «Кто стоит за решениями ИИ» добавлены К. Озолс и Б. Сюэ. Не прочитаны и оставлены на потом: ещё около ста записей Nilradical от 12–14 декабря и другие ответы на задачи тетради из репозитория Sauers.",
-      "en": "Notebook: arXiv:1401.0300v52 unchanged. New notes, mostly on work of 23–29 December (100 notes on 94 problems; each written after reading the primary source; the solutions are not checked by us): arXiv — 1.86 and 1.87 (Yue), 11.119 (Li), 17.41 and 21.4 (Yang, Yang, Zhong), 18.119 (Detomi, Lucchini, Morigi), 20.26 (Gan, Omirov, Ruan), 21.31 (Di Matteo, Ferrara, Trombetti), 21.93 in part (Menon; Iqbal); Zenodo — O. Khrulev (1.27, 1.46, 1.51, 1.65, 2.6, 2.74, 4.18, 4.56, 5.15, 6.5, 6.31, 7.19, 7.33, 7.35, 7.38, 8.12, 8.30, 8.41, 8.58, 9.11, 9.28, 9.55, 9.72, 10.11, 10.32, 10.39, 10.45, 10.47, 10.53, 10.73, 12.9, 12.11, 12.21, 12.57, 12.92, 13.14, 14.29, 15.11, 16.94, 19.15, 21.98, 21.127, 21.132), C. Ozols (5.59, 6.47, 7.45, 9.61, 10.2, 11.18, 12.35, 12.56, 12.88, 14.30, 15.46, 15.59, 16.23, 17.80, 17.87, 18.35, 19.17, 20.103, 20.112, 21.128), B. Xue (19.108, 20.100, 21.2, 21.25, 21.26, 21.28), A. Jayadevan (2.22 a), 2.40 c), 3.16, 7.25, 10.26 b), 11.78 a)), Jingzhi Chen (7.19, 10.11, 21.119), A. Henriksson (12.92, 16.94), Qian Peng and Peiwei Wu (14.70), B. Yılmaz (16.14), A. Ductan (17.128, $p=5$), S. Brown (20.52), D. Pushkarev (21.2); GitHub and project sites — K. J. Balodis (11.123), Sauers (17.31, 17.59), Nilradical (7.25 c), 17.1, 18.10). The note on 10.50 now has version 3. C. Ozols and B. Xue added to “Who is behind the AI solutions”. Not read yet and left for later: about a hundred more Nilradical records of 12–14 December and other answers to Notebook problems in Sauers's repository."
+      "ru": "Тетрадь: arXiv:1401.0300v52 без изменений. Новые заметки, главным образом по работам 23–29 декабря (101 заметка по 94 задачам; каждая — после чтения первоисточника, решения нами не проверены): arXiv — 1.86 и 1.87 (Юэ), 11.119 (Ли), 17.41 и 21.4 (Ян, Ян, Чжун), 18.119 (Детоми, Луккини, Мориджи), 20.26 (Гань, Омиров, Жуань), 21.31 (Ди Маттео, Феррара, Тромбетти), 21.93 частично (Менон); Zenodo — О. Хрулёв (1.27, 1.46, 1.51, 1.65, 2.6, 2.74, 4.18, 4.56, 5.15, 6.5, 6.31, 7.19, 7.33, 7.35, 7.38, 8.12, 8.30, 8.41, 8.58, 9.11, 9.28, 9.55, 9.72, 10.11, 10.32, 10.39, 10.45, 10.47, 10.53, 10.73, 12.9, 12.11, 12.21, 12.57, 12.92, 13.14, 14.29, 15.11, 16.94, 19.15, 21.98, 21.127, 21.132), К. Озолс (5.59, 6.47, 7.45, 9.61, 10.2, 11.18, 12.35, 12.56, 12.88, 14.30, 15.46, 15.59, 16.23, 17.80, 17.87, 18.35, 19.17, 20.103, 20.112, 21.128), Б. Сюэ (19.108, 20.100, 21.2, 21.25, 21.26, 21.28), А. Джаядеван (2.22 a), 2.40 c), 3.16, 7.25, 10.26 b), 11.78 a)), Цзинчжи Чэнь (7.19, 10.11, 21.119), А. Хенрикссон (12.92, 16.94), Цянь Пэн и Пэйвэй У (14.70), Б. Йылмаз (16.14), А. Дуктан (17.128, $p=5$), С. Браун (20.52), Д. Пушкарев (21.2), А. Р. Икбал (21.93 частично); GitHub и сайты — К. Дж. Балодис (11.123), Sauers (17.31, 17.59), Nilradical (7.25 c), 17.1, 18.10). У заметки о 10.50 добавлена версия 3. В «Кто стоит за решениями ИИ» добавлены К. Озолс и Б. Сюэ. Не прочитаны и оставлены на потом: ещё около ста записей Nilradical от 12–14 декабря и другие ответы на задачи тетради из репозитория Sauers, а также статья Д. Туццоло о группах автоморфизмов $p$-групп (J. Algebra, 2027), возможно, относящаяся к 20.26.",
+      "en": "Notebook: arXiv:1401.0300v52 unchanged. New notes, mostly on work of 23–29 December (101 notes on 94 problems; each written after reading the primary source; the solutions are not checked by us): arXiv — 1.86 and 1.87 (Yue), 11.119 (Li), 17.41 and 21.4 (Yang, Yang, Zhong), 18.119 (Detomi, Lucchini, Morigi), 20.26 (Gan, Omirov, Ruan), 21.31 (Di Matteo, Ferrara, Trombetti), 21.93 in part (Menon); Zenodo — O. Khrulev (1.27, 1.46, 1.51, 1.65, 2.6, 2.74, 4.18, 4.56, 5.15, 6.5, 6.31, 7.19, 7.33, 7.35, 7.38, 8.12, 8.30, 8.41, 8.58, 9.11, 9.28, 9.55, 9.72, 10.11, 10.32, 10.39, 10.45, 10.47, 10.53, 10.73, 12.9, 12.11, 12.21, 12.57, 12.92, 13.14, 14.29, 15.11, 16.94, 19.15, 21.98, 21.127, 21.132), C. Ozols (5.59, 6.47, 7.45, 9.61, 10.2, 11.18, 12.35, 12.56, 12.88, 14.30, 15.46, 15.59, 16.23, 17.80, 17.87, 18.35, 19.17, 20.103, 20.112, 21.128), B. Xue (19.108, 20.100, 21.2, 21.25, 21.26, 21.28), A. Jayadevan (2.22 a), 2.40 c), 3.16, 7.25, 10.26 b), 11.78 a)), Jingzhi Chen (7.19, 10.11, 21.119), A. Henriksson (12.92, 16.94), Qian Peng and Peiwei Wu (14.70), B. Yılmaz (16.14), A. Ductan (17.128, $p=5$), S. Brown (20.52), D. Pushkarev (21.2), A. R. Iqbal (21.93 in part); GitHub and project sites — K. J. Balodis (11.123), Sauers (17.31, 17.59), Nilradical (7.25 c), 17.1, 18.10). The note on 10.50 now has version 3. C. Ozols and B. Xue added to “Who is behind the AI solutions”. Not read yet and left for later: about a hundred more Nilradical records of 12–14 December and other answers to Notebook problems in Sauers's repository, and D. Tuzzolo's paper on automorphism groups of $p$-groups (J. Algebra, 2027), which may bear on 20.26."
     }
   ],
   "zenodo_dates": {
